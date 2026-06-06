@@ -1,0 +1,76 @@
+# Project-local secrets and environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+ENV/
+conda-env/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+build/
+dist/
+*.egg-info/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+temp/
+/__pycache__/
+
+# PosterGen generated artifacts
+/PosterGen/output/
+/PosterGen/eval_runs/
+/PosterGen/raw_outputs/
+/PosterGen/eval_workspaces/
+/PosterGen/hf/
+/PosterGen/marker/
+/PosterGen/.cache/
+
+# Keep the small PosterGen example papers used by the local smoke benchmark.
+!/PosterGen/data/
+
+# Paper2Poster generated/downloaded artifacts
+/Paper2Poster/Paper2Poster-data/
+/Paper2Poster/eval_results/
+/Paper2Poster/eval_poster_markdown/
+/Paper2Poster/tmp/
+/Paper2Poster/contents/
+/Paper2Poster/tree_splits/
+/Paper2Poster/eval_time_detail_parallel/
+/Paper2Poster/*_generated_posters/
+/Paper2Poster/*_images_and_tables/
+
+# Large upstream assets are intentionally excluded from the monorepo package.
+# Use Git LFS or a downloader if these are needed for a release artifact.
+/Paper2Poster/assets/
+
+# P2P generated/downloaded artifacts
+/P2P/eval/temp-v2/
+/P2P/eval/results/
+/P2P/eval_outputs/
+/P2P/outputs/
+/P2P/eval/data/
+
+# Other related-work repos
+/PaperX/output/
+/PaperX/outputs/
+/PaperX/eval_runs/
+/PaperX/.cache/
