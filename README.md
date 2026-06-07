@@ -47,7 +47,22 @@ System dependencies:
 - An OpenAI-compatible API key: used by generation, offline VLM judging, QA, and
   checklist generation/evaluation.
 
-Set API credentials before running generation or model-based evaluation:
+Set API credentials before running generation or model-based evaluation. The
+recommended path is `PosterGen/.env`, which matches the benchmark entrypoints:
+
+```bash
+cd PosterGen
+cp .env.example .env
+```
+
+Then edit `PosterGen/.env`:
+
+```env
+OPENAI_API_KEY=your_api_key
+OPENAI_BASE_URL=
+```
+
+Shell environment variables also work:
 
 ```bash
 export OPENAI_API_KEY=...
@@ -60,6 +75,16 @@ On Windows PowerShell:
 $env:OPENAI_API_KEY="..."
 $env:OPENAI_BASE_URL="..."  # optional
 ```
+
+Credential loading behavior:
+
+- `run_all_evals` explicitly loads `PosterGen/.env` before launching generation
+  or evaluation stages.
+- PosterGen model calls use `load_dotenv(override=True)`, so values in
+  `PosterGen/.env` can override same-name shell variables.
+- Paper2Poster/P2P subprocesses launched by `run_all_evals` inherit the loaded
+  environment. If you run their upstream scripts directly from `Paper2Poster/`
+  or `P2P/`, export the variables in that shell or create a local `.env` there.
 
 ## A. Generation Pipeline
 
