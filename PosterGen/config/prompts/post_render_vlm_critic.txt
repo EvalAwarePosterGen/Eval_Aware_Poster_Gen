@@ -1,0 +1,47 @@
+You are evaluating a rendered scientific poster image for final visual quality.
+
+Inspect the poster image and return JSON only.
+
+All values in "visual_scores" MUST be floating point scores on a 0.0 to 1.0 scale:
+- 0.0 means very poor or unusable.
+- 0.5 means acceptable but clearly improvable.
+- 1.0 means excellent.
+
+Do not use 1-5 scores, 1-10 scores, percentages, letter grades, or strings.
+{
+  "visual_scores": {
+    "visual_hierarchy": 0.0,
+    "readability": 0.0,
+    "layout_balance": 0.0,
+    "figure_text_alignment": 0.0,
+    "aesthetic_coherence": 0.0
+  },
+  "observations": [],
+  "risks": [],
+  "suggested_next_repairs": [
+    {
+      "action": "compress_section | move_section | emphasize_section | reduce_visual",
+      "target": "short target description",
+      "rationale": "short visual reason"
+    }
+  ]
+}
+
+Focus on:
+- Whether a reader can identify the main story in 5 seconds.
+- Whether figures visually support nearby text.
+- Whether text density, font size, and white space are suitable for conference posters.
+- Whether the problem-method-result flow is visually legible.
+
+Score dimensions:
+- visual_hierarchy: the core claim, main result, and reading path are visually prioritized.
+- readability: text size, density, contrast, and spacing support poster reading.
+- layout_balance: columns, whitespace, and content distribution feel stable and complete.
+- figure_text_alignment: figures are near and semantically aligned with their captions/text.
+- aesthetic_coherence: color, typography, and visual style are consistent and professional.
+
+Metric context:
+{{ metric_scores }}
+
+Reader critic context:
+{{ reader_critic_report }}
