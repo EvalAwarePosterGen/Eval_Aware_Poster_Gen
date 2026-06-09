@@ -19,6 +19,7 @@ try:
     from .aggregate_results import aggregate as aggregate_results
     from .common import PROJECT_ROOT, POSTERGEN_ROOT, append_jsonl, dataset_root, methods_root, read_json, run_root, safe_id
     from .normalize_artifacts import normalize_one
+    from .paper2poster_assets import format_missing_assets, missing_paper2poster_assets
     from .prepare_postergen_benchmark_assets import prepare_assets
     from .run_generation import METHOD_FLAGS, run_generation as run_postergen_generation
     from .run_internal_eval import run_internal_eval
@@ -30,6 +31,7 @@ except ImportError:  # pragma: no cover - direct script execution
     from aggregate_results import aggregate as aggregate_results
     from common import PROJECT_ROOT, POSTERGEN_ROOT, append_jsonl, dataset_root, methods_root, read_json, run_root, safe_id
     from normalize_artifacts import normalize_one
+    from paper2poster_assets import format_missing_assets, missing_paper2poster_assets
     from prepare_postergen_benchmark_assets import prepare_assets
     from run_generation import METHOD_FLAGS, run_generation as run_postergen_generation
     from run_internal_eval import run_internal_eval
@@ -176,6 +178,16 @@ def _paper2poster_preflight(args: argparse.Namespace) -> bool:
         return True
 
     paper2poster_root = PROJECT_ROOT / "Paper2Poster"
+    missing_assets = missing_paper2poster_assets(paper2poster_root)
+    if missing_assets:
+        _record(
+            args,
+            "paper2poster_preflight",
+            "failed",
+            reason=format_missing_assets(missing_assets),
+        )
+        return False
+
     checks = [
         "import docling_parse.pdf_parsers",
         "docling_parse.pdf_parsers.pdf_parser_v1 = docling_parse.pdf_parsers.pdf_parser",

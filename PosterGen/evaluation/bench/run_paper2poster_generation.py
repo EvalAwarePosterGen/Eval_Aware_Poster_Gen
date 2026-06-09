@@ -24,6 +24,7 @@ try:
         write_json,
     )
     from .normalize_artifacts import normalize_one
+    from .paper2poster_assets import format_missing_assets, missing_paper2poster_assets
 except ImportError:  # pragma: no cover - direct script execution
     from common import (
         PROJECT_ROOT,
@@ -40,6 +41,7 @@ except ImportError:  # pragma: no cover - direct script execution
         write_json,
     )
     from normalize_artifacts import normalize_one
+    from paper2poster_assets import format_missing_assets, missing_paper2poster_assets
 
 
 PAPER2POSTER_ROOT = PROJECT_ROOT / "Paper2Poster"
@@ -171,6 +173,18 @@ def _artifact_ready(target_dir: Path) -> bool:
 def run_generation(args: argparse.Namespace) -> int:
     if not UPSTREAM_PIPELINE.exists():
         print(f"[paper2poster-generation] missing upstream pipeline: {UPSTREAM_PIPELINE}")
+        return 1
+    missing_assets = missing_paper2poster_assets(PAPER2POSTER_ROOT)
+    if missing_assets:
+        reason = format_missing_assets(missing_assets)
+        print(f"[paper2poster-generation] {reason}")
+        append_jsonl(run_root(args.run_id) / "paper2poster_generation_failures.jsonl", {
+            "dataset": args.dataset,
+            "method": _method_name(args),
+            "paper_id": None,
+            "return_code": 1,
+            "reason": reason,
+        })
         return 1
 
     papers = _load_papers(args)

@@ -58,9 +58,25 @@ temp/
 /Paper2Poster/*_generated_posters/
 /Paper2Poster/*_images_and_tables/
 
-# Large upstream assets are intentionally excluded from the monorepo package.
-# Use Git LFS or a downloader if these are needed for a release artifact.
-/Paper2Poster/assets/
+# Paper2Poster assets: keep lightweight runtime assets, ignore bulky demo/PDF assets.
+/Paper2Poster/assets/example/
+/Paper2Poster/assets/poster_data/**/*.pdf
+/Paper2Poster/assets/poster_data/**/*.png
+/Paper2Poster/assets/poster_data/**/*.jpg
+/Paper2Poster/assets/poster_data/**/*.jpeg
+/Paper2Poster/assets/*.png
+/Paper2Poster/assets/*.jpg
+/Paper2Poster/assets/*.jpeg
+!/Paper2Poster/assets/
+!/Paper2Poster/assets/poster_data/
+!/Paper2Poster/assets/poster_data/Train/
+!/Paper2Poster/assets/poster_data/Train/**/*.txt
+!/Paper2Poster/assets/h1_example/
+!/Paper2Poster/assets/h1_example/*.jpg
+!/Paper2Poster/assets/overflow_example_v2/
+!/Paper2Poster/assets/overflow_example_v2/*.jpg
+!/Paper2Poster/assets/overflow_example/
+!/Paper2Poster/assets/overflow_example/*.jpg
 
 # P2P generated/downloaded artifacts
 /P2P/eval/temp-v2/

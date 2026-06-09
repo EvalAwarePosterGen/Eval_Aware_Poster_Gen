@@ -24,6 +24,22 @@ raw_outputs/
 outputs/
 *.log
 
-# Large upstream poster assets are excluded from the monorepo release package.
-# Use Git LFS or a downloader if these assets are required.
-assets/
+# Paper2Poster assets: keep lightweight runtime assets, ignore bulky demo/PDF assets.
+assets/example/
+assets/poster_data/**/*.pdf
+assets/poster_data/**/*.png
+assets/poster_data/**/*.jpg
+assets/poster_data/**/*.jpeg
+assets/*.png
+assets/*.jpg
+assets/*.jpeg
+!assets/
+!assets/poster_data/
+!assets/poster_data/Train/
+!assets/poster_data/Train/**/*.txt
+!assets/h1_example/
+!assets/h1_example/*.jpg
+!assets/overflow_example_v2/
+!assets/overflow_example_v2/*.jpg
+!assets/overflow_example/
+!assets/overflow_example/*.jpg
