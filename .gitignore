@@ -25,6 +25,7 @@ dist/
 Thumbs.db
 .idea/
 .vscode/
+.claude/
 *.swp
 *.swo
 
@@ -33,6 +34,7 @@ Thumbs.db
 *.tmp
 tmp/
 temp/
+/scripts/
 /__pycache__/
 
 # PosterGen generated artifacts

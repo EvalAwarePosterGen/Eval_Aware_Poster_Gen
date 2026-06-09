@@ -9,7 +9,6 @@ PosterGen/      主生成管线、eval-aware agents、benchmark wrappers、10 �
 Paper2Poster/   外部 Paper2Poster baseline 与 PaperQuiz-style 评测代码
 P2P/            外部 P2P/P2PEval checklist 评测代码
 PaperX/         related work 参考代码
-scripts/        提交前审计脚本
 ```
 
 仓库会提交：
@@ -235,7 +234,8 @@ python -m evaluation.bench.run_all_evals \
 运行审计脚本：
 
 ```bash
-python scripts/audit_repo_release.py
+cd PosterGen
+python -m evaluation.bench.audit_repo_release
 ```
 
 它会检查：

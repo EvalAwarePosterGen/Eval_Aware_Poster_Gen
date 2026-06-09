@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import subprocess
-import sys
 from pathlib import Path
-from typing import Iterable, List, Tuple
+from typing import Iterable, List
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 
 SOURCE_PATHS = (
     "PosterGen/evaluation/bench/run_all_evals.py",
