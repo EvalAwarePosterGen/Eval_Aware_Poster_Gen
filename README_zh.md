@@ -43,9 +43,41 @@ pip install -e .
 
 系统依赖：
 
-- LibreOffice：用于 PPTX 渲染 PNG。
-- Tesseract：仅部分 OCR/count 工作流需要。
-- OpenAI-compatible API：用于生成、VLM judge、QA 和 checklist 生成/评测。
+- LibreOffice：必需，用于 PPTX 渲染 PNG。
+- Tesseract：可选，仅部分 OCR/count 工作流需要。
+- Poppler：可选，用于部分 PDF/图片转换工具，某些外部 adapter 会用到。
+- OpenAI-compatible API：必需，用于生成、VLM judge、QA 和 checklist 生成/评测。
+
+安装示例：
+
+```bash
+# Ubuntu / Debian / WSL
+sudo apt-get update
+sudo apt-get install -y libreoffice tesseract-ocr poppler-utils
+
+# macOS + Homebrew
+brew install --cask libreoffice
+brew install tesseract poppler
+```
+
+Windows 可以使用以下任一方式：
+
+```powershell
+# Winget
+winget install --id TheDocumentFoundation.LibreOffice -e
+winget install --id UB-Mannheim.TesseractOCR -e
+
+# 如果已安装 Chocolatey，也可使用
+choco install libreoffice-fresh tesseract poppler -y
+```
+
+安装后确认命令可用：
+
+```bash
+libreoffice --version  # 或 soffice --version
+tesseract --version
+pdftoppm -h            # Poppler 可选检查
+```
 
 ## API Key
 

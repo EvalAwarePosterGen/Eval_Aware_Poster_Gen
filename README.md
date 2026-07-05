@@ -43,9 +43,41 @@ pip install -e .
 
 System dependencies:
 
-- LibreOffice for PPTX-to-PNG rendering.
-- Tesseract only for optional OCR/count workflows.
-- OpenAI-compatible API access for generation, VLM judging, QA, and checklist generation/evaluation.
+- LibreOffice is required for PPTX-to-PNG rendering.
+- Tesseract is only needed for optional OCR/count workflows.
+- Poppler is optional, but useful for PDF/image conversion utilities used by some external adapters.
+- OpenAI-compatible API access is required for generation, VLM judging, QA, and checklist generation/evaluation.
+
+Install examples:
+
+```bash
+# Ubuntu / Debian / WSL
+sudo apt-get update
+sudo apt-get install -y libreoffice tesseract-ocr poppler-utils
+
+# macOS with Homebrew
+brew install --cask libreoffice
+brew install tesseract poppler
+```
+
+On Windows, install one of the following ways:
+
+```powershell
+# Winget
+winget install --id TheDocumentFoundation.LibreOffice -e
+winget install --id UB-Mannheim.TesseractOCR -e
+
+# Optional: if Chocolatey is available
+choco install libreoffice-fresh tesseract poppler -y
+```
+
+After installation, make sure the commands are visible in your shell:
+
+```bash
+libreoffice --version  # or: soffice --version
+tesseract --version
+pdftoppm -h            # optional Poppler check
+```
 
 ## API Keys
 
