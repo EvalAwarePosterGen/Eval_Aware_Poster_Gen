@@ -37,6 +37,20 @@ temp/
 /scripts/
 /__pycache__/
 
+# Large binary/model artifacts are ignored by default.
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.zip
+*.pptx
+*.pdf
+
+# Keep the small bundled example dataset, including its PDFs.
+!data/datasets/eapg_local_10/
+!data/datasets/eapg_local_10/**
+
 # EvalAwarePosterGen data products
 /data/generated_posters/
 /data/eval_results/
@@ -48,6 +62,7 @@ temp/
 !/data/datasets/.gitkeep
 
 # Optional external project generated/downloaded artifacts
+/external/PosterGen/
 /external/PosterGen/output/
 /external/PosterGen/eval_runs/
 /external/PosterGen/raw_outputs/
@@ -65,9 +80,15 @@ temp/
 /external/Paper2Poster/eval_time_detail_parallel/
 /external/Paper2Poster/*_generated_posters/
 /external/Paper2Poster/*_images_and_tables/
+/external/Paper2Poster/demo/
+/external/Paper2Poster/logo_store/
+/external/Paper2Poster/**/*.zip
+/external/Paper2Poster/**/*.ttf
 
 # Paper2Poster assets: keep lightweight runtime assets, ignore bulky demo/PDF assets.
 /external/Paper2Poster/assets/example/
+/external/Paper2Poster/assets/poster_data/Test/
+/external/Paper2Poster/assets/poster_data/**/*.xml
 /external/Paper2Poster/assets/poster_data/**/*.pdf
 /external/Paper2Poster/assets/poster_data/**/*.png
 /external/Paper2Poster/assets/poster_data/**/*.jpg
@@ -96,3 +117,10 @@ temp/
 /external/PaperX/outputs/
 /external/PaperX/eval_runs/
 /external/PaperX/.cache/
+/external/PaperX/mineru_outputs/
+/external/PaperX/papers/
+/external/PaperX/poster_template/
+/external/PaperX/ppt_template/
+/external/PaperX/evaluation/AutoPR/assets/
+/external/PaperX/evaluation/PPTAgent/pptagent/templates/**/*.pptx
+/external/PaperX/evaluation/PPTAgent/pptagent/templates/**/*.png
