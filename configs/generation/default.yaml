@@ -1,0 +1,17 @@
+input_dataset: data/datasets/eapg_local_10
+output_dir: data/generated_posters/smoke
+method: eval_aware
+models:
+  text: gpt-4.1-2025-04-14
+  vision: gpt-4.1-2025-04-14
+poster:
+  width: 54
+  height: 36
+options:
+  disable_metric_optimizer: false
+  disable_reader_critic: false
+  disable_repair: false
+  disable_llm_reader_critic: false
+  disable_generation_vlm: true
+# Omit or leave empty to process every paper in the dataset manifest.
+paper_ids: null

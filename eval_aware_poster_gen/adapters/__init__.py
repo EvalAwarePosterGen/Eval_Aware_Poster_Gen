@@ -1,0 +1,1 @@
+"""Optional external-project adapters."""

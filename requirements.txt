@@ -1,14 +1,14 @@
 # =============================================================================
-# Unified requirements for the PosterGen monorepo
+# Unified requirements for EvalAwarePosterGen
 # =============================================================================
 # Generated from the working conda environment (Python 3.11)
 # Verified working set — all versions are what's actually installed.
 #
-# Covers: PosterGen (main pipeline) + P2P + Paper2Poster + PaperX
+# Covers: EvalAwarePosterGen core plus optional external adapters.
 #
 # Install:
 #   pip install -r requirements.txt
-#   pip install -e PosterGen/
+#   pip install -e .
 #   playwright install chromium
 #
 # =============================================================================
@@ -640,5 +640,5 @@ xmltodict==0.13.0
 # uv               — PaperX fast Python installer
 # wadler-lindig    — PaperX IR dependency
 #
-# These packages are not required for the core PosterGen pipeline.
+# These packages are not required for the core EvalAwarePosterGen pipeline.
 # Install them only if you need PaperX or P2P standalone modes.

@@ -1,0 +1,43 @@
+[project]
+name = "eval-aware-poster-gen"
+version = "0.1.0"
+description = "Eval-aware scientific poster generation and evaluation toolkit"
+requires-python = ">=3.11,<3.12"
+readme = "README.md"
+dependencies = [
+    "langgraph>=0.2.45",
+    "langchain>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-anthropic>=0.2.0",
+    "langchain-google-genai>=2.0.0",
+    "langchain-community>=0.3.0",
+    "python-dotenv>=1.0.0",
+    "python-pptx>=1.0.2",
+    "Pillow>=10.0.0",
+    "PyMuPDF>=1.24.0",
+    "marker-pdf>=1.1.0",
+    "docling>=2.7.1",
+    "Jinja2>=3.1.0",
+    "json_repair==0.35.0",
+    "PyYAML>=6.0.0",
+    "requests>=2.32.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "qrcode[pil]",
+]
+
+[project.scripts]
+eapg = "eval_aware_poster_gen.cli.main:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["eval_aware_poster_gen*"]
+
+[tool.setuptools.package-data]
+eval_aware_poster_gen = [
+    "prompts/*.txt",
+    "configs/*.yaml",
+]

@@ -1,0 +1,4 @@
+source_dir: path/to/external/posters
+input_dataset: data/datasets/eapg_local_10
+output_dir: data/generated_posters/imported
+method: external_method

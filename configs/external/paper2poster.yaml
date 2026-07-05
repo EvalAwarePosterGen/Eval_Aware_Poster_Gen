@@ -1,0 +1,10 @@
+adapter: paper2poster
+external_root: external/Paper2Poster
+input_dataset: data/datasets/eapg_local_10
+output_dir: data/generated_posters/final
+method: paper2poster_gpt-4.1_gpt-4.1
+model_alias:
+  requested: gpt-4.1-2025-04-14
+  upstream: gpt-4.1
+# Omit or leave empty to process every paper in the dataset manifest.
+paper_ids: null

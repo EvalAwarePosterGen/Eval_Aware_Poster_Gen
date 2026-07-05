@@ -605,13 +605,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main() -> int:
-    # Load .env so API keys (OPENAI_API_KEY, etc.) are available to subprocess calls
-    if load_dotenv is not None:
-        _env_path = POSTERGEN_ROOT / ".env"
-        if _env_path.exists():
-            load_dotenv(_env_path)
-    args = build_parser().parse_args()
-    return run_all(args)
+    print(
+        "run_all_evals has been removed from the public workflow. "
+        "Use the decoupled commands instead: "
+        "`eapg generate`, `eapg make-eval-data`, and `eapg evaluate`."
+    )
+    return 2
 
 
 if __name__ == "__main__":

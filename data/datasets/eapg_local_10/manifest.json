@@ -1,0 +1,96 @@
+{
+  "dataset_id": "eapg_local_10",
+  "id_scheme": "sequential_3digit",
+  "papers": [
+    {
+      "paper_id": "001",
+      "title": "Active Geospatial Search for Efficient Tenant Eviction Outreach",
+      "paper_path": "001/paper.pdf",
+      "logo_path": "001/logo.png",
+      "aff_logo_path": "001/aff.png",
+      "meta_path": "001/meta.json",
+      "old_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach"
+    },
+    {
+      "paper_id": "002",
+      "title": "am-ELO A Stable Framework for Arena-based LLM Evaluation",
+      "paper_path": "002/paper.pdf",
+      "logo_path": "002/logo.png",
+      "aff_logo_path": "002/aff.png",
+      "meta_path": "002/meta.json",
+      "old_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation"
+    },
+    {
+      "paper_id": "003",
+      "title": "Can LLMs Really Learn to Translate a Low-Resource Language from One Grammar Book",
+      "paper_path": "003/paper.pdf",
+      "logo_path": "003/logo.png",
+      "aff_logo_path": "003/aff.png",
+      "meta_path": "003/meta.json",
+      "old_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book"
+    },
+    {
+      "paper_id": "004",
+      "title": "Can Watermarked LLMs be Identified by Users via Crafted Prompts",
+      "paper_path": "004/paper.pdf",
+      "logo_path": "004/logo.png",
+      "aff_logo_path": "004/aff.png",
+      "meta_path": "004/meta.json",
+      "old_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts"
+    },
+    {
+      "paper_id": "005",
+      "title": "DEAL Data-Efficient Adversarial Learning for High-Quality Infrared Imaging",
+      "paper_path": "005/paper.pdf",
+      "logo_path": "005/logo.png",
+      "aff_logo_path": "005/aff.png",
+      "meta_path": "005/meta.json",
+      "old_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging"
+    },
+    {
+      "paper_id": "006",
+      "title": "Differentially Private CutMix for Split Learning with Vision Transformer",
+      "paper_path": "006/paper.pdf",
+      "logo_path": "006/logo.png",
+      "aff_logo_path": "006/aff.png",
+      "meta_path": "006/meta.json",
+      "old_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer"
+    },
+    {
+      "paper_id": "007",
+      "title": "Neural Encoding and Decoding at Scale",
+      "paper_path": "007/paper.pdf",
+      "logo_path": "007/logo.png",
+      "aff_logo_path": "007/aff.png",
+      "meta_path": "007/meta.json",
+      "old_id": "Neural_Encoding_and_Decoding_at_Scale"
+    },
+    {
+      "paper_id": "008",
+      "title": "Object Pose Estimation with Statistical Guarantees Conformal Keypoint Detection and Geometric Uncertainty Propagation",
+      "paper_path": "008/paper.pdf",
+      "logo_path": "008/logo.png",
+      "aff_logo_path": "008/aff.png",
+      "meta_path": "008/meta.json",
+      "old_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation"
+    },
+    {
+      "paper_id": "009",
+      "title": "PhishAgent A Robust Multimodal Agent for Phishing Webpage Detection",
+      "paper_path": "009/paper.pdf",
+      "logo_path": "009/logo.png",
+      "aff_logo_path": "009/aff.png",
+      "meta_path": "009/meta.json",
+      "old_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection"
+    },
+    {
+      "paper_id": "010",
+      "title": "Truly Scale Equivariant Deep Nets with Fourier Layers",
+      "paper_path": "010/paper.pdf",
+      "logo_path": "010/logo.png",
+      "aff_logo_path": "010/aff.png",
+      "meta_path": "010/meta.json",
+      "old_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers"
+    }
+  ]
+}
