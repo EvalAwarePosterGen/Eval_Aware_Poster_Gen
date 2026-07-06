@@ -1,0 +1,79 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [],
+  "rejected": [
+    {
+      "action": "move_section",
+      "section_id": "introduction",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.5332,
+        "layout_health": 0.0053,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 0.7255,
+          "middle": 1.0654,
+          "right": 0.0
+        }
+      }
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "experimental_setup",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.5342,
+        "layout_health": 0.0222,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 1.045,
+          "middle": 0.8496,
+          "right": 0.0
+        }
+      }
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "methodology",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.5341,
+        "layout_health": 0.0101,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 1.045,
+          "middle": 0.746,
+          "right": 0.0
+        }
+      }
+    }
+  ],
+  "rescue_actions": [
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "introduction",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    }
+  ],
+  "pre_repair": {
+    "overall_score": 0.5341,
+    "layout_health": 0.0101,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 1.045,
+      "middle": 0.746,
+      "right": 0.0
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.6398,
+    "layout_health": 0.5246,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.9209,
+      "middle": 0.746,
+      "right": 0.0
+    }
+  }
+}

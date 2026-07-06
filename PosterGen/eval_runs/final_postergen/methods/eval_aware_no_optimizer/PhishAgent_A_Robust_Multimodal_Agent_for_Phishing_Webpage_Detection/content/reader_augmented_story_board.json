@@ -1,0 +1,631 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes phishing threat magnitude and detection gaps \u2192 Middle column presents PhishAgent's multimodal architecture and core components \u2192 Right column validates performance through accuracy, efficiency, and robustness metrics",
+      "space_utilization_approach": "Figure_1 (20% height) anchors middle column top for immediate method comprehension; Figure_2 (32% height) supports technical depth below; Left and right columns use dense hierarchical text with result callouts to compensate for limited visual assets while maintaining 85-95% column utilization",
+      "column_balance_rationale": "Middle column receives both figures (52% total height) as it contains the core innovation; Left column uses 3 sections with text-heavy content to build problem context; Right column uses 2 sections with result metrics formatted as visual callouts to demonstrate impact"
+    },
+    "sections": [
+      {
+        "section_id": "threat_landscape",
+        "section_title": "Phishing Threat Landscape",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Scale:** 1,077,501 phishing attacks reported in Q4 2023 alone",
+          "- \u25e6 Nearly 5 million attacks throughout the year",
+          "- \u25e6 U.S. businesses lost $12.5 billion in 2023"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "References overall detection workflow context for threat understanding",
+            "placement_rationale": "Figure provides system overview that contextualizes the threat being addressed",
+            "is_key_visual": true
+          }
+        ],
+        "spatial_rationale": "Top-left position establishes immediate problem urgency; hooks audience with concrete financial impact before introducing solution",
+        "design_role": "method",
+        "reader_question": "How does Phishing Threat Landscape explain the core technical idea?",
+        "visual_role": "key_visual",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+            "match_score": 0.714
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent",
+            "match_score": 0.214
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics such as URL, HTML structure, and suspicious keywords. However, these methods tend to be static, depending on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare target webpage",
+            "match_score": 0.143
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 1: An overview of our phishing detector, PhishAgent.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Scale:** 1,077,501 phishing attacks reported in Q4 2023 alone",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+              "match_score": 0.714
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Nearly 5 million attacks throughout the year",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+              "match_score": 0.714
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 U.S. businesses lost $12.5 billion in 2023",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+              "match_score": 0.714
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 0
+      },
+      {
+        "section_id": "detection_gaps",
+        "section_title": "Current Detection Limitations",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- Conventional Methods:** Static rules fail to adapt to new phishing techniques",
+          "- Reference-Based:** Knowledge bases become outdated, incomplete brand coverage",
+          "- MLLM Approaches:** Vulnerable to adversarial attacks, struggle with local brands"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Builds on threat context by explaining why existing solutions fail; creates logical need for PhishAgent innovation",
+        "design_role": "method",
+        "reader_question": "How does Current Detection Limitations explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.53,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics such as URL, HTML structure, and suspicious keywords. However, these methods tend to be static, depending on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare target webpage",
+            "match_score": 0.679
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+            "match_score": 0.536
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent",
+            "match_score": 0.357
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Conventional Methods:** Static rules fail to adapt to new phishing techniques",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics such as URL, HTML structure, and suspicious keywords. However, these methods tend to be static, depending on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare target webpage",
+              "match_score": 0.679
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Reference-Based:** Knowledge bases become outdated, incomplete brand coverage",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics such as URL, HTML structure, and suspicious keywords. However, these methods tend to be static, depending on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare target webpage",
+              "match_score": 0.679
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- MLLM Approaches:** Vulnerable to adversarial attacks, struggle with local brands",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics such as URL, HTML structure, and suspicious keywords. However, these methods tend to be static, depending on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare target webpage",
+              "match_score": 0.679
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1
+      },
+      {
+        "section_id": "agent_architecture",
+        "section_title": "PhishAgent Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Four-Module Design:** Preprocessing, Offline KB, Online KB, Agent Core",
+          "- \u25e6 Multimodal retriever combines CLIP text and image encoders",
+          "- \u25e6 Dual query strategy: domain-based and brand name-based search"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Primary system overview showing all four modules and data flow",
+            "placement_rationale": "MANDATORY key_visual placement - anchors entire poster around core contribution; top-middle position ensures immediate visibility",
+            "is_key_visual": true
+          }
+        ],
+        "spatial_rationale": "Top-middle with importance_level=1 contains the key_visual as required; serves as poster's central anchor point for all other content",
+        "design_role": "method",
+        "reader_question": "How does PhishAgent Architecture explain the core technical idea?",
+        "visual_role": "key_visual",
+        "importance_score": 0.89,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Multimodal Agent Architecture",
+            "section_type": "method",
+            "evidence_text": "PhishAgent consists of four main modules (Figure 1): 1. Preprocessing Module: Extracts logo image (w.logo), processes HTML to remove non-informative elements (w.p_html), and parses URL to extract domain (w.domain). 2. Offline Knowledge-Based Module: Retrieves brands from Brand Knowledge Base (BKB) using a multimodal retriever. The",
+            "match_score": 0.739
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics such as URL, HTML structure, and suspicious keywords. However, these methods tend to be static, depending on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare target webpage",
+            "match_score": 0.348
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent",
+            "match_score": 0.304
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 1: An overview of our phishing detector, PhishAgent.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Four-Module Design:** Preprocessing, Offline KB, Online KB, Agent Core",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Multimodal Agent Architecture",
+              "section_type": "method",
+              "evidence_text": "PhishAgent consists of four main modules (Figure 1): 1. Preprocessing Module: Extracts logo image (w.logo), processes HTML to remove non-informative elements (w.p_html), and parses URL to extract domain (w.domain). 2. Offline Knowledge-Based Module: Retrieves brands from Brand Knowledge Base (BKB) using a multimodal retriever. The",
+              "match_score": 0.739
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Multimodal retriever combines CLIP text and image encoders",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Multimodal Agent Architecture",
+              "section_type": "method",
+              "evidence_text": "PhishAgent consists of four main modules (Figure 1): 1. Preprocessing Module: Extracts logo image (w.logo), processes HTML to remove non-informative elements (w.p_html), and parses URL to extract domain (w.domain). 2. Offline Knowledge-Based Module: Retrieves brands from Brand Knowledge Base (BKB) using a multimodal retriever. The",
+              "match_score": 0.739
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Dual query strategy: domain-based and brand name-based search",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Multimodal Agent Architecture",
+              "section_type": "method",
+              "evidence_text": "PhishAgent consists of four main modules (Figure 1): 1. Preprocessing Module: Extracts logo image (w.logo), processes HTML to remove non-informative elements (w.p_html), and parses URL to extract domain (w.domain). 2. Offline Knowledge-Based Module: Retrieves brands from Brand Knowledge Base (BKB) using a multimodal retriever. The",
+              "match_score": 0.739
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 2
+      },
+      {
+        "section_id": "core_components",
+        "section_title": "Core Decision Components",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "1) **MBE:** Sequential text then image extraction for adversarial robustness",
+          "2) **Domain Checker:** Immediate benign classification if domain matches KB",
+          "3) **Target Brand Checker:** LLM verifies brand-domain mismatch for phishing"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Details multimodal retriever encoding and contrastive learning training",
+            "placement_rationale": "Complements figure_1 by providing technical depth on retrieval mechanism; 32% height fits bottom-middle position"
+          }
+        ],
+        "spatial_rationale": "Bottom-middle position allows detailed component explanation after architecture overview; figure_2 provides visual support for retrieval technical details",
+        "design_role": "method",
+        "reader_question": "How does Core Decision Components explain the core technical idea?",
+        "visual_role": "method_workflow",
+        "importance_score": 0.85,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Agent Core Components",
+            "section_type": "method",
+            "evidence_text": "The Agent Core is the central decision-making module with four components: **Multimodal Brand Extractor (MBE):** - Text-based Brand Extractor (TBE): Identifies brand from HTML, domain, and top k offline KB items - Image-based Brand Extractor (IBE): Identifies brand from screenshot (backup if TBE fails) -",
+            "match_score": 0.783
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Multimodal Agent Architecture",
+            "section_type": "method",
+            "evidence_text": "PhishAgent consists of four main modules (Figure 1): 1. Preprocessing Module: Extracts logo image (w.logo), processes HTML to remove non-informative elements (w.p_html), and parses URL to extract domain (w.domain). 2. Offline Knowledge-Based Module: Retrieves brands from Brand Knowledge Base (BKB) using a multimodal retriever. The",
+            "match_score": 0.435
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics such as URL, HTML structure, and suspicious keywords. However, these methods tend to be static, depending on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare target webpage",
+            "match_score": 0.304
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "method_workflow",
+            "evidence_text": "Figure 2: Our multimodal retriever; Left: Example of how\na webpage w and a brand b are encoded and how the re-\ntrieval score s is computed; Top right: Example of how\nthe top k brands are retrieved for the webpage w during\ninference; Bottom right: Example of our training process\nwhere contrastive learning is used to distinguish from N\nrandomly sampled negative brands (colored in blue ) the\npositive brand (colored in orange ) for the webpage w.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "1) **MBE:** Sequential text then image extraction for adversarial robustness",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Agent Core Components",
+              "section_type": "method",
+              "evidence_text": "The Agent Core is the central decision-making module with four components: **Multimodal Brand Extractor (MBE):** - Text-based Brand Extractor (TBE): Identifies brand from HTML, domain, and top k offline KB items - Image-based Brand Extractor (IBE): Identifies brand from screenshot (backup if TBE fails) -",
+              "match_score": 0.783
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "2) **Domain Checker:** Immediate benign classification if domain matches KB",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Agent Core Components",
+              "section_type": "method",
+              "evidence_text": "The Agent Core is the central decision-making module with four components: **Multimodal Brand Extractor (MBE):** - Text-based Brand Extractor (TBE): Identifies brand from HTML, domain, and top k offline KB items - Image-based Brand Extractor (IBE): Identifies brand from screenshot (backup if TBE fails) -",
+              "match_score": 0.783
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "3) **Target Brand Checker:** LLM verifies brand-domain mismatch for phishing",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics such as URL, HTML structure, and suspicious keywords. However, these methods tend to be static, depending on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare target webpage",
+              "match_score": 0.304
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3
+      },
+      {
+        "section_id": "performance_results",
+        "section_title": "Accuracy & Efficiency Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **TR-OP Dataset:** 96.10% Accuracy, 96.13% F1, 2.25s runtime",
+          "- \u25e6 10%+ improvement over state-of-the-art on SG-SCAN-1k",
+          "- \u25e6 Consistent 94-96% accuracy across all three datasets"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "References detection pipeline that achieves reported performance metrics",
+            "placement_rationale": "Connects results back to the architecture that enables them; reinforces end-to-end system validation",
+            "is_key_visual": true
+          }
+        ],
+        "spatial_rationale": "Top-right position presents primary validation immediately after method; quantifiable metrics demonstrate superiority over baselines",
+        "design_role": "result",
+        "reader_question": "What evidence in Accuracy & Efficiency Results proves the method works?",
+        "visual_role": "key_visual",
+        "importance_score": 0.89,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_8",
+            "section_name": "Results and Analysis",
+            "section_type": "evaluation",
+            "evidence_text": "**RQ1 - Effectiveness and Efficiency (Table 1):** - TR-OP: 96.10% Accuracy, 96.13% F1, 2.25s runtime - TR-AP: 94.87% Accuracy, 94.86% F1, 2.43s runtime - SG-SCAN-1k: 94.30% Accuracy, 95.30% F1, 2.54s runtime (10%+ improvement over SOTA) - PhishAgent consistently outperforms all baselines while maintaining efficient inference",
+            "match_score": 0.667
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+            "match_score": 0.467
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Experimental Setup",
+            "section_type": "evaluation",
+            "evidence_text": "**Datasets (Section 5.1):** - TR-OP: 4,000 samples (2,000 phishing, 2,000 benign), manually labeled, phishing from OpenPhish, benign from Tranco top 50k domains - SG-SCAN-1k: 1,000 webpages (500 phishing, 500 benign), local Singapore webpage traffic - SG-SCAN-unl: Unlabeled dataset for field study (10k webpages) - TR-AP:",
+            "match_score": 0.467
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 1: An overview of our phishing detector, PhishAgent.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **TR-OP Dataset:** 96.10% Accuracy, 96.13% F1, 2.25s runtime",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_8",
+              "section_name": "Results and Analysis",
+              "section_type": "evaluation",
+              "evidence_text": "**RQ1 - Effectiveness and Efficiency (Table 1):** - TR-OP: 96.10% Accuracy, 96.13% F1, 2.25s runtime - TR-AP: 94.87% Accuracy, 94.86% F1, 2.43s runtime - SG-SCAN-1k: 94.30% Accuracy, 95.30% F1, 2.54s runtime (10%+ improvement over SOTA) - PhishAgent consistently outperforms all baselines while maintaining efficient inference",
+              "match_score": 0.667
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 10%+ improvement over state-of-the-art on SG-SCAN-1k",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_8",
+              "section_name": "Results and Analysis",
+              "section_type": "evaluation",
+              "evidence_text": "**RQ1 - Effectiveness and Efficiency (Table 1):** - TR-OP: 96.10% Accuracy, 96.13% F1, 2.25s runtime - TR-AP: 94.87% Accuracy, 94.86% F1, 2.43s runtime - SG-SCAN-1k: 94.30% Accuracy, 95.30% F1, 2.54s runtime (10%+ improvement over SOTA) - PhishAgent consistently outperforms all baselines while maintaining efficient inference",
+              "match_score": 0.667
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Consistent 94-96% accuracy across all three datasets",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_8",
+              "section_name": "Results and Analysis",
+              "section_type": "evaluation",
+              "evidence_text": "**RQ1 - Effectiveness and Efficiency (Table 1):** - TR-OP: 96.10% Accuracy, 96.13% F1, 2.25s runtime - TR-AP: 94.87% Accuracy, 94.86% F1, 2.43s runtime - SG-SCAN-1k: 94.30% Accuracy, 95.30% F1, 2.54s runtime (10%+ improvement over SOTA) - PhishAgent consistently outperforms all baselines while maintaining efficient inference",
+              "match_score": 0.667
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4
+      },
+      {
+        "section_id": "robustness_validation",
+        "section_title": "Adversarial Robustness",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Attack Types Tested:** Brand spoofing (HTML, screenshot, combined), obfuscation, typosquatting",
+          "- Performance Retention:** Only ~4% accuracy drop under combined SC+HTML attacks",
+          "- Critical Components:** IBE and Online KB most essential (removal drops accuracy to 85.88% and 81.58%)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Shows contrastive learning that enables robustness against adversarial manipulation",
+            "placement_rationale": "Technical foundation for robustness claims; training process visual supports adversarial resistance explanation"
+          }
+        ],
+        "spatial_rationale": "Bottom-right concludes poster with robustness validation; addresses key limitation of existing MLLM approaches mentioned in left column",
+        "design_role": "result",
+        "reader_question": "What evidence in Adversarial Robustness proves the method works?",
+        "visual_role": "method_workflow",
+        "importance_score": 0.85,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_8",
+            "section_name": "Results and Analysis",
+            "section_type": "evaluation",
+            "evidence_text": "**RQ1 - Effectiveness and Efficiency (Table 1):** - TR-OP: 96.10% Accuracy, 96.13% F1, 2.25s runtime - TR-AP: 94.87% Accuracy, 94.86% F1, 2.43s runtime - SG-SCAN-1k: 94.30% Accuracy, 95.30% F1, 2.54s runtime (10%+ improvement over SOTA) - PhishAgent consistently outperforms all baselines while maintaining efficient inference",
+            "match_score": 0.741
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Agent Core Components",
+            "section_type": "method",
+            "evidence_text": "The Agent Core is the central decision-making module with four components: **Multimodal Brand Extractor (MBE):** - Text-based Brand Extractor (TBE): Identifies brand from HTML, domain, and top k offline KB items - Image-based Brand Extractor (IBE): Identifies brand from screenshot (backup if TBE fails) -",
+            "match_score": 0.333
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Multimodal Agent Architecture",
+            "section_type": "method",
+            "evidence_text": "PhishAgent consists of four main modules (Figure 1): 1. Preprocessing Module: Extracts logo image (w.logo), processes HTML to remove non-informative elements (w.p_html), and parses URL to extract domain (w.domain). 2. Offline Knowledge-Based Module: Retrieves brands from Brand Knowledge Base (BKB) using a multimodal retriever. The",
+            "match_score": 0.296
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "method_workflow",
+            "evidence_text": "Figure 2: Our multimodal retriever; Left: Example of how\na webpage w and a brand b are encoded and how the re-\ntrieval score s is computed; Top right: Example of how\nthe top k brands are retrieved for the webpage w during\ninference; Bottom right: Example of our training process\nwhere contrastive learning is used to distinguish from N\nrandomly sampled negative brands (colored in blue ) the\npositive brand (colored in orange ) for the webpage w.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Attack Types Tested:** Brand spoofing (HTML, screenshot, combined), obfuscation, typosquatting",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Agent Core Components",
+              "section_type": "method",
+              "evidence_text": "The Agent Core is the central decision-making module with four components: **Multimodal Brand Extractor (MBE):** - Text-based Brand Extractor (TBE): Identifies brand from HTML, domain, and top k offline KB items - Image-based Brand Extractor (IBE): Identifies brand from screenshot (backup if TBE fails) -",
+              "match_score": 0.333
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Performance Retention:** Only ~4% accuracy drop under combined SC+HTML attacks",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_8",
+              "section_name": "Results and Analysis",
+              "section_type": "evaluation",
+              "evidence_text": "**RQ1 - Effectiveness and Efficiency (Table 1):** - TR-OP: 96.10% Accuracy, 96.13% F1, 2.25s runtime - TR-AP: 94.87% Accuracy, 94.86% F1, 2.43s runtime - SG-SCAN-1k: 94.30% Accuracy, 95.30% F1, 2.54s runtime (10%+ improvement over SOTA) - PhishAgent consistently outperforms all baselines while maintaining efficient inference",
+              "match_score": 0.741
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Critical Components:** IBE and Online KB most essential (removal drops accuracy to 85.88% and 81.58%)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Agent Core Components",
+              "section_type": "method",
+              "evidence_text": "The Agent Core is the central decision-making module with four components: **Multimodal Brand Extractor (MBE):** - Text-based Brand Extractor (TBE): Identifies brand from HTML, domain, and top k offline KB items - Image-based Brand Extractor (IBE): Identifies brand from screenshot (backup if TBE fails) -",
+              "match_score": 0.333
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 5
+      }
+    ]
+  }
+}

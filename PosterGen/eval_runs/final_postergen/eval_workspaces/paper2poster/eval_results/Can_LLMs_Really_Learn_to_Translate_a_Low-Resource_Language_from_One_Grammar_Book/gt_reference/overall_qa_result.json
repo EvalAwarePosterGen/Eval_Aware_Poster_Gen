@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.58,
+    "avg_understanding_accuracy": 0.6,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.58,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "I": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title at the top of the poster"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Bottom center text 'ILLC & LTL, University of Amsterdam' (ILLC stands for Institute for Logic, Language and Computation)"
+                },
+                "Question 3": {
+                    "answer": "A",
+                    "reference": "Bottom center text '*s.aycock@uva.nl'"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Motivation section implies scarcity of standard resources for low-resource languages"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Motivation section 'over 1/2 have grammar books'"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Motivation section mentions 'non-standard, unstructured resources'"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Motivation section 'Of 7000+ languages, over 1/2 have grammar books'"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "'We ask' section and Center Blue Box findings"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Center Blue Box 'relying instead on parallel examples from the book'"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Center Blue Box 'Our typological prompt is more effective than grammar explanations'"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Summary section 'Collect parallel data... for translation'"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Translation section 'For Nepali + Guarani' and Motivation 'Kalamang (kgv)'"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Experiments section 1 'We separate parallel sentences + glosses... from grammatical explanations'"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Experiments section 1 'fine-tune Llama + NLLB'"
+                },
+                "Question 18": {
+                    "answer": "B",
+                    "reference": "Experiments section 3 table 'Example Grambank Features'"
+                },
+                "Question 19": {
+                    "answer": "D",
+                    "reference": "Experiments section 2 'Choose 'correct' sentence from original and corrupted kgv sentences'"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Translation graph y-axis label 'ChrF++'"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Gloss Prediction section 'achieves best morpheme accuracy'"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Translation graph visual comparison between Book_p and Book_non-p"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "Translation section 'NLLB-FT on Para_book matches prompting with Book_all'"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Grammaticality Judgment graph visual comparison between Typ+Book_p and Book_p"
+                },
+                "Question 31": {
+                    "answer": "A",
+                    "reference": "Gloss Prediction section 'Typology + Book_p achieves best morpheme accuracy'"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "C",
+                    "reference": "Translation graph visual comparison between Book_p and Book_non-p"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "C",
+                    "reference": "Center Blue Box 'LLMs fail to exploit grammar for translation'"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Summary section 'Collect parallel data... for translation'"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Summary section distinguishes data for translation vs grammatical tasks"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "Summary section 'Don't overestimate LLMs' long-context abilities'"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "B",
+                    "reference": "Top middle diagram showing 'Transcription', 'Interlinear Gloss', 'Translation'"
+                },
+                "Question 49": {
+                    "answer": "D",
+                    "reference": "Experiments section 3 'capturing phenomena about word order, verb tenses, noun cases'"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            },
+            "understanding_accuracy": 0.6,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title 'Low-resource Language' and Motivation 'newly-documented language'"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Motivation section: 'over 1/2 have grammar books'"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Motivation section: 'non-standard, unstructured resources' and Prompt section"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Motivation section: 'Research claims LLMs can learn Kalamang (kgv), a newly-documented language'"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Translation graph Y-axis label 'ChrF++'"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Center blue box: 'Past work claims LLMs can learn a language from a grammar book'"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Experiments section point 1: 'We separate parallel sentences + glosses... from grammatical explanations'"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Motivation section: 'non-standard, unstructured resources'"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "We ask: section questions 2 and 3"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "We ask: section question 1 and Blue box 'LLMs fail to exploit grammar'"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Gloss Prediction section: 'Typology + Book_p achieves best morpheme accuracy'"
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "Summary: 'NLLB-FT on Para_book matches prompting with Book_all' and Blue box 'relying instead on parallel examples'"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Title and Blue box point 1"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Experiments section point 2 and Blue box point 2"
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Experiments section point 3"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Experiments section point 1"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Summary section: 'NLLB-FT on Para_book matches prompting with Book_all'"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Experiments section point 2: 'Gloss prediction'"
+                },
+                "Question 20": {
+                    "answer": "C",
+                    "reference": "Summary section and Blue box point 2"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Gloss Prediction graph legend"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Experiments section point 1"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "D",
+                    "reference": "Experiments section point 2"
+                },
+                "Question 26": {
+                    "answer": "D",
+                    "reference": "Blue box point 1 and Summary"
+                },
+                "Question 27": {
+                    "answer": "D",
+                    "reference": "Summary: 'NLLB-FT on Para_book matches prompting with Book_all'"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Blue box point 1"
+                },
+                "Question 29": {
+                    "answer": "D",
+                    "reference": "Grammaticality Judgment bar chart"
+                },
+                "Question 30": {
+                    "answer": "C",
+                    "reference": "Translation graph regression line and equation"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "B",
+                    "reference": "Gloss Prediction section text"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Translation graph and text 'Book_p > Book_-p'"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Summary section"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "Top middle figure showing 'Book_non-para' and 'Book_para'"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Summary section"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Experiments section point 1 (separation of Book_p and Book_-p)"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "A",
+                    "reference": "Summary section"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "Experiments section point 3 and Blue box point 3"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Blue box point 1"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Summary section"
+                },
+                "Question 48": {
+                    "answer": "A",
+                    "reference": "Summary section"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Summary section"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Blue box point 1 and Summary"
+                }
+            }
+        }
+    }
+}

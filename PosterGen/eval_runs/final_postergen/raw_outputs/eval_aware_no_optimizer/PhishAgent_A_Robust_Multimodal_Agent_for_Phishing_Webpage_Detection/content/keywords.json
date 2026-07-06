@@ -1,0 +1,86 @@
+{
+  "section_keywords": {
+    "detection_gaps": {
+      "bold_contrast": [
+        "PhishAgent"
+      ],
+      "bold": [
+        "96% accuracy",
+        "2.25 seconds"
+      ],
+      "italic": [
+        "multimodal"
+      ]
+    },
+    "core_components": {
+      "bold_contrast": [
+        "MBE"
+      ],
+      "bold": [
+        "Domain Checker",
+        "Target Brand Checker"
+      ],
+      "italic": [
+        "adversarial"
+      ]
+    },
+    "threat_landscape": {
+      "bold_contrast": [],
+      "bold": [
+        "1,077,501",
+        "$12.5 billion",
+        "5 million"
+      ],
+      "italic": [
+        "Q4 2023"
+      ]
+    },
+    "agent_architecture": {
+      "bold_contrast": [
+        "Four-Module Design"
+      ],
+      "bold": [
+        "CLIP",
+        "domain-based",
+        "brand name-based"
+      ],
+      "italic": [
+        "offline",
+        "online"
+      ]
+    },
+    "performance_results": {
+      "bold_contrast": [
+        "TR-OP Dataset"
+      ],
+      "bold": [
+        "96.10% Accuracy",
+        "96.13% F1",
+        "2.25s runtime"
+      ],
+      "italic": [
+        "state-of-the-art"
+      ]
+    },
+    "robustness_validation": {
+      "bold_contrast": [
+        "IBE"
+      ],
+      "bold": [
+        "~4%",
+        "85.88%",
+        "81.58%"
+      ],
+      "italic": [
+        "adversarial"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 5,
+    "total_bold": 17,
+    "total_italic": 8,
+    "sections_processed": 6,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color, quantitative results in bold, and technical distinctions in italic"
+  }
+}

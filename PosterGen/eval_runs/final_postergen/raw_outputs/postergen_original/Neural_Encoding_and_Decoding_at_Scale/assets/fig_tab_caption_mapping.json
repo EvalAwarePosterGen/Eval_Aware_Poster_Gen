@@ -1,0 +1,156 @@
+{
+  "_page_3_Figure_1.jpeg": {
+    "block_id": "/page/3/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 1. Schematic illustration of NEDS . (A) Neural encoding and decoding can be interpreted as modeling the conditional probability\ndistributions between neural activity and behavior (Schulz et al., 2025). In NEDS, we utilize a multi-task-masking approach (Tay\net al., 2022; Zhang et al., 2024a) to model the conditional expectations of these distributions as well as to encourage cross-modal and\nwithin-modality representation learning. This is achieved by alternating between neural, behavioral, within-modality, and cross-modal\nmasking during training. (B) We implement NEDS using a multimodal transformer-based architecture. We utilize modality-specific\ntokenizers that convert spike counts and continuous behaviors into 20ms temporal tokens and discrete behaviors into sequences of repeated\ntokens, aligning with the temporal resolution of the continuous data. We then add temporal, modality, and session embeddings to the\ntokens. We train NEDS by masking out tokens according to the masking schemes from (A) and then predicting them with modality-specific\ndecoders. Our multimodal architecture builds on work from other domains (He et al., 2022; Mizrahi et al., 2023; Fang et al., 2024).\n"
+    ],
+    "page": 3
+  },
+  "_page_5_Figure_1.jpeg": {
+    "block_id": "/page/5/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Neural Encoding and Decoding at Scale\n",
+      "Figure 2. Quantitative and qualitative evaluation of single-session and multi-session NEDS. (A) We evaluate multi-session NEDS and\nsingle-session NEDS models against our linear baselines and the single-session, unimodal variant of NEDS. Our results show that\nmulti-session NEDS consistently outperforms all baselines across all tasks, while single-session NEDS outperforms all baselines except in\nblock decoding. These findings demonstrate the advantages of multimodal training and cross-animal pretraining for neural encoding and\ndecoding. Among the baseline models, RRR has the fewest parameters (1,000 ∼ 20,000 on average). Linear models contain approximately\n40,000 to 70,000 parameters on average. Both the single-session unimodal and multimodal NEDS share the same transformer encoder\nsize (∼ 3 million parameters). The multi-session NEDS is the largest model with ∼ 12 million parameters in its transformer encoder.\n(B) A scatterplot comparison of multi-session NEDS pretrained on 74 sessions vs. single-session NEDS. Each dot corresponds to an\nindividual session. The green value in the bottom right of each subplot displays the relative improvement of the 74-session NEDS over\nsingle-session NEDS. (C) A comparison of the predicted trial-averaged firing rates for single-session and multi-session NEDS against the\nground truth trial-averaged spike counts for selected neurons. Predictions from multi-session NEDS more closely matches the ground\ntruth. (D) Each row compares single-session and multi-session NEDS predictions of single-trial variability for a neuron against the ground\ntruth. Single-trial variability is obtained by subtracting the neuron's peristimulus time histogram (PSTH) from its activity in each trial.\nOnly selected trials are shown for visualization purposes. (E, F) The predicted wheel speed and whisker motion energy from both the\nsingle-session and multi-session NEDS are shown alongside ground truth behaviors for each trial.\n"
+    ],
+    "page": 5
+  },
+  "_page_6_Table_8.jpeg": {
+    "block_id": "/page/6/Table/8",
+    "block_type": "Table",
+    "captions": [
+      "Table 1. Ranking the importance of task variables for driving neu-\nral activity. We use multi-session NEDS to rank the importance of\neach variable for neural encoding. We measure encoding perfor-\nmance in bits per spike (bps), where higher values indicate better\nperformance. We show the average and standard error of the en-\ncoding performance for each task variable across the 10 animals.\n"
+    ],
+    "page": 6
+  },
+  "_page_7_Figure_1.jpeg": {
+    "block_id": "/page/7/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 3. Comparing NEDS to POYO+ and NDT2. We compare multi-session NEDS to POYO+ and NDT2 after pretraining on 74\nsessions, evaluating all models on neural decoding tasks across 10 held-out sessions. We measure the performance of choice and block\ndecoding with accuracy and the wheel speed and whisker motion energy using single-trial R\n2\n. Each dot corresponds to an individual\nsession. The green value in the bottom right of each subplot displays the relative improvement of NEDS over POYO+ and NDT2.\n"
+    ],
+    "page": 7
+  },
+  "_page_7_Figure_3.jpeg": {
+    "block_id": "/page/7/Figure/3",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 4. Brain region classification with neuron embeddings from NEDS. (A) a UMAP projection of NEDS neuron embeddings (detailed\nin Section 5.3), color-coded by distinct brain regions. (B) Classification accuracy of brain regions using neuron embeddings obtained\nfrom single-session unimodal, multimodal NEDs, and multi-session, mulit-modal NEDS. (C) Confusion matrix showing the brain region\nclassification performance of the neuron embeddings from multi-session NEDS.\n"
+    ],
+    "page": 7
+  },
+  "_page_12_Table_8.jpeg": {
+    "block_id": "/page/12/Table/8",
+    "block_type": "Table",
+    "captions": [
+      "In NEDS, we introduce cross-modal and within-modality random masking alongside neural and behavior masking for\nencoding and decoding (details in Section 3.2). To assess the importance of these additional masking schemes for model\nperformance, we perform an ablation study by training NEDS with each scheme individually removed. We evaluate the\nmodels on 10 held-out test sessions for single-session training. The findings are presented in Table 2.\n",
+      "Table 2. Ablation study of within-modality and cross-modal masking. We evaluate the impact of the cross-modal and within-modality\nmasking schemes on the performance of NEDS in both single-session experiments. The metrics are computed on the held-out test sessions.\n",
+      "In Table 2, we observe that both within-modality and cross-modal masking have a large impact on the model's performance.\nRemoving the within-modality masking scheme results in a large drop in performance across all metrics, particularly in\nencoding. Removing the cross-modal masking scheme has a more modest impact on encoding, but has a large effect on\ncontinuous behavior decoding.\n",
+      "Hyperparameters. To select the optimal model architecture and optimizer configuration for our single-session and multi-\nsession models, we use Ray Tune (Liaw et al., 2018) to randomly sample 50 hyperparameter combinations from the ranges\nspecified in Table 3. The hyperparameters for single-session models are chosen by Ray Tune based on the ranges specified\nin Table 3. For each session, we choose 50 randomly sampled models and select the best hyperparameters according to\nvalidation performance. To determine the optimal model architecture for multi-session NEDS, we conduct hyperparameter\ntuning by evaluating 50 randomly sampled models on 10 pretraining sessions. After selecting the architecture, we retain\nmost of its configuration unchanged and only increased the model depth when scaling up to 74 pretraining sessions. When\nfinetuning pretrained models, Ray Tune is used only to optimize the mask ratio, weight decay, and learning rate, as the\nmodel architecture remains fixed and inherited from the multi-session model. During finetuning, we randomly sample 30\n"
+    ],
+    "page": 12
+  },
+  "_page_13_Table_1.jpeg": {
+    "block_id": "/page/13/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 3. The range of possible NEDS model and optimizer hyperparameters from which Ray Tune randomly samples combinations.\n",
+      "The hyperparameters of our 74-session multimodal model are provided in Table 4. The transformer model comprises\n12 million parameters. When including session-specific input matrices and linear decoders, the total number of model\nparameters increases to 150 million. The dataset consists of roughly 13 million tokens, obtained from 14 hours of neural and\nbehavioral data. The total neuron hours (calculated as the number of neurons multiplied by the number of hours) amounts to\nroughly 400,000 in total.\n",
+      "To select the optimal model architecture and optimizer configuration for NDT2 pretraining, we use Weights & Biases\n(Biewald, 2020) to randomly sample 50 hyperparameter combinations from the ranges specified in Table 5. Due to a\nlimited compute budget, we perform our hyperparameter search on 10 randomly selected sessions with an encoder that has\n0.5/1.7/6.6 million parameters (depending on the embedding size). The decoder and learning rate scheduler match those of\nthe original NDT2 for pretraining and the other steps. The best hyperparameters for NDT2 pretraining are chosen based on\nthe validation performance (i.e. validation SSL loss).\n"
+    ],
+    "page": 13
+  },
+  "_page_13_Table_3.jpeg": {
+    "block_id": "/page/13/Table/3",
+    "block_type": "Table",
+    "captions": [
+      "Table 4. Hyperparameters used for training 74-session multimodal NEDS.\n"
+    ],
+    "page": 13
+  },
+  "_page_14_Table_1.jpeg": {
+    "block_id": "/page/14/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 5. The range of possible NDT2 model and optimizer hyperparameters from which Weights and biases randomly samples combina-\ntions.\n",
+      "The hyperparameters for NDT2 74-sessions pretraing model are detailed in Table 6.\n",
+      "Following the tuning strategies for other baselines, we first do a random hyperparameter tuning search using 10 sessions.\nWe perform 100 runs then report the hyperparameters for the best model based on the validation accuracy. We then train a\nlarger model on 74 sessions. The final 74-session model has 3.2 million parameters. The hyperparameters for the model\ncan be found in Table 7. The pretrained model is then finetuned on the 10 held-out sessions. We use early stopping during\nfinetuning and report the test metrics.\n"
+    ],
+    "page": 14
+  },
+  "_page_14_Table_5.jpeg": {
+    "block_id": "/page/14/Table/5",
+    "block_type": "Table",
+    "captions": [
+      "Table 6. Hyperparameters used for pretraining 74-session NDT2.\n"
+    ],
+    "page": 14
+  },
+  "_page_15_Table_0.jpeg": {
+    "block_id": "/page/15/Table/0",
+    "block_type": "Table",
+    "captions": [
+      "To select the optimal model hyperparameter and optimizer configuration for our single-session RRR models, we used\nRay Tune to randomly sample 50 hyperparameter combinations from the ranges specified in Table 8. The RRR model's\nmaximum allowable rank is 100 (full rank), matching the number of time bins in the IBL data. We select the model rank\nfrom a specified range. The RRR encoder and decoder require different optimizers: the encoder uses LBFGS, while the\ndecoder uses AdamW. As a result, they require different ranges of learning rate. For multi-session RRR, we use an encoder\nrank of 4, a learning rate of 0.001, a weight decay of 0.01, and a batch size of 16.\n",
+      "Table 8. The range of possible RRR model and optimizer hyperparameters from which Ray Tune randomly samples combinations.\n",
+      "In our main experiments, we use a 3-million-parameter model for single-session NEDS and a 12-million-parameter model\nfor 74-session NEDS. As shown in Table 9, model size significantly impacts single-session performance in NEDS. We\nfind that a 12-million-parameter model overfits when trained on a single session, leading to degraded performance in both\nencoding and decoding tasks. This finding supports our choice of a smaller model for single-session NEDS and a larger\nmodel for multi-session training.\n"
+    ],
+    "page": 15
+  },
+  "_page_15_Table_1.jpeg": {
+    "block_id": "/page/15/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 7. Hyperparameters used for training the 73 session POYO model\n"
+    ],
+    "page": 15
+  },
+  "_page_15_Table_5.jpeg": {
+    "block_id": "/page/15/Table/5",
+    "block_type": "Table",
+    "captions": [
+      "To select the optimal model hyperparameter and optimizer configuration for our single-session RRR models, we used\nRay Tune to randomly sample 50 hyperparameter combinations from the ranges specified in Table 8. The RRR model's\nmaximum allowable rank is 100 (full rank), matching the number of time bins in the IBL data. We select the model rank\nfrom a specified range. The RRR encoder and decoder require different optimizers: the encoder uses LBFGS, while the\ndecoder uses AdamW. As a result, they require different ranges of learning rate. For multi-session RRR, we use an encoder\nrank of 4, a learning rate of 0.001, a weight decay of 0.01, and a batch size of 16.\n",
+      "Table 8. The range of possible RRR model and optimizer hyperparameters from which Ray Tune randomly samples combinations.\n",
+      "In our main experiments, we use a 3-million-parameter model for single-session NEDS and a 12-million-parameter model\nfor 74-session NEDS. As shown in Table 9, model size significantly impacts single-session performance in NEDS. We\nfind that a 12-million-parameter model overfits when trained on a single session, leading to degraded performance in both\nencoding and decoding tasks. This finding supports our choice of a smaller model for single-session NEDS and a larger\nmodel for multi-session training.\n"
+    ],
+    "page": 15
+  },
+  "_page_16_Table_1.jpeg": {
+    "block_id": "/page/16/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 9. Effect of model size on NEDS performance. We evaluate the effect of model size on the performance of NEDS in single-session\nexperiments. All metrics are computed based on the 10 held-out sessions.\n",
+      "In Table 10, we show the results of our comparison of NEDS to two state-of-the-art large-scale models for neural decoding:\nPOYO+ and NDT2. We also compare NEDS to a linear multi-session decoder (Zhang et al., 2024a) trained on 74 sessions.\nWe provide the mean and standard error for each method across the 10 held-out sessions.\n",
+      "Table 10. Benchmark of NEDS and other multi-session models. We evaluate all decoding models on choice and block (accuracy), and\nwheel speed and whisker motion energy (single-trial R\n2\n). Each baseline is pretrained on 74 sessions of IBL data and fine-tuned on 10\nunseen, held-out sessions. We show the average and standard error for all methods across the 10 sessions.\n"
+    ],
+    "page": 16
+  },
+  "_page_16_Table_5.jpeg": {
+    "block_id": "/page/16/Table/5",
+    "block_type": "Table",
+    "captions": [
+      "Table 9. Effect of model size on NEDS performance. We evaluate the effect of model size on the performance of NEDS in single-session\nexperiments. All metrics are computed based on the 10 held-out sessions.\n",
+      "In Table 10, we show the results of our comparison of NEDS to two state-of-the-art large-scale models for neural decoding:\nPOYO+ and NDT2. We also compare NEDS to a linear multi-session decoder (Zhang et al., 2024a) trained on 74 sessions.\nWe provide the mean and standard error for each method across the 10 held-out sessions.\n",
+      "Table 10. Benchmark of NEDS and other multi-session models. We evaluate all decoding models on choice and block (accuracy), and\nwheel speed and whisker motion energy (single-trial R\n2\n). Each baseline is pretrained on 74 sessions of IBL data and fine-tuned on 10\nunseen, held-out sessions. We show the average and standard error for all methods across the 10 sessions.\n"
+    ],
+    "page": 16
+  },
+  "_page_17_Table_4.jpeg": {
+    "block_id": "/page/17/Table/4",
+    "block_type": "Table",
+    "captions": [
+      "We performed an ablation study on single-session data (corresponding to Figure 2) to evaluate the importance of the temporal\nand modality embeddings. Session embeddings were not ablated, as they are essential for distinguishing data from different\nsessions. The ablation results, presented in Table 11, demonstrate that the embeddings generally improve performance\nacross all five tasks.\n",
+      "Table 11. Ablation of modality and temporal embeddings in NEDS. We ablate the embeddings for single-session NEDS and test the\nperformance on the IBL repeated site dataset. Reported values are means ± standard deviations across 10 test sessions.\n",
+      "As the MC-RTT dataset contains only a single recording session, we compared the single-session variant\nof NEDS against an MLP decoder. Encoding quality was measured via bits-per-spike (bps), and decod-\ning performance for finger velocity was measured using R2\n. We utilized the MLP and data splits from\nhttps://github.com/seanmperkins/bci-decoders/ which has implementations of a few common neural\ndecoding algorithms. The neural and behavioral data was binned at 20ms. To predict each time step, we used a time history\nof 13 bins which is the default in the repository. We tuned the learning rate of the MLP, keeping other parameters (e.g.\nmodel sizes and optimizers) fixed to the defaults provided. We trained 30 random models for NEDS and chose the best\nvalidation performance, similar to the procedure in our main text. The results, summarized in Table 12, show that NEDS can\nwork well across recording modalities, species, and tasks.\n"
+    ],
+    "page": 17
+  },
+  "_page_17_Table_9.jpeg": {
+    "block_id": "/page/17/Table/9",
+    "block_type": "Table",
+    "captions": [
+      "Table 12. Benchmark of NEDS on the MC-RTT dataset. We evaluate single-session NEDS and a baseline MLP on finger velocity decoding\n(single-trial R\n2\n). Multimodal NEDS outperforms both the unimodal variant and MLP.\n"
+    ],
+    "page": 17
+  }
+}

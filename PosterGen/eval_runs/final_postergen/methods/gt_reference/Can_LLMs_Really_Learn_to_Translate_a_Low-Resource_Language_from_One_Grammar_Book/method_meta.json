@@ -1,0 +1,11 @@
+{
+  "dataset": "postergen_enriched",
+  "method": "gt_reference",
+  "paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book",
+  "source_output": null,
+  "poster_png": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/poster.png",
+  "poster_pptx": null,
+  "poster_json": null,
+  "content_dir": null,
+  "normalized_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book"
+}

@@ -1,0 +1,713 @@
+[
+  {
+    "column_id": 0,
+    "sections": [
+      {
+        "section_id": "problem_motivation",
+        "section_title": "The Hidden Watermark Problem",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Gap:** No method exists for users to detect if AI services are watermarked through normal interaction",
+          "- \u25e6 Providers may hide watermark presence to avoid user distrust or targeted attacks",
+          "- \u2022 **Our Investigation:** First work to study imperceptibility of watermarked LLMs themselves"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates watermark key distribution patterns that Water-Probe exploits",
+            "placement_rationale": "Supports problem context by showing underlying watermark mechanics that create detectable biases"
+          }
+        ],
+        "spatial_rationale": "Left column top establishes the research gap and motivation before diving into methodology",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does The Hidden Watermark Problem establish?",
+        "visual_role": "supporting",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques for LLMs have become an important method",
+            "match_score": 0.448
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "LLM watermarking techniques have become crucial for copyright protection, generated text detection, and preventing misuse. LLM watermarking can be broadly categorized into two types: 1. Post-processing watermarking: Modifies generated text using format-based, lexical-based, syntax-based, or generation-based approaches. However, these require waiting for text generation to",
+            "match_score": 0.345
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "In this paper, we pioneered the study of identifying watermarked LLMs. We first theoretically demonstrated the basis for identifying watermarked LLMs. We then designed the Water-Probe algorithm, which identifies watermarked LLMs by comparing distribution differences of similar prompts under different watermark keys. Key achievements: -",
+            "match_score": 0.345
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "supporting",
+            "evidence_text": "Figure 2: Distribution of start keys for identical prefixes in Exp-Edit watermarking. Analysis based\non prompts described in Section 3.3 for Watermark-Probe-v2. Each subplot represents a specific\nprefix(in title).\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Critical Gap:** No method exists for users to detect if AI services are watermarked through normal interaction",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques for LLMs have become an important method",
+              "match_score": 0.448
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Providers may hide watermark presence to avoid user distrust or targeted attacks",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "In this paper, we pioneered the study of identifying watermarked LLMs. We first theoretically demonstrated the basis for identifying watermarked LLMs. We then designed the Water-Probe algorithm, which identifies watermarked LLMs by comparing distribution differences of similar prompts under different watermark keys. Key achievements: -",
+              "match_score": 0.345
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 **Our Investigation:** First work to study imperceptibility of watermarked LLMs themselves",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "In this paper, we pioneered the study of identifying watermarked LLMs. We first theoretically demonstrated the basis for identifying watermarked LLMs. We then designed the Water-Probe algorithm, which identifies watermarked LLMs by comparing distribution differences of similar prompts under different watermark keys. Key achievements: -",
+              "match_score": 0.345
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0
+      },
+      {
+        "section_id": "watermark_background",
+        "section_title": "Watermark Types & Detection",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "- Two Main Categories:",
+          "1) N-Gram Based: Key determined by previous n tokens (KGW, Aar, DiPmark)",
+          "2) Fixed-Key-List Based: Sequential key selection from fixed list (Exp-Edit, ITS-Edit)"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Left column middle provides necessary background context without overwhelming visual space",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Watermark Types & Detection establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Preliminaries",
+            "section_type": "foundation",
+            "evidence_text": "Definition 1 (Large Language Model): An LLM M is a function that, given an input x and a partial output sequence y1:i\u22121, produces a probability distribution PM(yi |x, y1:i\u22121) over possible next tokens yi. Definition 2 (Watermark Rule): A watermark rule is typically a function",
+            "match_score": 0.762
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Experimental Results",
+            "section_type": "evaluation",
+            "evidence_text": "Tested Watermarking Algorithms: We evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-reweighting) and Fixed-Key-List based (EXP-Edit, ITS-Edit). Tested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B. Key Findings from Table 1: - Water-Probe-v1 demonstrates high effectiveness for",
+            "match_score": 0.429
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "LLM watermarking techniques have become crucial for copyright protection, generated text detection, and preventing misuse. LLM watermarking can be broadly categorized into two types: 1. Post-processing watermarking: Modifies generated text using format-based, lexical-based, syntax-based, or generation-based approaches. However, these require waiting for text generation to",
+            "match_score": 0.381
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Two Main Categories:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "LLM watermarking techniques have become crucial for copyright protection, generated text detection, and preventing misuse. LLM watermarking can be broadly categorized into two types: 1. Post-processing watermarking: Modifies generated text using format-based, lexical-based, syntax-based, or generation-based approaches. However, these require waiting for text generation to",
+              "match_score": 0.381
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "1) N-Gram Based: Key determined by previous n tokens (KGW, Aar, DiPmark)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Results",
+              "section_type": "evaluation",
+              "evidence_text": "Tested Watermarking Algorithms: We evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-reweighting) and Fixed-Key-List based (EXP-Edit, ITS-Edit). Tested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B. Key Findings from Table 1: - Water-Probe-v1 demonstrates high effectiveness for",
+              "match_score": 0.429
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "2) Fixed-Key-List Based: Sequential key selection from fixed list (Exp-Edit, ITS-Edit)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Results",
+              "section_type": "evaluation",
+              "evidence_text": "Tested Watermarking Algorithms: We evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-reweighting) and Fixed-Key-List based (EXP-Edit, ITS-Edit). Tested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B. Key Findings from Table 1: - Water-Probe-v1 demonstrates high effectiveness for",
+              "match_score": 0.429
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1
+      }
+    ]
+  },
+  {
+    "column_id": 1,
+    "sections": [
+      {
+        "section_id": "waterprobe_core",
+        "section_title": "Water-Probe Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Three-Step Pipeline:** Construct correlated prompts \u2192 Sample with fixed keys \u2192 Analyze consistency",
+          "- \u25e6 Uses z-test for hypothesis testing (z>10 = high confidence of watermark)",
+          "- \u25e6 Rank transformation ensures stability across sampling temperatures"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Core workflow diagram showing Water-Probe's three-step detection process",
+            "placement_rationale": "MANDATORY key visual placement - anchors the entire poster around the main contribution"
+          }
+        ],
+        "spatial_rationale": "Middle column top with importance_level=1 contains the key_visual as required - this is the poster's core contribution",
+        "design_role": "method",
+        "reader_question": "How does Water-Probe Methodology explain the core technical idea?",
+        "visual_role": "supporting",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Water-Probe Methodology",
+            "section_type": "method",
+            "evidence_text": "The Water-Probe algorithm identifies watermarked LLMs through three main steps: Step 1: Construct highly correlated prompts. Construct N prompts x1, x2, ..., xN such that their output probability distributions under M are highly similar (KL divergence \u2264 \u03b5). Step 2: Sampling with simulated fixed watermark",
+            "match_score": 0.792
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques for LLMs have become an important method",
+            "match_score": 0.385
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Water-Bag Enhancement Strategy",
+            "section_type": "method",
+            "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using two separate keys. Definition 7 (Water-Bag Strategy): The Water-Bag strategy extends N-gram based watermarking by using a set of master",
+            "match_score": 0.331
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "supporting",
+            "evidence_text": "Figure 1: Illustration of our Water-Probe algorithm for identifying watermarked LLMs. We first\nconstruct two prompts with similar output distributions, then sample repeatedly using two fixed\nwatermark keys for each prompt. The presence of a watermark is determined by comparing the\nsimilarity of distribution differences between the two prompts. Details in \u00a73.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Three-Step Pipeline:** Construct correlated prompts \u2192 Sample with fixed keys \u2192 Analyze consistency",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_1",
+              "visual_role": "supporting",
+              "evidence_text": "Figure 1: Illustration of our Water-Probe algorithm for identifying watermarked LLMs. We first\nconstruct two prompts with similar output distributions, then sample repeatedly using two fixed\nwatermark keys for each prompt. The presence of a watermark is determined by comparing the\nsimilarity of distribution differences between the two prompts. Details in \u00a73.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Uses z-test for hypothesis testing (z>10 = high confidence of watermark)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Water-Probe Methodology",
+              "section_type": "method",
+              "evidence_text": "The Water-Probe algorithm identifies watermarked LLMs through three main steps: Step 1: Construct highly correlated prompts. Construct N prompts x1, x2, ..., xN such that their output probability distributions under M are highly similar (KL divergence \u2264 \u03b5). Step 2: Sampling with simulated fixed watermark",
+              "match_score": 0.792
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Rank transformation ensures stability across sampling temperatures",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Water-Probe Methodology",
+              "section_type": "method",
+              "evidence_text": "The Water-Probe algorithm identifies watermarked LLMs through three main steps: Step 1: Construct highly correlated prompts. Construct N prompts x1, x2, ..., xN such that their output probability distributions under M are highly similar (KL divergence \u2264 \u03b5). Step 2: Sampling with simulated fixed watermark",
+              "match_score": 0.792
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 2,
+        "repair_note": "emphasized_by_layout_safe_balancer"
+      },
+      {
+        "section_id": "sampling_strategy",
+        "section_title": "Sampling & Consistency Analysis",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Key Insight:** Watermark keys expose consistent bias when repeatedly sampled",
+          "- Detection Formula:",
+          "- \u2022 Calculate average similarity S\u0304 across prompt pairs under different key combinations"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Middle column middle expands on technical details without additional visuals to prevent overflow",
+        "design_role": "result",
+        "reader_question": "What evidence in Sampling & Consistency Analysis proves the method works?",
+        "visual_role": "none",
+        "importance_score": 0.73,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques for LLMs have become an important method",
+            "match_score": 0.625
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Water-Probe Methodology",
+            "section_type": "method",
+            "evidence_text": "The Water-Probe algorithm identifies watermarked LLMs through three main steps: Step 1: Construct highly correlated prompts. Construct N prompts x1, x2, ..., xN such that their output probability distributions under M are highly similar (KL divergence \u2264 \u03b5). Step 2: Sampling with simulated fixed watermark",
+            "match_score": 0.417
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Water-Bag Enhancement Strategy",
+            "section_type": "method",
+            "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using two separate keys. Definition 7 (Water-Bag Strategy): The Water-Bag strategy extends N-gram based watermarking by using a set of master",
+            "match_score": 0.333
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Key Insight:** Watermark keys expose consistent bias when repeatedly sampled",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Water-Probe Methodology",
+              "section_type": "method",
+              "evidence_text": "The Water-Probe algorithm identifies watermarked LLMs through three main steps: Step 1: Construct highly correlated prompts. Construct N prompts x1, x2, ..., xN such that their output probability distributions under M are highly similar (KL divergence \u2264 \u03b5). Step 2: Sampling with simulated fixed watermark",
+              "match_score": 0.417
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Detection Formula:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques for LLMs have become an important method",
+              "match_score": 0.625
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 Calculate average similarity S\u0304 across prompt pairs under different key combinations",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Water-Probe Methodology",
+              "section_type": "method",
+              "evidence_text": "The Water-Probe algorithm identifies watermarked LLMs through three main steps: Step 1: Construct highly correlated prompts. Construct N prompts x1, x2, ..., xN such that their output probability distributions under M are highly similar (KL divergence \u2264 \u03b5). Step 2: Sampling with simulated fixed watermark",
+              "match_score": 0.417
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3
+      }
+    ]
+  },
+  {
+    "column_id": 2,
+    "sections": [
+      {
+        "section_id": "detection_results",
+        "section_title": "Detection Performance Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Tested Scale:** 9 LLMs (Qwen, OPT, Llama, Mixtral) with 8 watermarking algorithms",
+          "- \u25e6 Water-Probe-v2 detects ALL watermark types effectively",
+          "- \u25e6 Low false positive rate for non-watermarked models (~0.03)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Shows z-score variation across temperature and sampling numbers",
+            "placement_rationale": "Primary results visualization demonstrating detection robustness across conditions"
+          }
+        ],
+        "spatial_rationale": "Right column top presents main experimental validation with critical performance figure",
+        "design_role": "method",
+        "reader_question": "How does Detection Performance Results explain the core technical idea?",
+        "visual_role": "supporting",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques for LLMs have become an important method",
+            "match_score": 0.542
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Experimental Results",
+            "section_type": "evaluation",
+            "evidence_text": "Tested Watermarking Algorithms: We evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-reweighting) and Fixed-Key-List based (EXP-Edit, ITS-Edit). Tested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B. Key Findings from Table 1: - Water-Probe-v1 demonstrates high effectiveness for",
+            "match_score": 0.542
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "In this paper, we pioneered the study of identifying watermarked LLMs. We first theoretically demonstrated the basis for identifying watermarked LLMs. We then designed the Water-Probe algorithm, which identifies watermarked LLMs by comparing distribution differences of similar prompts under different watermark keys. Key achievements: -",
+            "match_score": 0.458
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_3",
+            "visual_role": "supporting",
+            "evidence_text": "Figure 2: Distribution of start keys for identical prefixes in Exp-Edit watermarking. Analysis based\non prompts described in Section 3.3 for Watermark-Probe-v2. Each subplot represents a specific\nprefix(in title).\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Tested Scale:** 9 LLMs (Qwen, OPT, Llama, Mixtral) with 8 watermarking algorithms",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Results",
+              "section_type": "evaluation",
+              "evidence_text": "Tested Watermarking Algorithms: We evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-reweighting) and Fixed-Key-List based (EXP-Edit, ITS-Edit). Tested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B. Key Findings from Table 1: - Water-Probe-v1 demonstrates high effectiveness for",
+              "match_score": 0.542
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Water-Probe-v2 detects ALL watermark types effectively",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "In this paper, we pioneered the study of identifying watermarked LLMs. We first theoretically demonstrated the basis for identifying watermarked LLMs. We then designed the Water-Probe algorithm, which identifies watermarked LLMs by comparing distribution differences of similar prompts under different watermark keys. Key achievements: -",
+              "match_score": 0.458
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Low false positive rate for non-watermarked models (~0.03)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques for LLMs have become an important method",
+              "match_score": 0.542
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4
+      },
+      {
+        "section_id": "waterbag_enhancement",
+        "section_title": "Water-Bag Enhancement Strategy",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Novel Defense:** Combines multiple master keys with inversion mechanism",
+          "- Key Findings:",
+          "- \u2022 Water-Probe-v1 fails to identify Water-Bag and Exp-Edit algorithms"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_4",
+            "visual_purpose": "Illustrates Water-Bag's key distribution that resists Water-Probe detection",
+            "placement_rationale": "Second critical visual showing the proposed defense mechanism's effectiveness"
+          }
+        ],
+        "spatial_rationale": "Right column middle completes results narrative with Water-Bag defense validation",
+        "design_role": "method",
+        "reader_question": "How does Water-Bag Enhancement Strategy explain the core technical idea?",
+        "visual_role": "supporting",
+        "importance_score": 0.73,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Water-Bag Enhancement Strategy",
+            "section_type": "method",
+            "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using two separate keys. Definition 7 (Water-Bag Strategy): The Water-Bag strategy extends N-gram based watermarking by using a set of master",
+            "match_score": 0.722
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques for LLMs have become an important method",
+            "match_score": 0.333
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Experimental Results",
+            "section_type": "evaluation",
+            "evidence_text": "Tested Watermarking Algorithms: We evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-reweighting) and Fixed-Key-List based (EXP-Edit, ITS-Edit). Tested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B. Key Findings from Table 1: - Water-Probe-v1 demonstrates high effectiveness for",
+            "match_score": 0.278
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_4",
+            "visual_role": "supporting",
+            "evidence_text": "Figure 3: The left plot shows the variation of z-scores detected by Watermark-Probe-v1 and\nWatermark-Probe-v2 as a function of sampling temperature. The right plot illustrates the change\nin z-scores detected by Watermark-Probe-v1 and Watermark-Probe-v2 with different sampling\nnumbers.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Novel Defense:** Combines multiple master keys with inversion mechanism",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Water-Bag Enhancement Strategy",
+              "section_type": "method",
+              "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using two separate keys. Definition 7 (Water-Bag Strategy): The Water-Bag strategy extends N-gram based watermarking by using a set of master",
+              "match_score": 0.722
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Key Findings:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Results",
+              "section_type": "evaluation",
+              "evidence_text": "Tested Watermarking Algorithms: We evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-reweighting) and Fixed-Key-List based (EXP-Edit, ITS-Edit). Tested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B. Key Findings from Table 1: - Water-Probe-v1 demonstrates high effectiveness for",
+              "match_score": 0.278
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 Water-Probe-v1 fails to identify Water-Bag and Exp-Edit algorithms",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Results",
+              "section_type": "evaluation",
+              "evidence_text": "Tested Watermarking Algorithms: We evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-reweighting) and Fixed-Key-List based (EXP-Edit, ITS-Edit). Tested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B. Key Findings from Table 1: - Water-Probe-v1 demonstrates high effectiveness for",
+              "match_score": 0.278
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 5
+      },
+      {
+        "section_id": "comparative_analysis",
+        "section_title": "Comparison With Prior Work",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "results",
+        "expected_content_density": "low",
+        "text_content": [
+          "- Advantages Over Gloaguen et al. (2024):",
+          "- \u2022 Unified detection for ALL watermarking-during-generation algorithms",
+          "- \u2022 Provides unified theoretical foundation for detectability"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Right column bottom provides comparative context without visual to balance column height",
+        "design_role": "method",
+        "reader_question": "How does Comparison With Prior Work explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.53,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "LLM watermarking techniques have become crucial for copyright protection, generated text detection, and preventing misuse. LLM watermarking can be broadly categorized into two types: 1. Post-processing watermarking: Modifies generated text using format-based, lexical-based, syntax-based, or generation-based approaches. However, these require waiting for text generation to",
+            "match_score": 0.833
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques for LLMs have become an important method",
+            "match_score": 0.567
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "In this paper, we pioneered the study of identifying watermarked LLMs. We first theoretically demonstrated the basis for identifying watermarked LLMs. We then designed the Water-Probe algorithm, which identifies watermarked LLMs by comparing distribution differences of similar prompts under different watermark keys. Key achievements: -",
+            "match_score": 0.5
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Advantages Over Gloaguen et al. (2024):",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "LLM watermarking techniques have become crucial for copyright protection, generated text detection, and preventing misuse. LLM watermarking can be broadly categorized into two types: 1. Post-processing watermarking: Modifies generated text using format-based, lexical-based, syntax-based, or generation-based approaches. However, these require waiting for text generation to",
+              "match_score": 0.833
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 Unified detection for ALL watermarking-during-generation algorithms",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "LLM watermarking techniques have become crucial for copyright protection, generated text detection, and preventing misuse. LLM watermarking can be broadly categorized into two types: 1. Post-processing watermarking: Modifies generated text using format-based, lexical-based, syntax-based, or generation-based approaches. However, these require waiting for text generation to",
+              "match_score": 0.833
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 Provides unified theoretical foundation for detectability",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "LLM watermarking techniques have become crucial for copyright protection, generated text detection, and preventing misuse. LLM watermarking can be broadly categorized into two types: 1. Post-processing watermarking: Modifies generated text using format-based, lexical-based, syntax-based, or generation-based approaches. However, these require waiting for text generation to",
+              "match_score": 0.833
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 6
+      }
+    ]
+  }
+]

@@ -1,0 +1,481 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books. Machine",
+          "- We investigate the source of this translation ability, finding almost all improvements stem from the book's parallel examples rather than its grammatical explanations. We find",
+          "- We then investigate where grammar books help by testing two linguistic tasks, grammaticality judgment and gloss prediction, and we explore what kind of grammatical knowledge"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Abstract explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books. Machine Translation from One Book (Tanzer et al., 2024) suggests that prompting long-context LLMs with one grammar book enables English\u2013Kalamang translation,",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar. While human-readable, grammar texts are difficult to incorporate",
+            "match_score": 0.631
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Methodology",
+            "section_type": "method",
+            "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+            "match_score": 0.492
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books. Machine Translation from One Book (Tanzer et al., 2024) suggests.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books. Machine Translation from One Book (Tanzer et al., 2024) suggests that prompting long-context LLMs with one grammar book enables English\u2013Kalamang translation,",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- We investigate the source of this translation ability, finding almost all improvements stem from the book's parallel examples rather than its grammatical explanations. We find similar results for Nepali and Guarani, seen low-resource.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Methodology",
+              "section_type": "method",
+              "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+              "match_score": 0.492
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- We then investigate where grammar books help by testing two linguistic tasks, grammaticality judgment and gloss prediction, and we explore what kind of grammatical knowledge helps by introducing a typological feature prompt that achieves.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Methodology",
+              "section_type": "method",
+              "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+              "match_score": 0.492
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0,
+        "optimizer_note": "compressed_for_readability"
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT).",
+          "- Machine Translation from One Book (Tanzer et al., 2024) claims LLMs can learn to translate between Kalamang (ISO 639-3: kgv)\u2014a newly-documented language unseen in LLM",
+          "- In this paper, we question the claimed utility of grammatical explanations for XLR MT with LLMs, then ask where and what kind of grammatical knowledge"
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Introduction establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar. While human-readable, grammar texts are difficult to incorporate",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books. Machine Translation from One Book (Tanzer et al., 2024) suggests that prompting long-context LLMs with one grammar book enables English\u2013Kalamang translation,",
+            "match_score": 0.564
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Methodology",
+            "section_type": "method",
+            "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+            "match_score": 0.545
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar..",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar. While human-readable, grammar texts are difficult to incorporate",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Machine Translation from One Book (Tanzer et al., 2024) claims LLMs can learn to translate between Kalamang (ISO 639-3: kgv)\u2014a newly-documented language unseen in LLM training data\u2014and English via in-context learning with only a grammar.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books. Machine Translation from One Book (Tanzer et al., 2024) suggests that prompting long-context LLMs with one grammar book enables English\u2013Kalamang translation,",
+              "match_score": 0.564
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- In this paper, we question the claimed utility of grammatical explanations for XLR MT with LLMs, then ask where and what kind of grammatical knowledge helps. We show that:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Methodology",
+              "section_type": "method",
+              "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+              "match_score": 0.545
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1,
+        "optimizer_note": "compressed_for_readability"
+      },
+      {
+        "section_id": "methodology",
+        "section_title": "Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel",
+          "- We combine the directional test sets into a single 100 example test set to improve the generalisability of these results, and evaluate with CHRF++ to",
+          "- Neural Machine Translation Approaches: To compare the LLM-based approach with a standard MT approach for learning to translate a language as yet unseen by the"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section",
+            "is_key_visual": true
+          }
+        ],
+        "design_role": "method",
+        "reader_question": "How does Methodology explain the core technical idea?",
+        "visual_role": "key_visual",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Methodology",
+            "section_type": "method",
+            "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+            "match_score": 1.1
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Experimental Setup",
+            "section_type": "evaluation",
+            "evidence_text": "Data: We use the preprocessed Kalamang (kgv) grammar book, with additional processing of irregularities introduced in LaTeX conversion. We similarly preprocess a grammar text in Nepali (npi) and Paraguayan Guarani (gug). We prompt with the entire grammar, BOOKall, in-context. Following Nordhoff & Kr\u00e4mer (2022), we",
+            "match_score": 0.381
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Results & Analysis",
+            "section_type": "evaluation",
+            "evidence_text": "Grammar versus parallel sentences for translation: We disentangle the signal from grammar books' explanations and parallel sentences for translation. Our kgv results in Table 2 show that most or all performance improvements stem from the book's parallel sentences, with quality plummeting when parallel data is",
+            "match_score": 0.365
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 1: Grammaticality judgment accuracy in kgv; for reference in eng tests, Gemini scores\n100%, 99%, and 100% respectively. Our prompt TYP + BOOKp performs best overall suggesting\ngrammar can help LLMs for linguistic tasks.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Methodology",
+              "section_type": "method",
+              "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+              "match_score": 1.1
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- We combine the directional test sets into a single 100 example test set to improve the generalisability of these results, and evaluate with CHRF++ to take word order into account. We also test eng\u2013npi and gug translation, low-resource.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Methodology",
+              "section_type": "method",
+              "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+              "match_score": 1.1
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Neural Machine Translation Approaches: To compare the LLM-based approach with a standard MT approach for learning to translate a language as yet unseen by the model, we run experiments fine-tuning NLLB-1.3B on the parallel data sourced.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Results & Analysis",
+              "section_type": "evaluation",
+              "evidence_text": "Grammar versus parallel sentences for translation: We disentangle the signal from grammar books' explanations and parallel sentences for translation. Our kgv results in Table 2 show that most or all performance improvements stem from the book's parallel sentences, with quality plummeting when parallel data is",
+              "match_score": 0.365
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 2,
+        "optimizer_note": "compressed_for_readability"
+      },
+      {
+        "section_id": "results_analysis",
+        "section_title": "Results & Analysis",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Grammar versus parallel sentences for translation: We disentangle the signal from grammar books' explanations and parallel sentences for translation. Our kgv results in Table 2",
+          "- We observe a similarly strong trend for npi and gug in Table 3. BOOKpara settings largely match or outperform BOOKall for both models and languages.",
+          "- Fine-tuning versus in-context learning: We test a standard MT approach by fine-tuning NLLB on the book's parallel data (Table 4). NLLB achieves competitive or improved"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Results & Analysis explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Results & Analysis",
+            "section_type": "evaluation",
+            "evidence_text": "Grammar versus parallel sentences for translation: We disentangle the signal from grammar books' explanations and parallel sentences for translation. Our kgv results in Table 2 show that most or all performance improvements stem from the book's parallel sentences, with quality plummeting when parallel data is",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar. While human-readable, grammar texts are difficult to incorporate",
+            "match_score": 0.526
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Methodology",
+            "section_type": "method",
+            "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+            "match_score": 0.474
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Grammar versus parallel sentences for translation: We disentangle the signal from grammar books' explanations and parallel sentences for translation. Our kgv results in Table 2 show that most or all performance improvements stem from the.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Results & Analysis",
+              "section_type": "evaluation",
+              "evidence_text": "Grammar versus parallel sentences for translation: We disentangle the signal from grammar books' explanations and parallel sentences for translation. Our kgv results in Table 2 show that most or all performance improvements stem from the book's parallel sentences, with quality plummeting when parallel data is",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- We observe a similarly strong trend for npi and gug in Table 3. BOOKpara settings largely match or outperform BOOKall for both models and languages. Both BOOKall and BOOKnon-para have a detrimental effect of up to 7 points below 0-SHOT.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar. While human-readable, grammar texts are difficult to incorporate",
+              "match_score": 0.526
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Fine-tuning versus in-context learning: We test a standard MT approach by fine-tuning NLLB on the book's parallel data (Table 4). NLLB achieves competitive or improved performance compared to prompting Gemini with the same preprocessed.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Results & Analysis",
+              "section_type": "evaluation",
+              "evidence_text": "Grammar versus parallel sentences for translation: We disentangle the signal from grammar books' explanations and parallel sentences for translation. Our kgv results in Table 2 show that most or all performance improvements stem from the book's parallel sentences, with quality plummeting when parallel data is",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4,
+        "optimizer_note": "compressed_for_readability"
+      },
+      {
+        "section_id": "experimental_setup",
+        "section_title": "Experimental Setup",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Data: We use the preprocessed Kalamang (kgv) grammar book, with additional processing of irregularities introduced in LaTeX conversion. We similarly preprocess a grammar text in",
+          "- We preprocess kgv\u2013eng parallel examples from the grammar book into an unsegmented parallel data format, giving PARAbook (used for 5*-SHOT examples and in full as",
+          "- Models: In our experiments we use the API-only Gemini-1.5-Flash-001. We justify this choice due to Gemini's context window of 1M tokens, significantly larger than other"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Experimental Setup explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.53,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Experimental Setup",
+            "section_type": "evaluation",
+            "evidence_text": "Data: We use the preprocessed Kalamang (kgv) grammar book, with additional processing of irregularities introduced in LaTeX conversion. We similarly preprocess a grammar text in Nepali (npi) and Paraguayan Guarani (gug). We prompt with the entire grammar, BOOKall, in-context. Following Nordhoff & Kr\u00e4mer (2022), we",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar. While human-readable, grammar texts are difficult to incorporate",
+            "match_score": 0.364
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Methodology",
+            "section_type": "method",
+            "evidence_text": "Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation",
+            "match_score": 0.309
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Data: We use the preprocessed Kalamang (kgv) grammar book, with additional processing of irregularities introduced in LaTeX conversion. We similarly preprocess a grammar text in Nepali (npi) and Paraguayan Guarani (gug). We prompt with the.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Setup",
+              "section_type": "evaluation",
+              "evidence_text": "Data: We use the preprocessed Kalamang (kgv) grammar book, with additional processing of irregularities introduced in LaTeX conversion. We similarly preprocess a grammar text in Nepali (npi) and Paraguayan Guarani (gug). We prompt with the entire grammar, BOOKall, in-context. Following Nordhoff & Kr\u00e4mer (2022), we",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- We preprocess kgv\u2013eng parallel examples from the grammar book into an unsegmented parallel data format, giving PARAbook (used for 5*-SHOT examples and in full as a prompt) and PARAIGT book which includes glosses (1239 examples). We.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Setup",
+              "section_type": "evaluation",
+              "evidence_text": "Data: We use the preprocessed Kalamang (kgv) grammar book, with additional processing of irregularities introduced in LaTeX conversion. We similarly preprocess a grammar text in Nepali (npi) and Paraguayan Guarani (gug). We prompt with the entire grammar, BOOKall, in-context. Following Nordhoff & Kr\u00e4mer (2022), we",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Models: In our experiments we use the API-only Gemini-1.5-Flash-001. We justify this choice due to Gemini's context window of 1M tokens, significantly larger than other models, which can handle the entire grammar book. We also use the.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Setup",
+              "section_type": "evaluation",
+              "evidence_text": "Data: We use the preprocessed Kalamang (kgv) grammar book, with additional processing of irregularities introduced in LaTeX conversion. We similarly preprocess a grammar text in Nepali (npi) and Paraguayan Guarani (gug). We prompt with the entire grammar, BOOKall, in-context. Following Nordhoff & Kr\u00e4mer (2022), we",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3,
+        "optimizer_note": "compressed_for_readability"
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

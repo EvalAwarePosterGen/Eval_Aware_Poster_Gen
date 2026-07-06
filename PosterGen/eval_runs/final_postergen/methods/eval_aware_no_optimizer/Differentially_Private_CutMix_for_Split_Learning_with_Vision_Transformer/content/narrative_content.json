@@ -1,0 +1,11 @@
+{
+  "and": "Vision Transformers (ViT) are surpassing traditional models in computer vision performance. Split Learning allows distributed training on edge devices without sharing raw user data.",
+  "but": "However, ViT architecture causes intermediate data to resemble raw images, creating severe privacy risks and communication bottlenecks. Existing methods fail to secure ViT data without sacrificing model accuracy.",
+  "therefore": "We propose DP-CutMixSL, which secures training by mixing noisy data patches across devices using differential privacy. Our framework achieves higher accuracy and stronger privacy guarantees than current state-of-the-art methods.",
+  "poster_hook": "Secure High-Performance Vision Transformer Training on Edge Devices",
+  "key_impact": "Enables safe deployment of advanced AI on personal devices without compromising user privacy.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

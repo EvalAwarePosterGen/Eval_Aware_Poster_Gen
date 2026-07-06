@@ -143,6 +143,7 @@ class EvalAwareLayoutAgent:
         output_dir.mkdir(parents=True, exist_ok=True)
         summary = {
             "metric_scores": state.get("metric_scores", {}),
+            "goal_coverage_report": state.get("goal_coverage_report") or {},
             "optimizer_rounds": len(state.get("metric_optimizer_trace") or []),
             "repair_count": len(state.get("repair_actions") or []),
             "repair_proposal_count": len(state.get("repair_proposals") or []),

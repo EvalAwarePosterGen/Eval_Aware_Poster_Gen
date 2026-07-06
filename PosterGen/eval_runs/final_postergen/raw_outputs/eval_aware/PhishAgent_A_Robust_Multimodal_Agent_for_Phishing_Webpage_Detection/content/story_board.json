@@ -1,0 +1,87 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information.",
+          "- Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations.",
+          "- In this study, we introduce PhishAgent, a multimodal agent that combines a wide range of tools, integrating both online and offline knowledge bases with Multimodal Large Language Models (MLLMs)."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501.",
+          "- Many approaches have been developed to combat phishing, each achieving varying degrees of accuracy but also facing significant limitations. Conventional approaches, such as heuristic-based methods, blacklists, and rule-based systems, have.",
+          "- To solve these challenges, we propose PhishAgent, a multimodal agent specifically designed for phishing webpage detection with low latency. PhishAgent integrates a comprehensive set of tools, combining both online and offline knowledge."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Conventional Approaches: These include methods relying on heuristics, blacklists, and rule-based systems. Heuristic methods analyze webpage characteristics such as URL, HTML structure, and suspicious keywords. Blacklists check incoming.",
+          "- Reference-based Approaches: These compare target webpage information to a known set of brand information. They create a brand knowledge base (BKB) containing logos, aliases, and legitimate domains, and a detector backbone that uses this.",
+          "- Search Engine-based Approaches: These methods detect phishing websites by querying search engines with key descriptors from webpage content. If the input URL's domain appears in search results, the website is deemed legitimate. This method."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "threat_model",
+        "section_title": "Threat Model",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- In a phishing attack, the attacker seeks to deceive users into thinking that the webpage is affiliated with a legitimate brand, thereby tricking them into disclosing sensitive information such as usernames, passwords, or bank details..",
+          "- The threat model assumes that attackers will attempt to mimic legitimate brands through visual and textual deception. The detection system must analyze multiple modalities (screenshots, HTML, URLs) to identify inconsistencies between the."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "multimodal_agent_architecture",
+        "section_title": "Multimodal Agent Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- PhishAgent consists of four main modules: Preprocessing Module, Online Knowledge-Based Module, Offline Knowledge-Based Module, and Agent Core. Each module can interact with others. The Agent Core functions as the central module.",
+          "- Preprocessing Module: Given a webpage w as input, we use a logo detection pipeline to extract its logo image (if any), denoted w.logo. Next, the HTML of w is processed to remove noninformative HTML (such as layout or tracking elements).",
+          "- Offline Knowledge-Based Module: Given the preprocessed information of a webpage w (w.p_html, w.logo), the goal is to retrieve the brands and their associated information from the Brand Knowledge Base that are most similar to w. We utilize."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

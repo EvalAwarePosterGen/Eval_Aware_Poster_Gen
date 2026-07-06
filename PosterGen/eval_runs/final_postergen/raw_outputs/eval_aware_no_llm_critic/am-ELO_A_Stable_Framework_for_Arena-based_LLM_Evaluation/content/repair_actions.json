@@ -1,0 +1,12 @@
+[
+  {
+    "action": "compress_section_for_layout_rescue",
+    "section_id": "stability_analysis",
+    "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+  },
+  {
+    "action": "compress_section_for_layout_rescue",
+    "section_id": "method_workflow",
+    "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+  }
+]

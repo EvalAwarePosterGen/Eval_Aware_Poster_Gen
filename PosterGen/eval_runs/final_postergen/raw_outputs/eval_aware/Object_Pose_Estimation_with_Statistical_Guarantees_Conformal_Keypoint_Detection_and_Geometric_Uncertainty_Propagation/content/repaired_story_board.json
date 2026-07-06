@@ -1,0 +1,786 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the safety-critical need and three fundamental challenges in pose estimation. Middle column presents the two-stage framework with conformal prediction and uncertainty propagation. Right column validates statistical guarantees through empirical coverage and error bound analysis.",
+      "space_utilization_approach": "Three figures distributed across columns (figure_2 left, figure_1 middle, figure_3 right) with 8 sections balancing text density. Large figure_2 (47%) in left column paired with concise text. Medium figure_1 (15%) in middle allows detailed method explanation. Figure_3 (33%) in right supports results with moderate text.",
+      "column_balance_rationale": "Left column uses 47% height visual with 3 sections for problem context. Middle column uses smallest visual (15%) to accommodate 3 detailed method sections. Right column uses 33% visual with 2 sections for focused results presentation. All columns target 85-95% utilization."
+    },
+    "sections": [
+      {
+        "section_id": "research_motivation",
+        "section_title": "Research Motivation",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Safety-Critical Applications:** Object pose estimation enables autonomous driving, robotic manipulation, and space robotics",
+          "- \u25e6 Requires provably correct algorithms with performance guarantees",
+          "- \u25e6 Current methods operate as black boxes without uncertainty quantification"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Opens left column with high-level motivation to establish why statistical guarantees matter for safety-critical vision systems",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Research Motivation establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+            "match_score": 0.679
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Image-based object pose estimation. We categorize object pose estimation into two paradigms: single-stage and two-stage. The latter first detects 2D-3D correspondences and then estimates the object pose via solving a PnP problem, while the former produces poses without intermediate correspondences. Single-stage: Early methods perform pose",
+            "match_score": 0.536
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.286
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Safety-Critical Applications:** Object pose estimation enables autonomous driving, robotic manipulation, and space robotics",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+              "match_score": 0.679
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Requires provably correct algorithms with performance guarantees",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+              "match_score": 0.286
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Current methods operate as black boxes without uncertainty quantification",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Image-based object pose estimation. We categorize object pose estimation into two paradigms: single-stage and two-stage. The latter first detects 2D-3D correspondences and then estimates the object pose via solving a PnP problem, while the former produces poses without intermediate correspondences. Single-stage: Early methods perform pose",
+              "match_score": 0.536
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0
+      },
+      {
+        "section_id": "problem_challenges",
+        "section_title": "Three Key Challenges",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- C1: Keypoint Reliability** - Neural networks output arbitrarily wrong keypoints (outliers) without warning",
+          "- C2: Nonconvex Optimization** - RANSAC heuristics cannot guarantee global optimality and fail silently",
+          "- C3: Uncertainty Quantification** - No formal worst-case error bounds between estimation and groundtruth"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates ICP coverage validity showing Beta distribution concentration around 1-\u03b5 as calibration set size increases",
+            "placement_rationale": "Supports theoretical foundation for conformal prediction validity before introducing method details in middle column",
+            "scale_factor": 0.85
+          }
+        ],
+        "spatial_rationale": "Defines the three fundamental challenges (C1-C3) that existing two-stage methods fail to address, setting up the need for our solution",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Three Key Challenges establish?",
+        "visual_role": "supporting",
+        "importance_score": 0.65,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+            "match_score": 0.844
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Image-based object pose estimation. We categorize object pose estimation into two paradigms: single-stage and two-stage. The latter first detects 2D-3D correspondences and then estimates the object pose via solving a PnP problem, while the former produces poses without intermediate correspondences. Single-stage: Early methods perform pose",
+            "match_score": 0.375
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Geometric Uncertainty Propagation",
+            "section_type": "method",
+            "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+            "match_score": 0.344
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "supporting",
+            "evidence_text": "Figure 2. Beta distribution of the conditional coverage in (5) with\n\u270f = 0.1 and different n. Notice how the conditional probability\nbecomes more concentrated around 1  \u270f when n increases.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- C1: Keypoint Reliability** - Neural networks output arbitrarily wrong keypoints (outliers) without warning",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Image-based object pose estimation. We categorize object pose estimation into two paradigms: single-stage and two-stage. The latter first detects 2D-3D correspondences and then estimates the object pose via solving a PnP problem, while the former produces poses without intermediate correspondences. Single-stage: Early methods perform pose",
+              "match_score": 0.375
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- C2: Nonconvex Optimization** - RANSAC heuristics cannot guarantee global optimality and fail silently",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.344
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- C3: Uncertainty Quantification** - No formal worst-case error bounds between estimation and groundtruth",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+              "match_score": 0.844
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1,
+        "repair_note": "visual_scale_reduced_by_layout_safe_balancer"
+      },
+      {
+        "section_id": "core_framework",
+        "section_title": "Core Framework",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Two-Stage Pipeline:** (1) Conformal keypoint detection creates prediction sets with guaranteed coverage",
+          "- \u25e6 Converts heatmap predictions into circular/elliptical sets covering groundtruth with 90% probability",
+          "- \u2022 **Uncertainty Propagation:** (2) Geometric propagation forms Pose UnceRtainty SEt (PURSE)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Shows complete pipeline from input image through conformalized keypoints to PURSE to average pose with error bounds",
+            "placement_rationale": "MANDATORY key_visual placement - anchors entire poster by showing the complete method workflow at top of middle column",
+            "is_key_visual": true
+          }
+        ],
+        "spatial_rationale": "CRITICAL: Contains key_visual (figure_1) as required. Top position in middle column ensures immediate visibility of core contribution. Highest importance level (1) assigned to this single section only.",
+        "design_role": "method",
+        "reader_question": "How does Core Framework explain the core technical idea?",
+        "visual_role": "key_visual",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+            "match_score": 0.778
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.63
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Geometric Uncertainty Propagation",
+            "section_type": "method",
+            "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+            "match_score": 0.444
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 1. Probabilistically correct object pose estimation. Given (a) an input image and heatmap detections of the object semantic\nkeypoints, our method first conformalizes the heatmaps into (b) circular or elliptical prediction sets that guarantee probabilistic coverage\nof the groundtruth keypoints (e.g., 90%). Our method then propagates the uncertainty in the keypoints to the object pose, forming (c) a\nPose UnceRtainty SEt (PURSE) that contains the groundtruth pose with the same probability. We develop RANdom SAmple averaGing\n(RANSAG) to sample from PURSE and generate (d) an average pose, and apply semidefinite relaxation to compute (e) worst-case error\nbounds: the blue duck attains the worst rotation error w.r.t. the (average pose) yellow duck; the red duck attains the worst translation error.\nCode available: https://github.com/NVlabs/ConformalKeypoint.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Two-Stage Pipeline:** (1) Conformal keypoint detection creates prediction sets with guaranteed coverage",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.444
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Converts heatmap predictions into circular/elliptical sets covering groundtruth with 90% probability",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_1",
+              "visual_role": "key_visual",
+              "evidence_text": "Figure 1. Probabilistically correct object pose estimation. Given (a) an input image and heatmap detections of the object semantic\nkeypoints, our method first conformalizes the heatmaps into (b) circular or elliptical prediction sets that guarantee probabilistic coverage\nof the groundtruth keypoints (e.g., 90%). Our method then propagates the uncertainty in the keypoints to the object pose, forming (c) a\nPose UnceRtainty SEt (PURSE) that contains the groundtruth pose with the same probability. We develop RANdom SAmple averaGing\n(RANSAG) to sample from PURSE and generate (d) an average pose, and apply semidefinite relaxation to compute (e) worst-case error\nbounds: the blue duck attains the worst rotation error w.r.t. the (average pose) yellow duck; the red duck attains the worst translation error.\nCode available: https://github.com/NVlabs/ConformalKeypoint.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 **Uncertainty Propagation:** (2) Geometric propagation forms Pose UnceRtainty SEt (PURSE)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.444
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 3
+      },
+      {
+        "section_id": "conformal_detection",
+        "section_title": "Conformal Keypoint Detection",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- Inductive Conformal Prediction (ICP):** Provides set predictions with guaranteed probabilistic coverage",
+          "- \u25e6 Coverage guarantee: 1-\u03b5 \u2264 P[true label \u2208 prediction set] \u2264 1-\u03b5+1/(n+1)",
+          "- \u25e6 Requires only exchangeability assumption (weaker than i.i.d.)"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Details the first stage of the framework with technical specifics on ICP application to high-dimensional keypoint detection",
+        "design_role": "method",
+        "reader_question": "How does Conformal Keypoint Detection explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.73,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+            "match_score": 0.55
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Inductive Conformal Prediction",
+            "section_type": "method",
+            "evidence_text": "Given a set {zi = (xi, yi)} with observation xi and label yi such that each zi is drawn i.i.d. from an unknown distribution, inductive conformal prediction (ICP) provides a set prediction F\u03b5(x), parameterized by an error rate 0 < \u03b5 < 1, such that",
+            "match_score": 0.5
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Geometric Uncertainty Propagation",
+            "section_type": "method",
+            "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+            "match_score": 0.5
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Inductive Conformal Prediction (ICP):** Provides set predictions with guaranteed probabilistic coverage",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Inductive Conformal Prediction",
+              "section_type": "method",
+              "evidence_text": "Given a set {zi = (xi, yi)} with observation xi and label yi such that each zi is drawn i.i.d. from an unknown distribution, inductive conformal prediction (ICP) provides a set prediction F\u03b5(x), parameterized by an error rate 0 < \u03b5 < 1, such that",
+              "match_score": 0.5
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Coverage guarantee: 1-\u03b5 \u2264 P[true label \u2208 prediction set] \u2264 1-\u03b5+1/(n+1)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.5
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Requires only exchangeability assumption (weaker than i.i.d.)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+              "match_score": 0.55
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4
+      },
+      {
+        "section_id": "uncertainty_propagation",
+        "section_title": "Uncertainty Propagation",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **PURSE Formulation:** Nonconvex set defined by K quadratic and linear inequalities from keypoint constraints",
+          "- \u25e6 Groundtruth pose belongs to PURSE with 1-\u03b5 probability (same as keypoints)",
+          "- \u2022 **RANSAG Algorithm:** Samples from PURSE using P3P minimal solver, performs rotation/translation averaging"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes middle column with second stage details including PURSE formulation, sampling algorithm, and semidefinite relaxation for error bounds",
+        "design_role": "method",
+        "reader_question": "How does Uncertainty Propagation explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.73,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Geometric Uncertainty Propagation",
+            "section_type": "method",
+            "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+            "match_score": 0.857
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+            "match_score": 0.571
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.5
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **PURSE Formulation:** Nonconvex set defined by K quadratic and linear inequalities from keypoint constraints",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.857
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Groundtruth pose belongs to PURSE with 1-\u03b5 probability (same as keypoints)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.857
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 **RANSAG Algorithm:** Samples from PURSE using P3P minimal solver, performs rotation/translation averaging",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.857
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 5
+      },
+      {
+        "section_id": "empirical_coverage",
+        "section_title": "Empirical Coverage Validation",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **LineMOD Occlusion Dataset:** Validated PURSE coverage at \u03b5=0.1 (90%) and \u03b5=0.4 (60%)",
+          "- \u25e6 Blue circles: PURSE covers groundtruth (never crosses diagonal y=x)",
+          "- \u25e6 Red squares: PURSE does not cover (expected \u03b5 fraction of cases)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Shows empirical coverage (left) and worst-case error bounds for rotation (middle) and translation (right) with diagonal correctness check",
+            "placement_rationale": "Primary results visual demonstrating both coverage validity and error bound correctness in single comprehensive figure"
+          }
+        ],
+        "spatial_rationale": "Opens right column with primary validation results showing the method achieves promised statistical guarantees on benchmark dataset",
+        "design_role": "result",
+        "reader_question": "What evidence in Empirical Coverage Validation proves the method works?",
+        "visual_role": "main_results",
+        "importance_score": 0.89,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.435
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Geometric Uncertainty Propagation",
+            "section_type": "method",
+            "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+            "match_score": 0.261
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Image-based object pose estimation. We categorize object pose estimation into two paradigms: single-stage and two-stage. The latter first detects 2D-3D correspondences and then estimates the object pose via solving a PnP problem, while the former produces poses without intermediate correspondences. Single-stage: Early methods perform pose",
+            "match_score": 0.174
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_3",
+            "visual_role": "main_results",
+            "evidence_text": "Figure 3. Empirical coverage (left) and worst-case error bounds (middle: rotation, right: translation). Top: \u270f = 0.1, bottom: \u270f = 0.4. For\nmiddle and right columns, x-axis represents the worst-case error bounds computed from (12), y-axis represents the actual error between\naverage pose and groundtruth pose. The area below the diagonal y = x indicates correctness of the bounds (i.e., bound  error), and points\nthat are closer to the diagonal from below indicate tighter bounds (perfect if precisely lie on the diagonal). Blue circles plot cases where\nthe PURSE covers the groundtruth pose and red squares plot cases were the PURSE does not cover the groundtruth. Notice that blue circles\nnever cross the diagonal and our bounds are correct when the PURSE contains the pose (which holds with 1  \u270f marginal probability).\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **LineMOD Occlusion Dataset:** Validated PURSE coverage at \u03b5=0.1 (90%) and \u03b5=0.4 (60%)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.261
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Blue circles: PURSE covers groundtruth (never crosses diagonal y=x)",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_3",
+              "visual_role": "main_results",
+              "evidence_text": "Figure 3. Empirical coverage (left) and worst-case error bounds (middle: rotation, right: translation). Top: \u270f = 0.1, bottom: \u270f = 0.4. For\nmiddle and right columns, x-axis represents the worst-case error bounds computed from (12), y-axis represents the actual error between\naverage pose and groundtruth pose. The area below the diagonal y = x indicates correctness of the bounds (i.e., bound  error), and points\nthat are closer to the diagonal from below indicate tighter bounds (perfect if precisely lie on the diagonal). Blue circles plot cases where\nthe PURSE covers the groundtruth pose and red squares plot cases were the PURSE does not cover the groundtruth. Notice that blue circles\nnever cross the diagonal and our bounds are correct when the PURSE contains the pose (which holds with 1  \u270f marginal probability).\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Red squares: PURSE does not cover (expected \u03b5 fraction of cases)",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_3",
+              "visual_role": "main_results",
+              "evidence_text": "Figure 3. Empirical coverage (left) and worst-case error bounds (middle: rotation, right: translation). Top: \u270f = 0.1, bottom: \u270f = 0.4. For\nmiddle and right columns, x-axis represents the worst-case error bounds computed from (12), y-axis represents the actual error between\naverage pose and groundtruth pose. The area below the diagonal y = x indicates correctness of the bounds (i.e., bound  error), and points\nthat are closer to the diagonal from below indicate tighter bounds (perfect if precisely lie on the diagonal). Blue circles plot cases where\nthe PURSE covers the groundtruth pose and red squares plot cases were the PURSE does not cover the groundtruth. Notice that blue circles\nnever cross the diagonal and our bounds are correct when the PURSE contains the pose (which holds with 1  \u270f marginal probability).\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 6
+      },
+      {
+        "section_id": "error_bound_analysis",
+        "section_title": "Error Bound Analysis",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Worst-Case Bounds:** Maximum rotation and translation errors between average pose and groundtruth",
+          "- \u25e6 Computed via semidefinite relaxation of nonconvex PURSE distance maximization"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes right column with detailed analysis of error bound tightness and comparative accuracy performance without requiring additional visuals",
+        "design_role": "result",
+        "reader_question": "What evidence in Error Bound Analysis proves the method works?",
+        "visual_role": "none",
+        "importance_score": 0.73,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Geometric Uncertainty Propagation",
+            "section_type": "method",
+            "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+            "match_score": 0.615
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+            "match_score": 0.538
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.5
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Worst-Case Bounds:** Maximum rotation and translation errors between average pose and groundtruth",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+              "match_score": 0.5
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Computed via semidefinite relaxation of nonconvex PURSE distance maximization",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.615
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Points below diagonal y=x indicate correct bounds (bound \u2265 actual error)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Conformalizing the heatmaps gives us prediction sets that guarantee probabilistic coverage of the true keypoints. We unify the prediction sets as: F\u03b5(x) = {y \u2208 Y | (yk - \u03bck)T\u039bk(yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE). We propose to directly propagate the",
+              "match_score": 0.615
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 7,
+        "repair_note": "compressed_for_layout_rescue"
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work Gap",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Two Paradigms:** Single-stage (direct regression) vs two-stage (keypoint detection + PnP optimization)",
+          "- \u25e6 Both perform well on benchmarks but lack provable uncertainty quantification"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes left column with context on existing approaches and identifies the gap our method fills in conformal prediction for high-dimensional pose estimation",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Related Work Gap establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Image-based object pose estimation. We categorize object pose estimation into two paradigms: single-stage and two-stage. The latter first detects 2D-3D correspondences and then estimates the object pose via solving a PnP problem, while the former produces poses without intermediate correspondences. Single-stage: Early methods perform pose",
+            "match_score": 0.786
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision and finds extensive applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. One of the most popular paradigms for object pose estimation is a two-stage pipeline, where the first stage detects",
+            "match_score": 0.464
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.393
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Two Paradigms:** Single-stage (direct regression) vs two-stage (keypoint detection + PnP optimization)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Image-based object pose estimation. We categorize object pose estimation into two paradigms: single-stage and two-stage. The latter first detects 2D-3D correspondences and then estimates the object pose via solving a PnP problem, while the former produces poses without intermediate correspondences. Single-stage: Early methods perform pose",
+              "match_score": 0.786
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Both perform well on benchmarks but lack provable uncertainty quantification",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+              "match_score": 0.393
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 **Conformal Prediction:** Distribution-free uncertainty quantification without model assumptions",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Image-based object pose estimation. We categorize object pose estimation into two paradigms: single-stage and two-stage. The latter first detects 2D-3D correspondences and then estimates the object pose via solving a PnP problem, while the former produces poses without intermediate correspondences. Single-stage: Early methods perform pose",
+              "match_score": 0.786
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 2,
+        "repair_note": "compressed_for_layout_rescue"
+      }
+    ]
+  }
+}

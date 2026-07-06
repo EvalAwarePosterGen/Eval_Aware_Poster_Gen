@@ -1,0 +1,46 @@
+[
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Preprocessed grammar books for Kalamang, Nepali, and Guarani."
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Subsets include BOOKall, BOOKpara, BOOKnon-para, and PARAbook."
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Focus on 1.2k parallel examples within PARAbook for comparison."
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Test on 100-example Kalamang set and FLORES devtest."
+            }
+        ]
+    }
+]

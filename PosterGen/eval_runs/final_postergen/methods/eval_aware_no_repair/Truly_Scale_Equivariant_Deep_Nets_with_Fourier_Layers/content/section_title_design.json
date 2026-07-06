@@ -1,0 +1,140 @@
+{
+  "section_title_design": {
+    "selected_template": "rectangle_left",
+    "design_rationale": "Code-generated rectangle_left template for modern, design-forward appearance with color accent",
+    "color_palette": {
+      "theme_color": "#856A36",
+      "mono_light": "#efece6",
+      "mono_dark": "#524120",
+      "title_text_color": "#000000",
+      "accent_rectangle_color": "#856A36",
+      "background_color": "#FFFFFF"
+    },
+    "spacing_specifications": {
+      "title_left_padding": "4_spaces",
+      "rectangle_to_content_gap": 0.15
+    },
+    "section_applications": [
+      {
+        "section_id": "problem_foundation",
+        "section_title": "Scale-Equivariance Challenge",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#856A36",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "theoretical_background",
+        "section_title": "Discrete Domain Theory",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#856A36",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "core_method",
+        "section_title": "Fourier Layer Architecture",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#856A36",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "method_components",
+        "section_title": "Equivariant Module Design",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#856A36",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "main_results",
+        "section_title": "Zero Equivariance Error",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#856A36",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "validation_analysis",
+        "section_title": "Data Efficiency & Robustness",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#856A36",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      }
+    ]
+  }
+}

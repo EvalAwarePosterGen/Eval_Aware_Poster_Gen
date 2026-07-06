@@ -1,0 +1,27 @@
+{
+  "method": "eval_aware",
+  "dataset": "postergen_enriched",
+  "paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/paper.pdf",
+  "poster_name": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts",
+  "output_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts",
+  "poster_png": null,
+  "poster_pptx": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts.pptx",
+  "content_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/content",
+  "poster_width": 54.0,
+  "poster_height": 36.0,
+  "use_eval_aware": true,
+  "text_model": "Alibaba/qwen3.5-plus",
+  "vision_model": "Alibaba/qwen3.5-plus",
+  "runtime_seconds": 839.83,
+  "total_api_calls": 10,
+  "total_tokens": 81105,
+  "eval_aware_options": {
+    "disable_metric_optimizer": false,
+    "disable_repair": false,
+    "use_old_repair": false,
+    "disable_llm_reader_critic": false,
+    "disable_reader_critic": false
+  },
+  "post_render_vlm_enabled": false
+}

@@ -1,0 +1,249 @@
+{
+  "metric_scores": {
+    "overall_score": 0.5706,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.525,
+      "layout_health": 0.0,
+      "readability": 0.773,
+      "aesthetic_proxy": 0.4892
+    },
+    "layout": {
+      "layout_health": 0.0,
+      "overflow_count": 6,
+      "overlap_count": 0,
+      "overflow_elements": [
+        {
+          "id": "abstract",
+          "type": "section_container",
+          "right": 17.667,
+          "bottom": 40.69
+        },
+        {
+          "id": "abstract_text",
+          "type": "text",
+          "right": 17.367,
+          "bottom": 40.69
+        },
+        {
+          "id": "left_background",
+          "type": "section_container",
+          "right": 17.667,
+          "bottom": 47.887
+        },
+        {
+          "id": "title_accent_block",
+          "type": "title_accent_block",
+          "right": 1.849,
+          "bottom": 42.717
+        },
+        {
+          "id": "section_title",
+          "type": "section_title",
+          "right": 18.256,
+          "bottom": 42.579
+        },
+        {
+          "id": "left_background_text",
+          "type": "text",
+          "right": 17.367,
+          "bottom": 47.887
+        }
+      ],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 1.4622,
+        "middle": 0.2019,
+        "right": 0.0
+      },
+      "column_balance_gap": 1.4622,
+      "target_utilization_error": 0.7201
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 5,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.525,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": false
+    },
+    "design": {
+      "aesthetic_proxy": 0.4892,
+      "readability_proxy": 0.773,
+      "text_area_ratio": 0.3807,
+      "visual_area_ratio": 0.0734,
+      "whitespace_ratio": 0.5459,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 0.8781
+    },
+    "issues": [
+      {
+        "type": "overflow",
+        "severity": "high",
+        "message": "One or more elements overflow poster bounds."
+      },
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  },
+  "optimizer_rounds": 1,
+  "repair_count": 0,
+  "repair_proposal_count": 3,
+  "repair_actions": [],
+  "layout_safe_repair_report": {
+    "status": "rolled_back",
+    "proposal_count": 3,
+    "accepted": [],
+    "rejected": [
+      {
+        "action": "compress_section",
+        "section_id": "introduction",
+        "reason": "layout_hard_gate_failed",
+        "candidate": {
+          "overall_score": 0.5706,
+          "layout_health": 0.0,
+          "overflow_count": 6,
+          "column_utilization": {
+            "left": 1.401,
+            "middle": 0.2019,
+            "right": 0.0
+          }
+        }
+      },
+      {
+        "action": "compress_section",
+        "section_id": "abstract",
+        "reason": "layout_hard_gate_failed",
+        "candidate": {
+          "overall_score": 0.5761,
+          "layout_health": 0.0,
+          "overflow_count": 6,
+          "column_utilization": {
+            "left": 1.401,
+            "middle": 0.2019,
+            "right": 0.0
+          }
+        }
+      },
+      {
+        "action": "compress_section",
+        "section_id": "introduction",
+        "reason": "layout_hard_gate_failed",
+        "candidate": {
+          "overall_score": 0.5706,
+          "layout_health": 0.0,
+          "overflow_count": 6,
+          "column_utilization": {
+            "left": 1.401,
+            "middle": 0.2019,
+            "right": 0.0
+          }
+        }
+      }
+    ],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.5706,
+      "layout_health": 0.0,
+      "overflow_count": 6,
+      "column_utilization": {
+        "left": 1.4622,
+        "middle": 0.2019,
+        "right": 0.0
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.5706,
+      "layout_health": 0.0,
+      "overflow_count": 6,
+      "column_utilization": {
+        "left": 1.4622,
+        "middle": 0.2019,
+        "right": 0.0
+      }
+    },
+    "rollback_reason": "final_layout_hard_gate_failed",
+    "rolled_back_from": {
+      "overall_score": 0.5706,
+      "layout_health": 0.0,
+      "overflow_count": 6,
+      "column_utilization": {
+        "left": 1.4622,
+        "middle": 0.2019,
+        "right": 0.0
+      }
+    },
+    "rolled_back_to": {
+      "overall_score": 0.5706,
+      "layout_health": 0.0,
+      "overflow_count": 6,
+      "column_utilization": {
+        "left": 1.4622,
+        "middle": 0.2019,
+        "right": 0.0
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.3,
+      "strengths": [
+        "Title and problem statement (left column) are initially visible."
+      ],
+      "failures": [
+        "Left column overflow (146% utilization) obscures visual hierarchy.",
+        "Middle and right columns are visually empty (0-20% utilization).",
+        "Key method visual (Fig 2) is missing from the middle column.",
+        "No result evidence visible to anchor the contribution."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.4,
+      "strengths": [
+        "Problem definition is traceable in the left column text."
+      ],
+      "failures": [
+        "Story breaks after problem; method lacks visual support.",
+        "Result column is completely empty (0% utilization).",
+        "Reader cannot recover the Problem-Method-Result flow.",
+        "Text density in left column impedes quick scanning."
+      ]
+    },
+    "deep_read": {
+      "score": 0.3,
+      "strengths": [
+        "Content fidelity is high (1.0); text matches source paper."
+      ],
+      "failures": [
+        "Overflowing text blocks (6 elements) make deep reading impossible.",
+        "Claims of 'zero equivariance error' lack visible table/graph evidence.",
+        "Visual evidence ratio is too low (7.34%) to support claims.",
+        "Long bullets exceed word budget, reducing readability."
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "status": "rolled_back",
+  "proposal_count": 1,
+  "accepted": [],
+  "rejected": [
+    {
+      "action": "emphasize_section",
+      "section_id": "core_methodology",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.7614,
+        "layout_health": 0.3687,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 0.8299,
+          "middle": 1.0383,
+          "right": 1.0359
+        }
+      }
+    }
+  ],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.7614,
+    "layout_health": 0.3687,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 0.8299,
+      "middle": 1.0383,
+      "right": 1.0359
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.7614,
+    "layout_health": 0.3687,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 0.8299,
+      "middle": 1.0383,
+      "right": 1.0359
+    }
+  },
+  "rollback_reason": "final_layout_hard_gate_failed",
+  "rolled_back_from": {
+    "overall_score": 0.7614,
+    "layout_health": 0.3687,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 0.8299,
+      "middle": 1.0383,
+      "right": 1.0359
+    }
+  },
+  "rolled_back_to": {
+    "overall_score": 0.7614,
+    "layout_health": 0.3687,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 0.8299,
+      "middle": 1.0383,
+      "right": 1.0359
+    }
+  }
+}

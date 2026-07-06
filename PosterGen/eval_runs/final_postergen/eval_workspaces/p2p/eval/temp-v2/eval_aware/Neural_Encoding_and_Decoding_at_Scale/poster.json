@@ -1,0 +1,88 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Recent work has demonstrated that large-scale, multi-animal models are powerful tools for characterizing the relationship between neural activity and behavior.",
+          "- Current large-scale approaches focus exclusively on either predicting neural activity from behavior (encoding) or predicting behavior from neural activity (decoding), limiting their ability to capture the bidirectional relationship.",
+          "- To bridge this gap, we introduce a multimodal, multi-task model that enables simultaneous Neural Encoding and Decoding at Scale (NEDS)."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Systems neuroscience has experienced a revolution in data acquisition, from brain-wide recordings using Neuropixels probes to automated tracking of behavior from video data. While these multi-animal, multimodal datasets open new avenues.",
+          "- Recent efforts have focused on developing large-scale models trained across multiple sessions and animals. These works demonstrate that with increasing scale of neural data comes improved performance on downstream tasks such as predicting.",
+          "- To address this need, we propose a method for simultaneous Neural Encoding and Decoding at Scale (NEDS). Our approach leverages recent advances in self-supervised learning and multimodal masked modeling, training a transformer-based model."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Neural encoding and decoding models: Neural decoding and encoding are complementary analyses in systems neuroscience. Decoding quantifies what information is present in the neural activity while encoding quantifies how neural activity.",
+          "- Multimodal models of neural activity and behavior: Recent advancements in large-scale electrophysiology and video tracking have facilitated the collection of massive neurobehavioral datasets. This has led to the development of novel.",
+          "- Large-scale models for neural analysis: Traditional analyses of neural data and behavior have been limited to single-animal, single-session models. Recent evidence suggests that this paradigm neglects shared information between animals."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "methods",
+        "section_title": "Methods",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We present a multimodal, multi-task model for Neural Encoding and Decoding at Scale (NEDS). The key innovation lies in the use of multi-task-masking in which NEDS alternates between neural, behavioral, within-modality, and cross-modal.",
+          "- Dataset: We use the IBL repeated site dataset consisting of Neuropixels recordings from 10 labs with standardized experimental pipelines. The recordings target the same five brain regions across 83 adult mice performing a complex.",
+          "- Multi-task-masking: We define four masking schemes:"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "experiments",
+        "section_title": "Experiments",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We evaluate the ability of NEDS to model the relationship between neural activity and behavior using two supervised prediction tasks:",
+          "1. Neural encoding: Predicting spiking activity from behavioral and task variables including choice, block prior, wheel speed, and whisker motion energy. We use the co-bps metric (bits per spike) which measures neural reconstruction.",
+          "2. Neural decoding: Predicting behavioral and task variables from spiking activity. For choice and block prediction, we use classification accuracy. For wheel speed and motion energy, we quantify performance using single-trial R\u00b2."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

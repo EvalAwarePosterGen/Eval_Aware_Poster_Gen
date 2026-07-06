@@ -1,0 +1,86 @@
+[
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "LLMs rely on parallel sentences, not grammar, for low-resource MT.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Small models match LLMs; grammar prompts are less token-efficient.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Typological data aids linguistic tasks; parallel data for MT.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Data collection should prioritize parallel data over linguistic descriptions for MT.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    }
+]

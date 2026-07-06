@@ -1,0 +1,207 @@
+{
+  "metric_scores": {
+    "overall_score": 0.8957,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.9164,
+      "readability": 0.9564,
+      "aesthetic_proxy": 0.6886
+    },
+    "layout": {
+      "layout_health": 0.9164,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.855,
+        "middle": 0.9358,
+        "right": 0.9983
+      },
+      "column_balance_gap": 0.1432,
+      "target_utilization_error": 0.0597
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 0,
+      "total_bullet_count": 22,
+      "sections_with_evidence": 8
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.6886,
+      "readability_proxy": 0.9564,
+      "text_area_ratio": 0.4639,
+      "visual_area_ratio": 0.1928,
+      "whitespace_ratio": 0.3433,
+      "visual_balance": 1.0,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 0.8925
+    },
+    "issues": []
+  },
+  "optimizer_rounds": 1,
+  "repair_count": 4,
+  "repair_proposal_count": 3,
+  "repair_actions": [
+    {
+      "action": "reduce_visual",
+      "section_id": "problem_challenges",
+      "rationale": "Figure 2 occupies 47% height but plays supporting role; reduction balances column density",
+      "layout_health": 0.3247,
+      "overflow_count": 2,
+      "visual_updates": [
+        {
+          "visual_id": "figure_2",
+          "old_scale": 1.0,
+          "new_scale": 0.85
+        }
+      ]
+    },
+    {
+      "action": "move_section",
+      "section_id": "related_work",
+      "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+      "layout_health": 0.3582,
+      "overflow_count": 2,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "related_work",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    },
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "error_bound_analysis",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 3,
+    "accepted": [
+      {
+        "action": "reduce_visual",
+        "section_id": "problem_challenges",
+        "rationale": "Figure 2 occupies 47% height but plays supporting role; reduction balances column density",
+        "layout_health": 0.3247,
+        "overflow_count": 2,
+        "visual_updates": [
+          {
+            "visual_id": "figure_2",
+            "old_scale": 1.0,
+            "new_scale": 0.85
+          }
+        ]
+      },
+      {
+        "action": "move_section",
+        "section_id": "related_work",
+        "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+        "layout_health": 0.3582,
+        "overflow_count": 2,
+        "from": "left",
+        "to": "right"
+      }
+    ],
+    "rejected": [
+      {
+        "action": "emphasize_section",
+        "section_id": "core_framework",
+        "reason": "layout_hard_gate_failed",
+        "candidate": {
+          "overall_score": 0.7822,
+          "layout_health": 0.3582,
+          "overflow_count": 2,
+          "column_utilization": {
+            "left": 0.855,
+            "middle": 0.9358,
+            "right": 1.1034
+          }
+        }
+      }
+    ],
+    "rescue_actions": [
+      {
+        "action": "compress_section_for_layout_rescue",
+        "section_id": "related_work",
+        "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+      },
+      {
+        "action": "compress_section_for_layout_rescue",
+        "section_id": "error_bound_analysis",
+        "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+      }
+    ],
+    "pre_repair": {
+      "overall_score": 0.7692,
+      "layout_health": 0.2931,
+      "overflow_count": 2,
+      "column_utilization": {
+        "left": 1.1906,
+        "middle": 0.9358,
+        "right": 0.8248
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.8957,
+      "layout_health": 0.9164,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.855,
+        "middle": 0.9358,
+        "right": 0.9983
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.7,
+      "strengths": [
+        "Key visual (Figure 1) anchored prominently in middle column top",
+        "Clear three-column narrative flow (Problem-Method-Result)"
+      ],
+      "failures": [
+        "Left column visual clutter from large Figure 2 (47% height)",
+        "Overflow in bottom-left section visible as layout break"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.75,
+      "strengths": [
+        "Logical progression from safety motivation to technical solution",
+        "Method section clearly distinguishes detection vs propagation stages"
+      ],
+      "failures": [
+        "Related Work Gap section overflow risks losing paradigm context",
+        "Left column text density competes with visual breathing room"
+      ]
+    },
+    "deep_read": {
+      "score": 0.85,
+      "strengths": [
+        "Visual evidence (Figure 3) directly validates coverage claims",
+        "High content fidelity ensures claims match source paper"
+      ],
+      "failures": [
+        "Overcrowded left column reduces readability for foundational context",
+        "Figure 2 size disproportionate to supporting role"
+      ]
+    }
+  }
+}

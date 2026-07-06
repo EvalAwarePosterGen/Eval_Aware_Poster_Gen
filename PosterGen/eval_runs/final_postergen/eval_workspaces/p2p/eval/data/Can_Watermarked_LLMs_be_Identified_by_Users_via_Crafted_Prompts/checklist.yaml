@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "Clearly states the primary research goal of identifying watermarked LLMs using crafted prompts in a black-box setting.",
+      "max_score": 5
+    },
+    {
+      "description": "Explains the Water-Probe method's core logic: comparing consistency of sampling distribution differences across correlated prompts.",
+      "max_score": 5
+    },
+    {
+      "description": "Differentiates between the two prompt construction strategies used for n-gram based versus fixed-key-list based watermarking.",
+      "max_score": 5
+    },
+    {
+      "description": "Includes the Water-Bag defense strategy proposal for enhancing watermark imperceptibility through key merging.",
+      "max_score": 5
+    },
+    {
+      "description": "Displays experimental results covering multiple watermarking algorithms such as KGW, Aar, and Exp-Edit.",
+      "max_score": 5
+    },
+    {
+      "description": "Highlights the low false positive rate achieved when testing against non-watermarked LLMs.",
+      "max_score": 5
+    },
+    {
+      "description": "Contains a visual diagram or flowchart illustrating the Water-Probe identification pipeline.",
+      "max_score": 5
+    },
+    {
+      "description": "Presents quantitative detection metrics such as similarity scores or z-scores in a table or chart format.",
+      "max_score": 5
+    },
+    {
+      "description": "Organizes content into logical sections including Introduction, Method, Experiments, and Conclusion.",
+      "max_score": 5
+    },
+    {
+      "description": "Maintains readable text density appropriate for a poster format using bullet points and concise phrasing.",
+      "max_score": 5
+    }
+  ]
+}

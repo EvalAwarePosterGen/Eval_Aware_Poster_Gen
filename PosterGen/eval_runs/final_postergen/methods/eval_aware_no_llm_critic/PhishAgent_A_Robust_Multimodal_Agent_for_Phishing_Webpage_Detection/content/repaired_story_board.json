@@ -1,0 +1,481 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information.",
+          "- Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations.",
+          "- In this study, we introduce PhishAgent, a multimodal agent that combines a wide range of tools, integrating both online and offline knowledge bases with Multimodal"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Abstract explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+            "match_score": 0.5
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "PhishAgent is a multimodal agent that integrates comprehensive modules leveraging both online and offline knowledge bases with Multimodal Large Language Models. It effectively synthesizes various approaches, maximizing strengths while minimizing weaknesses. Key achievements: - Effective and efficient across various settings including local brand phishing detection",
+            "match_score": 0.37
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- In this study, we introduce PhishAgent, a multimodal agent that combines a wide range of tools, integrating both online and offline knowledge bases with Multimodal Large Language Models (MLLMs).",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "PhishAgent is a multimodal agent that integrates comprehensive modules leveraging both online and offline knowledge bases with Multimodal Large Language Models. It effectively synthesizes various approaches, maximizing strengths while minimizing weaknesses. Key achievements: - Effective and efficient across various settings including local brand phishing detection",
+              "match_score": 0.37
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0,
+        "optimizer_note": "compressed_for_readability"
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However",
+          "- Reference-based Approaches: Compare target webpage information to a known set of brand information using a Brand Knowledge Base (BKB) containing logos, aliases, and legitimate domains.",
+          "- Search Engine-based Approaches: Detect phishing by querying search engines with key descriptors from webpage content. If the input URL's domain appears in search results, the"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Related Work explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However, these methods are static and depend on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+            "match_score": 0.433
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Multimodal Agent Architecture",
+            "section_type": "method",
+            "evidence_text": "PhishAgent consists of four main modules: Preprocessing Module, Online Knowledge-Based Module, Offline Knowledge-Based Module, and Agent Core. **Preprocessing Module:** - Extracts logo image (w.logo) using logo detection pipeline - Processes HTML to remove noninformative elements (w.p_html) - Parses URL to extract domain (w.domain) **Offline Knowledge-Based",
+            "match_score": 0.383
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However, these methods are static.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However, these methods are static and depend on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Reference-based Approaches: Compare target webpage information to a known set of brand information using a Brand Knowledge Base (BKB) containing logos, aliases, and legitimate domains. These approaches can become outdated and struggle to.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However, these methods are static and depend on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Search Engine-based Approaches: Detect phishing by querying search engines with key descriptors from webpage content. If the input URL's domain appears in search results, the website is deemed legitimate. This can lead to false positives.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However, these methods are static and depend on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 2,
+        "optimizer_note": "compressed_for_readability"
+      },
+      {
+        "section_id": "multimodal_agent_architecture",
+        "section_title": "Multimodal Agent Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- PhishAgent consists of four main modules: Preprocessing Module, Online Knowledge-Based Module, Offline Knowledge-Based Module, and Agent Core.",
+          "- Preprocessing Module:",
+          "- Extracts logo image (w.logo) using logo detection pipeline"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section",
+            "is_key_visual": true
+          }
+        ],
+        "design_role": "method",
+        "reader_question": "How does Multimodal Agent Architecture explain the core technical idea?",
+        "visual_role": "key_visual",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Multimodal Agent Architecture",
+            "section_type": "method",
+            "evidence_text": "PhishAgent consists of four main modules: Preprocessing Module, Online Knowledge-Based Module, Offline Knowledge-Based Module, and Agent Core. **Preprocessing Module:** - Extracts logo image (w.logo) using logo detection pipeline - Processes HTML to remove noninformative elements (w.p_html) - Parses URL to extract domain (w.domain) **Offline Knowledge-Based",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+            "match_score": 0.368
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "PhishAgent is a multimodal agent that integrates comprehensive modules leveraging both online and offline knowledge bases with Multimodal Large Language Models. It effectively synthesizes various approaches, maximizing strengths while minimizing weaknesses. Key achievements: - Effective and efficient across various settings including local brand phishing detection",
+            "match_score": 0.368
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 1: An overview of our phishing detector, PhishAgent.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- PhishAgent consists of four main modules: Preprocessing Module, Online Knowledge-Based Module, Offline Knowledge-Based Module, and Agent Core.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Multimodal Agent Architecture",
+              "section_type": "method",
+              "evidence_text": "PhishAgent consists of four main modules: Preprocessing Module, Online Knowledge-Based Module, Offline Knowledge-Based Module, and Agent Core. **Preprocessing Module:** - Extracts logo image (w.logo) using logo detection pipeline - Processes HTML to remove noninformative elements (w.p_html) - Parses URL to extract domain (w.domain) **Offline Knowledge-Based",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Preprocessing Module:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Multimodal Agent Architecture",
+              "section_type": "method",
+              "evidence_text": "PhishAgent consists of four main modules: Preprocessing Module, Online Knowledge-Based Module, Offline Knowledge-Based Module, and Agent Core. **Preprocessing Module:** - Extracts logo image (w.logo) using logo detection pipeline - Processes HTML to remove noninformative elements (w.p_html) - Parses URL to extract domain (w.domain) **Offline Knowledge-Based",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Extracts logo image (w.logo) using logo detection pipeline",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Multimodal Agent Architecture",
+              "section_type": "method",
+              "evidence_text": "PhishAgent consists of four main modules: Preprocessing Module, Online Knowledge-Based Module, Offline Knowledge-Based Module, and Agent Core. **Preprocessing Module:** - Extracts logo image (w.logo) using logo detection pipeline - Processes HTML to remove noninformative elements (w.p_html) - Parses URL to extract domain (w.domain) **Offline Knowledge-Based",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 3,
+        "repair_note": "emphasized_by_layout_safe_balancer"
+      },
+      {
+        "section_id": "experiments_and_results",
+        "section_title": "Experiments and Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Datasets:",
+          "- TR-OP: 4,000 samples (2,000 phishing, 2,000 benign), manually labeled",
+          "- SG-SCAN-1k: 1,000 samples (500 phishing, 500 benign), local Singapore context"
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Experiments and Results establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Experiments and Results",
+            "section_type": "evaluation",
+            "evidence_text": "**Datasets:** - TR-OP: 4,000 samples (2,000 phishing, 2,000 benign), manually labeled - SG-SCAN-1k: 1,000 samples (500 phishing, 500 benign), local Singapore context - TR-AP: 6,000 samples (3,000 phishing, 3,000 benign) - SG-SCAN-unl: Unlabeled dataset for field study **Baselines:** Phishpedia, PhishIntention, KPD, GEPAgent, ChatPhishDetector **RQ1 -",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent",
+            "match_score": 0.231
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+            "match_score": 0.231
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Datasets:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments and Results",
+              "section_type": "evaluation",
+              "evidence_text": "**Datasets:** - TR-OP: 4,000 samples (2,000 phishing, 2,000 benign), manually labeled - SG-SCAN-1k: 1,000 samples (500 phishing, 500 benign), local Singapore context - TR-AP: 6,000 samples (3,000 phishing, 3,000 benign) - SG-SCAN-unl: Unlabeled dataset for field study **Baselines:** Phishpedia, PhishIntention, KPD, GEPAgent, ChatPhishDetector **RQ1 -",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- TR-OP: 4,000 samples (2,000 phishing, 2,000 benign), manually labeled",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments and Results",
+              "section_type": "evaluation",
+              "evidence_text": "**Datasets:** - TR-OP: 4,000 samples (2,000 phishing, 2,000 benign), manually labeled - SG-SCAN-1k: 1,000 samples (500 phishing, 500 benign), local Singapore context - TR-AP: 6,000 samples (3,000 phishing, 3,000 benign) - SG-SCAN-unl: Unlabeled dataset for field study **Baselines:** Phishpedia, PhishIntention, KPD, GEPAgent, ChatPhishDetector **RQ1 -",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- SG-SCAN-1k: 1,000 samples (500 phishing, 500 benign), local Singapore context",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments and Results",
+              "section_type": "evaluation",
+              "evidence_text": "**Datasets:** - TR-OP: 4,000 samples (2,000 phishing, 2,000 benign), manually labeled - SG-SCAN-1k: 1,000 samples (500 phishing, 500 benign), local Singapore context - TR-AP: 6,000 samples (3,000 phishing, 3,000 benign) - SG-SCAN-unl: Unlabeled dataset for field study **Baselines:** Phishpedia, PhishIntention, KPD, GEPAgent, ChatPhishDetector **RQ1 -",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the",
+          "- Many approaches have been developed to combat phishing but face significant limitations:",
+          "- Conventional approaches (heuristic-based, blacklists, rule-based systems) are often static and not up-to-date"
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Introduction establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent",
+            "match_score": 0.317
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However, these methods are static and depend on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare",
+            "match_score": 0.293
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Many approaches have been developed to combat phishing but face significant limitations:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent",
+              "match_score": 0.317
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Conventional approaches (heuristic-based, blacklists, rule-based systems) are often static and not up-to-date",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However, these methods are static and depend on fixed criteria that fail to adjust to new phishing techniques. Reference-based Approaches: Compare",
+              "match_score": 0.293
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1,
+        "optimizer_note": "compressed_for_readability",
+        "repair_note": "moved_by_layout_safe_balancer_to_right"
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

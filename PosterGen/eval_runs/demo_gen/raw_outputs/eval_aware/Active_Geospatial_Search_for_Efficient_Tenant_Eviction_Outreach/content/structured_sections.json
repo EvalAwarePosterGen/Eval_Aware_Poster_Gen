@@ -1,0 +1,124 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Abstract",
+      "section_type": "foundation",
+      "content": "Tenant evictions threaten housing stability and are a major concern for many cities. We propose a novel active geospatial search (AGS) modeling framework for this problem. AGS integrates property-level information in a search policy that identifies a sequence of rental units to canvas to both determine their eviction risk and provide support if needed. We propose a hierarchical reinforcement learning approach to learn a search policy for AGS that scales to large urban areas containing thousands of parcels, balancing exploration and exploitation and accounting for travel costs and a budget constraint. Crucially, the search policy adapts online to newly discovered information about evictions. Evaluation using eviction data for a large urban area demonstrates that the proposed framework and algorithmic approach are considerably more effective at sequentially identifying eviction cases than baseline methods.",
+      "key_points": [
+        "Novel active geospatial search (AGS) framework for tenant eviction outreach",
+        "Hierarchical reinforcement learning approach scales to large urban areas",
+        "Search policy adapts online to newly discovered eviction information",
+        "Outperforms baseline methods in identifying eviction cases"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness in many large urban areas. Eviction rates in the US are rising, with an average of 3.6 million eviction cases filed annually. Eviction concerns are especially acute due to the inequitable impact on marginalized communities. Female, Black, and families with children disproportionately experience eviction.\n\nWhile one way to mitigate the risks and consequences of evictions is through policy, a complementary approach canvasses households at risk of eviction to provide resources to help tenants avoid it. Providing information about the availability of effective legal representation can be instrumental, as far fewer tenants than landlords have legal representation in eviction proceedings. Legal representation for renters has a significant impact, reducing the likelihood of eviction warrants and possessory judgments.\n\nCanvassing tenants at risk of eviction, however, is labor intensive. Canvassers working individually or in teams struggle to reach the vast number of low-income housing units behind on rent. It is crucial to make efficient use of such limited resources. However, we do not know, a priori, the risk of eviction for any given household. We can use past data to learn a predictive model for eviction risk, but such predictions can rapidly become stale. Thus, we need to effectively use a limited canvassing budget to identify at-risk households while improving the quality of predictions.\n\nWe introduce a novel active geospatial search (AGS) framework to model this problem. In AGS, an agent has a limited budget C that can be used to query a series of locations embedded in a geographical area. Each query returns a signal whether or not the location has a target property, but incurs a cost which may depend on the previous query. The goal in AGS is to find a search policy to maximize the total number of locations with the target property identified within the limited search budget.\n\nContributions:\n- Propose a novel model of geospatial exploration, active geospatial search (AGS), motivated by mitigating eviction risk\n- Develop an end-to-end deep reinforcement learning pipeline to solve AGS in small-area search problems\n- Develop a hierarchical framework to tackle AGS, HAGS, in large-area search problems\n- Demonstrate the efficacy of HAGS using eviction data from a large urban area, showing it outperforms all baselines",
+      "key_points": [
+        "3.6 million eviction cases filed annually in the US",
+        "Marginalized communities disproportionately affected by evictions",
+        "Canvassing is labor intensive requiring efficient resource allocation",
+        "AGS framework balances exploration and exploitation with budget constraints",
+        "HAGS hierarchical framework enables large-scale deployment"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Related Work",
+      "section_type": "foundation",
+      "content": "Our work is part of a larger body of literature focusing on geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains. This includes developing solutions for collaborative recycling, sequential redistribution of food donations, routing of disaster relief, predicting micronutrient deficiency, and anti-poaching measures. However, none of these modeling and solution approaches can be directly applied to the AGS framework in mitigating eviction risk.\n\nActive Search: AGS builds on conventional active search, first proposed by Garnett et al. Previous work in active search has focused on developing nonmyopic algorithms and minimizing the cost to find a given number of examples of the target class. Recently, visual active search (VAS) has been proposed as a variation of active search in which the search region is a satellite image. However, VAS is focused on visual data and is not directly applicable to AGS.\n\nGeospatial Applications of Visual Data: Geospatial information linked with images has proved useful for dynamic modeling of traffic and enhancement of near/remote sensing. The use of imagery as a source of property information is motivated by work using images to predict geoinformative attributes, estimate socioeconomic characteristics of neighborhoods, and develop fine-level estimates of property value from overhead images.\n\nEviction and Tenant Harassment Prediction: Work in the housing domain has shown promise in utilizing machine learning to predict tenant harassment, but lacks utilization of high-dimensional visual information and sequential decision-making policy. Other efforts have used satellite imagery data to predict whether a census tract is an eviction hot spot, but their model yields a high-level picture of eviction risk with census tracts covering 4,000 people on average.",
+      "key_points": [
+        "Builds on active search and visual active search literature",
+        "Extends geospatial AI applications to humanitarian domains",
+        "Prior eviction prediction lacks sequential decision-making",
+        "Existing models provide high-level risk assessment, not parcel-level"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Problem Formulation",
+      "section_type": "method",
+      "content": "We consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk by providing information about financial and legal resources. We model this as an active geospatial search (AGS) problem.\n\nFormally, a geospatial search task consists of a set of K parcels embedded as points in a geographic region. Each parcel i is associated with a feature vector xi as well as a geospatial location li \u2208 R\u00b2. Attributes in xi can include visual data (such as satellite imagery) as well as tabular data (such as the number of units in the building, year built). Each parcel i is also associated with a binary label yi \u2208 {0, 1}, where yi = 1 iff parcel i has the property of interest.\n\nA central feature of AGS is that at the beginning of the search, we have label information for a subset of parcels. For the rest, our task amounts to both learning (exploration) and discovery (exploitation). We generate a sequence of location queries {qt}, where each qt queries a label yi at location i. Let c(i, j) be the cost associated with querying parcel j when initiating from parcel i. Let C be the query budget constraint.\n\nThe objective of AGS is to identify as many target parcels as possible within the total budget constraint:\n\nmax_{qt} \u03a3t y_{qt} subject to: \u03a3t\u22650 c(q_{t-1}, q_t) \u2264 C\n\nwhere c(q_{-1}, q_0) is the cost of the first query. This formulation captures the trade-off between exploring to improve predictions and exploiting to find at-risk properties within resource constraints.",
+      "key_points": [
+        "K parcels with feature vectors and geospatial locations",
+        "Binary labels indicate eviction risk (yi \u2208 {0, 1})",
+        "Query costs depend on distance between parcels",
+        "Budget constraint C limits total search cost",
+        "Balances exploration and exploitation objectives"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Proposed Approach",
+      "section_type": "method",
+      "content": "We propose a reinforcement learning approach for learning a search policy from past query results, balancing exploration and exploitation. We model AGS as a budget-constrained Markov decision process (MDP). The input state at time t includes: 1) aggregated feature vectors of K parcels, 2) outcomes of past search queries, and 3) remaining budget Bt \u2264 C.\n\nSmall-Area Search: For relatively small geographical areas, we use the REINFORCE algorithm to learn a search policy \u03c8\u03b8(x, o, B). The search policy comprises two components: 1) prediction module f\u03d5(x, o) and 2) search module g\u03b6(p, o, B), where p = f\u03d5(x, o) is the vector of predicted eviction probabilities. The resulting policy is \u03c8(x, o, B) = g\u03b6(f\u03d5(x, o), o, B) (Figure 1).\n\nThe loss function combines RL and supervised loss: L_AGS = (L_RL + \u03bbL_BCE). This ensures the policy adapts to evolving prediction dynamics during the episode.\n\nLarge-Area Search (HAGS): For large areas with tens of thousands of parcels, we propose Hierarchical AGS (HAGS). The area is divided into N regions, each containing K parcels. HAGS uses: a) a single prediction module f\u03d5(xr, or) shared across decision levels, and b) a level-2 policy g^h2_\u03b8 shared by all regions (Figure 2).\n\nLevel-1 policy g^h1_\u03b6 chooses among N regions. Level-2 policy g^h2_\u03b8 chooses among K parcels within selected region. We jointly train using: L_HAGS = (L^h1_RL + L^h2_RL + \u03bbL_BCE). This hierarchical structure introduces inductive bias leveraging geospatial locality to reduce learning complexity.",
+      "key_points": [
+        "MDP formulation with state including features, query outcomes, and budget",
+        "Two-module architecture: prediction and search components",
+        "Small-area uses REINFORCE with combined RL and BCE loss",
+        "HAGS divides area into N regions with K parcels each",
+        "Shared prediction module and level-2 policy across regions",
+        "Hierarchical structure reduces parameters through geospatial inductive bias"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1",
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Experiments",
+      "section_type": "evaluation",
+      "content": "We evaluate AGS and HAGS using observed eviction filings in a mid-sized region. Evaluation metric is average number of targets (ANT) found within a given budget. We consider two query cost settings: (i) uniform query costs, and (ii) distance-based cost proportional to distance between parcels.\n\nData: Features from two sources - tabular data and overhead satellite images. Tabular features include eviction court filings, owner information, property-level attributes, and neighborhood features from 26,700 properties across St. Louis City and County. Training period: July 1, 2021 to September 30, 2022. Testing: October 1 to December 31, 2022. Satellite imagery from NAIP at 60cm resolution. Multi-modal representation learning combines both modalities.\n\nBaselines: Random, Greedy, Greedy by Unit Count, Greedy Adaptive, Conventional Active Search, and small-area AGS.\n\nResults - Uniform Cost (Tables 1-2): HAGS outperforms all baselines across all budgets. Improvement ranges from 3%-17% over most competitive baseline. Greatest improvement at lower budgets (C=15). Lower target rate (5%) shows greater average improvement (~7%) than 10% rate (~5%).\n\nResults - Distance-Based Cost (Tables 3-4): Even greater improvement of HAGS over baselines, ranging from 42%-70%. Greedy baselines struggle to find targets when positive rate is low (5%).\n\nAblation Study (Table 5): Tabular features more informative than visual features individually, but combining both through multi-modal learning meaningfully enhances search performance across various settings.",
+      "key_points": [
+        "26,700 properties across St. Louis City and County",
+        "Multi-modal data: tabular features + satellite imagery",
+        "HAGS outperforms all baselines by 3%-70% depending on setting",
+        "Greatest improvement at lower budgets and lower target rates",
+        "Distance-based costs show larger performance gaps",
+        "Multi-modal integration improves over single-modality approaches"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": [
+        "table_1",
+        "table_2",
+        "table_3",
+        "table_4",
+        "table_5"
+      ]
+    },
+    {
+      "section_name": "Conclusion",
+      "section_type": "foundation",
+      "content": "We introduce the novel AGS framework to identify properties with renters who are at risk of imminent eviction. Through extensive experiments, we demonstrate that our approach increases the number of at-risk properties discovered as compared to several strong baselines by at least 5% and, in some settings, over 50%. This is achieved through a pretraining phase combined with an exploration phase that allows for test-time adaptation.\n\nThese methods have the potential to dramatically increase both the effectiveness and timeliness of door-to-door outreach by social service agencies, thereby increasing the number of tenants who are connected with legal aid, landlord mediation, one-time financial assistance, time-limited case management, or moving assistance. The hierarchical framework enables scalable deployment across large urban areas while maintaining high search efficiency within budget constraints.",
+      "key_points": [
+        "AGS increases at-risk property discovery by 5%-50% over baselines",
+        "Pretraining with test-time adaptation enables online learning",
+        "Potential to improve social service agency outreach effectiveness",
+        "Connects more tenants with legal and financial assistance resources",
+        "Scalable to large urban areas through hierarchical framework"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 7,
+    "foundation_sections": 4,
+    "method_sections": 2,
+    "evaluation_sections": 1
+  }
+}

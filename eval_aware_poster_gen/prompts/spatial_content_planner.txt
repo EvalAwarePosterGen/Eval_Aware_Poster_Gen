@@ -8,6 +8,7 @@
 - Paper Structured Sections: {{ structured_sections }}
 - Enhanced ABT Narrative: {{ narrative_content }}
 - Classified Visuals: {{ classified_visuals }}
+- Reader Goals / Q-A-E Graph: {{ reader_goals }}
 - Available Images: {{ available_images }}
 - Available Tables: {{ available_tables }}
 - **Visual Heights Information:** {{ visual_heights_info }}
@@ -117,6 +118,15 @@ Create 5-8 poster sections with BOTH content organization AND strategic spatial 
 
 **CRITICAL RESTRICTION: DO NOT create any conclusion, takeaway, future work, or impact sections. Focus ONLY on problem, method, and results/experiments.**
 
+**Reader-Goal Awareness (MANDATORY):**
+- Use the Reader Goals / Q-A-E Graph as a global coverage contract for the storyboard.
+- Every priority="must" reader goal must be covered by at least one section whenever possible.
+- Every section must include `answers_reader_goals`, a list of exact goal_id values from the Reader Goals input. Use an empty list only when the section is purely structural support.
+- Every section must include `goal_coverage_role`: "primary", "supporting", or "none".
+- If a reader goal requires a visual, place that visual in the same section as the answer or in an immediately adjacent section in the same column when feasible.
+- Use `reader_goal_rationale` to explain why this section helps a reader answer those goals.
+- If any priority="must" goal cannot be covered because the source evidence or visual is unavailable, explain that explicitly in `poster_strategy.reader_goal_coverage_plan`.
+
 **MANDATORY KEY VISUAL PLACEMENT: The visual identified as "key_visual" in classified_visuals MUST be placed in a section that has:
 - column_assignment: "middle"
 - vertical_priority: "top"
@@ -205,7 +215,8 @@ This is non-negotiable and will cause validation failure if not followed.**
     "poster_strategy": {
       "narrative_flow": "How the story progresses across columns",
       "space_utilization_approach": "Strategy for filling all three columns",
-      "column_balance_rationale": "Why content is distributed this way"
+      "column_balance_rationale": "Why content is distributed this way",
+      "reader_goal_coverage_plan": "How must-cover reader goals are distributed across sections"
     },
     "sections": [
       {
@@ -216,6 +227,9 @@ This is non-negotiable and will cause validation failure if not followed.**
         "importance_level": 1,
         "content_type": "foundation|method|results",
         "expected_content_density": "high|medium|low",
+        "answers_reader_goals": ["g1", "g2"],
+        "goal_coverage_role": "primary|supporting|none",
+        "reader_goal_rationale": "Why this section answers or supports the listed reader goals",
         "text_content": [
           "• **Key Innovation:** Core contribution with bold emphasis",
           "    ◦ Supporting technical detail",
@@ -264,6 +278,7 @@ This is non-negotiable and will cause validation failure if not followed.**
 - **Content Quality**: Concise, hierarchical, scannable text with rich formatting
 - **Text Density Control**: Maximum 3 entries per section, prioritize brevity
 - **Visual Selection Strategy**: Only most critical visuals, convert others to text
+- **Reader Goal Coverage**: All priority="must" reader goals are explicitly covered through `answers_reader_goals`, or missing coverage is explained in `poster_strategy.reader_goal_coverage_plan`
 
 **Example Spatial Assignments:**
 - "Background Challenge" → left column, top priority, importance 2

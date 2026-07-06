@@ -1,0 +1,107 @@
+[
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Evaluated AGS & HAGS using eviction filings in St. Louis region.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Metric: Average targets found within a given budget.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Costs: Uniform query costs and distance-based costs.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Features: Tabular (court filings, owner info) + Satellite images.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Dataset: 26,700 residential, non-vacant parcels with \u22652 rental units.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    }
+]

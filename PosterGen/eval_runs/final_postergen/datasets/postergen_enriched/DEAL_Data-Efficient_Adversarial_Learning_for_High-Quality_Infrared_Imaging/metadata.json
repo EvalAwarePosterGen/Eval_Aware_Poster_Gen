@@ -1,0 +1,21 @@
+{
+  "paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging",
+  "title": "DEAL Data-Efficient Adversarial Learning for High-Quality Infrared Imaging",
+  "dataset": "postergen_enriched",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/paper.pdf",
+  "logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/logo.png",
+  "aff_logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/aff.png",
+  "reference_poster_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/poster.png",
+  "qa_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/o3_qa.json",
+  "checklist_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/checklist.yaml",
+  "poster_pdf_path": null,
+  "meta_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/meta.json",
+  "qa_source": "existing",
+  "reference_poster_source": null,
+  "reference_poster_is_official": false,
+  "checklist_source": "existing",
+  "paper2poster_eval_available": true,
+  "gt_dependent_eval_available": true,
+  "p2p_eval_available": true,
+  "diagnostic_checklist": false
+}

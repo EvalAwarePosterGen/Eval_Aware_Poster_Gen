@@ -1,0 +1,24 @@
+[
+    {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 85,
+        "runs": [
+            {
+                "text": "CAN LLMS REALLY LEARN TO TRANSLATE A LOWRESOURCE LANGUAGE FROM ONE GRAMMAR BOOK?",
+                "bold": true,
+                "color": [
+                    0,
+                    0,
+                    0
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    }
+]

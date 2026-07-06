@@ -1,0 +1,145 @@
+{
+  "_page_1_Figure_0.jpeg": {
+    "block_id": "/page/1/Figure/0",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 1. Comprehensive evaluation: numerical benchmark comparisons, training data efficiency of DAS, and perceptual comparisons.\n"
+    ],
+    "page": 1
+  },
+  "_page_2_Figure_0.jpeg": {
+    "block_id": "/page/2/Figure/0",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 2. Schematic of the major components of proposed paradigm. We present a data-efficient adversarial learning strategy, which\nconstructs the dynamic degradation generation to guide the image enhancement procedure with a Dynamic Adversarial Solution (DAS) at\n(a). The concrete architecture of dual interaction network, consisting of Scale Transform Module (STM) and Spiking-guided Separation\nModule (SSM) is shown at (b). Spiking-guided Separation to capture sharp intensities of thermal degradation is depicted at (c).\n"
+    ],
+    "page": 2
+  },
+  "_page_3_Table_0.jpeg": {
+    "block_id": "/page/3/Table/0",
+    "block_type": "Table",
+    "captions": [
+      "Table 1. Numerical comparisons of the enhancement on stripe noise with seven advanced competitors.\n"
+    ],
+    "page": 3
+  },
+  "_page_3_Table_2.jpeg": {
+    "block_id": "/page/3/Table/2",
+    "block_type": "Table",
+    "captions": [
+      "Table 2. Numerical comparisons of image super-resolution task with nine state-of-the art methods.\n",
+      "We propose a dual interaction network, composed of\npaired operations, including scale transform and spiking-\nguided separation. The architecture is plotted in Fig. 2 (b).\nScale transform module. Scale transform is widely lever-\naged for image restoration tasks [29], which can effectively\nenhance the spatial structure and remove noise and artifacts.\nWe construct a Scale Transform Module (STM) to further\nfine contextual information at the feature level. We utilize\nthe up-sampling and down-sampling with one convolution\noperations to scale features with dense connections, follow-\ning with literature [41].\n"
+    ],
+    "page": 3
+  },
+  "_page_4_Picture_0.jpeg": {
+    "block_id": "/page/4/Picture/0",
+    "block_type": "Picture",
+    "captions": [
+      "Figure 3. Visual comparisons of stripe noise removing with several advanced competitors.\n"
+    ],
+    "page": 4
+  },
+  "_page_4_Figure_2.jpeg": {
+    "block_id": "/page/4/Figure/2",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 4. Infrared image super-resolution compared with several state-of-the-art methods.\n"
+    ],
+    "page": 4
+  },
+  "_page_5_Table_0.jpeg": {
+    "block_id": "/page/5/Table/0",
+    "block_type": "Table",
+    "captions": [
+      "Table 3. Numerical comparisons of joint enhancement under two general benchmarks.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Table_2.jpeg": {
+    "block_id": "/page/5/Table/2",
+    "block_type": "Table",
+    "captions": [
+      "Table 4. Numerical results of low contrast enhancement tasks.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Figure_5.jpeg": {
+    "block_id": "/page/5/Figure/5",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 5. Visual comparisons of low-contrast enhancement with\nseveral advanced competitors under different corrupted degrees.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Table_8.jpeg": {
+    "block_id": "/page/5/Table/8",
+    "block_type": "Table",
+    "captions": [
+      "Table 5. Stripe denoising performance under diverse data usage.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Picture_11.jpeg": {
+    "block_id": "/page/5/Picture/11",
+    "block_type": "Picture",
+    "captions": [
+      "Figure 6. Infrared enhancement on two challenging scenarios.\n"
+    ],
+    "page": 5
+  },
+  "_page_6_Table_6.jpeg": {
+    "block_id": "/page/6/Table/6",
+    "block_type": "Table",
+    "captions": [
+      "there are a few methods designed for the low-contrast en-\nhancement for infrared images, we adopt several all-in-\none image restoration and contrast enhancement schemes\nfor visible images, including AirNet [23], DALE [21],\nIAT [12], and MBLLEN [13]. Table 4 presents the results\nof low-contrast enhancement compared with various meth-\nods. Remarkably, our method consistently demonstrates\nimprovements across diverse metrics. In summary, our ap-\nproach effectively preserves edge information and textural\ndetails, resulting in high-contrast observations. Further-\nmore, we provide two typical scenarios to illustrate the su-\nperiority in Fig. 5. Although the all-in-one method AirNet\nincreases the contrast, it interferes with the infrared infor-\nmation. DALE and IAT improve the global intensity of\nthe thermal image but introduce blurred texture details. In\ncontrast, our scheme can effectively highlight thermal tar-\ngets (e.g., pedestrians and building details) while preserving\nclear and sharp structures. This provides visually appealing\nobservations that are consistent with human visual system.\n",
+      "We also demonstrate the effectiveness of our method using\nwidely-used benchmarks TNO and RoadScene, which en-\ncompass diverse composited degradation factors. We select\nrepresentative state-of-the-art methods for these corruptions\nto conduct a comparison, including UTV, SEID, LINF, and\nKXNet, uniformly enhanced by IAT and fused by ReCo.\nTable 3 reports the numerical results. Specifically, the op-\ntimal MI and EN values indicate that our method effec-\ntively highlights thermal information in the fusion schemes.\nThe highest SD value illustrates that our method enhances\ncontrast for human observation. Additionally, the highest\nQAB/F value demonstrates our method's remarkable ability\nto extract textural details and edge information.\n",
+      "Additionally, we present an illustrative visual compari-\nson in Fig. 6 featuring four challenging scenarios. These\ntwo examples are from the TNO dataset and are corrupted\nby heavy stripe noise and low resolution. Combined meth-\nods (e.g., LINF+SEID, KXNet+UTV) are unable to handle\nthe complex noise, resulting in significant textural artifacts.\nOther combined schemes also exhibit residual artifacts due\nto the hybrid degradation. Clearly, UTV-based schemes sig-\nnificantly degrade structure and textural details due to inter-\nference from low contrast factors. Importantly, our method\neffectively highlights thermal-sensitive objects while pre-\nserving sufficient textural details, representing a promising\nimprovement in real-world thermal imaging.\n",
+      "Validation about the amounts of training data. Our\nmethod achieves excellent performance even with a lim-\nited amount of training data in Table 5. Specifically, with\nsmaller datasets (e.g., 20 and 50 images), metrics such as\n",
+      "Table 6. Effectiveness of the paired operation.\n",
+      "Verification of paired operations. Table 6 demonstrates\nthe effectiveness of paired operations in terms of visual met-\nrics and hardware efficiency. Our method effectively bal-\nances model performance and computational efficiency by\nusing a small number of cascades (only two paired opera-\ntions in total), compared to other methods like BTC with\n22.4M and KXNet with 6.51M parameters, respectively.\n",
+      "Effectiveness of training strategy. We compared the pro-\nposed learning strategy with two alternative strategies: av-\neraging the mix of degradations and training with all degra-\ndations in Table 7. Clearly, the averaged aggregation signif-\nicantly improve performance compared to the original joint\ntraining with random selection. Moreover, employing dy-\n"
+    ],
+    "page": 6
+  },
+  "_page_6_Figure_8.jpeg": {
+    "block_id": "/page/6/Figure/8",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 7. Feature visualization based on w/ and w/o SSM.\n"
+    ],
+    "page": 6
+  },
+  "_page_6_Table_10.jpeg": {
+    "block_id": "/page/6/Table/10",
+    "block_type": "Table",
+    "captions": [
+      "Table 7. Numerical verification for training strategies.\n"
+    ],
+    "page": 6
+  },
+  "_page_7_Figure_1.jpeg": {
+    "block_id": "/page/7/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Validation of proposed architecture. We visualize the\nfeatures with and without SSM in Fig. 7, demonstrating a\nnoticeable improvement in identifying specific degradation\nfactors. For instance, utilizing the SSM can effectively iden-\ntify the stripe streaks. Furthermore, the structure of bumps\nand buildings also can be remarkably highlighted for the\nrestoration. These instances demonstrate our superiority.\n"
+    ],
+    "page": 7
+  },
+  "_page_7_Picture_3.jpeg": {
+    "block_id": "/page/7/Picture/3",
+    "block_type": "Picture",
+    "captions": [
+      "UTV+LINF+IAT UTV+KXNet+IAT Ours\nFigure 9. Object detection comparisons with several advanced\ncompetitors under three composited degradation factors.\n"
+    ],
+    "page": 7
+  },
+  "_page_7_Table_5.jpeg": {
+    "block_id": "/page/7/Table/5",
+    "block_type": "Table",
+    "captions": [
+      "Table 8. Numerical results of object detection compared with four\nrepresentative combinations on the M3FD dataset.\n"
+    ],
+    "page": 7
+  }
+}

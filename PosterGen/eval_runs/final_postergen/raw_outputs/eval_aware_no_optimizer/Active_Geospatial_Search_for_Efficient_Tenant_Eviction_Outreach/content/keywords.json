@@ -1,0 +1,70 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "active geospatial search (AGS)"
+      ],
+      "bold": [
+        "Tenant evictions",
+        "housing stability"
+      ],
+      "italic": [
+        "novel"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [],
+      "bold": [
+        "affordable housing",
+        "homelessness",
+        "canvassing"
+      ],
+      "italic": [
+        "labor intensive"
+      ]
+    },
+    "problem_formulation": {
+      "bold_contrast": [
+        "active geospatial search (AGS)"
+      ],
+      "bold": [
+        "parcels",
+        "feature vector"
+      ],
+      "italic": [
+        "exploration"
+      ]
+    },
+    "proposed_approach": {
+      "bold_contrast": [
+        "Hierarchical AGS (HAGS)"
+      ],
+      "bold": [
+        "Markov decision process (MDP)",
+        "REINFORCE algorithm",
+        "search policy"
+      ],
+      "italic": [
+        "budget-constrained"
+      ]
+    },
+    "related_work": {
+      "bold_contrast": [],
+      "bold": [
+        "geospatial applications",
+        "active search",
+        "artificial intelligence"
+      ],
+      "italic": [
+        "nonmyopic"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 3,
+    "total_bold": 13,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

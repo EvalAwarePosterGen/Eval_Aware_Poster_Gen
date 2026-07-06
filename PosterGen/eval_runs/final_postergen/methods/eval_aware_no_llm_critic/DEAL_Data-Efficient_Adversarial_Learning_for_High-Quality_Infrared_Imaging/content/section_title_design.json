@@ -1,0 +1,140 @@
+{
+  "section_title_design": {
+    "selected_template": "rectangle_left",
+    "design_rationale": "Code-generated rectangle_left template for modern, design-forward appearance with color accent",
+    "color_palette": {
+      "theme_color": "#00507A",
+      "mono_light": "#e6ecef",
+      "mono_dark": "#1c3847",
+      "title_text_color": "#000000",
+      "accent_rectangle_color": "#00507A",
+      "background_color": "#FFFFFF"
+    },
+    "spacing_specifications": {
+      "title_left_padding": "4_spaces",
+      "rectangle_to_content_gap": 0.15
+    },
+    "section_applications": [
+      {
+        "section_id": "intro_motivation",
+        "section_title": "Infrared Imaging Challenge",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#00507A",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "data_efficiency",
+        "section_title": "Data-Efficient Solution",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#00507A",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "adversarial_framework",
+        "section_title": "Adversarial Learning Framework",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#00507A",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "dual_network",
+        "section_title": "Dual Interaction Network",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#00507A",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "single_degradation_results",
+        "section_title": "Single Degradation Performance",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#00507A",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "composited_ablation",
+        "section_title": "Composited Degradation & Applications",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#00507A",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      }
+    ]
+  }
+}

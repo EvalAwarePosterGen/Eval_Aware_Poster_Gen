@@ -1,0 +1,51 @@
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": [
+        "parallel examples",
+        "grammatical explanations"
+      ],
+      "bold": [
+        "XLR languages",
+        "Kalamang",
+        "long-context LLMs"
+      ],
+      "italic": [
+        "in-context learning"
+      ]
+    },
+    "method": {
+      "bold_contrast": [
+        "Typological Feature Prompting"
+      ],
+      "bold": [
+        "NLLB-1.3B",
+        "Gemini-1.5-Flash-001",
+        "CHRF++"
+      ],
+      "italic": [
+        "BOOKall"
+      ]
+    },
+    "results": {
+      "bold_contrast": [
+        "MTOB"
+      ],
+      "bold": [
+        "fine-tuning",
+        "dictionary prompting",
+        "Kalamang"
+      ],
+      "italic": [
+        "XLR"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 8,
+    "total_italic": 3,
+    "sections_processed": 3,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

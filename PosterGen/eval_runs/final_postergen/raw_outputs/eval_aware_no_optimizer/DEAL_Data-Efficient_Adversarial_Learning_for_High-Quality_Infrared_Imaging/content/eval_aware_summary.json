@@ -1,0 +1,189 @@
+{
+  "metric_scores": {
+    "overall_score": 0.7345,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.725,
+      "layout_health": 0.6369,
+      "readability": 0.663,
+      "aesthetic_proxy": 0.5093
+    },
+    "layout": {
+      "layout_health": 0.6369,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.7051,
+        "middle": 0.8961,
+        "right": 0.2836
+      },
+      "column_balance_gap": 0.6126,
+      "target_utilization_error": 0.2717
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 8,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.725,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.5093,
+      "readability_proxy": 0.663,
+      "text_area_ratio": 0.4231,
+      "visual_area_ratio": 0.0913,
+      "whitespace_ratio": 0.4856,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 0.99
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  },
+  "optimizer_rounds": 1,
+  "repair_count": 3,
+  "repair_proposal_count": 3,
+  "repair_actions": [
+    {
+      "action": "emphasize_section",
+      "section_id": "experiments_single_degradation",
+      "rationale": "Right column utilization is only 28% and lacks visuals; adding result charts will balance layout and support claims.",
+      "layout_health": 0.644,
+      "overflow_count": 0
+    },
+    {
+      "action": "compress_section",
+      "section_id": "abstract",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.6393,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.6369,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 3,
+    "accepted": [
+      {
+        "action": "emphasize_section",
+        "section_id": "experiments_single_degradation",
+        "rationale": "Right column utilization is only 28% and lacks visuals; adding result charts will balance layout and support claims.",
+        "layout_health": 0.644,
+        "overflow_count": 0
+      },
+      {
+        "action": "compress_section",
+        "section_id": "abstract",
+        "rationale": "Bullet text exceeds the target word budget.",
+        "layout_health": 0.6393,
+        "overflow_count": 0,
+        "before_bullets": 3,
+        "after_bullets": 3
+      },
+      {
+        "action": "compress_section",
+        "section_id": "introduction",
+        "rationale": "Bullet text exceeds the target word budget.",
+        "layout_health": 0.6369,
+        "overflow_count": 0,
+        "before_bullets": 3,
+        "after_bullets": 3
+      }
+    ],
+    "rejected": [],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.7359,
+      "layout_health": 0.644,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.7664,
+        "middle": 0.8961,
+        "right": 0.2836
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.7345,
+      "layout_health": 0.6369,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.7051,
+        "middle": 0.8961,
+        "right": 0.2836
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.7,
+      "strengths": [
+        "Method visual (Figure 2) provides a strong central anchor in the middle column",
+        "Problem statement is clearly positioned in the top-left abstract section"
+      ],
+      "failures": [
+        "Right column lacks visual evidence for quick result identification",
+        "Text density in abstract/intro slows down problem recognition"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.65,
+      "strengths": [
+        "Logical left-to-right flow from problem to method to results",
+        "High content fidelity ensures claims match source paper"
+      ],
+      "failures": [
+        "8 long bullets exceed word budget, impeding quick comprehension",
+        "Column imbalance (Middle 89% vs Right 28%) disrupts reading rhythm"
+      ]
+    },
+    "deep_read": {
+      "score": 0.6,
+      "strengths": [
+        "Source evidence traceability is perfect (1.0)",
+        "Method details are comprehensive in the middle column"
+      ],
+      "failures": [
+        "Visual area ratio (9%) is too low to support experimental claims",
+        "Right column underutilization leaves result evidence weak"
+      ]
+    }
+  }
+}

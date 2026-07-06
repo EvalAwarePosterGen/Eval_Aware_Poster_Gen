@@ -1,0 +1,11 @@
+{
+  "and": "Vision Transformers are revolutionizing computer vision but require significant resources for edge devices. Split learning reduces costs by exchanging intermediate data instead of raw images.",
+  "but": "However, this intermediate data closely resembles raw inputs, creating severe privacy leakage risks. Standard privacy protections often degrade model accuracy or fail to secure this data structure.",
+  "therefore": "We propose DP-CutMixSL, using patch-level randomized CutMix and differential privacy to secure intermediate data. This approach achieves higher accuracy than standard split learning while boosting privacy and communication efficiency.",
+  "poster_hook": "Secure Vision Transformers for Edge AI: Privacy Without Compromising Accuracy",
+  "key_impact": "Enables safe deployment of advanced AI models on private user devices, balancing high accuracy with rigorous privacy protection.",
+  "meta": {
+    "poster_title": "Differentially Private CutMix for Split Learning with Vision Transformer",
+    "authors": "S. Oh, S. Baek, H. Nam, S.-L. Kim, J. Park, P. Vepakomma, R. Raskar, M. Bennis"
+  }
+}

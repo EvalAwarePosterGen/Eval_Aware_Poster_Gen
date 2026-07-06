@@ -1,0 +1,78 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "reduce_visual",
+      "section_id": "problem_challenges",
+      "rationale": "Figure 2 occupies 47% height but plays supporting role; reduction balances column density",
+      "layout_health": 0.3247,
+      "overflow_count": 2,
+      "visual_updates": [
+        {
+          "visual_id": "figure_2",
+          "old_scale": 1.0,
+          "new_scale": 0.85
+        }
+      ]
+    },
+    {
+      "action": "move_section",
+      "section_id": "related_work",
+      "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+      "layout_health": 0.3582,
+      "overflow_count": 2,
+      "from": "left",
+      "to": "right"
+    }
+  ],
+  "rejected": [
+    {
+      "action": "emphasize_section",
+      "section_id": "core_framework",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.7822,
+        "layout_health": 0.3582,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 0.855,
+          "middle": 0.9358,
+          "right": 1.1034
+        }
+      }
+    }
+  ],
+  "rescue_actions": [
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "related_work",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    },
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "error_bound_analysis",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    }
+  ],
+  "pre_repair": {
+    "overall_score": 0.7692,
+    "layout_health": 0.2931,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 1.1906,
+      "middle": 0.9358,
+      "right": 0.8248
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.8957,
+    "layout_health": 0.9164,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.855,
+      "middle": 0.9358,
+      "right": 0.9983
+    }
+  }
+}

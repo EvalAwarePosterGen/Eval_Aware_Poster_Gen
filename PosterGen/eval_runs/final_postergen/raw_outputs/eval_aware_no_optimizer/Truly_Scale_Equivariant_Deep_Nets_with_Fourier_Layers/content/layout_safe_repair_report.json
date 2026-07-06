@@ -1,0 +1,94 @@
+{
+  "status": "rolled_back",
+  "proposal_count": 3,
+  "accepted": [],
+  "rejected": [
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.5706,
+        "layout_health": 0.0,
+        "overflow_count": 6,
+        "column_utilization": {
+          "left": 1.401,
+          "middle": 0.2019,
+          "right": 0.0
+        }
+      }
+    },
+    {
+      "action": "compress_section",
+      "section_id": "abstract",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.5761,
+        "layout_health": 0.0,
+        "overflow_count": 6,
+        "column_utilization": {
+          "left": 1.401,
+          "middle": 0.2019,
+          "right": 0.0
+        }
+      }
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.5706,
+        "layout_health": 0.0,
+        "overflow_count": 6,
+        "column_utilization": {
+          "left": 1.401,
+          "middle": 0.2019,
+          "right": 0.0
+        }
+      }
+    }
+  ],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.5706,
+    "layout_health": 0.0,
+    "overflow_count": 6,
+    "column_utilization": {
+      "left": 1.4622,
+      "middle": 0.2019,
+      "right": 0.0
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.5706,
+    "layout_health": 0.0,
+    "overflow_count": 6,
+    "column_utilization": {
+      "left": 1.4622,
+      "middle": 0.2019,
+      "right": 0.0
+    }
+  },
+  "rollback_reason": "final_layout_hard_gate_failed",
+  "rolled_back_from": {
+    "overall_score": 0.5706,
+    "layout_health": 0.0,
+    "overflow_count": 6,
+    "column_utilization": {
+      "left": 1.4622,
+      "middle": 0.2019,
+      "right": 0.0
+    }
+  },
+  "rolled_back_to": {
+    "overall_score": 0.5706,
+    "layout_health": 0.0,
+    "overflow_count": 6,
+    "column_utilization": {
+      "left": 1.4622,
+      "middle": 0.2019,
+      "right": 0.0
+    }
+  }
+}

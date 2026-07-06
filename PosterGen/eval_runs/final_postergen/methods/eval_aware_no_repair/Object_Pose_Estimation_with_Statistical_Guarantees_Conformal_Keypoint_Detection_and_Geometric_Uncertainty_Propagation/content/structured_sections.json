@@ -1,0 +1,134 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Abstract",
+      "section_type": "foundation",
+      "content": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this paper, we inject two fundamental changes: conformal keypoint detection and geometric uncertainty propagation. We propose the first pose estimator that endows an estimation with provable and computable worst-case error bounds.\n\nConformal keypoint detection applies inductive conformal prediction to convert heuristic keypoint detections into circular or elliptical prediction sets that cover the groundtruth keypoints with a user-specified marginal probability (e.g., 90%). Geometric uncertainty propagation propagates the geometric constraints on the keypoints to the 6D object pose, leading to a Pose UnceRtainty SEt (PURSE) that guarantees coverage of the groundtruth pose with the same probability.\n\nWe develop RANdom SAmple averaGing (RANSAG) to compute an average pose and apply semidefinite relaxation to upper bound the worst-case errors. On the LineMOD Occlusion dataset we demonstrate: (i) the PURSE covers the groundtruth with valid probabilities; (ii) the worst-case error bounds provide correct uncertainty quantification; (iii) the average pose achieves better or similar accuracy as representative methods based on sparse keypoints.",
+      "key_points": [
+        "First pose estimator with provable and computable worst-case error bounds",
+        "Conformal keypoint detection creates prediction sets with guaranteed coverage",
+        "PURSE propagates keypoint uncertainty to 6D object pose",
+        "RANSAG computes average pose with semidefinite relaxation for error bounds"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Estimating object poses from images is a fundamental problem in computer vision with applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. The two-stage pipeline detects semantic keypoints then computes pose via Perspective-n-Points (PnP) optimization.\n\nSafety-critical applications call for provably correct algorithms. Existing methods provide few performance guarantees due to three challenges:\n\n(C1) Detected keypoints from neural networks may be arbitrarily wrong (outliers)\n(C2) Robust estimation leads to nonconvex optimizations; heuristics like RANSAC cannot guarantee global optimality\n(C3) No provably correct uncertainty quantification or formal worst-case error bounds\n\nOur Contributions:\n- Two-stage object pose estimation framework with statistical guarantees\n- Conformal keypoint detection: applies inductive conformal prediction to convert heatmaps into circular/elliptical prediction sets guaranteeing coverage with user-specified marginal probability\n- Geometric uncertainty propagation: reformulates keypoint constraints as pose constraints, creating PURSE that guarantees groundtruth pose coverage\n- RANSAG: samples from PURSE to compute average pose\n- Semidefinite relaxations to upper bound worst-case rotation and translation errors\n- First computable worst-case probabilistic error bounds for object pose estimation\n\nWe test on LineMOD Occlusion dataset showing: (i) PURSE contains groundtruth pose per user-specified probability; (ii) worst-case error bounds are correct and often tight; (iii) average pose achieves better or similar accuracy than representative methods.",
+      "key_points": [
+        "Three challenges in existing pose estimation: outlier keypoints, nonconvex optimization, no uncertainty quantification",
+        "Conformal prediction converts heatmaps to prediction sets with guaranteed coverage",
+        "PURSE propagates keypoint uncertainty to 6D pose with probabilistic guarantees",
+        "First computable worst-case error bounds for object pose estimation"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Inductive Conformal Prediction",
+      "section_type": "method",
+      "content": "Given a dataset {zi = (xi, yi)} where each zi is drawn i.i.d. from an unknown distribution, inductive conformal prediction (ICP) provides a set prediction F^\u03b5(x) parameterized by error rate 0 < \u03b5 < 1, such that for a new sample satisfying exchangeability:\n\nP[y_{l+1} \u2208 F^\u03b5(x_{l+1})] \u2265 1-\u03b5\n\nThe prediction set guarantees to contain the true label with probability at least 1-\u03b5.\n\nTraining: Divide dataset into proper training set and calibration set. Learn prediction function f: X \u2192 Y from training set using any architecture.\n\nConformal Calibration: Define nonconformity function S to measure how well a sample conforms to training set. Compute nonconformity scores on calibration set \u03b1i = r(yi, f(xi)) and sort in nonincreasing order.\n\nConformal Prediction: Given new observation and error rate \u03b5, compute ICP set as all labels where nonconformity score \u2264 the quantile threshold from calibration set.\n\nTheorem 1 (Validity of ICP Coverage): If calibration and test samples are exchangeable, then:\n1-\u03b5 \u2264 P[y_{l+1} \u2208 F^\u03b5(x_{l+1})] \u2264 1-\u03b5+1/(n+1)\n\nWhen conditioned on calibration set, the coverage follows Beta(n+1-h, h) distribution where h = \u230a(n+1)\u03b5\u230b. As calibration set size n increases, empirical coverage becomes more concentrated at 1-\u03b5.",
+      "key_points": [
+        "ICP provides set predictions with guaranteed probabilistic coverage without distribution assumptions",
+        "Exchangeability condition is weaker than independence",
+        "Coverage guarantee is marginal over calibration set randomness",
+        "Larger calibration sets yield more concentrated empirical coverage"
+      ],
+      "importance": "medium",
+      "contains_figures": [
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Conformal Keypoint Detection",
+      "section_type": "method",
+      "content": "We apply ICP to semantic keypoint detection. Given RGB image x and K semantic keypoints y = (y1,...,yK), we use heatmap predictions where each f(x)k predicts probability distribution of k-th keypoint location.\n\nNonconformity Function Design:\nr(y, f(x)) = max{\u03c6(yk, f(x)k)} for k=1 to K\n\nTwo designs:\n\n(a) Peak: \u03c6_peak(yk, f(x)k) = pk||yk - qk||\nwhere pk is peak probability and qk is peak location. Scales error by confidence.\n\n(b) Covariance: \u03c6_cov(yk, f(x)k) = (yk - q\u0304k)^T \u03a3k^{-1} (yk - q\u0304k)\nMahalanobis distance from groundtruth to expected location of top-J detections.\n\nConformal Prediction Sets:\n- Ball: ||yk - qk|| \u2264 \u03b1/ pk for each keypoint (circular regions)\n- Ellipse: (yk - q\u0304k)^T \u03a3k^{-1}/\u03b1 (yk - q\u0304k) \u2264 1 (elliptical regions)\n\nPrediction sets become larger when: (i) heatmaps are uncertain (low peak probability or large covariance); (ii) heatmaps perform poorly on calibration set.\n\nProposition 2: Monotonically increasing transformations of nonconformity scores lead to identical ICP sets, so common robust costs cannot improve prediction sets by robustifying individual scores.",
+      "key_points": [
+        "Two nonconformity functions: Peak (weighted distance) and Covariance (Mahalanobis distance)",
+        "Prediction sets are circular (ball) or elliptical regions per keypoint",
+        "Set size depends on heatmap uncertainty and calibration performance",
+        "Robust cost functions cannot change ICP sets due to monotonic invariance"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Geometric Uncertainty Propagation",
+      "section_type": "method",
+      "content": "We unify prediction sets as: F^\u03b5(x) = {y | (yk - \u03bck)^T \u039bk (yk - \u03bck) \u2264 1, \u2200k}\n\nInstead of uncertainty-aware PnP optimization, we directly propagate uncertainty to object pose.\n\nProposition 3 (PURSE): Groundtruth pose s_gt belongs to Pose UnceRtainty SEt if keypoints belong to ICP set:\n\nS^\u03b5 = {s \u2208 SE(3) | s^T Ak s \u2264 0, bk^T s > 0, k=1,...,K}\n\nwhere Ak and bk are constant matrices dependent on keypoint parameters and camera intrinsics. This creates K quadratic inequalities plus linear constraints for camera visibility.\n\nRANSAG Algorithm:\n1. Sample 3 keypoints from prediction sets\n2. Solve P3P inverse problem\n3. Accept poses belonging to PURSE\n4. Repeat T=1000 trials\n5. If no valid samples, sample all K keypoints and solve PnP\n6. Perform rotation and translation averaging for final pose\n\nWorst-case Error Bounds:\nMaximize pose-to-PURSE distance:\nd^2_{\u03b5,\u03bb} = max_{(R,t)\u2208S^\u03b5} \u03bb||R - R\u0304||^2_F + (1-\u03bb)||t - t\u0304||^2\n\nCompute for \u03bb=1 (rotation) and \u03bb=0 (translation). Relax nonconvex problem to convex SDP for efficient computation. SDP either exactly computes bounds or provides valid upper bounds.",
+      "key_points": [
+        "PURSE converts keypoint prediction sets to pose uncertainty set via quadratic constraints",
+        "RANSAG samples from keypoint sets, solves P3P, filters by PURSE membership",
+        "Worst-case error bounds computed via semidefinite programming relaxation",
+        "Bounds guarantee groundtruth within distance with 1-\u03b5 probability"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Experiments",
+      "section_type": "evaluation",
+      "content": "Dataset: LineMOD Occlusion (LM-O) with 1214 test images, 8 objects. 200 images for calibration, 1214 for testing. Dataset collection ensures exchangeability via uniform pose space sampling.\n\nImplementation: T=1000 in RANSAG, OpenGV for P3P/PnP, SDP relaxations in Matlab. RANSAG runtime <1 second, SDP computation ~8 seconds.\n\nEmpirical Coverage: Four variants tested (gt-ball, gt-ellipse, frcnn-ball, frcnn-ellipse). With \u03b5=0.1, empirical coverage ~90%; with \u03b5=0.4, coverage ~60%. Coverage stays within \u00b15% of target, mostly above 1-\u03b5 despite small calibration set (n=200).\n\nWorst-case Error Bounds:\n- When PURSE covers groundtruth, bounds always exceed actual errors (never cross y=x diagonal)\n- Bounds tighten as \u03b5 increases from 0.1 to 0.4\n- Bounds reasonably tight for most images, can be conservative when keypoint prediction sets are large\n\nAccuracy Comparison (2D projection metric, Table 1):\n- Average pose achieves significantly better success rates with groundtruth bounding boxes\n- Similar success rates with Faster RCNN boxes\n- Accuracy increases when \u03b5 increases\n- Outperforms or matches baseline methods (Tekin, PoseCNN, Oberweger, PVNet)",
+      "key_points": [
+        "Empirical coverage matches theoretical guarantees within \u00b15%",
+        "Error bounds always correct when PURSE contains groundtruth",
+        "Average pose achieves better or similar accuracy than baselines",
+        "RANSAG runtime comparable to RANSAC (<1 second)"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_3"
+      ],
+      "contains_tables": [
+        "table_1"
+      ]
+    },
+    {
+      "section_name": "Related Work",
+      "section_type": "foundation",
+      "content": "Object Pose Estimation Paradigms:\n\nSingle-stage: Template matching, deep learning (PoseNet, PoseCNN) directly regress poses. Challenges include rotation nonlinearity, addressed via classification or better rotation representations.\n\nTwo-stage: Establish 2D-3D correspondences then solve PnP. Early methods used handcrafted features; modern approaches use learned correspondences (sparse keypoints or dense pixel-wise). Both paradigms lack provably correct uncertainty quantification and formal error bounds.\n\nConformal Prediction in Vision: Offers distribution-free uncertainty quantification without model assumptions. Existing applications focus on classification, segmentation, and bounding box detection. This work extends to keypoint detection (high-dimensional regression) and 6D pose prediction sets (nonlinear, nonconvex manifolds).\n\nPerformance Guarantees: Limited literature on worst-case estimation errors in computer vision. Popular heuristics (inverse Hessian, Cramer-Rao bound) provide lower bounds on covariance, not upper bounds on errors. Recent work derived bounds but with uncheckable assumptions or expensive computation. This work provides efficiently computable bounds requiring only exchangeability assumption.",
+      "key_points": [
+        "Existing pose estimation lacks provable uncertainty quantification",
+        "Conformal prediction applied to high-dimensional keypoint regression (novel)",
+        "First efficiently computable worst-case error bounds for pose estimation",
+        "Only requires exchangeability assumption vs. uncheckable assumptions in prior work"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Conclusions",
+      "section_type": "foundation",
+      "content": "We applied inductive conformal prediction to conformalize heatmap predictions as circular or elliptical prediction sets guaranteeing probabilistic coverage of groundtruth keypoints. We propagated keypoint uncertainty to object pose forming PURSE, designed RANSAG to sample from PURSE and compute average pose, and used SDP relaxations to bound worst-case estimation errors.\n\nValidation on LineMOD Occlusion dataset confirmed:\n- PURSE coverage matches user-specified probabilities\n- Worst-case error bounds are correct and often tight\n- Average pose achieves competitive accuracy\n\nFuture research will investigate better nonconformity functions and applications to other vision problems. Limitations include prediction set size dependence on nonconformity function design and potential conservatism when keypoint sets are large.",
+      "key_points": [
+        "Framework provides statistical guarantees for pose estimation",
+        "Theory validated on LM-O dataset with correct coverage and bounds",
+        "Future work: better nonconformity functions, other vision applications",
+        "Limitation: bounds can be conservative with large prediction sets"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 8,
+    "foundation_sections": 4,
+    "method_sections": 3,
+    "evaluation_sections": 1
+  }
+}

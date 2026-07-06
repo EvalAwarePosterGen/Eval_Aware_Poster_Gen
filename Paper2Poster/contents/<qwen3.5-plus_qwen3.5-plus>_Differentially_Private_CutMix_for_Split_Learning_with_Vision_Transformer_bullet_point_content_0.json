@@ -1,0 +1,493 @@
+[
+  {
+    "title": [
+      {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 85,
+        "runs": [
+          {
+            "text": "Differentially Private CutMix for Split Learning with Vision Transformer",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+          {
+            "text": "Seungeun Oh\u00b9, Sihun Baek\u00b2, Hyelin Nam\u00b3, Seong-Lyun Kim\u2074, Praneeth Vepakomma\u00b9, Ramesh Raskar\u00b2, Jihong Park\u00b3, Mehdi Bennis\u2074"
+          },
+          {
+            "text": "\u00b9 Yonsei University, \u00b2 Massachusetts Institute of Technology, \u00b3 Deakin University, \u2074 University of Oulu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Introduction Motivation",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "ViT outperforms CNN but burdens FL."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Split Learning reduces cost but risks privacy."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "ViT smashed data resembles input data."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Need privacy-preserving interpolation for ViT."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Edge devices generate vast data locally."
+          }
+        ]
+      }
+    ],
+    "textbox2": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Propose DP-CutMixSL for ViT."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Uses DP patch-level CutMix."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Proves DP amplification bounds."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Exceeds DP-SL and DP-MixSL."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Injects Gaussian noise before CutMix."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Proposed Method",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "ViT lacks pooling layers, reducing feature distortion in hidden representations."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Self-attention captures global spatial information, enhancing noise robustness."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Patch-level operations enable specific patch-scale regularization strategies."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "High mutual information in hidden representations requires privacy preservation."
+          }
+        ]
+      }
+    ],
+    "textbox2": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Mixer generates random sequences to mask smashed data via patch-level Cutout."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Gaussian mechanism applied to masked data and labels before aggregation."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Server aggregates DP-Cutout data to create DP-CutMix smashed data."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Reduces privacy leakage and communication cost with no blank patches."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Privacy Analysis",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Bounded smashed data and labels protected by Gaussian noise."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Theorem 1: DP-MixSL achieves tightest RDP bound."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "BP label privacy protection deferred to future research."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Experimental Results",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "CutMixSL outperforms state-of-the-art SL algorithms in top-1 accuracy."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "ViT models benefit from patch CutMix due to global self-attention."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Patch-level random punching exceeds bounding box-based processes."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "CutMixSFL improves accuracy via weight averaging of model segments."
+          }
+        ]
+      }
+    ],
+    "textbox2": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "DP-CutMixSL outperforms DP-MixSL."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Epsilon drops with group size."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Scalable with increasing clients."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Robust vs reconstruction attacks."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Conclusion",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "DP-CutMixSL for private ML."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Highest accuracy vs. baselines."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Future: multiple outputs & architectures."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Funded by IITP grant."
+          }
+        ]
+      }
+    ]
+  }
+]

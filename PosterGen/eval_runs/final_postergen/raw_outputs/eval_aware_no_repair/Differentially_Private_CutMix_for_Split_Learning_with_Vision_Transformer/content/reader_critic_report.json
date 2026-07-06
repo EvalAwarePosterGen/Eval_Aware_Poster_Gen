@@ -1,0 +1,157 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.65,
+      "strengths": [
+        "Key visual (figure_1) anchors middle column clearly",
+        "Problem statement visible in left column top",
+        "Method title and workflow diagram immediately identifiable"
+      ],
+      "failures": [
+        "Right column completely empty - no result visuals visible",
+        "Cannot identify main contribution outcome at a glance",
+        "Left column overcrowded (98% utilization) reduces visual clarity"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.55,
+      "strengths": [
+        "Problem-method connection clear from left-to-middle flow",
+        "DP-CutMixSL innovation explained with visual workflow",
+        "Theoretical privacy guarantees mentioned in middle column"
+      ],
+      "failures": [
+        "No result evidence visible - cannot verify claims",
+        "Problem-method-result story incomplete without right column",
+        "Three left-column sections create redundancy and slow comprehension"
+      ]
+    },
+    "deep_read": {
+      "score": 0.5,
+      "strengths": [
+        "Method bullets traceable to source evidence (1.0 fidelity)",
+        "Key visual (figure_1) supports methodology explanation",
+        "Typography hierarchy supports reading flow (0.8754 score)"
+      ],
+      "failures": [
+        "Zero visual evidence in right column despite plan for 2 performance figures",
+        "Column balance gap of 0.9812 indicates severe layout imbalance",
+        "2 bullets exceed word budget, reducing readability"
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.6,
+    "content_fidelity": 1.0,
+    "visual_hierarchy": 0.55,
+    "readability": 0.75
+  },
+  "repair_suggestions": [
+    {
+      "action": "move_section",
+      "section_id": "introduction",
+      "target_column": "left",
+      "priority": 1,
+      "rationale": "Merge introduction with left_top_problem to reduce left column from 3 to 2 sections, addressing 98% utilization overflow"
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "right_column_results",
+      "target_column": "right",
+      "priority": 1,
+      "rationale": "Right column has 0% utilization - must add accuracy and robustness result sections with performance figures as planned"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "middle_bottom_privacy",
+      "target_column": "middle",
+      "priority": 2,
+      "rationale": "Reduce theoretical text density to create space for result visuals that should flow from middle to right column"
+    },
+    {
+      "action": "reduce_visual",
+      "section_id": "left_top_problem",
+      "target_column": "left",
+      "priority": 2,
+      "rationale": "Figure_2 can be smaller to reduce left column visual weight and improve column balance (current gap: 0.9812)"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "middle_top_method",
+      "target_column": "middle",
+      "priority": 3,
+      "rationale": "Ensure figure_1 remains prominent as the only key visual, compensating for missing right-column result figures initially"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.7903,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.5099,
+      "readability": 0.8778,
+      "aesthetic_proxy": 0.6068
+    },
+    "layout": {
+      "layout_health": 0.5099,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.9812,
+        "middle": 0.6807,
+        "right": 0.0
+      },
+      "column_balance_gap": 0.9812,
+      "target_utilization_error": 0.4002
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 2,
+      "total_bullet_count": 14,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.6068,
+      "readability_proxy": 0.8778,
+      "text_area_ratio": 0.3427,
+      "visual_area_ratio": 0.1177,
+      "whitespace_ratio": 0.5396,
+      "visual_balance": 0.6667,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  }
+}

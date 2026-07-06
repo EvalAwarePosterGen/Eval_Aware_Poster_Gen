@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.44,
+    "avg_understanding_accuracy": 0.94,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.44,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Title at the top of the poster"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Tsinghua University logo at the top right"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "The Hidden Watermark Problem section, bullet 'Providers may hide watermark presence...'"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "The Hidden Watermark Problem section, bullet 'Critical Gap'"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Title and 'Our Investigation' bullet in The Hidden Watermark Problem"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "Water-Probe Methodology section, Takeaway bullet"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Water-Bag Enhancement Strategy section title"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Water-Probe Methodology section and Detection Performance Results"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Title (Identified/Detectability) and Our Investigation (Imperceptibility)"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "C",
+                    "reference": "Detection Performance Results section, Tested Scale bullet"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Water-Probe Methodology section diagram and Sampling & Consistency Analysis"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Water-Probe Methodology section, Three-Step Pipeline"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "Detection Performance Results section, Prompt 1 example"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "A",
+                    "reference": "Water-Probe Methodology (z>10 high) and Water-Bag graph threshold (4)"
+                },
+                "Question 25": {
+                    "answer": "B",
+                    "reference": "Watermark Types & Detection section, Fixed-Key-List Based"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Water-Probe Methodology section, Uses z-test"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "B",
+                    "reference": "Water-Probe Methodology section, (z>10 = high confidence)"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Water-Bag Enhancement Strategy section, Key Findings"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Water-Probe Methodology section, Rank transformation ensures stability"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "D",
+                    "reference": "Water-Bag Enhancement Strategy section, Novel Defense"
+                },
+                "Question 44": {
+                    "answer": "B",
+                    "reference": "Comparison With Prior Work section, Unified detection"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "The Hidden Watermark Problem section, Our Investigation"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Watermark Types & Detection section, N-Gram Based"
+                }
+            },
+            "understanding_accuracy": 0.94,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title and 'Watermark Types & Detection' section"
+                },
+                "Question 2": {
+                    "answer": "C",
+                    "reference": "Context of watermarking discussion in 'The Hidden Watermark Problem'"
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "'Watermark Types & Detection' section and Title"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "'Comparison With Prior Work' section"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "'The Hidden Watermark Problem' (imperceptibility) and 'Detection Performance Results' (detects effectively)"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "'The Hidden Watermark Problem' section"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "'The Hidden Watermark Problem' section ('avoid user distrust')"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "'Sampling & Consistency Analysis' section"
+                },
+                "Question 9": {
+                    "answer": "D",
+                    "reference": "Poster Title"
+                },
+                "Question 10": {
+                    "answer": "A",
+                    "reference": "'Comparison With Prior Work' section"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Poster Title"
+                },
+                "Question 12": {
+                    "answer": "A",
+                    "reference": "Title and 'Water-Probe Methodology' section"
+                },
+                "Question 13": {
+                    "answer": "D",
+                    "reference": "'Detection Performance Results' and 'Comparison With Prior Work' sections"
+                },
+                "Question 14": {
+                    "answer": "A",
+                    "reference": "'Sampling & Consistency Analysis' section"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "'Water-Bag Enhancement Strategy' section"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "'Water-Probe Methodology' section"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "'Water-Bag Enhancement Strategy' section title"
+                },
+                "Question 18": {
+                    "answer": "D",
+                    "reference": "'Comparison With Prior Work' section"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "'The Hidden Watermark Problem' and 'Water-Bag Enhancement Strategy' sections"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "'Detection Performance Results' and 'Water-Probe Methodology' sections"
+                },
+                "Question 21": {
+                    "answer": "D",
+                    "reference": "'Water-Probe Methodology' section"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "'Water-Probe Methodology' and 'Sampling & Consistency Analysis' sections"
+                },
+                "Question 23": {
+                    "answer": "B",
+                    "reference": "'Sampling & Consistency Analysis' section"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "'Water-Probe Methodology' section"
+                },
+                "Question 25": {
+                    "answer": "B",
+                    "reference": "'Detection Performance Results' (Prompt 1 example) and 'Watermark Types & Detection'"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "'Water-Probe Methodology' and 'Detection Performance Results' sections"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "'Detection Performance Results' section"
+                },
+                "Question 28": {
+                    "answer": "D",
+                    "reference": "'Detection Performance Results' graph (Z-score comparison)"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "'Water-Bag Enhancement Strategy' section ('Water-Probe-v1 fails to identify... Exp-Edit')"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "'Water-Bag Enhancement Strategy' section"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "'Detection Performance Results' section"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "Inferred from 'Water-Probe-v2 detects ALL watermark types' and Fixed-Key-List logic"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Layout of 'Water-Probe Methodology' section"
+                },
+                "Question 34": {
+                    "answer": "D",
+                    "reference": "'The Hidden Watermark Problem' section (bar charts)"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "'Water-Probe Methodology' section (diagram)"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "'The Hidden Watermark Problem' section"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "'The Hidden Watermark Problem' section"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "'Water-Bag Enhancement Strategy' section"
+                },
+                "Question 39": {
+                    "answer": "B",
+                    "reference": "'The Hidden Watermark Problem' and 'Water-Bag Enhancement Strategy' sections"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "'Water-Bag Enhancement Strategy' section"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "'The Hidden Watermark Problem' section"
+                },
+                "Question 42": {
+                    "answer": "C",
+                    "reference": "'Water-Bag Enhancement Strategy' and general theme"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "'Water-Bag Enhancement Strategy' section"
+                },
+                "Question 44": {
+                    "answer": "B",
+                    "reference": "'Sampling & Consistency Analysis' section"
+                },
+                "Question 45": {
+                    "answer": "D",
+                    "reference": "'Detection Performance Results' graph"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "'Detection Performance Results' section"
+                },
+                "Question 47": {
+                    "answer": "B",
+                    "reference": "'Water-Bag Enhancement Strategy' section"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "'The Hidden Watermark Problem' section"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "'Water-Bag Enhancement Strategy' section"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "'The Hidden Watermark Problem' section"
+                }
+            }
+        }
+    }
+}

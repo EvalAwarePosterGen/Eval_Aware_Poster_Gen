@@ -1,0 +1,86 @@
+[
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Rising evictions disproportionately impact marginalized communities.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Canvassing provides resources like legal aid to prevent eviction.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Limited resources require efficient allocation to at-risk households.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Challenge: Balance exploration (predictions) vs. exploitation (targeting).",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    }
+]

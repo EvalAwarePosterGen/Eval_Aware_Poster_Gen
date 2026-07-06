@@ -1,0 +1,26 @@
+[
+    {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+            {
+                "text": "Seungeun Oh\u00b9, Sihun Baek\u00b2, Hyelin Nam\u00b3, Seong-Lyun Kim\u2074, Praneeth Vepakomma\u00b9, Ramesh Raskar\u00b2, Jihong Park\u00b3, Mehdi Bennis\u2074",
+                "color": [
+                    0,
+                    0,
+                    0
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            },
+            {
+                "text": "\u00b9 Yonsei University, \u00b2 Massachusetts Institute of Technology, \u00b3 Deakin University, \u2074 University of Oulu"
+            }
+        ]
+    }
+]

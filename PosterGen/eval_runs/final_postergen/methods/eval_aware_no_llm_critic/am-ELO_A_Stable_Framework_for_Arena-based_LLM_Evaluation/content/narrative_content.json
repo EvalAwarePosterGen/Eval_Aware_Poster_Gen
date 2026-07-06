@@ -1,0 +1,11 @@
+{
+  "and": "Arena-based evaluations using ELO ratings are the industry standard for comparing Large Language Models. Researchers rely on these scores to determine model capabilities and deployment readiness.",
+  "but": "However, traditional ELO systems produce inconsistent rankings depending on data order and treat all human annotators as equally reliable. This instability undermines confidence in critical model comparisons and decision-making.",
+  "therefore": "We introduce a novel Stable Arena Framework that replaces iterative updates with robust statistical estimation and annotator modeling. This method reduces ranking inconsistency by 30% while automatically identifying and filtering out unreliable evaluators.",
+  "poster_hook": "Fixing the Flaw in AI Leaderboards: A Stable ELO Framework for Reliable Model Evaluation",
+  "key_impact": "Ensures fair, robust comparisons essential for deploying reliable AI systems in high-stakes real-world applications.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

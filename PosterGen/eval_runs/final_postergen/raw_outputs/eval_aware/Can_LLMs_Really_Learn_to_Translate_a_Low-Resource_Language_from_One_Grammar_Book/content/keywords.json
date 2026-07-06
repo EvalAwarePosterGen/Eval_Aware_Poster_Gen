@@ -1,0 +1,81 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "typological feature prompt"
+      ],
+      "bold": [
+        "parallel examples",
+        "grammatical explanations",
+        "grammaticality judgment"
+      ],
+      "italic": [
+        "XLR",
+        "gloss prediction"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "Machine Translation from One Book"
+      ],
+      "bold": [
+        "extremely low-resource (XLR)",
+        "Kalamang",
+        "grammatical explanations"
+      ],
+      "italic": [
+        "ISO 639-3",
+        "LLM"
+      ]
+    },
+    "methodology": {
+      "bold_contrast": [
+        "novel ablation"
+      ],
+      "bold": [
+        "CHRF++",
+        "NLLB-1.3B",
+        "parallel examples"
+      ],
+      "italic": [
+        "XLR",
+        "kgv"
+      ]
+    },
+    "results_analysis": {
+      "bold_contrast": [
+        "BOOKpara"
+      ],
+      "bold": [
+        "Table 2",
+        "Table 3",
+        "7 points"
+      ],
+      "italic": [
+        "npi",
+        "gug"
+      ]
+    },
+    "experimental_setup": {
+      "bold_contrast": [
+        "PARAbook"
+      ],
+      "bold": [
+        "Gemini-1.5-Flash-001",
+        "1M tokens",
+        "PARAIGT"
+      ],
+      "italic": [
+        "kgv",
+        "npi"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 5,
+    "total_bold": 15,
+    "total_italic": 10,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names and novel contributions prioritized for contrast color, quantitative results and technical terms in bold, language codes and abbreviations in italic"
+  }
+}

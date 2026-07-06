@@ -1,0 +1,53 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.5104,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    },
+    {
+      "action": "move_section",
+      "section_id": "privacy_challenges",
+      "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+      "layout_health": 0.6102,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "core_method",
+      "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+      "layout_health": 0.6102,
+      "overflow_count": 0
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.7545,
+    "layout_health": 0.5032,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.9981,
+      "middle": 0.6399,
+      "right": 0.0
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.7818,
+    "layout_health": 0.6102,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7414,
+      "middle": 0.6399,
+      "right": 0.1595
+    }
+  }
+}

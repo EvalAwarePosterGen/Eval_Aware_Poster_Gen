@@ -1,0 +1,24 @@
+{
+  "reader_passes": [
+    {
+      "name": "skim_5s",
+      "goal": "Identify title, main problem, core method, and strongest visual anchor."
+    },
+    {
+      "name": "understand_30s",
+      "goal": "Recover the problem-method-result story and main contribution."
+    },
+    {
+      "name": "deep_read",
+      "goal": "Verify how visual evidence supports method and results."
+    }
+  ],
+  "covered_design_roles": [
+    "method",
+    "problem",
+    "result"
+  ],
+  "section_count": 5,
+  "evidence_source_count": 6,
+  "traceable_section_count": 5
+}

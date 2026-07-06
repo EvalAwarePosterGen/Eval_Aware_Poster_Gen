@@ -1,0 +1,83 @@
+{
+  "overall_score": 0.6276,
+  "subscores": {
+    "content_fidelity": 1.0,
+    "paperquiz_coverage": 0.8625,
+    "layout_health": 0.009,
+    "readability": 0.553,
+    "aesthetic_proxy": 0.5145
+  },
+  "layout": {
+    "layout_health": 0.009,
+    "overflow_count": 2,
+    "overlap_count": 0,
+    "overflow_elements": [
+      {
+        "id": "introduction",
+        "type": "section_container",
+        "right": 17.667,
+        "bottom": 39.671
+      },
+      {
+        "id": "introduction_text",
+        "type": "text",
+        "right": 17.367,
+        "bottom": 39.671
+      }
+    ],
+    "overlap_pairs": [],
+    "column_utilization": {
+      "left": 1.1675,
+      "middle": 0.596,
+      "right": 0.2631
+    },
+    "column_balance_gap": 0.9044,
+    "target_utilization_error": 0.4028
+  },
+  "content": {
+    "source_fidelity_proxy": 1.0,
+    "bullet_traceability": 1.0,
+    "long_bullet_count": 11,
+    "total_bullet_count": 15,
+    "sections_with_evidence": 5
+  },
+  "reader": {
+    "paperquiz_coverage_proxy": 0.8625,
+    "role_coverage": 0.75,
+    "covered_roles": [
+      "method",
+      "problem",
+      "result"
+    ],
+    "high_importance_question_score": 1.0,
+    "key_visual_visible": true
+  },
+  "design": {
+    "aesthetic_proxy": 0.5145,
+    "readability_proxy": 0.553,
+    "text_area_ratio": 0.456,
+    "visual_area_ratio": 0.0998,
+    "whitespace_ratio": 0.4442,
+    "visual_balance": 0.3333,
+    "visual_text_proximity": 0.25,
+    "typography_hierarchy": 0.8754,
+    "contrast_score": 1.0
+  },
+  "issues": [
+    {
+      "type": "overflow",
+      "severity": "high",
+      "message": "One or more elements overflow poster bounds."
+    },
+    {
+      "type": "text_density",
+      "severity": "medium",
+      "message": "Some bullets exceed the target word budget."
+    },
+    {
+      "type": "visual_balance",
+      "severity": "medium",
+      "message": "At least one column lacks visual evidence."
+    }
+  ]
+}

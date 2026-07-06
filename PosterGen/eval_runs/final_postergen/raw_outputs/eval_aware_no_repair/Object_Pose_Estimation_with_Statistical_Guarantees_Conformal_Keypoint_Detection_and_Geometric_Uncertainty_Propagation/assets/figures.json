@@ -1,0 +1,23 @@
+{
+  "1": {
+    "caption": "Figure 1. Probabilistically correct object pose estimation. Given (a) an input image and heatmap detections of the object semantic\nkeypoints, our method first conformalizes the heatmaps into (b) circular or elliptical prediction sets that guarantee probabilistic coverage\nof the groundtruth keypoints (e.g., 90%). Our method then propagates the uncertainty in the keypoints to the object pose, forming (c) a\nPose UnceRtainty SEt (PURSE) that contains the groundtruth pose with the same probability. We develop RANdom SAmple averaGing\n(RANSAG) to sample from PURSE and generate (d) an average pose, and apply semidefinite relaxation to compute (e) worst-case error\nbounds: the blue duck attains the worst rotation error w.r.t. the (average pose) yellow duck; the red duck attains the worst translation error.\nCode available: https://github.com/NVlabs/ConformalKeypoint.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation/assets/figure-1.png",
+    "width": 1318,
+    "height": 333,
+    "aspect": 3.957957957957958
+  },
+  "2": {
+    "caption": "Figure 2. Beta distribution of the conditional coverage in (5) with\n\u270f = 0.1 and different n. Notice how the conditional probability\nbecomes more concentrated around 1  \u270f when n increases.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation/assets/figure-2.png",
+    "width": 381,
+    "height": 314,
+    "aspect": 1.213375796178344
+  },
+  "3": {
+    "caption": "Figure 3. Empirical coverage (left) and worst-case error bounds (middle: rotation, right: translation). Top: \u270f = 0.1, bottom: \u270f = 0.4. For\nmiddle and right columns, x-axis represents the worst-case error bounds computed from (12), y-axis represents the actual error between\naverage pose and groundtruth pose. The area below the diagonal y = x indicates correctness of the bounds (i.e., bound  error), and points\nthat are closer to the diagonal from below indicate tighter bounds (perfect if precisely lie on the diagonal). Blue circles plot cases where\nthe PURSE covers the groundtruth pose and red squares plot cases were the PURSE does not cover the groundtruth. Notice that blue circles\nnever cross the diagonal and our bounds are correct when the PURSE contains the pose (which holds with 1  \u270f marginal probability).\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation/assets/figure-3.png",
+    "width": 1109,
+    "height": 642,
+    "aspect": 1.7274143302180685
+  }
+}

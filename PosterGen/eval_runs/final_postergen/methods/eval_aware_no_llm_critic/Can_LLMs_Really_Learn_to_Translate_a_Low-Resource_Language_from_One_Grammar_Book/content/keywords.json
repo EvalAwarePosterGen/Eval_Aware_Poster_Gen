@@ -1,0 +1,75 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "Machine Translation from One Book"
+      ],
+      "bold": [
+        "XLR",
+        "long-context LLMs",
+        "parallel examples"
+      ],
+      "italic": [
+        "Kalamang"
+      ]
+    },
+    "related_work": {
+      "bold_contrast": [
+        "MTOB"
+      ],
+      "bold": [
+        "low-resource",
+        "LLMs",
+        "fine-tuning"
+      ],
+      "italic": [
+        "constituency parses"
+      ]
+    },
+    "methodology": {
+      "bold_contrast": [
+        "Typological Feature Prompting"
+      ],
+      "bold": [
+        "NLLB-1.3B",
+        "parallel examples",
+        "word pairs"
+      ],
+      "italic": [
+        "XLR"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [],
+      "bold": [
+        "XLR",
+        "in-context learning",
+        "grammar book"
+      ],
+      "italic": [
+        "kgv"
+      ]
+    },
+    "experimental_setup": {
+      "bold_contrast": [
+        "Gemini-1.5-Flash-001"
+      ],
+      "bold": [
+        "1M tokens",
+        "BOOKpara",
+        "Llama-3.1-8B"
+      ],
+      "italic": [
+        "kgv",
+        "npi"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 14,
+    "total_italic": 6,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

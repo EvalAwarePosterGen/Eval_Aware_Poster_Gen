@@ -1,0 +1,9 @@
+{
+    "input_tokens_t": 24782,
+    "output_tokens_t": 24845,
+    "input_tokens_v": 52390,
+    "output_tokens_v": 107138,
+    "time_taken": 2117.0917749404907,
+    "institution_logo": "logo_store/institutes/yonsei_university.png",
+    "conference_logo": null
+}

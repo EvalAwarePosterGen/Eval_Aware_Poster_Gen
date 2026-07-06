@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "introduction",
+      "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+      "layout_health": 0.8648,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "right"
+    }
+  ],
+  "rejected": [
+    {
+      "action": "compress_section",
+      "section_id": "abstract",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.629,
+        "layout_health": 0.0162,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 1.1063,
+          "middle": 0.596,
+          "right": 0.2631
+        }
+      }
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.629,
+        "layout_health": 0.0162,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 1.1063,
+          "middle": 0.596,
+          "right": 0.2631
+        }
+      }
+    }
+  ],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.6276,
+    "layout_health": 0.009,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 1.1675,
+      "middle": 0.596,
+      "right": 0.2631
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.7987,
+    "layout_health": 0.8648,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7255,
+      "middle": 0.596,
+      "right": 0.7051
+    }
+  }
+}

@@ -1,0 +1,1118 @@
+{
+    "detail": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the title of the proposed framework described in the poster?",
+                "options": [
+                    "A. Federated Learning for Vision Transformer with Privacy",
+                    "B. Split Learning with Gaussian Mechanism for CNN",
+                    "C. Vision Transformer Optimization for Edge Devices",
+                    "D. Differentially Private CutMix for Split Learning with Vision Transformer"
+                ]
+            },
+            "Question 2": {
+                "question": "Which university is Seong-Lyun Kim affiliated with?",
+                "options": [
+                    "A. University of Oulu",
+                    "B. Massachusetts Institute of Technology",
+                    "C. Deakin University",
+                    "D. Yonsei University"
+                ]
+            },
+            "Question 3": {
+                "question": "What is the affiliation of author Praneeth Vepakomma?",
+                "options": [
+                    "A. University of Oulu",
+                    "B. Massachusetts Institute of Technology",
+                    "C. Deakin University",
+                    "D. Yonsei University"
+                ]
+            },
+            "Question 4": {
+                "question": "Who is indicated as the corresponding author in the author list?",
+                "options": [
+                    "A. Praneeth Vepakomma",
+                    "B. Mehdi Bennis",
+                    "C. Seong-Lyun Kim",
+                    "D. Jihong Park"
+                ]
+            },
+            "Question 5": {
+                "question": "Why is federated learning (FL) considered ill-suited for Vision Transformer (ViT)?",
+                "options": [
+                    "A. ViT's large model size and computing costs",
+                    "B. ViT's lack of pooling and convolutional layers",
+                    "C. ViT's reliance on raw data exchange",
+                    "D. ViT's inability to process edge device data"
+                ]
+            },
+            "Question 6": {
+                "question": "What problem does Split Learning (SL) suffer from when used with ViT?",
+                "options": [
+                    "A. Data privacy leakage and large communication costs",
+                    "B. Lack of parameter server support",
+                    "C. Inability to partition the model",
+                    "D. Excessive energy burdens on devices"
+                ]
+            },
+            "Question 7": {
+                "question": "Why is ViT's smashed data similar to its input data?",
+                "options": [
+                    "A. ViT uses excessive pooling layers",
+                    "B. ViT requires raw data exchange",
+                    "C. ViT commonly lacks pooling and convolutional layers",
+                    "D. ViT focuses on local spatial information"
+                ]
+            },
+            "Question 8": {
+                "question": "What generates the sheer amount of fresh data mentioned in the motivation?",
+                "options": [
+                    "A. Mixer entities",
+                    "B. Edge devices such as phones, cameras, and e-health wearables",
+                    "C. Centralized clouds",
+                    "D. Parameter servers"
+                ]
+            },
+            "Question 9": {
+                "question": "What is the name of the proposed differentially private SL framework?",
+                "options": [
+                    "A. DP-SL",
+                    "B. DP-MixSL",
+                    "C. DP-CutMixSL",
+                    "D. SplitFed"
+                ]
+            },
+            "Question 10": {
+                "question": "What does the DP-CutMix scheme replace in the smashed data?",
+                "options": [
+                    "A. The Gaussian noise values",
+                    "B. Randomly selected patches in smashed data",
+                    "C. The label encoding vectors",
+                    "D. The entire model parameters"
+                ]
+            },
+            "Question 11": {
+                "question": "Besides privacy guarantees, what does DP-CutMixSL boost?",
+                "options": [
+                    "A. Model parameter size",
+                    "B. Pooling layer count",
+                    "C. Communication efficiency",
+                    "D. Raw data storage"
+                ]
+            },
+            "Question 12": {
+                "question": "What does the work theoretically analyze regarding DP-CutMix?",
+                "options": [
+                    "A. DP-CutMix amplifies R\u00e9nyi DP (RDP)",
+                    "B. It replaces CNN architectures",
+                    "C. It reduces model size",
+                    "D. It eliminates communication costs"
+                ]
+            },
+            "Question 13": {
+                "question": "Which datasets are utilized in the numerical evaluation in Table 1?",
+                "options": [
+                    "A. COCO and Pascal VOC",
+                    "B. MNIST and SVHN",
+                    "C. ImageNet and CIFAR-100",
+                    "D. CIFAR-10 dataset and the Fashion-MNIST dataset"
+                ]
+            },
+            "Question 14": {
+                "question": "What is one of the training dataset sizes used for reconstruction loss in Table 2?",
+                "options": [
+                    "A. 5%",
+                    "B. 75%",
+                    "C. 50%",
+                    "D. 10%"
+                ]
+            },
+            "Question 15": {
+                "question": "Which three types of models are utilized under the datasets?",
+                "options": [
+                    "A. ResNet, DenseNet, and EfficientNet",
+                    "B. ViT-tiny, PiT-tiny, and VGG-16",
+                    "C. AlexNet, LeNet, and GoogLeNet",
+                    "D. BERT, GPT, and T5"
+                ]
+            },
+            "Question 16": {
+                "question": "Where is the cut-layer assumed to be located for all SL algorithms?",
+                "options": [
+                    "A. At the output layer",
+                    "B. Before the embedding process",
+                    "C. After the pooling layer",
+                    "D. After embedding process"
+                ]
+            },
+            "Question 17": {
+                "question": "What mechanism does each device first inject into smashed data in DP-CutMixSL?",
+                "options": [
+                    "A. Uniform DP mechanism",
+                    "B. Exponential DP mechanism",
+                    "C. Gaussian DP mechanism",
+                    "D. Laplacian DP mechanism"
+                ]
+            },
+            "Question 18": {
+                "question": "What entity generates random sequences Mi with the mixing ratio?",
+                "options": [
+                    "A. A mixer",
+                    "B. The server",
+                    "C. The client",
+                    "D. The decoder"
+                ]
+            },
+            "Question 19": {
+                "question": "What distribution does the mixing ratio \u03bbi follow?",
+                "options": [
+                    "A. Dirichlet multinomial distribution",
+                    "B. Uniform distribution",
+                    "C. Poisson distribution",
+                    "D. Gaussian distribution"
+                ]
+            },
+            "Question 20": {
+                "question": "What does the server do with the DP-Cutout smashed data uploaded by clients?",
+                "options": [
+                    "A. It sends data back to clients",
+                    "B. It aggregates DP-Cutout smashed data",
+                    "C. It discards the data",
+                    "D. It encrypts the data"
+                ]
+            },
+            "Question 21": {
+                "question": "What is the value of the patch size N used in the experiments?",
+                "options": [
+                    "A. N = 64",
+                    "B. N = 16",
+                    "C. N = 32",
+                    "D. N = 128"
+                ]
+            },
+            "Question 22": {
+                "question": "What is the value of the RDP parameter \u03b1 used in the evaluation?",
+                "options": [
+                    "A. \u03b1 = 2",
+                    "B. \u03b1 = 1",
+                    "C. \u03b1 = 3",
+                    "D. \u03b1 = 4"
+                ]
+            },
+            "Question 23": {
+                "question": "What is the value of \u2206 assumed for the upper bound of smashed data elements?",
+                "options": [
+                    "A. \u2206 = 0 . 1",
+                    "B. \u2206 = 0 . 2",
+                    "C. \u2206 = 1 . 0",
+                    "D. \u2206 = 0 . 5"
+                ]
+            },
+            "Question 24": {
+                "question": "What is the assumption for the mixing ratio \u03bbi in the parameters?",
+                "options": [
+                    "A. \u03bb i = 1 /n \u2200 i (uniform)",
+                    "B. \u03bb i = 0 . 5 \u2200 i",
+                    "C. \u03bb i = 0 \u2200 i",
+                    "D. \u03bb i = 1 \u2200 i"
+                ]
+            },
+            "Question 25": {
+                "question": "What metric is shown in Table 1 for several SL methods?",
+                "options": [
+                    "A. Top-1 accuracy",
+                    "B. Precision",
+                    "C. F1-score",
+                    "D. Top-5 accuracy"
+                ]
+            },
+            "Question 26": {
+                "question": "What metric is used to measure privacy leakage in Table 2?",
+                "options": [
+                    "A. Classification error",
+                    "B. Reconstruction loss (MSE)",
+                    "C. Training time",
+                    "D. Communication cost"
+                ]
+            },
+            "Question 27": {
+                "question": "What bound is derived and compared in Section 3?",
+                "options": [
+                    "A. R\u00e9nyi differential privacy (RDP)",
+                    "B. Communication cost bound",
+                    "C. Computational complexity bound",
+                    "D. Mean Squared Error bound"
+                ]
+            },
+            "Question 28": {
+                "question": "What does Fig. 3c show the curve of scalability in terms of?",
+                "options": [
+                    "A. Noise variance",
+                    "B. Mixing group size",
+                    "C. Model depth",
+                    "D. Accuracy increase according to the number of clients"
+                ]
+            },
+            "Question 29": {
+                "question": "What is the top-1 accuracy of CutMixSL with ViT-Tiny on CIFAR-10?",
+                "options": [
+                    "A. 73.77",
+                    "B. 67.88",
+                    "C. 48.84",
+                    "D. 57.21"
+                ]
+            },
+            "Question 30": {
+                "question": "What is the top-1 accuracy of SL w. Vanilla CutMix with VGG-16 on CIFAR-10?",
+                "options": [
+                    "A. 33.50",
+                    "B. 62.62",
+                    "C. 67.53",
+                    "D. 54.97"
+                ]
+            },
+            "Question 31": {
+                "question": "What is the reconstruction loss of Cutout on the 10% Train Dataset?",
+                "options": [
+                    "A. 0.0091",
+                    "B. 0.0458",
+                    "C. 0.0402",
+                    "D. 0.092"
+                ]
+            },
+            "Question 32": {
+                "question": "What is the reconstruction loss of Smashed data on the 100% Train Dataset?",
+                "options": [
+                    "A. 0.0351",
+                    "B. 0.0056",
+                    "C. 0.0434",
+                    "D. 0.0829"
+                ]
+            },
+            "Question 33": {
+                "question": "What does Figure 1 provide a schematic illustration of?",
+                "options": [
+                    "A. DP-CutMixSL operations",
+                    "B. Reconstruction attack results",
+                    "C. RDP analysis proof",
+                    "D. Federated learning workflow"
+                ]
+            },
+            "Question 34": {
+                "question": "What does Figure 2 show examples of data obtained by performing?",
+                "options": [
+                    "A. Encryption algorithms",
+                    "B. Various interpolation schemes",
+                    "C. Data compression methods",
+                    "D. Model pruning techniques"
+                ]
+            },
+            "Question 35": {
+                "question": "What does Figure 4 compare between ViT and CNN?",
+                "options": [
+                    "A. Training time and accuracy",
+                    "B. Communication cost and energy",
+                    "C. Model size and parameters",
+                    "D. Raw image and smashed data"
+                ]
+            },
+            "Question 36": {
+                "question": "What does Fig. 3a show the effect of noise variance on?",
+                "options": [
+                    "A. Training time and latency",
+                    "B. Accuracy and glyph[epsilon1]",
+                    "C. Communication cost and energy",
+                    "D. Model size and parameters"
+                ]
+            },
+            "Question 37": {
+                "question": "Which method achieves the highest accuracy in the noiseless environment according to Table 1?",
+                "options": [
+                    "A. SplitFed",
+                    "B. SL w. Mixup",
+                    "C. CutMixSL (proposed)",
+                    "D. Standalone"
+                ]
+            },
+            "Question 38": {
+                "question": "Which method achieves the highest RDP guarantee (tightest RDP bound)?",
+                "options": [
+                    "A. DP-MixSL",
+                    "B. Vanilla SL",
+                    "C. DP-SL",
+                    "D. DP-CutMixSL"
+                ]
+            },
+            "Question 39": {
+                "question": "Which model type is stated to be suitable for mixup interpolation?",
+                "options": [
+                    "A. Transformer",
+                    "B. CNN",
+                    "C. ViT",
+                    "D. PiT"
+                ]
+            },
+            "Question 40": {
+                "question": "Except for smashed data, which method is most vulnerable to reconstruction attack?",
+                "options": [
+                    "A. Mixup",
+                    "B. Vanilla CutMix",
+                    "C. Cutout",
+                    "D. Patch CutMix"
+                ]
+            },
+            "Question 41": {
+                "question": "What does DP-CutMixSL exploit for inter-dataset interpolations?",
+                "options": [
+                    "A. CutMix for inter-dataset interpolations",
+                    "B. Mixup for inter-dataset interpolations",
+                    "C. Dropout for inter-dataset interpolations",
+                    "D. Cutout for inter-dataset interpolations"
+                ]
+            },
+            "Question 42": {
+                "question": "What does the work numerically show regarding accuracy compared to baselines?",
+                "options": [
+                    "A. It achieves lower accuracy than DP-SL",
+                    "B. It achieves the highest accuracy compared to two baselines",
+                    "C. It achieves the lowest accuracy among all methods",
+                    "D. It achieves similar accuracy to DP-MixSL"
+                ]
+            },
+            "Question 43": {
+                "question": "What is mentioned as an interesting topic for future study regarding outputs?",
+                "options": [
+                    "A. Generating a single output only",
+                    "B. Generate multiple outputs by changing the mixing ratio",
+                    "C. Generating no outputs",
+                    "D. Generating outputs without noise"
+                ]
+            },
+            "Question 44": {
+                "question": "What other architectures are worth investigating for future research?",
+                "options": [
+                    "A. Only CNN architectures",
+                    "B. Other patchified architectures in different domains",
+                    "C. Only ViT architectures",
+                    "D. Only recurrent neural networks"
+                ]
+            },
+            "Question 45": {
+                "question": "What method for BP label privacy is deferred to future research?",
+                "options": [
+                    "A. SL label privacy guaranteeing method such as GradPerturb",
+                    "B. DP label privacy guaranteeing method such as GradPerturb",
+                    "C. FP label privacy guaranteeing method such as GradPerturb",
+                    "D. BP label privacy guaranteeing method such as GradPerturb"
+                ]
+            },
+            "Question 46": {
+                "question": "What limitation exists regarding the number of CutMix outputs generated in this work?",
+                "options": [
+                    "A. Generating a single CutMix output for two or more inputs",
+                    "B. Generating no outputs for any input",
+                    "C. Generating multiple outputs for one input",
+                    "D. Generating outputs without inputs"
+                ]
+            },
+            "Question 47": {
+                "question": "What type of attacks threaten the privacy of raw data via smashed data?",
+                "options": [
+                    "A. Man-in-the-middle attacks",
+                    "B. Reconstruction attacks",
+                    "C. Denial of service attacks",
+                    "D. Phishing attacks"
+                ]
+            },
+            "Question 48": {
+                "question": "What can be additionally integrated to prevent BP label privacy leakage?",
+                "options": [
+                    "A. Mixup method",
+                    "B. Dropout method",
+                    "C. Cutout method",
+                    "D. GradPerturb method"
+                ]
+            },
+            "Question 49": {
+                "question": "What does the abbreviation ViT stand for in the text?",
+                "options": [
+                    "A. Vision transformer",
+                    "B. Vector integration",
+                    "C. Visual transfer",
+                    "D. Virtual interface"
+                ]
+            },
+            "Question 50": {
+                "question": "What does the abbreviation SL stand for in the text?",
+                "options": [
+                    "A. Semi-supervised learning",
+                    "B. Supervised learning",
+                    "C. Split learning",
+                    "D. Sequential learning"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "D. Differentially Private CutMix for Split Learning with Vision Transformer",
+            "Question 2": "D. Yonsei University",
+            "Question 3": "B. Massachusetts Institute of Technology",
+            "Question 4": "C. Seong-Lyun Kim",
+            "Question 5": "A. ViT's large model size and computing costs",
+            "Question 6": "A. Data privacy leakage and large communication costs",
+            "Question 7": "C. ViT commonly lacks pooling and convolutional layers",
+            "Question 8": "B. Edge devices such as phones, cameras, and e-health wearables",
+            "Question 9": "C. DP-CutMixSL",
+            "Question 10": "B. Randomly selected patches in smashed data",
+            "Question 11": "C. Communication efficiency",
+            "Question 12": "A. DP-CutMix amplifies R\u00e9nyi DP (RDP)",
+            "Question 13": "D. CIFAR-10 dataset and the Fashion-MNIST dataset",
+            "Question 14": "D. 10%",
+            "Question 15": "B. ViT-tiny, PiT-tiny, and VGG-16",
+            "Question 16": "A. At the output layer",
+            "Question 17": "C. Gaussian DP mechanism",
+            "Question 18": "C. The client",
+            "Question 19": "A. Dirichlet multinomial distribution",
+            "Question 20": "A. It sends data back to clients",
+            "Question 21": "A. N = 64",
+            "Question 22": "A. \u03b1 = 2",
+            "Question 23": "B. \u2206 = 0 . 2",
+            "Question 24": "C. \u03bb i = 0 \u2200 i",
+            "Question 25": "A. Top-1 accuracy",
+            "Question 26": "B. Reconstruction loss (MSE)",
+            "Question 27": "A. R\u00e9nyi differential privacy (RDP)",
+            "Question 28": "D. Accuracy increase according to the number of clients",
+            "Question 29": "A. 73.77",
+            "Question 30": "A. 33.50",
+            "Question 31": "D. 0.092",
+            "Question 32": "C. 0.0434",
+            "Question 33": "A. DP-CutMixSL operations",
+            "Question 34": "B. Various interpolation schemes",
+            "Question 35": "D. Raw image and smashed data",
+            "Question 36": "B. Accuracy and glyph[epsilon1]",
+            "Question 37": "C. CutMixSL (proposed)",
+            "Question 38": "A. DP-MixSL",
+            "Question 39": "B. CNN",
+            "Question 40": "A. Mixup",
+            "Question 41": "B. Mixup for inter-dataset interpolations",
+            "Question 42": "D. It achieves similar accuracy to DP-MixSL",
+            "Question 43": "B. Generate multiple outputs by changing the mixing ratio",
+            "Question 44": "D. Only recurrent neural networks",
+            "Question 45": "D. BP label privacy guaranteeing method such as GradPerturb",
+            "Question 46": "A. Generating a single CutMix output for two or more inputs",
+            "Question 47": "B. Reconstruction attacks",
+            "Question 48": "B. Dropout method",
+            "Question 49": "A. Vision transformer",
+            "Question 50": "C. Split learning"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "B",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "C",
+            "Question 10": "C",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "D",
+            "Question 14": "D",
+            "Question 15": "D",
+            "Question 16": "D",
+            "Question 17": "E",
+            "Question 18": "E",
+            "Question 19": "E",
+            "Question 20": "E",
+            "Question 21": "F",
+            "Question 22": "F",
+            "Question 23": "F",
+            "Question 24": "F",
+            "Question 25": "G",
+            "Question 26": "G",
+            "Question 27": "G",
+            "Question 28": "G",
+            "Question 29": "H",
+            "Question 30": "H",
+            "Question 31": "H",
+            "Question 32": "H",
+            "Question 33": "I",
+            "Question 34": "I",
+            "Question 35": "I",
+            "Question 36": "I",
+            "Question 37": "J",
+            "Question 38": "J",
+            "Question 39": "J",
+            "Question 40": "J",
+            "Question 41": "K",
+            "Question 42": "K",
+            "Question 43": "K",
+            "Question 44": "K",
+            "Question 45": "L",
+            "Question 46": "L",
+            "Question 47": "L",
+            "Question 48": "L",
+            "Question 49": "M",
+            "Question 50": "M"
+        }
+    },
+    "understanding": {
+        "questions": {
+            "Question 1": {
+                "question": "What research domain does the study primarily focus on?",
+                "options": [
+                    "A. Blockchain-based federated learning",
+                    "B. Centralized learning for CNN architectures",
+                    "C. Quantum computing for data privacy",
+                    "D. Privacy-preserving distributed ML for ViT"
+                ]
+            },
+            "Question 2": {
+                "question": "Which architecture has recently started to outpace the conventional CNN in computer vision tasks?",
+                "options": [
+                    "A. Support Vector Machine",
+                    "B. Vision Transformer (ViT)",
+                    "C. Decision Tree",
+                    "D. Recurrent Neural Network"
+                ]
+            },
+            "Question 3": {
+                "question": "What characteristic defines Federated Learning (FL) regarding data storage?",
+                "options": [
+                    "A. It requires raw data exchange between devices",
+                    "B. It keeps raw data locally stored",
+                    "C. It eliminates the need for model parameters",
+                    "D. It stores all data on a central server"
+                ]
+            },
+            "Question 4": {
+                "question": "How does Split Learning (SL) cope with large models?",
+                "options": [
+                    "A. By reducing the dataset size",
+                    "B. By compressing the model weights",
+                    "C. Via model partitioning",
+                    "D. By using smaller batch sizes"
+                ]
+            },
+            "Question 5": {
+                "question": "Which devices are mentioned as generating a sheer amount of fresh data?",
+                "options": [
+                    "A. Mainframe computers in data centers",
+                    "B. Quantum processors in labs",
+                    "C. Edge devices such as phones and cameras",
+                    "D. Satellite communication systems"
+                ]
+            },
+            "Question 6": {
+                "question": "Why is Federated Learning considered ill-suited for ViT?",
+                "options": [
+                    "A. ViT cannot be trained using gradient descent",
+                    "B. ViT lacks compatibility with privacy protocols",
+                    "C. ViT requires specialized hardware not available on edges",
+                    "D. ViT's large model size and computing costs"
+                ]
+            },
+            "Question 7": {
+                "question": "What issue does Split Learning suffer from when used with ViT?",
+                "options": [
+                    "A. Excessive energy consumption on the server",
+                    "B. Data privacy leakage and large communication costs",
+                    "C. Inability to handle large datasets",
+                    "D. Lack of support for transformer architectures"
+                ]
+            },
+            "Question 8": {
+                "question": "Why is ViT smashed data similar to its raw data?",
+                "options": [
+                    "A. ViT encrypts the data during transmission",
+                    "B. ViT uses excessive pooling layers",
+                    "C. ViT compresses data too aggressively",
+                    "D. ViT commonly lacks pooling and convolutional layers"
+                ]
+            },
+            "Question 9": {
+                "question": "What entails huge costs and privacy leakage in ViT Split Learning?",
+                "options": [
+                    "A. The use of convolutional layers in ViT",
+                    "B. High similarity between ViT's smashed data and input data",
+                    "C. Low similarity between ViT's smashed data and input data",
+                    "D. The absence of a parameter server"
+                ]
+            },
+            "Question 10": {
+                "question": "What problem does DP-CutMixSL specifically address?",
+                "options": [
+                    "A. The inability of ViT to process images",
+                    "B. Privacy leakage and communication costs in ViT SL",
+                    "C. The lack of datasets for ViT training",
+                    "D. The high cost of server hardware"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the primary goal of the proposed framework?",
+                "options": [
+                    "A. Privacy-preserving distributed ML for ViT",
+                    "B. To replace CNNs with ViTs in all tasks",
+                    "C. To eliminate the need for a parameter server",
+                    "D. To reduce the size of the ViT model"
+                ]
+            },
+            "Question 12": {
+                "question": "What does the study aim to develop to address privacy issues?",
+                "options": [
+                    "A. A centralized data storage solution",
+                    "B. A faster communication protocol",
+                    "C. DP patch-level randomized CutMix",
+                    "D. A new convolutional layer type"
+                ]
+            },
+            "Question 13": {
+                "question": "What relationship does the study analyze theoretically regarding DP-CutMix?",
+                "options": [
+                    "A. DP-CutMix eliminates the need for noise",
+                    "B. DP-CutMix reduces model accuracy",
+                    "C. DP-CutMix amplifies R\u00e9nyi DP (RDP)",
+                    "D. DP-CutMix increases communication latency"
+                ]
+            },
+            "Question 14": {
+                "question": "What trade-off is investigated in the numerical evaluation?",
+                "options": [
+                    "A. Speed-memory trade-off",
+                    "B. Accuracy-privacy trade-off",
+                    "C. Cost-energy trade-off",
+                    "D. Size-complexity trade-off"
+                ]
+            },
+            "Question 15": {
+                "question": "What is the research question regarding interpolation schemes?",
+                "options": [
+                    "A. Which scheme requires the least memory",
+                    "B. Which scheme is fastest to implement",
+                    "C. Which scheme suits ViT best for privacy/accuracy",
+                    "D. Which scheme works best for CNNs"
+                ]
+            },
+            "Question 16": {
+                "question": "What is the name of the proposed framework?",
+                "options": [
+                    "A. DP-FedSL",
+                    "B. Secure-ViT",
+                    "C. DP-CutMixSL",
+                    "D. ViT-Privacy"
+                ]
+            },
+            "Question 17": {
+                "question": "What novel scheme replaces randomly selected patches in smashed data?",
+                "options": [
+                    "A. Standard Mixup interpolation",
+                    "B. DP patch-level randomized CutMix",
+                    "C. Vanilla Cutout regularization",
+                    "D. Global average pooling"
+                ]
+            },
+            "Question 18": {
+                "question": "How does the proposal differ from existing CutMix works?",
+                "options": [
+                    "A. It focuses only on CNN architectures",
+                    "B. It uses pixel levels for intra-dataset interpolations",
+                    "C. It utilizes patch levels for privacy-preserving inter-client interpolations",
+                    "D. It removes the need for a server"
+                ]
+            },
+            "Question 19": {
+                "question": "What theoretical proof is provided regarding the DP guarantee?",
+                "options": [
+                    "A. Randomized CutMix eliminates reconstruction attacks",
+                    "B. Randomized CutMix increases communication speed",
+                    "C. Randomized CutMix reduces the model size",
+                    "D. Randomized CutMix amplifies the DP guarantee"
+                ]
+            },
+            "Question 20": {
+                "question": "What baseline is used to upper-bound the RDP in the analysis?",
+                "options": [
+                    "A. Federated Learning counterpart",
+                    "B. Vanilla Mixup counterpart",
+                    "C. Standard CNN counterpart",
+                    "D. Vanilla SL counterpart"
+                ]
+            },
+            "Question 21": {
+                "question": "What noise mechanism is injected into smashed data first?",
+                "options": [
+                    "A. Poisson noise",
+                    "B. Salt-and-pepper noise",
+                    "C. Gaussian noise",
+                    "D. Uniform noise"
+                ]
+            },
+            "Question 22": {
+                "question": "What operation follows noise injection in the client process?",
+                "options": [
+                    "A. Encrypting the labels",
+                    "B. Compressing the data",
+                    "C. Punching randomly selected patches",
+                    "D. Averaging the weights"
+                ]
+            },
+            "Question 23": {
+                "question": "Who generates the random sequences for masking?",
+                "options": [
+                    "A. The dataset owner",
+                    "B. The client device",
+                    "C. The parameter server",
+                    "D. A mixer"
+                ]
+            },
+            "Question 24": {
+                "question": "Where does the aggregation of Cutout smashed data happen?",
+                "options": [
+                    "A. On the mixer entity",
+                    "B. On the client device",
+                    "C. In the cloud storage",
+                    "D. At the server"
+                ]
+            },
+            "Question 25": {
+                "question": "What distribution follows the mixing ratio generation?",
+                "options": [
+                    "A. Bernoulli distribution",
+                    "B. Uniform distribution",
+                    "C. Normal distribution",
+                    "D. Dirichlet multinomial distribution"
+                ]
+            },
+            "Question 26": {
+                "question": "Which method achieves the highest accuracy in experiments?",
+                "options": [
+                    "A. DP-CutMixSL",
+                    "B. Vanilla SL",
+                    "C. SplitFed",
+                    "D. DP-SL"
+                ]
+            },
+            "Question 27": {
+                "question": "How does DP-CutMixSL compare to DP-SL in accuracy?",
+                "options": [
+                    "A. It achieves zero accuracy",
+                    "B. It achieves higher accuracy",
+                    "C. It achieves similar accuracy",
+                    "D. It achieves lower accuracy"
+                ]
+            },
+            "Question 28": {
+                "question": "Which method has the tightest RDP bound (highest privacy)?",
+                "options": [
+                    "A. Vanilla SL",
+                    "B. DP-SL",
+                    "C. DP-MixSL",
+                    "D. DP-CutMixSL"
+                ]
+            },
+            "Question 29": {
+                "question": "What happens to accuracy as mixing group size increases?",
+                "options": [
+                    "A. Accuracy remains constant",
+                    "B. Accuracy decreases",
+                    "C. Accuracy increases",
+                    "D. Accuracy becomes undefined"
+                ]
+            },
+            "Question 30": {
+                "question": "Which model type suits patch CutMix better according to results?",
+                "options": [
+                    "A. CNN",
+                    "B. ViT",
+                    "C. SVM",
+                    "D. RNN"
+                ]
+            },
+            "Question 31": {
+                "question": "What does Fig 4 in Appendix A visualize?",
+                "options": [
+                    "A. The communication cost over time",
+                    "B. Similarity between ViT smashed data and input data",
+                    "C. The accuracy of different models",
+                    "D. The structure of the mixer entity"
+                ]
+            },
+            "Question 32": {
+                "question": "What does Fig 2 provide examples of?",
+                "options": [
+                    "A. Data obtained by performing various interpolation schemes",
+                    "B. Model architecture diagrams",
+                    "C. Client device specifications",
+                    "D. Server load statistics"
+                ]
+            },
+            "Question 33": {
+                "question": "How does ViT capture spatial information compared to CNN?",
+                "options": [
+                    "A. ViT captures global spatial information",
+                    "B. ViT captures temporal spatial information",
+                    "C. ViT captures only local spatial information",
+                    "D. ViT captures no spatial information"
+                ]
+            },
+            "Question 34": {
+                "question": "What does the reconstruction loss table indicate about Cutout?",
+                "options": [
+                    "A. It has the highest accuracy",
+                    "B. It is most robust against reconstruction attacks",
+                    "C. It has the lowest privacy guarantee",
+                    "D. It is the least robust method"
+                ]
+            },
+            "Question 35": {
+                "question": "Why is ViT suitable for Cutout regularization?",
+                "options": [
+                    "A. ViT does not use patches",
+                    "B. ViT requires less memory than CNN",
+                    "C. ViT has fewer parameters than CNN",
+                    "D. ViT is robust to large-scale noise applied to the fraction of the image"
+                ]
+            },
+            "Question 36": {
+                "question": "What benefit does DP-CutMixSL offer regarding communication?",
+                "options": [
+                    "A. Higher bandwidth usage",
+                    "B. Communication efficiency",
+                    "C. Increased latency",
+                    "D. No change in efficiency"
+                ]
+            },
+            "Question 37": {
+                "question": "What is the significance of using patch-level operations?",
+                "options": [
+                    "A. They are well suited to ViT operations",
+                    "B. They eliminate the need for noise",
+                    "C. They work better for CNNs",
+                    "D. They reduce the need for a server"
+                ]
+            },
+            "Question 38": {
+                "question": "How does the method benefit privacy leakage?",
+                "options": [
+                    "A. By removing the server component",
+                    "B. By encrypting the model weights",
+                    "C. By sharing all smashed data",
+                    "D. Only fraction of the smashed data is shared"
+                ]
+            },
+            "Question 39": {
+                "question": "What does the scalability curve show regarding client increase?",
+                "options": [
+                    "A. It guarantees scalability",
+                    "B. It reduces scalability",
+                    "C. It prevents scalability",
+                    "D. It has no effect on scalability"
+                ]
+            },
+            "Question 40": {
+                "question": "What is the implication of the 'Hiding in the crowd' effect?",
+                "options": [
+                    "A. Increase in communication cost",
+                    "B. Decrease in model size",
+                    "C. Increase in accuracy with group size",
+                    "D. Decrease in epsilon according to mixing group size"
+                ]
+            },
+            "Question 41": {
+                "question": "What is deferred to future research regarding label privacy?",
+                "options": [
+                    "A. Server-side label encryption",
+                    "B. BP label privacy guaranteeing method",
+                    "C. FP label privacy guaranteeing method",
+                    "D. Client-side label storage"
+                ]
+            },
+            "Question 42": {
+                "question": "What is suggested for future study regarding mixing ratios?",
+                "options": [
+                    "A. Removing mixing ratios entirely",
+                    "B. Using binary mixing ratios only",
+                    "C. Using fixed mixing ratios",
+                    "D. Generating multiple outputs with finer resolution"
+                ]
+            },
+            "Question 43": {
+                "question": "What other architectures are worth investigating?",
+                "options": [
+                    "A. Only transformer architectures",
+                    "B. Other patchified architectures in different domains",
+                    "C. Only CNN architectures",
+                    "D. Only RNN architectures"
+                ]
+            },
+            "Question 44": {
+                "question": "What attack vector is mentioned as a threat to raw data privacy?",
+                "options": [
+                    "A. Reconstruction attacks",
+                    "B. Phishing attacks",
+                    "C. Man-in-the-middle attacks",
+                    "D. DDoS attacks"
+                ]
+            },
+            "Question 45": {
+                "question": "What limitation exists regarding the equality conditions of RDP bounds?",
+                "options": [
+                    "A. None of equality does not hold for multi clients",
+                    "B. Equality is irrelevant to RDP bounds",
+                    "C. Equality holds for all client sizes",
+                    "D. Equality holds only for single clients"
+                ]
+            },
+            "Question 46": {
+                "question": "What is the main conclusion about DP-CutMixSL accuracy?",
+                "options": [
+                    "A. It achieves equal accuracy to baselines",
+                    "B. It achieves lower accuracy than baselines",
+                    "C. It achieves variable accuracy",
+                    "D. Achieves highest accuracy compared to baselines"
+                ]
+            },
+            "Question 47": {
+                "question": "What is the overall takeaway regarding ViT and SL?",
+                "options": [
+                    "A. DP-CutMixSL is effective for privacy-preserving distributed ML for ViT",
+                    "B. SL is ineffective for ViT",
+                    "C. ViT is incompatible with SL",
+                    "D. ViT should be replaced by CNN"
+                ]
+            },
+            "Question 48": {
+                "question": "What does the study confirm about the proposed method's effectiveness?",
+                "options": [
+                    "A. Effective only with CNNs",
+                    "B. Effective even in presence of several pooling and convolutional layers",
+                    "C. Effective only on servers",
+                    "D. Effective only without pooling layers"
+                ]
+            },
+            "Question 49": {
+                "question": "What is the final verdict on the privacy-accuracy trade-off?",
+                "options": [
+                    "A. Accuracy is always prioritized",
+                    "B. Showing the accuracy-privacy trade-off",
+                    "C. There is no trade-off",
+                    "D. Privacy is always prioritized"
+                ]
+            },
+            "Question 50": {
+                "question": "What is the core achievement of the work?",
+                "options": [
+                    "A. Proposed DP-CutMixSL for privacy-preserving distributed ML for ViT",
+                    "B. Proved ViT is superior to CNN in all tasks",
+                    "C. Created a new dataset for ViT",
+                    "D. Developed a new hardware for SL"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "D. Privacy-preserving distributed ML for ViT",
+            "Question 2": "B. Vision Transformer (ViT)",
+            "Question 3": "B. It keeps raw data locally stored",
+            "Question 4": "C. Via model partitioning",
+            "Question 5": "C. Edge devices such as phones and cameras",
+            "Question 6": "D. ViT's large model size and computing costs",
+            "Question 7": "B. Data privacy leakage and large communication costs",
+            "Question 8": "A. ViT encrypts the data during transmission",
+            "Question 9": "B. High similarity between ViT's smashed data and input data",
+            "Question 10": "B. Privacy leakage and communication costs in ViT SL",
+            "Question 11": "A. Privacy-preserving distributed ML for ViT",
+            "Question 12": "C. DP patch-level randomized CutMix",
+            "Question 13": "C. DP-CutMix amplifies R\u00e9nyi DP (RDP)",
+            "Question 14": "B. Accuracy-privacy trade-off",
+            "Question 15": "C. Which scheme suits ViT best for privacy/accuracy",
+            "Question 16": "C. DP-CutMixSL",
+            "Question 17": "B. DP patch-level randomized CutMix",
+            "Question 18": "C. It utilizes patch levels for privacy-preserving inter-client interpolations",
+            "Question 19": "D. Randomized CutMix amplifies the DP guarantee",
+            "Question 20": "B. Vanilla Mixup counterpart",
+            "Question 21": "C. Gaussian noise",
+            "Question 22": "C. Punching randomly selected patches",
+            "Question 23": "D. A mixer",
+            "Question 24": "D. At the server",
+            "Question 25": "D. Dirichlet multinomial distribution",
+            "Question 26": "A. DP-CutMixSL",
+            "Question 27": "B. It achieves higher accuracy",
+            "Question 28": "C. DP-MixSL",
+            "Question 29": "B. Accuracy decreases",
+            "Question 30": "B. ViT",
+            "Question 31": "B. Similarity between ViT smashed data and input data",
+            "Question 32": "A. Data obtained by performing various interpolation schemes",
+            "Question 33": "A. ViT captures global spatial information",
+            "Question 34": "B. It is most robust against reconstruction attacks",
+            "Question 35": "B. ViT requires less memory than CNN",
+            "Question 36": "B. Communication efficiency",
+            "Question 37": "A. They are well suited to ViT operations",
+            "Question 38": "D. Only fraction of the smashed data is shared",
+            "Question 39": "D. It has no effect on scalability",
+            "Question 40": "B. Decrease in model size",
+            "Question 41": "B. BP label privacy guaranteeing method",
+            "Question 42": "D. Generating multiple outputs with finer resolution",
+            "Question 43": "B. Other patchified architectures in different domains",
+            "Question 44": "C. Man-in-the-middle attacks",
+            "Question 45": "A. None of equality does not hold for multi clients",
+            "Question 46": "D. Achieves highest accuracy compared to baselines",
+            "Question 47": "A. DP-CutMixSL is effective for privacy-preserving distributed ML for ViT",
+            "Question 48": "B. Effective even in presence of several pooling and convolutional layers",
+            "Question 49": "C. There is no trade-off",
+            "Question 50": "A. Proposed DP-CutMixSL for privacy-preserving distributed ML for ViT"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "A",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "B",
+            "Question 10": "B",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "C",
+            "Question 14": "C",
+            "Question 15": "C",
+            "Question 16": "D",
+            "Question 17": "D",
+            "Question 18": "D",
+            "Question 19": "D",
+            "Question 20": "D",
+            "Question 21": "E",
+            "Question 22": "E",
+            "Question 23": "E",
+            "Question 24": "E",
+            "Question 25": "E",
+            "Question 26": "F",
+            "Question 27": "F",
+            "Question 28": "F",
+            "Question 29": "F",
+            "Question 30": "F",
+            "Question 31": "G",
+            "Question 32": "G",
+            "Question 33": "G",
+            "Question 34": "G",
+            "Question 35": "G",
+            "Question 36": "H",
+            "Question 37": "H",
+            "Question 38": "H",
+            "Question 39": "H",
+            "Question 40": "H",
+            "Question 41": "I",
+            "Question 42": "I",
+            "Question 43": "I",
+            "Question 44": "I",
+            "Question 45": "I",
+            "Question 46": "J",
+            "Question 47": "J",
+            "Question 48": "J",
+            "Question 49": "J",
+            "Question 50": "J"
+        }
+    }
+}

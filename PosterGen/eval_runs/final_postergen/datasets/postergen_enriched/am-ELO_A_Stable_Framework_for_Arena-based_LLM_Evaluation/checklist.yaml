@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "Clearly states the instability problems of traditional ELO: sensitivity to data order and ignoring annotator ability variance.",
+      "max_score": 5
+    },
+    {
+      "description": "Visually or textually distinguishes the proposed MLE-based m-ELO approach from the traditional iterative update method.",
+      "max_score": 5
+    },
+    {
+      "description": "Explicitly presents the modified probability function incorporating annotator ability parameters (theta_k) for am-ELO.",
+      "max_score": 5
+    },
+    {
+      "description": "Mentions or visualizes the theoretical guarantee of consistency, such as the concavity of the log-likelihood function.",
+      "max_score": 5
+    },
+    {
+      "description": "Displays comparative metrics or charts showing reduced inconsistency (e.g., 30% reduction) against baseline ELO methods.",
+      "max_score": 5
+    },
+    {
+      "description": "Includes visualization or data demonstrating the identification of anomalous annotators or ability distribution.",
+      "max_score": 5
+    },
+    {
+      "description": "Contains a flowchart or diagram illustrating the full Stable Arena Framework pipeline from data input to score output.",
+      "max_score": 5
+    },
+    {
+      "description": "Uses clear section headings and layout structure to guide the reader from problem statement to solution and results.",
+      "max_score": 5
+    },
+    {
+      "description": "Includes legible graphs comparing ELO scores or loss functions with properly labeled axes and legends.",
+      "max_score": 5
+    },
+    {
+      "description": "Summarizes the key benefit of robust, accurate, and stable evaluation in a dedicated conclusion or summary section.",
+      "max_score": 5
+    }
+  ]
+}

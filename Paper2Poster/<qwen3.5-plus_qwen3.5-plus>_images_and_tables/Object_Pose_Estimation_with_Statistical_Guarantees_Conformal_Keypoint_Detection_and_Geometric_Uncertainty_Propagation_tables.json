@@ -1,0 +1,10 @@
+{
+    "1": {
+        "caption": "Table 1. Success rates of baseline methods and our conformalized heatmap (using the average pose) based on the 2D projection metric ( i.e ., a pose estimation is considered successful if the average 2D reprojection error is below 5 pixels).",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation-table-1.png",
+        "width": 2239,
+        "height": 564,
+        "figure_size": 1262796,
+        "figure_aspect": 3.969858156028369
+    }
+}

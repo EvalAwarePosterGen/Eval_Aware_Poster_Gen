@@ -1,0 +1,27 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "related_work",
+    "priority": 2,
+    "rationale": "Right column utilization is 0.0%; moving Related Work balances layout (visual_balance 0.3333).",
+    "layout_safe_status": "pending",
+    "from": "left",
+    "to": "right",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "abstract",
+    "priority": 4,
+    "rationale": "PaperQuiz coverage is 0.725; adding a takeaway compensates for missing Results section.",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** Therefore, we introduce PhishAgent, a low-latency multimodal agent achieving 96% accuracy and robust security at 5x the speed of current methods.",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "Therefore, we introduce PhishAgent, a low-latency multimodal agent achieving 96% accuracy and robust security at 5x the speed of current methods.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  }
+]

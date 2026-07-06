@@ -1,0 +1,99 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the eviction crisis and search problem context. Middle column details the Hierarchical AGS solution (key visual anchor). Right column validates performance with comparative results and cost analysis.",
+      "space_utilization_approach": "Distribute 4 visual assets across 3 columns to prevent overflow. Left and Middle use single large diagrams (20-22% height). Right uses two compact tables to maximize data density within 27.9\" limit.",
+      "column_balance_rationale": "Left (Foundation) gets 2 sections/1 visual. Middle (Method) gets 2 sections/1 visual (Key). Right (Results) gets 2 sections/2 visuals. Ensures equal vertical weight and logical reading flow."
+    },
+    "sections": [
+      {
+        "section_id": "left_foundation_motivation",
+        "section_title": "Eviction Crisis & Search",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **National Impact:** 3.6 million eviction cases filed annually in the US",
+          "- \u25e6 Disproportionately affects marginalized communities (Black, female, families)",
+          "- \u2022 **Outreach Challenge:** Canvassing is labor-intensive with unknown prior risk"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Illustrates the basic Active Geospatial Search (AGS) framework and policy network concept before hierarchical extension",
+            "placement_rationale": "Placed in Left column to establish the foundational search problem context before introducing the hierarchical solution in the middle."
+          }
+        ],
+        "spatial_rationale": "Top-left position captures immediate attention"
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Evictions threaten housing stability and are a major concern for many cities. With COVID-19 eviction moratoria lifted and $46 billion in Emergency Rental Assistance spent, eviction rates in the US are rising, with an average of 3.6 million.",
+          "- While policy can mitigate eviction risks, a complementary approach canvasses at-risk households to provide resources. Providing information about legal representation, utility payment subsidies, and housing programs like Section 8 vouchers.",
+          "- We introduce Active Geospatial Search (AGS), a novel framework where an agent with limited budget C queries locations embedded in a geographical area. Each query returns whether the location has a target property (impending eviction) but."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "problem_formulation",
+        "section_title": "Problem Formulation",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Active Geospatial Search (AGS) models the problem of discovering properties with tenants at risk of upcoming eviction filings. Formally, a geospatial search task consists of K parcels (rental buildings) embedded as points in a geographic.",
+          "- Each parcel i has binary label yi \u2208 {0,1}, where yi=1 iff parcel has target property (likely eviction filing in next 3 months). At search beginning, we have label information for subset of parcels from recent eviction history. We generate.",
+          "- Cost c(i,j) represents querying parcel j from parcel i (travel time). Dummy starting parcel d handles initial query cost c(d,k). With budget constraint C, the AGS optimization problem is:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "proposed_approach",
+        "section_title": "Proposed Approach",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We model AGS as budget-constrained Markov Decision Process (MDP). State at time t includes: (1) aggregated feature vectors of K parcels, (2) outcomes of past search queries, (3) remaining budget Bt \u2264 C. Actions are choices over which.",
+          "- Small-Area Search: For small K, we use REINFORCE algorithm to learn search policy \u03c8\u03b8(x,o,B). Policy comprises two components: (1) prediction module f\u03d5(x,o) outputting eviction probabilities p, and (2) search module g\u03b6(p,o,B). Combined.",
+          "- Large-Area Search (HAGS): For scalability, we propose Hierarchical AGS. Area divided into N regions, each with K parcels. Level-1 policy chooses among N regions; level-2 policy chooses parcel within selected region. Key innovations: (a)."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "experiments_and_data",
+        "section_title": "Experiments and Data",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Evaluation metric: Average Number of Targets (ANT) found within given budget, averaged over search runs. Two query cost settings: (i) uniform costs c(i,j)=1, (ii) distance-based costs proportional to Manhattan distance between parcels.",
+          "- Data: 26,700 residential, non-vacant parcels with \u22652 rental units across St. Louis City and County. Features from two sources:",
+          "1. Tabular data: eviction court filings (aggregated yearly, semiannually, quarterly, monthly), property attributes (units, owner-occupied), owner information (properties owned, residence, attorney filing rates), neighborhood features from."
+        ],
+        "visual_assets": []
+      }
+    ]
+  }
+}

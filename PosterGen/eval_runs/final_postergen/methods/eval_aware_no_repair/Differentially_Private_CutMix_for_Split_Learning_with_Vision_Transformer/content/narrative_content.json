@@ -1,0 +1,11 @@
+{
+  "and": "Vision Transformers are rapidly replacing CNNs for edge computing, yet Federated Learning is too computationally heavy for their large model sizes. Split Learning offers a lighter alternative, but the intermediate data closely resembles raw inputs, risking severe privacy leakage.",
+  "but": "However, ViT's unique structure makes intermediate data particularly vulnerable to reconstruction attacks compared to traditional models. Existing solutions force a trade-off, requiring researchers to choose between strong privacy guarantees and high model accuracy.",
+  "therefore": "Therefore, we introduce DP-CutMixSL, which privately mixes ViT data patches to obscure information without losing learning signal. Our framework achieves higher accuracy than standard Split Learning while mathematically proving amplified privacy guarantees and reduced communication costs.",
+  "poster_hook": "Protecting user privacy on edge devices no longer requires sacrificing the high accuracy of Vision Transformers.",
+  "key_impact": "Enables scalable, privacy-preserving AI on resource-constrained edge devices like phones and wearables, bridging the gap between high-performance models and strict data privacy requirements.",
+  "meta": {
+    "poster_title": "Differentially Private CutMix for Split Learning with Vision Transformer",
+    "authors": "S. Oh, S. Baek, H. Nam, S.-L. Kim, J. Park, P. Vepakomma, R. Raskar, M. Bennis"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "section_title_design": {
+    "selected_template": "rectangle_left",
+    "design_rationale": "Code-generated rectangle_left template for modern, design-forward appearance with color accent",
+    "color_palette": {
+      "theme_color": "#004C8C",
+      "mono_light": "#e6ebef",
+      "mono_dark": "#234059",
+      "title_text_color": "#000000",
+      "accent_rectangle_color": "#004C8C",
+      "background_color": "#FFFFFF"
+    },
+    "spacing_specifications": {
+      "title_left_padding": "4_spaces",
+      "rectangle_to_content_gap": 0.15
+    },
+    "section_applications": [
+      {
+        "section_id": "problem_motivation",
+        "section_title": "Problem & Motivation",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004C8C",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "privacy_challenges",
+        "section_title": "Privacy Challenges",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004C8C",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "core_method",
+        "section_title": "DP-CutMixSL Method",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004C8C",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "technical_workflow",
+        "section_title": "Technical Workflow",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004C8C",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004C8C",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      }
+    ]
+  }
+}

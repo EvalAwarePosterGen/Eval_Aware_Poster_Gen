@@ -1,0 +1,62 @@
+{
+    "1": {
+        "caption": "Table 1: ANT as a function of search budget for uniform query cost; average eviction rate is 5%.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach-table-1.png",
+        "width": 1980,
+        "height": 455,
+        "figure_size": 900900,
+        "figure_aspect": 4.351648351648351,
+        "min_width": 19,
+        "min_height": 4,
+        "max_width": 24,
+        "max_height": 5
+    },
+    "2": {
+        "caption": "Table 2: ANT as a function of search budget for uniform query cost; average eviction rate is 10%.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach-table-2.png",
+        "width": 1980,
+        "height": 454,
+        "figure_size": 898920,
+        "figure_aspect": 4.361233480176211,
+        "min_width": 19,
+        "min_height": 4,
+        "max_width": 24,
+        "max_height": 5
+    },
+    "3": {
+        "caption": "Table 3: ANT as a function of budget for distance-based query cost; average eviction rate is 5%.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach-table-3.png",
+        "width": 1979,
+        "height": 460,
+        "figure_size": 910340,
+        "figure_aspect": 4.302173913043478,
+        "min_width": 19,
+        "min_height": 4,
+        "max_width": 24,
+        "max_height": 5
+    },
+    "4": {
+        "caption": "Table 4: ANT as a function of budget for distance-based query cost; average eviction rate is 10%.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach-table-4.png",
+        "width": 1980,
+        "height": 453,
+        "figure_size": 896940,
+        "figure_aspect": 4.370860927152318,
+        "min_width": 19,
+        "min_height": 4,
+        "max_width": 24,
+        "max_height": 5
+    },
+    "5": {
+        "caption": "Table 5: Ablation Study Average Number of Targets (ANT) Found by Search Task Parameters and Solution Method",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach-table-5.png",
+        "width": 2378,
+        "height": 331,
+        "figure_size": 787118,
+        "figure_aspect": 7.18429003021148,
+        "min_width": 23,
+        "min_height": 3,
+        "max_width": 29,
+        "max_height": 4
+    }
+}

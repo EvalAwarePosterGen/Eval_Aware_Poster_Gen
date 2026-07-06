@@ -1,0 +1,11 @@
+{
+  "and": "LLM watermarking secures AI outputs against misuse and copyright infringement while maintaining high text quality.",
+  "but": "Yet, users cannot verify if a model is watermarked via prompts, creating transparency risks if providers conceal this technology.",
+  "therefore": "Our Water-Probe method identifies mainstream watermarks with high accuracy, while Water-Bag enhances imperceptibility by merging multiple keys.",
+  "poster_hook": "Can You Spot the Hidden Watermark in Your AI?",
+  "key_impact": "Balances AI security with user trust by enabling watermark verification and improving concealment strategies.",
+  "meta": {
+    "poster_title": "Can Watermarked LLMs Be Identified by Users via Crafted Prompts?",
+    "authors": "A. Liu, S. Guan, Y. Liu, L. Pan, Y. Zhang, L. Fang, L. Wen, P.S. Yu, X. Hu"
+  }
+}

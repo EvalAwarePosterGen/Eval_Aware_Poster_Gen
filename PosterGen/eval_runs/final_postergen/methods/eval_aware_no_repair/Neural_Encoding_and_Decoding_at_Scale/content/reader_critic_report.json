@@ -1,0 +1,150 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.5,
+      "strengths": [
+        "Problem statement in Introduction is immediately visible in left column.",
+        "Key visual (Figure 3) is present and prominent in the middle column."
+      ],
+      "failures": [
+        "Key Results section contains placeholder text ('Summarizes key results') instead of actual findings.",
+        "Visual anchor (Figure 3) depicts results but is placed in Methods column, causing confusion."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.7,
+      "strengths": [
+        "Problem-Method-Result story flow is logically ordered across columns.",
+        "Traceability between text bullets and source evidence is high."
+      ],
+      "failures": [
+        "Placeholder text in Key Results breaks the narrative flow.",
+        "Six long bullets exceed word budget, slowing down reading speed."
+      ]
+    },
+    "deep_read": {
+      "score": 0.6,
+      "strengths": [
+        "Evaluation metrics are clearly defined in Experiments and Results section.",
+        "Method innovation (multi-task-masking) is explicitly described."
+      ],
+      "failures": [
+        "Result evidence (Figure 3) is separated from result text (Right column vs Middle column).",
+        "Right column lacks visual evidence, relying on Middle column for verification."
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.85,
+    "content_fidelity": 0.9,
+    "visual_hierarchy": 0.5,
+    "readability": 0.7
+  },
+  "repair_suggestions": [
+    {
+      "action": "add_takeaway",
+      "section_id": "key_results",
+      "target_column": "right",
+      "priority": 1,
+      "rationale": "Replace placeholder text with specific quantitative findings to enable 5-second value assessment."
+    },
+    {
+      "action": "move_section",
+      "section_id": "methods",
+      "target_column": "right",
+      "priority": 2,
+      "rationale": "Move Figure 3 (result comparison) to Right column to align visual evidence with result text and balance column utilization."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "target_column": "left",
+      "priority": 3,
+      "rationale": "Reduce bullet length to meet 25-word limit, improving readability score and reducing left-column density."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "related_work",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    },
+    {
+      "action": "move_section",
+      "section_id": "related_work",
+      "target_column": "right",
+      "priority": 2,
+      "rationale": "Column balance gap is high; move a low-risk section from left to right."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.8011,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.7508,
+      "readability": 0.7207,
+      "aesthetic_proxy": 0.5145
+    },
+    "layout": {
+      "layout_health": 0.7508,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.746,
+        "middle": 0.5348,
+        "right": 0.4381
+      },
+      "column_balance_gap": 0.3079,
+      "target_utilization_error": 0.3271
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 6,
+      "total_bullet_count": 14,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.5145,
+      "readability_proxy": 0.7207,
+      "text_area_ratio": 0.3851,
+      "visual_area_ratio": 0.0998,
+      "whitespace_ratio": 0.5151,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  }
+}

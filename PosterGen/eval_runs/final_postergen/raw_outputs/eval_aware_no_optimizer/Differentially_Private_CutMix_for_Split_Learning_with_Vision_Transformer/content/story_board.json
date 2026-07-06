@@ -1,0 +1,107 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem context (left) \u2192 Core methodology with key visual (middle) \u2192 Experimental validation (right)",
+      "space_utilization_approach": "Distribute 4 figures across 3 columns with balanced text density; key_visual anchors middle column top",
+      "column_balance_rationale": "Left builds problem motivation, middle presents technical innovation, right demonstrates empirical validation"
+    },
+    "sections": [
+      {
+        "section_id": "problem_motivation",
+        "section_title": "Problem & Motivation",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **ViT Privacy Challenge:** Vision Transformers outperform CNNs but create severe privacy risks in distributed learning",
+          "- \u25e6 Smashed data resembles raw images due to lack of pooling layers",
+          "- \u25e6 Split learning suffers from data leakage and high communication costs"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_4",
+            "visual_purpose": "Illustrates ViT vs CNN smashed data similarity problem",
+            "placement_rationale": "Problem illustration belongs in left column to establish context before methodology"
+          }
+        ],
+        "spatial_rationale": "Foundation content establishes research gap; figure_4 visually demonstrates why ViT creates privacy vulnerabilities compared to CNN"
+      },
+      {
+        "section_id": "privacy_challenges",
+        "section_title": "Privacy Challenges",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "- Federated Learning Limitations:",
+          "- \u2022 ViT model size imposes excessive energy and communication burdens on edge devices"
+        ],
+        "**Split Learning Vulnerabilities:**": "\u2022 High similarity between smashed data and input enables reconstruction attacks",
+        "\u2022 Existing methods fail to secure ViT data without sacrificing accuracy": "visual_assets",
+        "spatial_rationale": "Supporting foundation content completes left column; text-only format balances visual-heavy sections in other columns",
+        "visual_assets": []
+      },
+      {
+        "section_id": "core_method",
+        "section_title": "DP-CutMixSL Method",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Core Innovation:** Patch-level randomized CutMix with differential privacy for ViT-based split learning",
+          "- \u25e6 Clients inject Gaussian noise then mask random patches using Dirichlet distribution",
+          "- \u25e6 Server aggregates Cutout data from multiple clients to create DP-CutMix smashed data"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Key visual showing accuracy and privacy trade-offs across experiments",
+            "placement_rationale": "MANDATORY: key_visual must be in middle column top priority as core research contribution anchor"
+          }
+        ],
+        "spatial_rationale": "Core methodology section with importance_level=1; contains mandatory key_visual (figure_3) at top of middle column per design requirements"
+      },
+      {
+        "section_id": "technical_workflow",
+        "section_title": "Technical Workflow",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Three-Stage Process:",
+          "1) Client generates Cutout smashed data via patch masking with random binary sequences",
+          "2) Gaussian mechanism applied: s\u0304'i = Mi \u2299 si + Ns for noise injection"
+        ],
+        "**Key Benefit:** Only fraction of smashed data shared, reducing privacy leakage and communication cost": "visual_assets",
+        "visual_id": "figure_1",
+        "visual_purpose": "Schematic illustration of complete DP-CutMixSL operations workflow",
+        "placement_rationale": "Method workflow diagram complements core method section in middle column",
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Recently, vision transformer (ViT) has started to outpace conventional CNN in computer vision tasks. Considering privacy-preserving distributed learning with ViT, federated learning (FL) communicates models, which becomes ill-suited due to.",
+          "- Motivation: Privacy-Preserving Distributed ML for ViT",
+          "- Edge devices generate sheer amounts of fresh data. To exploit user data for ML without violating privacy, FL keeps raw data locally stored while exchanging model parameters. However, ViT is often larger than CNN, imposing excessive energy."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "spatial_rationale": "Technical details support core methodology; figure_1 provides visual workflow to accompany algorithmic description"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "section_title_design": {
+    "selected_template": "rectangle_left",
+    "design_rationale": "Code-generated rectangle_left template for modern, design-forward appearance with color accent",
+    "color_palette": {
+      "theme_color": "#004681",
+      "mono_light": "#e6ebef",
+      "mono_dark": "#1f384d",
+      "title_text_color": "#000000",
+      "accent_rectangle_color": "#004681",
+      "background_color": "#FFFFFF"
+    },
+    "spacing_specifications": {
+      "title_left_padding": "4_spaces",
+      "rectangle_to_content_gap": 0.15
+    },
+    "section_applications": [
+      {
+        "section_id": "problem_statement",
+        "section_title": "ELO Instability Problem",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004681",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "background_context",
+        "section_title": "Arena Evaluation Background",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004681",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "core_methodology",
+        "section_title": "Stable Arena Framework",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004681",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "method_workflow",
+        "section_title": "Method Architecture",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004681",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "experimental_results",
+        "section_title": "Performance Validation",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004681",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "stability_analysis",
+        "section_title": "Stability Under Perturbations",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#004681",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      }
+    ]
+  }
+}

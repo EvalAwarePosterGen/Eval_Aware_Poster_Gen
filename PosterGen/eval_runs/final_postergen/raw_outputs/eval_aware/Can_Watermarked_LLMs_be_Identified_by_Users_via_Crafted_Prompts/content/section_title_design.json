@@ -1,0 +1,160 @@
+{
+  "section_title_design": {
+    "selected_template": "rectangle_left",
+    "design_rationale": "Code-generated rectangle_left template for modern, design-forward appearance with color accent",
+    "color_palette": {
+      "theme_color": "#633675",
+      "mono_light": "#ece6ef",
+      "mono_dark": "#361a41",
+      "title_text_color": "#000000",
+      "accent_rectangle_color": "#633675",
+      "background_color": "#FFFFFF"
+    },
+    "spacing_specifications": {
+      "title_left_padding": "4_spaces",
+      "rectangle_to_content_gap": 0.15
+    },
+    "section_applications": [
+      {
+        "section_id": "problem_motivation",
+        "section_title": "The Hidden Watermark Problem",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#633675",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "watermark_background",
+        "section_title": "Watermark Types & Detection",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#633675",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "waterprobe_core",
+        "section_title": "Water-Probe Methodology",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#633675",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "sampling_strategy",
+        "section_title": "Sampling & Consistency Analysis",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#633675",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "detection_results",
+        "section_title": "Detection Performance Results",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#633675",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "waterbag_enhancement",
+        "section_title": "Water-Bag Enhancement Strategy",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#633675",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      },
+      {
+        "section_id": "comparative_analysis",
+        "section_title": "Comparison With Prior Work",
+        "title_styling": {
+          "font_family": "Helvetica Neue",
+          "font_size": 48,
+          "font_weight": "bold",
+          "color": "#000000",
+          "alignment": "left"
+        },
+        "accent_styling": {
+          "type": "rectangle",
+          "color": "#633675",
+          "dimensions": {
+            "width": "golden_ratio_based_on_height",
+            "height": "title_height"
+          },
+          "position": "same_row"
+        }
+      }
+    ]
+  }
+}

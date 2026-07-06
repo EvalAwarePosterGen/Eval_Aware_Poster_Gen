@@ -1,0 +1,167 @@
+{
+  "metric_scores": {
+    "overall_score": 0.8123,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.8073,
+      "readability": 0.6264,
+      "aesthetic_proxy": 0.6081
+    },
+    "layout": {
+      "layout_health": 0.8073,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.7937,
+        "middle": 0.5318,
+        "right": 0.7051
+      },
+      "column_balance_gap": 0.2619,
+      "target_utilization_error": 0.2232
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 9,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.6081,
+      "readability_proxy": 0.6264,
+      "text_area_ratio": 0.4184,
+      "visual_area_ratio": 0.1202,
+      "whitespace_ratio": 0.4614,
+      "visual_balance": 0.6667,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  },
+  "optimizer_rounds": 2,
+  "repair_count": 2,
+  "repair_proposal_count": 2,
+  "repair_actions": [
+    {
+      "action": "move_section",
+      "section_id": "introduction",
+      "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+      "layout_health": 0.8073,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "experiments_and_data",
+      "rationale": "Metric issue flags right column lacks visual evidence; ensure strategy's compact tables are placed here for balance",
+      "layout_health": 0.8073,
+      "overflow_count": 0
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 2,
+    "accepted": [
+      {
+        "action": "move_section",
+        "section_id": "introduction",
+        "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+        "layout_health": 0.8073,
+        "overflow_count": 0,
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "action": "emphasize_section",
+        "section_id": "experiments_and_data",
+        "rationale": "Metric issue flags right column lacks visual evidence; ensure strategy's compact tables are placed here for balance",
+        "layout_health": 0.8073,
+        "overflow_count": 0
+      }
+    ],
+    "rejected": [],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.6524,
+      "layout_health": 0.0079,
+      "overflow_count": 2,
+      "column_utilization": {
+        "left": 1.1744,
+        "middle": 0.5318,
+        "right": 0.3244
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.8123,
+      "layout_health": 0.8073,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.7937,
+        "middle": 0.5318,
+        "right": 0.7051
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.6,
+      "strengths": [
+        "Key visual (Figure 2) correctly placed in middle column for immediate method identification",
+        "Logical left-to-right narrative flow established in strategy"
+      ],
+      "failures": [
+        "Left column overflow obscures problem statement (117% utilization)",
+        "Right column lacks visual anchors for quick result validation"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.5,
+      "strengths": [
+        "High content fidelity ensures traceable problem-method-result links",
+        "Section roles (problem, method, result) are clearly defined"
+      ],
+      "failures": [
+        "Redundant text sections on left (Introduction + Motivation) hinder story recovery",
+        "9 long bullets exceed text density targets, slowing comprehension"
+      ]
+    },
+    "deep_read": {
+      "score": 0.4,
+      "strengths": [
+        "Source evidence traceability is perfect (1.0 fidelity)",
+        "Method details sufficiently supported by visual architecture"
+      ],
+      "failures": [
+        "Result column lacks promised tables/figures to verify performance claims",
+        "Overflow elements risk cutting off critical problem formulation text"
+      ]
+    }
+  }
+}

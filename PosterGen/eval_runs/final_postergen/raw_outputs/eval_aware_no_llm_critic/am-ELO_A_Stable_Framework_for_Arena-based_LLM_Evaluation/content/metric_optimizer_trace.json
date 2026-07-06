@@ -1,0 +1,30 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.7227,
+    "top_candidates": [
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "experimental_results",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.7227,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.0,
+          "readability": 0.9564,
+          "aesthetic_proxy": 0.7576
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": 0.0
+  }
+]

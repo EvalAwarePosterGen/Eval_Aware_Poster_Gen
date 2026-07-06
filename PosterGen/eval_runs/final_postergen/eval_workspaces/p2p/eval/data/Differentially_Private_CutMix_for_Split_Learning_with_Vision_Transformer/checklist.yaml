@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "Poster header clearly displays the paper title and author affiliations.",
+      "max_score": 5
+    },
+    {
+      "description": "Introduction section explicitly states the privacy leakage and communication cost problems of ViT in Split Learning.",
+      "max_score": 5
+    },
+    {
+      "description": "A schematic diagram illustrates the DP-CutMixSL workflow involving Mixer, Clients, and Server roles.",
+      "max_score": 5
+    },
+    {
+      "description": "The patch-level CutMix mechanism and Gaussian noise injection process are visually or textually explained.",
+      "max_score": 5
+    },
+    {
+      "description": "Privacy analysis section includes the Rényi DP bound inequality or explicitly states the privacy ranking among methods.",
+      "max_score": 5
+    },
+    {
+      "description": "Experimental results include a table or chart comparing top-1 accuracy against baselines like DP-SL and DP-MixSL.",
+      "max_score": 5
+    },
+    {
+      "description": "Graphs depict the accuracy-privacy trade-off regarding noise variance or mixing group size.",
+      "max_score": 5
+    },
+    {
+      "description": "Scalability results showing accuracy improvement as the number of clients increases are included.",
+      "max_score": 5
+    },
+    {
+      "description": "Visual layout uses columns or numbering to guide the reader logically from problem to method to results.",
+      "max_score": 5
+    },
+    {
+      "description": "Conclusion section summarizes the main contribution regarding higher accuracy and privacy guarantees.",
+      "max_score": 5
+    }
+  ]
+}

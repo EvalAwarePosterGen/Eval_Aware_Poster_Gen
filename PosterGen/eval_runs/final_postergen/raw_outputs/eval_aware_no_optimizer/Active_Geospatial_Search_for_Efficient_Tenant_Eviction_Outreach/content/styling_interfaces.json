@@ -1,0 +1,17 @@
+{
+  "bullet_point_marker": "\u2022",
+  "bold_start_tag": "**",
+  "bold_end_tag": "**",
+  "italic_start_tag": "*",
+  "italic_end_tag": "*",
+  "color_start_tag": "<color:",
+  "color_end_tag": "</color>",
+  "line_spacing": 1.0,
+  "paragraph_spacing": 0.0,
+  "font_sizes": {
+    "title": 100,
+    "authors": 72,
+    "section_title": 64,
+    "body_text": 44
+  }
+}

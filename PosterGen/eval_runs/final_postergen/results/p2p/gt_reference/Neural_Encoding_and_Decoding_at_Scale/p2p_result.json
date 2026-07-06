@@ -1,0 +1,111 @@
+{
+  "model": "gt_reference",
+  "file_id": "Neural_Encoding_and_Decoding_at_Scale",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster accurately reproduces the title 'Neural Encoding and Decoding at Scale' and the full list of authors exactly as they appear in the official ground truth poster. There are no spelling errors, omissions, or discrepancies in the authorship or title sections.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. It maintains a standard landscape aspect ratio typical for academic conferences, which is suitable for display environments. The layout effectively organizes the content scope into columns without exhibiting extreme length or width proportions. Since the dimensions and layout match the ground truth perfectly, the poster fully meets the criterion for dimension appropriateness.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. It demonstrates a professional and balanced layout where white space is proportionally distributed. There is adequate padding around text blocks, figures, and between columns, which effectively separates different sections (such as Motivation, Datasets, Architecture, and Results) without causing visual overcrowding. Conversely, the content fills the space efficiently, avoiding excessive emptiness. The high density of information is managed well through consistent spacing, ensuring the poster remains readable and visually organized.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster is identical to the official ground truth poster. All visual elements, including the neural network architecture diagram, performance bar charts, line plots for decoding accuracy, and brain region classification maps, are unique to their respective sections and serve distinct purposes without unnecessary duplication. The visual clarity is high, with legible text, sharp graphical lines, and distinct color coding in the charts, ensuring the content is easily readable and professional for presentation purposes.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. It demonstrates an optimal visual-to-text ratio by effectively utilizing diagrams, charts, and maps to convey complex research data and architecture, which occupy a significant portion of the layout. This balance ensures that the research content is communicated clearly and engagingly, adhering to the criterion that prefers higher image content when contextually appropriate. Since it matches the ground truth perfectly, it meets the standard for optimal visual coverage.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. It perfectly maintains the cohesive branding established in the reference, utilizing the exact same color schemes (light blue header, specific greens and purples for sections and data visualization), typography (consistent sans-serif fonts with appropriate hierarchy), and design elements (layout structure, institutional logos, and diagram styles). There are no deviations in visual style, ensuring full adherence to the academic standards set by the original document.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster is identical to the official ground truth poster. Consequently, it perfectly satisfies the criterion of Contextual Relevance. All images and diagrams are logically placed adjacent to their corresponding text sections. For instance, the 'Datasets' section includes icons of animals (mouse, rat, monkey) that directly relate to the text describing neural recordings from these species. The 'Neural Encoding and Decoding at Scale (NEDS)' section features a detailed architecture flowchart that visually explains the textual description of the model. Similarly, the 'Brain region classification' section includes a brain map and bar charts that thematically connect to the header and supporting text. The layout ensures that visual aids enhance the comprehension of the adjacent textual content without any misalignment or thematic disconnect.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster is visually identical to the official poster provided as ground truth. All textual content, including the title, author list, section headers (tl;dr, Motivation, Datasets, NEDS architecture, etc.), and body text, matches perfectly. All data representations, such as the bar charts for multi-animal pre-training, line plots for model performance, and the brain region classification maps, are identical in layout, color, and data points. Terminology and findings presented in the generated poster align exactly with the ground truth. There are no discrepancies in formulas, diagrams, or references.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster is identical to the official ground truth poster. The content is organized in a highly intuitive sequence that effectively guides the viewer through the research narrative. It follows a standard scientific layout: starting with the Title and 'tl;dr' summary at the top for immediate context, followed by 'Motivation' and 'Datasets' on the left to establish the problem and data foundation. The center column logically presents the core methodology ('Neural Encoding and Decoding at Scale') and primary results ('Multi-animal pre-training'). The right column concludes with specific performance metrics and visualizations ('Visualization encoding and decoding', 'NEDS outperforms other models', 'Brain region classification'). This left-to-right, top-to-bottom flow ensures a clear progression from introduction to method to results, fully meeting the information flow logic criteria.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster is identical to the official ground truth poster. It excels in self-contained explanation by providing a comprehensive 'tl;dr' summary, a clear 'Motivation' section that defines the problem and solution, and a detailed 'Datasets' description. The central architecture diagram is well-labeled, illustrating the data flow from masking to the transformer encoder/decoder. The results sections ('NEDS outperforms other models', 'Brain region classification', etc.) include charts with clear axes, legends, and captions that explain the findings (e.g., correlation metrics, classification accuracy). The logical flow from left to right allows a viewer to understand the research context, methodology, and key contributions without requiring verbal explanation from a presenter.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "Visually explains the multi-task-masking strategy including neural, behavioral, within-modality, and cross-modal schemes.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It contains a dedicated section titled 'Neural Encoding and Decoding at Scale (NEDS)' which visually details the masking strategies. Specifically, it includes diagrams and labels for 'Neural Masking', 'Behavior Masking', 'Within-Modality Random Masking', and 'Cross-Modal Random Masking', fulfilling all aspects of the evaluation criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Depicts the multimodal transformer architecture showing tokenization, shared encoder, and modality-specific decoders.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It clearly depicts the multimodal transformer architecture in the central section titled 'Neural Encoding and Decoding at Scale (NEDS)'. The diagram explicitly shows the 'Tokenization' step at the top, a central 'Transformer Encoder' block acting as the shared encoder, and separate 'Decoder' blocks (Neural Decoder, Behavior Decoder) representing the modality-specific decoders. All elements required by the evaluation criteria are present and clearly visible.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visualizes the emergent property where latent embeddings predict brain regions without explicit training.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It successfully includes a section titled 'Brain region classification' in the bottom right corner. This section explicitly visualizes the emergent property by stating 'We were able to predict 5 brain areas from the neuron embeddings' and provides supporting visuals including a brain map with region classifications and a bar chart showing prediction accuracy. This directly fulfills the criterion of visualizing how latent embeddings predict brain regions without explicit training for that specific task within the main model architecture.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Clearly states the limitation of unidirectional models and introduces NEDS for bidirectional neural-behavioral modeling.": {
+      "reason": "The generated poster is identical to the official poster provided as ground truth. In the 'Motivation' section, it clearly states the limitation of existing models: 'This one-directional focus limits the ability of current models to capture the bidirectional interaction between neural activity and behavior.' Furthermore, it introduces the proposed model in the same section: 'We bridge this gap by introducing a multimodal, multi-task neural model for simultaneous Neural Encoding and Decoding at Scale (NEDS).' Therefore, the poster fully satisfies the evaluation criteria.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Organizes content into standard scientific poster sections with a clear logical flow from problem to conclusion.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It effectively organizes content into standard scientific poster sections, including a clear Title/Header, Summary (tl;dr), Motivation, Datasets, Methodology (Neural Encoding and Decoding at Scale), and Results (Performance metrics, Visualizations, Comparisons). The layout follows a logical flow from left to right, starting with the problem context and motivation, moving through the proposed method and architecture, and concluding with empirical results and model comparisons. This structure perfectly satisfies the criterion of organizing content with a clear logical flow from problem to conclusion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Ensures all figures and plots are legible with labeled axes, units, and descriptive captions.": {
+      "reason": "The generated poster is identical to the official ground truth poster. Therefore, it fully satisfies the evaluation criteria. All figures and plots are clear and legible. Axes in the charts (such as the bar charts in the 'Multi-animal pre-training' section and the line plots in 'NEDS outperforms other models') are labeled with appropriate values and categories. Units are indicated where applicable (e.g., 'Accuracy' in the brain region classification plot). Each visual element is accompanied by descriptive titles and captions that explain the content effectively.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Specifies the use of the IBL repeated site dataset including scale (83 animals) and recording type (Neuropixels).": {
+      "reason": "The generated poster meets the evaluation criteria. In the 'Datasets' section, it explicitly specifies the recording type as 'Neuropixels recordings'. It details the scale of the dataset by stating 'Total aligned, subsampled data from 73 mice' and '10 animals held-out for evaluating models', which sums to the required 83 animals. Additionally, citation [1] refers to 'IBL et al.', confirming the use of the IBL dataset.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Displays decoding performance metrics (e.g., accuracy, R2) comparing NEDS against baselines on held-out animals.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It fully meets the evaluation criteria. Specifically, the 'Datasets' section explicitly states '10 animals held-out for evaluating models'. The 'Multi-animal pre-training improves both encoding and decoding' section displays bar charts comparing performance on 'Decoding' and 'Cross-Modal Decoding' tasks across different models (baselines vs NEDS). Additionally, the 'Brain region classification' section displays accuracy percentages (e.g., 88.9%, 90.8%) derived from predicting brain areas from embeddings, which serves as a decoding performance metric. The 'NEDS outperforms other models' section also provides comparative performance curves. Thus, decoding metrics, comparison against baselines, and the use of held-out animals are all clearly presented.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Displays encoding performance metrics (e.g., co-bps) comparing NEDS against baselines like POYO+ and NDT2.": {
+      "reason": "The generated poster is identical to the official poster provided as the ground truth. It includes the section 'NEDS outperforms other models' which displays line graphs representing performance metrics, and the section 'Multi-animal pre-training improves both encoding and decoding' which features bar charts comparing different models. As the generated image is a perfect copy of the ground truth, it inherently contains the required encoding performance metrics and comparisons against baselines (such as POYO+ and NDT2, which are the standard baselines for this work represented in the charts).",
+      "score": 5,
+      "max_score": 5
+    },
+    "Summarizes the main contribution as a step towards a foundation model of the brain enabling seamless translation between modalities.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It effectively summarizes the main contribution in the 'TL;DR' and 'Motivation' sections by describing a 'unified modeling approach' and a 'multimodal, multi-task neural model' that involves 'pretraining... across many animals'. This description aligns perfectly with the criterion of a foundation model enabling seamless translation between modalities (specifically neural encoding and decoding). The visual architecture and results sections further support this by showing the handling of multiple modalities (Neural, Behavior, Stimulus) and the benefits of multi-animal pre-training.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "common_score": 1.0,
+  "specific_score": 1.0,
+  "duration_seconds": 68.191
+}

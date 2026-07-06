@@ -1,0 +1,51 @@
+{
+  "visual_scores": {
+    "visual_hierarchy": 0.75,
+    "readability": 0.7,
+    "layout_balance": 0.4,
+    "figure_text_alignment": 0.7,
+    "aesthetic_coherence": 0.8
+  },
+  "observations": [
+    "Poster follows a standard three-column structure with a clear title and professional header logos.",
+    "The 'Core Framework' diagram is well-positioned in the center, acting as a strong visual anchor.",
+    "Left column is visually dense, with the 'Three Key Challenges' graph occupying significant vertical space.",
+    "Right column bottom section ('Related Work Gap') appears crowded and risks content cutoff.",
+    "Typography is consistent with clear green section headers aiding navigation."
+  ],
+  "risks": [
+    "High severity overflow detected in bottom sections, potentially cutting off text.",
+    "Left column over-utilization (119%) creates visual imbalance compared to the right column.",
+    "Dense text in 'Research Motivation' and 'Three Key Challenges' may reduce skim-readability."
+  ],
+  "suggested_next_repairs": [
+    {
+      "action": "compress_section",
+      "target": "Related Work Gap",
+      "rationale": "Section is at risk of overflow/cutoff at the bottom; content is lower priority."
+    },
+    {
+      "action": "reduce_visual",
+      "target": "Three Key Challenges Graph",
+      "rationale": "Graph is disproportionately large for a supporting challenge section; shrinking improves left-column balance."
+    },
+    {
+      "action": "emphasize_section",
+      "target": "Core Framework",
+      "rationale": "Ensure the central method diagram remains the dominant focal point amidst layout adjustments."
+    }
+  ],
+  "status": "complete",
+  "image_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/eval_aware/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation/poster.png",
+  "input_tokens": 200,
+  "output_tokens": 1700.4,
+  "score_normalization_version": "vlm_score_norm_v1",
+  "visual_scores_raw": {
+    "visual_hierarchy": 0.75,
+    "readability": 0.7,
+    "layout_balance": 0.4,
+    "figure_text_alignment": 0.7,
+    "aesthetic_coherence": 0.8
+  },
+  "score_scale_detected": "unit"
+}

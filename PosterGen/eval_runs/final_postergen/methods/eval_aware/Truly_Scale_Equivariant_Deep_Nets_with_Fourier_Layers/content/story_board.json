@@ -1,0 +1,82 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant.",
+          "- To address this shortcoming, we directly formulate downscaling in the discrete domain with consideration of anti-aliasing. We then propose a novel architecture based on Fourier layers to achieve truly scale-equivariant deep nets, i.e..",
+          "- Our contributions are as follows:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then.",
+          "- Recently, there has been a line of work on developing scale-equivariant convolutions networks to more effectively learn multi-resolution features. At a high level, these works achieve scale-equivariant convolution layers through.",
+          "- Despite these successes, we point out that the aforementioned works are not truly scale-equivariant in practice. Specifically, these works are derived using a continuous domain down-scaling operation, i.e., there is no need to consider."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "preliminaries",
+        "section_title": "Preliminaries",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Discrete Fourier Transform (DFT). Given an input vector x \u2208 R^N, we consider F: R^N \u2192 C^N be the discrete Fourier Transform (DFT) which has the form:",
+          "- X = F(x) such that X[k] \u225c (1/N) \u03a3(n=0 to N-1) x[n]e^(-j(2\u03c0/N)kn)",
+          "- where j denotes the unit imaginary number. The corresponding inverse DFT (IDFT) is defined as x = F^(-1)(X)."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "approach",
+        "section_title": "Approach",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including the convolution layer, non-linearities, and pooling layers.",
+          "- Claim 1:** Let g denote a deep net such that y = g(x). If this deep net g can be equivalently represented as a set of functions G\u0303_k: C^(2k+1) \u2192 C such that Y[k] = G\u0303_k(X[-k:k]) \u2200 k, then g is scale-equivariant. In other words, an output's.",
+          "- Spatially local Fourier layer:** For computer vision, learning local features is crucial. We propose a localized Fourier layer where we constrain the degree of freedom in the kernel K such that the respective spatial kernel k is spatially."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "experiments",
+        "section_title": "Experiments",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Datasets:** We conduct experiments on MNIST-scale and STL-10 datasets following our theoretical setup using ideal downsampling.",
+          "- Evaluation Metrics:",
+          "- Classification accuracy for task performance"
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

@@ -1,0 +1,62 @@
+{
+    "1": {
+        "caption": "Table 1. Ranking the importance of task variables for driving neural activity. We use multi-session NEDS to rank the importance of each variable for neural encoding. We measure encoding performance in bits per spike (bps), where higher values indicate better performance. We show the average and standard error of the encoding performance for each task variable across the 10 animals.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-1.png",
+        "width": 1176,
+        "height": 150,
+        "figure_size": 176400,
+        "figure_aspect": 7.84,
+        "min_width": 11,
+        "min_height": 1,
+        "max_width": 14,
+        "max_height": 1
+    },
+    "2": {
+        "caption": "Table 2. Ablation study of within-modality and cross-modal masking. We evaluate the impact of the cross-modal and within-modality masking schemes on the performance of NEDS in both single-session experiments. The metrics are computed on the held-out test sessions.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-2.png",
+        "width": 1950,
+        "height": 336,
+        "figure_size": 655200,
+        "figure_aspect": 5.803571428571429,
+        "min_width": 19,
+        "min_height": 3,
+        "max_width": 24,
+        "max_height": 4
+    },
+    "10": {
+        "caption": "Table 10. Benchmark of NEDS and other multi-session models. We evaluate all decoding models on choice and block (accuracy), and wheel speed and whisker motion energy (single-trial R 2 ). Each baseline is pretrained on 74 sessions of IBL data and fine-tuned on 10 unseen, held-out sessions. We show the average and standard error for all methods across the 10 sessions.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-10.png",
+        "width": 1462,
+        "height": 359,
+        "figure_size": 524858,
+        "figure_aspect": 4.072423398328691,
+        "min_width": 14,
+        "min_height": 3,
+        "max_width": 18,
+        "max_height": 4
+    },
+    "11": {
+        "caption": "Table 11. Ablation of modality and temporal embeddings in NEDS . We ablate the embeddings for single-session NEDS and test the performance on the IBL repeated site dataset. Reported values are means \u00b1 standard deviations across 10 test sessions.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-11.png",
+        "width": 2420,
+        "height": 415,
+        "figure_size": 1004300,
+        "figure_aspect": 5.831325301204819,
+        "min_width": 24,
+        "min_height": 4,
+        "max_width": 30,
+        "max_height": 5
+    },
+    "12": {
+        "caption": "Table 12. Benchmark of NEDS on the MC-RTT dataset. We evaluate single-session NEDS and a baseline MLP on finger velocity decoding (single-trial R 2 ). Multimodal NEDS outperforms both the unimodal variant and MLP.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-12.png",
+        "width": 1272,
+        "height": 298,
+        "figure_size": 379056,
+        "figure_aspect": 4.268456375838926,
+        "min_width": 12,
+        "min_height": 2,
+        "max_width": 15,
+        "max_height": 3
+    }
+}

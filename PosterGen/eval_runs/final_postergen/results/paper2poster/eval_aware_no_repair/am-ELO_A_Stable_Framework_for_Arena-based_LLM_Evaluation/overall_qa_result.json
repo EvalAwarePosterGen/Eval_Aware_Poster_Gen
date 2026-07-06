@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.2,
+    "avg_understanding_accuracy": 0.28,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.2,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Abstract, 3rd bullet ('novel stable arena framework')"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Abstract, 2nd bullet ('instability problem due to ranking inconsistency')"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Introduction, last bullet ('highly sensitive to the order in which data is presented')"
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "Abstract, 2nd bullet ('lack of attention to the varying')"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "Abstract, 2nd bullet ('instability problem')"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Methodology section ('MLE insensitivity to sample order')"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Abstract, 3rd bullet ('stable arena framework')"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Methodology section ('MLE insensitivity to sample order')"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Methodology section ('Traditional ELO is based on iterative algorithm... we propose m-ELO')"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Abstract, 3rd bullet ('stable arena framework')"
+                },
+                "Question 42": {
+                    "answer": "C",
+                    "reference": "Abstract, 2nd & 3rd bullets ('instability problem', 'address these issues')"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            },
+            "understanding_accuracy": 0.28,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Abstract section ('Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs)')"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Abstract section ('Existing framework based on ELO rating system') and Preliminary section"
+                },
+                "Question 3": {
+                    "answer": "A",
+                    "reference": "Background and Related Work section ('arena-based evaluation involves models competing')"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Background and Related Work section ('Current research divides into three key categories: Battle Scenarios...')"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Preliminary section ('Each competitor is assigned rating R', 'When two models compete')"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Abstract section ('suffers from the inevitable instability problem') and Introduction section"
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "Introduction section ('The existing ELO method treats data as dynamic, making results highly sensitive to the order')"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Abstract section ('lack of attention to the varying') and Introduction section ('Human factor')"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "Abstract section ('instability problem due to ranking inconsistency')"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Methodology section ('Traditional ELO is based on iterative algorithm with results dependent on sample order')"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Abstract section ('we introduce a novel stable arena framework')"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Methodology section ('4.1 MLE for ELO (m-ELO) Estimation')"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Abstract section ('lack of attention to the varying') and Methodology title ('am-ELO')"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Abstract section ('address these issues by enhancing the ELO Rating System')"
+                },
+                "Question 15": {
+                    "answer": "B",
+                    "reference": "Abstract section ('stable arena framework')"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "Methodology section ('Traditional ELO is based on iterative algorithm... Inspired by MLE... we propose m-ELO')"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Abstract section ('lack of attention to the varying') and Methodology title"
+                },
+                "Question 18": {
+                    "answer": "B",
+                    "reference": "Abstract section ('stable arena framework')"
+                },
+                "Question 19": {
+                    "answer": "D",
+                    "reference": "Abstract section ('novel stable arena framework')"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "Abstract section ('enhancing the ELO Rating System')"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Methodology section ('MLE for ELO (m-ELO) Estimation')"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "D",
+                    "reference": "Preliminary: ELO Rating System chart (Loss axis shows am-ELO line lower than ELO)"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Background and Related Work section ('exemplified by Chatbot Arena')"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Abstract section ('address these issues by enhancing the ELO Rating System')"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "Abstract section ('novel stable arena framework')"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Abstract section ('address these issues [instability]')"
+                }
+            }
+        }
+    }
+}

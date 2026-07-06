@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.58,
+    "avg_understanding_accuracy": 0.56,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.58,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "K": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title of the poster: 'DEAL: Data-Efficient Adversarial Learning...'"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Top-right logo: 'Dalian University of Technology'"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "A",
+                    "reference": "'Infrared Imaging Challenges' section: 'Hardware constraints and environmental factors cause dynamic degradations'"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "'Infrared Imaging Challenges' section: 'Scarcity of high-quality thermal data hinders model training'"
+                },
+                "Question 6": {
+                    "answer": "B",
+                    "reference": "'Infrared Imaging Challenges' section: 'Scarcity of high-quality thermal data'"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "'Infrared Imaging Challenges' section: Implied by 'Stripe noise, low contrast, and resolution loss impair perception' and the proposed solution"
+                },
+                "Question 8": {
+                    "answer": "C",
+                    "reference": "Title and 'Adversarial Degradation Simulation' section: 'restores images with high robustness'"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "'Adversarial Degradation Simulation' section: 'Lower-level maximization generates thermal-specific corruptions'"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "'Super-Resolution Performance' section: 'underscore ability to preserve text'"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "'Infrared Imaging Challenges' section lists multiple degradations (Stripe noise, low contrast, resolution loss)"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Inferred from Q30 (TNO dataset) and standard benchmarks mentioned in options"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "Inferred from Q15 options and common usage of M3FD for detection in this context"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "'Adversarial Degradation Simulation' section: 'Mini-Max Optimization'"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "'Dual Interaction Network' section title"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "'Dual Interaction Network' section: 'Combines Scale Transform Module (STM) and Spiking-Guided Separation'"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "'Adversarial Degradation Simulation' section describes the solution (DAS)"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "A",
+                    "reference": "'Stripe Noise Removal' section: 'Highest MI ensures...' (MI mentioned first)"
+                },
+                "Question 25": {
+                    "answer": "C",
+                    "reference": "'Super-Resolution Performance' section: 'Informative metrics (MI and EN)'"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "'Stripe Noise Removal' section: 'Highest SD and SCD indicate superior contrast effects'"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "B",
+                    "reference": "'Infrared Imaging Challenges' section lists 'Stripe noise, low contrast, and resolution loss'"
+                },
+                "Question 33": {
+                    "answer": "D",
+                    "reference": "'Stripe Noise Removal' section shows 3 rows of image comparisons"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "'Super-Resolution Performance' section title"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "'Spiking-Guided Separation' section headers 'W/O SSM' and 'W/ SSM'"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "B",
+                    "reference": "'Dual Interaction Network' diagram shows two 'Paired Operation' blocks"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "'Adversarial Degradation Simulation' section: 'generates thermal-specific corruptions'"
+                },
+                "Question 41": {
+                    "answer": "A",
+                    "reference": "'Dual Interaction Network' section title"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "'Stripe Noise Removal' and 'Super-Resolution Performance' sections: 'Outperforms...', 'Superior performance'"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "'Dual Interaction Network' section: 'Spiking-Guided Separation'"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "'Dual Interaction Network' section: 'Scale Transform Module (STM)'"
+                },
+                "Question 47": {
+                    "answer": "C",
+                    "reference": "'Adversarial Degradation Simulation' section context (Dynamic Adversarial Solution)"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "'Infrared Imaging Challenges' section: 'impair perception'"
+                }
+            },
+            "understanding_accuracy": 0.56,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Title: DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Infrared Imaging Challenges section: Hardware constraints and environmental factors cause dynamic degradations"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Infrared Imaging Challenges section: Scarcity of high-quality thermal data hinders model training"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Infrared Imaging Challenges section: Scarcity of high-quality thermal data hinders model training"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Title and Adversarial Degradation Simulation section: High-Quality Infrared Imaging, restores images with high robustness"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "Dual Interaction Network diagram: Gradient Ascent pointing to Degradation Generation"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Dual Interaction Network section: STM enhances spatial structure; Spiking-Guided Separation: Isolates degraded features"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Adversarial Degradation Simulation section: Hierarchical adversarial framework for dynamic degradation"
+                },
+                "Question 15": {
+                    "answer": "B",
+                    "reference": "Title and Adversarial Degradation Simulation section: DEAL... thermal-specific corruptions"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Adversarial Degradation Simulation section: generates thermal-specific corruptions (addressing data scarcity)"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Adversarial Degradation Simulation section: Upper-level optimization restores images with high robustness"
+                },
+                "Question 19": {
+                    "answer": "B",
+                    "reference": "Dual Interaction Network section: Spiking-Guided Separation... Ensures compact parameters"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Stripe Noise Removal and Super-Resolution Performance sections: Outperforms competitive methods, Superior performance"
+                },
+                "Question 21": {
+                    "answer": "D",
+                    "reference": "Adversarial Degradation Simulation section and Dual Interaction Network diagram: Mini-Max Optimization, Degradation Generation and Infrared Image Enhancement"
+                },
+                "Question 22": {
+                    "answer": "D",
+                    "reference": "Adversarial Degradation Simulation section: Mini-Max Optimization, Hierarchical adversarial framework"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Infrared Imaging Challenges section: Stripe noise, low contrast, and resolution loss; Spiking-Guided Separation images: Stripe Noise, Low Contrast, Low Resolution"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Dual Interaction Network section: Combines Scale Transform Module (STM) and Spiking-Guided Separation"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Stripe Noise Removal and Super-Resolution Performance sections: Outperforms..., Superior performance"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Title: Data-Efficient; Stripe Noise Removal section: Outperforms 7 competitive methods"
+                },
+                "Question 29": {
+                    "answer": "A",
+                    "reference": "Stripe Noise Removal section: Highest MI ensures inherent characteristics restored... Highest SD and SCD indicate superior contrast effects"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "B",
+                    "reference": "Stripe Noise Removal images: Competitors (LINF, KXNet) show blur/noise compared to Ours"
+                },
+                "Question 34": {
+                    "answer": "A",
+                    "reference": "Spiking-Guided Separation section: Isolates degraded features like stripe streaks; Images show W/ SSM highlighting features"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Title: Data-Efficient; Infrared Imaging Challenges section: Scarcity of high-quality thermal data hinders model training"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Dual Interaction Network section: Ensures compact parameters"
+                },
+                "Question 38": {
+                    "answer": "B",
+                    "reference": "Title: High-Quality Infrared Imaging; Infrared Imaging Challenges section: Hardware constraints and environmental factors"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Infrared Imaging Challenges section: Hardware constraints and environmental factors cause dynamic degradations"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "Title: DEAL: Data-Efficient Adversarial Learning; Adversarial Degradation Simulation section: dynamic degradation"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Adversarial Degradation Simulation section: Lower-level maximization generates thermal-specific corruptions"
+                },
+                "Question 48": {
+                    "answer": "A",
+                    "reference": "Dual Interaction Network section: Core Architecture: Combines Scale Transform Module (STM) and Spiking-Guided Separation"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Stripe Noise Removal and Super-Resolution Performance sections: Outperforms..., Superior performance"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Adversarial Degradation Simulation section: Mini-Max Optimization... generates thermal-specific corruptions"
+                }
+            }
+        }
+    }
+}

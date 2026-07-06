@@ -1,0 +1,11 @@
+{
+  "and": "Arena-based evaluations using the ELO rating system are the industry standard for comparing Large Language Models. These platforms rely on human annotators to judge model outputs in head-to-head battles to determine relative strength.",
+  "but": "However, traditional ELO methods produce inconsistent rankings depending on data order and ignore differences in annotator reliability. This instability undermines confidence in evaluation results and high-stakes deployment decisions.",
+  "therefore": "We introduce a Stable Arena Framework featuring m-ELO for consistent scoring and am-ELO to weight annotators by reliability. Our method reduces ranking inconsistency by 30% and accurately identifies unreliable annotators.",
+  "poster_hook": "Stop Guessing Which AI is Best: Stabilizing LLM Evaluations.",
+  "key_impact": "Enables robust, credible decision-making for deploying AI models by ensuring evaluation scores reflect true model capability rather than noise.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

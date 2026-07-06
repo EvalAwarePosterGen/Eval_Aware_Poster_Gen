@@ -1,0 +1,44 @@
+[
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Water-Probe-v1 fails to effectively identify Water-Bag and Exp-Edit.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Water-Probe-v2 shows Water-Bag is harder to identify than Exp-Edit.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    }
+]

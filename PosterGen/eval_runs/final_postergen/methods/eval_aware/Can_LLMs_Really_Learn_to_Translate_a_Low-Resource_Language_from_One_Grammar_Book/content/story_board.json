@@ -1,0 +1,82 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books.",
+          "- Machine Translation from One Book (Tanzer et al., 2024) suggests that prompting long-context LLMs with one grammar book enables English\u2013Kalamang translation.",
+          "- We investigate the source of this translation ability, finding almost all improvements stem from the book's parallel examples rather than its grammatical explanations."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks such as parallel data for machine translation. However, over 50% of languages have both a dictionary and a grammar. While.",
+          "- Key Findings:",
+          "- Parallel examples are essential for translation: We disentangle grammar books' parallel examples from grammatical explanations, finding explanations add no significant advantage over parallel data. Adding explanations gives +0.7 CHRF++."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Grammar for low-resource machine translation: Translation of low and extremely-low resource languages with LLMs is currently of significant interest. Methods include fine-tuning, dictionary prompting, and retrieval-augmented few-shot.",
+          "- Linguistics in NLP: Incorporating linguistic information into NLP models is a long-standing goal with mixed results. Past work sees gains from adding syntactic knowledge using constituency parses, grammar supertags, or tree-structured.",
+          "- Interlinear Glossed Text Prediction: Language documentation involves describing underlying grammar given surface forms. IGT comprises morphologically segmented transcription, aligned interlinear gloss with subword-level information, and."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "methodology",
+        "section_title": "Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Grammar Books for Translation: We manually filter grammar books into parallel examples and word pairs, and explanatory descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation is.",
+          "- Neural Machine Translation Approaches: To compare LLM-based approach with standard MT, we fine-tune NLLB-1.3B on parallel data from the grammar book. We expect similar results with a small encoder-decoder model, confirming useful.",
+          "- Typological Feature Prompting: We introduce a text-based method for incorporating typological information into prompts. We extract categorical typological feature specifications from Grambank for Kalamang, Nepali, Guarani, and English."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "experimental_setup",
+        "section_title": "Experimental Setup",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Data: We use preprocessed Kalamang grammar book with additional processing for irregularities. We similarly preprocess Nepali and Paraguayan Guarani grammar texts. We prompt with entire grammar (BOOKall), extract parallel glossed examples.",
+          "- Models: We use API-only Gemini-1.5-Flash-001 with 1M token context window, significantly larger than other models. We also use Llama-3.1-8B base and instruction-tuned models with 128k token context. We test Llama-Instruct and fine-tune.",
+          "- Evaluation: We evaluate translation automatically with CHRF++ which takes into account word order and character n-gram overlap. We report scores for trimmed responses after first newline to distinguish translation quality from."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

@@ -1,0 +1,62 @@
+{
+    "1": {
+        "caption": "Table 1: Detection similarities for various LLMs with and without different watermarks, calculated using Equation 9 and our two identification methods: Water-Probe-v1 and Water-Probe-v2 . indicates high-confidence watermark identification and indicates low-confidence watermark identification while no color indicates no watermark identified. The corresponding z-scores can be found in Table 7 in the Appendix.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-table-1.png",
+        "width": 1975,
+        "height": 1126,
+        "figure_size": 2223850,
+        "figure_aspect": 1.7539964476021315,
+        "min_width": 19,
+        "min_height": 11,
+        "max_width": 24,
+        "max_height": 14
+    },
+    "2": {
+        "caption": "Table 2: Performance comparison of Water-Bag Strategy and Exp-Edit algorithm in watermarked LLM identification and watermarked text detection. Water-Bag is evaluated with varying bag sizes, while Exp-Edit is tested with different key lengths. represents high-confidence watermark and represents low-confidence watermark. Detail of z-score could be seen in Appendix H.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-table-2.png",
+        "width": 1969,
+        "height": 522,
+        "figure_size": 1027818,
+        "figure_aspect": 3.7720306513409962,
+        "min_width": 19,
+        "min_height": 5,
+        "max_width": 24,
+        "max_height": 6
+    },
+    "9": {
+        "caption": "Table 5: Details of watermarking algorithms tested in our work.Table 6: Z-scores of waterbag method and Exp-Edit method. represents high-confidence watermark and represents low-confidence watermark, while no color means no watermark. This table provides supplementary information on the similarity content in Table 2.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-table-9.png",
+        "width": 1950,
+        "height": 1212,
+        "figure_size": 2363400,
+        "figure_aspect": 1.608910891089109,
+        "min_width": 19,
+        "min_height": 12,
+        "max_width": 24,
+        "max_height": 15
+    },
+    "11": {
+        "caption": "Table 7: Z-scores for watermark detection on various LLMs with and without watermarks using Watermark-Probe-1 and Watermark-Probe-2 . indicates high-confidence watermark identification, indicates low-confidence watermark identification, while no color indicates no watermark identified. This table provides supplementary information on the similarity content in Table 1.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-table-11.png",
+        "width": 1965,
+        "height": 1063,
+        "figure_size": 2088795,
+        "figure_aspect": 1.8485418626528691,
+        "min_width": 19,
+        "min_height": 10,
+        "max_width": 24,
+        "max_height": 13
+    },
+    "13": {
+        "caption": "Table 9: Experimental Results with Argmax Sampling On Exp-EditTable 10: Experimental Results with Multinomial Sampling On Exp-Edit, which is the most challenging case for watermarked LLM identification.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-table-13.png",
+        "width": 1743,
+        "height": 601,
+        "figure_size": 1047543,
+        "figure_aspect": 2.9001663893510816,
+        "min_width": 17,
+        "min_height": 6,
+        "max_width": 21,
+        "max_height": 7
+    }
+}

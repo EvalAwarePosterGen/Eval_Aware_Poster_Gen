@@ -1,0 +1,89 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Abstract",
+      "section_type": "foundation",
+      "content": "Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books. Machine Translation from One Book (Tanzer et al., 2024) suggests that prompting long-context LLMs with one grammar book enables English-Kalamang translation, an XLR language unseen by LLMs. We investigate the source of this translation ability, finding almost all improvements stem from the book's parallel examples rather than its grammatical explanations. We find similar results for Nepali and Guarani, seen low-resource languages, and we achieve performance comparable to an LLM with a grammar book by simply fine-tuning an encoder-decoder translation model. We then investigate where grammar books help by testing two linguistic tasks, grammaticality judgment and gloss prediction, and we explore what kind of grammatical knowledge helps by introducing a typological feature prompt that achieves leading results on these more relevant tasks. We thus emphasise the importance of task-appropriate data for XLR languages: parallel examples for translation, and grammatical data for linguistic tasks. As we find no evidence that long-context LLMs can make effective use of grammatical explanations for XLR translation, we conclude data collection for multilingual XLR tasks such as translation is best focused on parallel data over linguistic description.",
+      "key_points": [
+        "Grammar book parallel examples drive translation performance, not grammatical explanations",
+        "Fine-tuning small models matches long-context LLM performance",
+        "Typological prompting excels on linguistic tasks (grammaticality judgment, gloss prediction)",
+        "Recommend parallel data collection over linguistic description for XLR translation"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar. While human-readable, grammar texts are difficult to incorporate into most NLP models due to their non-standard, unstructured format. Large language models (LLMs) can handle free-form textual instructions and provide a potential solution to this data mismatch.\n\nMachine Translation from One Book (Tanzer et al., 2024) claims LLMs can learn to translate between Kalamang (kgv)\u2014a newly-documented language unseen in LLM training data\u2014and English via in-context learning with only a grammar book. We note that kgv has over 3,000 parallel sentences, a dictionary with over 3,000 definitions, a 500-page grammar book consisting of grammatical explanations and over 1000 parallel glossed examples, and nearly 100 typological feature specifications. This level of resources is comparable to or more than thousands of XLR languages have, thus we expect most of these are also minimally represented in LLMs' pretraining data.\n\nKey Findings:\n\u2022 Parallel examples are essential for translation: We disentangle grammar books' parallel examples from grammatical explanations, finding explanations add no significant advantage over parallel data: adding +0.7 CHRF++ into kgv, and into eng scores fall -0.3 points adding explanations to parallel sentences; and quality drops up to 8 points with parallel data removed. Our findings generalise to Nepali (npi) and Guarani (gug), where the book's parallel sentences outperform the full book by up to 4 CHRF++.\n\u2022 Fine-tuning matches long-context LLMs: We fine-tune small translation models on the parallel data, achieving competitive results within 0.2 CHRF++ of the performance of Gemini with a grammar book into kgv, and beating Llama-3.1-8B settings with access to the same data by up to 20 points.\n\u2022 Typological prompting outperforms explanations and helps linguistic tasks: We introduce a novel typological feature prompt, and for kgv and npi translation we find our method is more effective than explanations into eng, but not into XLR languages. On kgv grammaticality judgment, our typological prompt improves up to 3% over the book's 1.2k parallel sentences and 8% over the whole book. For gloss prediction, parallel sentences again beat the book by up to 5.3% morpheme accuracy, and adding typology achieves leading performance on this task.\n\u2022 Task-appropriate data is therefore essential: In the current paradigm, we recommend that data collection for XLR MT is thus better focused on parallel data over linguistic description, given the advantages in token efficiency, computational cost, and availability.",
+      "key_points": [
+        "Over 50% of languages have dictionaries and grammars but lack parallel corpora",
+        "LLMs can handle unstructured grammar texts but may not exploit them effectively",
+        "Kalamang has substantial resources comparable to thousands of XLR languages",
+        "Four main contributions: parallel data importance, fine-tuning efficiency, typological prompting, task-appropriate data recommendation"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Related Work",
+      "section_type": "foundation",
+      "content": "Grammar for low-resource machine translation: Translation of low and extremely-low resource languages (here meaning <100k and 10k parallel examples respectively) with LLMs is currently of significant interest. Methods include fine-tuning, dictionary prompting, and retrieval-augmented few-shot prompting. Alongside advances in long-context LLMs, recent work has introduced grammar information in context for various tasks: textbook-style prompts with LLM-generated parses show limited gains against parallel sentences; adding singular syntactic rules shows small effects; chaining morphological analysis, dictionary and LLM-summarised grammar book shows small gains from book passages over dictionary-only setup.\n\nMachine Translation from One Book (MTOB) introduces a translation test set for Kalamang (unseen by LLMs), plus a grammar book and additional parallel sentences. MTOB suggests long-context LLMs can exploit linguistic knowledge for XLR translation. However, several issues mean MTOB leaves open questions: test sets of 50 short examples are potentially too small; human baseline is flawed as they may learn from examples at test time; MTOB uses CHRF which does not factor in word order (unlike CHRF++); MTOB's results would benefit from further ablations since signal from parallel sentences and explanations is not disentangled.\n\nLinguistics in NLP: Incorporating linguistic information into NLP models is a long-standing goal with mixed results. Past work sees gains from adding syntactic knowledge using constituency parses, grammar supertags, or tree-structured models. Typology is available for many languages in standardised feature databases; features describe languages in terms of word order rules, verb tenses, and noun cases. Typological features have been incorporated with some success as embeddings but several studies find minimal positive effects on performance.\n\nInterlinear Glossed Text (IGT) Prediction: Language documentation involves describing underlying grammar given surface forms. IGT comprises morphologically segmented transcription, aligned interlinear gloss with subword-level lexical and grammatical information, and sentence-level translation. IGT prediction is well-motivated for XLR languages where it assists annotators for documentation and preservation. Prior methods include supervised neural models or adapting multilingual language models.",
+      "key_points": [
+        "Multiple approaches exist for XLR translation: fine-tuning, dictionary prompting, retrieval-augmented prompting",
+        "MTOB has limitations: small test set, flawed human baseline, uses CHRF not CHRF++",
+        "Linguistic information incorporation shows mixed results in NLP",
+        "IGT prediction is valuable for XLR language documentation"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Methodology",
+      "section_type": "method",
+      "content": "Grammar Books for Translation: We manually filter grammar books into parallel examples and word pairs, and explanatory descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation is necessary to understand which specific aspects of grammar books are useful for XLR MT. We ask whether LLMs really learn effectively from grammar explanations, or if most translation supervision stems only from the book's parallel examples. We combine directional test sets into a single 100 example test set to improve generalisability, and evaluate with CHRF++ to take word order into account. We also test eng-npi and gug translation with FLORES evaluation sets.\n\nNeural Machine Translation Approaches: To compare LLM-based approach with standard MT approach, we run experiments fine-tuning NLLB-1.3B on parallel data sourced from the grammar book. We expect similar results with the same resources using a small, specialist encoder-decoder model, confirming that useful translation signal stems from parallel sentences within grammar books (which constitute less than 20% of kgv grammar book's total tokens).\n\nTypological Feature Prompting: We introduce a text-based method for incorporating typological information into prompts, differing from previous work on continuous typological embeddings. We extract categorical typological feature specifications from Grambank for kgv, npi, gug, and eng, and use a rule-based template to construct a prompt containing features for each language and short explanation. Most languages with grammar books have some typological feature specification. Our method isolates high-level grammatical tendencies from specific instantiations (parallel examples). We hypothesise that our method, combined with parallel sentences, will at least match grammar book performance.\n\nGrammaticality Judgment: To test LLM's ability to acquire knowledge of Kalamang grammar from the book, we introduce a discriminative grammar judgment experiment. We ask the model to choose the original Kalamang test sentence against a modified example, with three settings: swapping two adjacent words (SWAPadj), two random words (SWAPran), and shuffling all words (SHUFFLE). We expect 0-SHOT model to achieve approximately 50% accuracy, while grammar book should have greater positive impact where grammatical knowledge is explicitly rewarded.\n\nInterlinear Glossed Text Prediction: We test IGT prediction with grammar book against few-shot and supervised baselines. This tests whether LLMs can learn grammar from a book to see difference in performance on grammar-focused task. IGT requires both lexical translation and grammar analysis without generation in the language at hand, making it more appropriate for descriptive, non-didactic grammar text. IGT prediction accelerates XLR documentation more than translation and has direct impact for L1 speakers and linguists.",
+      "key_points": [
+        "Manual filtering disentangles parallel examples from grammatical explanations",
+        "NLLB-1.3B fine-tuning compared against LLM in-context learning",
+        "Novel typological feature prompt extracts categorical features from Grambank",
+        "Grammaticality judgment tests with three corruption levels (SWAPadj, SWAPran, SHUFFLE)",
+        "IGT prediction as grammar-focused alternative task to translation"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": [
+        "table_1"
+      ]
+    },
+    {
+      "section_name": "Experimental Setup",
+      "section_type": "method",
+      "content": "Data: We use preprocessed Kalamang grammar book with additional processing of irregularities for glossing. We similarly preprocess grammar texts in Nepali and Paraguayan Guarani. We prompt with entire grammar (BOOKall), extract parallel glossed examples into parallel subset (BOOKpara), and label remainder as grammatical explanations without parallel examples (BOOKnon-para). We preprocess kgv-eng parallel examples into unsegmented format (PARAbook) and with glosses (PARAIGT book). We additionally test prompts with PARAtrain (400 examples) and WORDLIST (3813 examples). In total there are 3.3k eng-kgv parallel examples; we focus on 1.2k in PARAbook for fair comparison. For testing, we use combined 100 example test set for kgv, and FLORES devtest for npi and gug (1012 examples). For IGT prediction, we preprocess 1221 examples from grammar book for training and development, plus 97 glossed examples from Dictionaria as test set.\n\nModels: We use API-only Gemini-1.5-Flash-001 due to 1M token context window (significantly larger than other models), which can handle entire grammar book. We also use Llama-3.1-8B base and instruction-tuned models with 128k token context (insufficient for kgv and gug BOOKall, but fits BOOKpara and BOOKnon-para). We test Llama-Instruct and fine-tune Llama base with LoRA on PARAbook. For NMT baseline, we fine-tune NLLB-1.3B-Distilled on PARAbook.\n\nEvaluation: We evaluate translation automatically with CHRF++ (favoured over CHRF since it takes word order into account). We report scores for trimmed responses after first newline to distinguish translation quality from overgeneration. For IGT prediction, we use baselines: frequency-based classifier, fine-tuned RoBERTa token classifier, hard-attention glossing model, and BYT5-FT and GLOSSLM-FT models.",
+      "key_points": [
+        "Three grammar book subsets: BOOKall, BOOKpara (parallel), BOOKnon-para (explanations)",
+        "Gemini-1.5-Flash (1M context) and Llama-3.1-8B (128k context) tested",
+        "NLLB-1.3B fine-tuned as NMT baseline",
+        "CHRF++ evaluation metric accounts for word order",
+        "100 example kgv test set, 1012 example FLORES for npi/gug"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": [
+        "table_1"
+      ]
+    },
+    {
+      "section_name": "Results & Analysis",
+      "section_type": "evaluation",
+      "content": "Grammar versus Parallel Sentences for Translation: kgv results show most or all performance improvements stem from parallel sentences",
+      "gug": "BOOKpara settings largely match or outperform BOOKall for both models and languages. Both BOOKall and BOOKnon-para have detrimental effect of up to 7 points below 0-SHOT",
+      "Learning": "NLLB achieves competitive or improved performance compared to prompting Gemini with same preprocessed parallel data. Adding small 400 example parallel training set sees large gains of 4-8 points. Results suggest MTOB benchmark can be adequately addressed as standard XLR MT problem with simple data preprocessing",
+      "Tasks": "For eng-kgv translation",
+      "Efficiency": "Linear regression models show translation performance can be directly modelled by test set vocabulary coverage (p < 0.005, significant in both directions). Grammar book is token-inefficient (similar performance"
+    }
+  ]
+}

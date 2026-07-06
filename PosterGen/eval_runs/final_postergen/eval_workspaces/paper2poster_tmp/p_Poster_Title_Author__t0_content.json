@@ -1,0 +1,24 @@
+[
+    {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 85,
+        "runs": [
+            {
+                "text": "DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging",
+                "bold": true,
+                "color": [
+                    0,
+                    0,
+                    0
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    }
+]

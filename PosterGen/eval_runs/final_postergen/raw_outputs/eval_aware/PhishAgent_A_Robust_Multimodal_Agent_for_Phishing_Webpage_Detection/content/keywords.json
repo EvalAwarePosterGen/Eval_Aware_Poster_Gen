@@ -1,0 +1,67 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "PhishAgent"
+      ],
+      "bold": [
+        "96% accuracy",
+        "5x the speed"
+      ],
+      "italic": [
+        "multimodal"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "PhishAgent"
+      ],
+      "bold": [
+        "low latency",
+        "phishing webpage detection"
+      ],
+      "italic": [
+        "cybercriminals"
+      ]
+    },
+    "threat_model": {
+      "bold_contrast": [],
+      "bold": [
+        "phishing attack",
+        "multiple modalities"
+      ],
+      "italic": [
+        "legitimate brand"
+      ]
+    },
+    "multimodal_agent_architecture": {
+      "bold_contrast": [
+        "Agent Core"
+      ],
+      "bold": [
+        "Preprocessing Module",
+        "Offline Knowledge-Based Module"
+      ],
+      "italic": [
+        "logo"
+      ]
+    },
+    "related_work": {
+      "bold_contrast": [],
+      "bold": [
+        "Conventional Approaches",
+        "Reference-based Approaches"
+      ],
+      "italic": [
+        "heuristics"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 3,
+    "total_bold": 10,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

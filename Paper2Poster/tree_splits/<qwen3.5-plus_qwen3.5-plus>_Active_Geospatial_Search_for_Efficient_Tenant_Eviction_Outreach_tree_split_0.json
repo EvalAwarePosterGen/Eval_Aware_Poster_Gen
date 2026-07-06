@@ -1,0 +1,435 @@
+{
+    "poster_width": 1200,
+    "poster_height": 900,
+    "poster_width_inches": 48.0,
+    "poster_height_inches": 36.0,
+    "panels": [
+        {
+            "panel_id": 0,
+            "section_name": "Poster Title & Author",
+            "tp": 0.0870567657815233,
+            "text_len": 1095,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.0496413627161652,
+            "rp": 2.616433910301101
+        },
+        {
+            "panel_id": 1,
+            "section_name": "Motivation & Problem",
+            "tp": 0.23302591826999522,
+            "text_len": 2931,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.0953976936140704,
+            "rp": 2.2377203740373526
+        },
+        {
+            "panel_id": 2,
+            "section_name": "Proposed Methodology",
+            "tp": 0.2650659882334234,
+            "text_len": 3334,
+            "gp": 0.6453283655420897,
+            "figure_size": 1639196,
+            "figure_aspect": 2.883289124668435,
+            "sp": 0.3128186023435461,
+            "rp": 0.4654640023263017
+        },
+        {
+            "panel_id": 3,
+            "section_name": "Experiments & Results",
+            "tp": 0.28255684528541897,
+            "text_len": 3554,
+            "gp": 0.3546716344579103,
+            "figure_size": 900900,
+            "figure_aspect": 4.351648351648351,
+            "sp": 0.22489831793350162,
+            "rp": 1.1808703459539869
+        },
+        {
+            "panel_id": 4,
+            "section_name": "Conclusion & Impact",
+            "tp": 0.13229448242963907,
+            "text_len": 1664,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.063821837814699,
+            "rp": 2.499065717417619
+        }
+    ],
+    "panel_arrangement": [
+        {
+            "panel_name": "Poster Title & Author",
+            "panel_id": 0,
+            "x": 0,
+            "y": 0,
+            "width": 1200,
+            "height": 90.0
+        },
+        {
+            "panel_name": "Motivation & Problem",
+            "panel_id": 1,
+            "x": 0,
+            "y": 90.0,
+            "width": 702.8754974003193,
+            "height": 189.2921291790367
+        },
+        {
+            "panel_name": "Proposed Methodology",
+            "panel_id": 2,
+            "x": 0,
+            "y": 279.2921291790367,
+            "width": 702.8754974003193,
+            "height": 620.7078708209633
+        },
+        {
+            "panel_name": "Experiments & Results",
+            "panel_id": 3,
+            "x": 702.8754974003193,
+            "y": 90.0,
+            "width": 497.1245025996807,
+            "height": 630.9488059607754
+        },
+        {
+            "panel_name": "Conclusion & Impact",
+            "panel_id": 4,
+            "x": 702.8754974003193,
+            "y": 720.9488059607754,
+            "width": 497.1245025996807,
+            "height": 179.05119403922458
+        }
+    ],
+    "figure_arrangement": [
+        {
+            "panel_id": 2,
+            "x": 72.6875497400319,
+            "y": 492.9682126962634,
+            "width": 557.5003979202555,
+            "height": 193.35570378650996,
+            "figure_id": 0,
+            "figure_name": "p<Proposed Methodology>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach-picture-2.png"
+        },
+        {
+            "panel_id": 3,
+            "x": 754.9879476602873,
+            "y": 360.33063556971,
+            "width": 392.89960207974457,
+            "height": 90.28753482135545,
+            "figure_id": 0,
+            "figure_name": "p<Experiments & Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach-table-1.png"
+        }
+    ],
+    "text_arrangement": [
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 3.0,
+            "width": 1194.0,
+            "height": 37.333333333333336,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 40.333333333333336,
+            "width": 1194.0,
+            "height": 46.666666666666664,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 93.0,
+            "width": 696.8754974003193,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Motivation & Problem>_t0",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 125.0,
+            "width": 696.8754974003193,
+            "height": 151.2921291790367,
+            "textbox_id": 1,
+            "textbox_name": "p<Motivation & Problem>_t1",
+            "num_chars": 480
+        },
+        {
+            "panel_id": 2,
+            "x": 3.0,
+            "y": 282.2921291790367,
+            "width": 696.8754974003193,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Proposed Methodology>_t0",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 2,
+            "x": 3.0,
+            "y": 314.2921291790367,
+            "width": 696.8754974003193,
+            "height": 178.6760835172267,
+            "textbox_id": 1,
+            "textbox_name": "p<Proposed Methodology>_t1",
+            "num_chars": 720
+        },
+        {
+            "panel_id": 2,
+            "x": 3.0,
+            "y": 686.3239164827734,
+            "width": 696.8754974003193,
+            "height": 210.67608351722663,
+            "textbox_id": 2,
+            "textbox_name": "p<Proposed Methodology>_t2",
+            "num_chars": 720
+        },
+        {
+            "panel_id": 3,
+            "x": 705.8754974003193,
+            "y": 93.0,
+            "width": 491.1245025996807,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Experiments & Results>_t0",
+            "num_chars": 170
+        },
+        {
+            "panel_id": 3,
+            "x": 705.8754974003193,
+            "y": 125.0,
+            "width": 491.1245025996807,
+            "height": 235.33063556971,
+            "textbox_id": 1,
+            "textbox_name": "p<Experiments & Results>_t1",
+            "num_chars": 680
+        },
+        {
+            "panel_id": 3,
+            "x": 705.8754974003193,
+            "y": 450.61817039106546,
+            "width": 491.1245025996807,
+            "height": 267.33063556970995,
+            "textbox_id": 2,
+            "textbox_name": "p<Experiments & Results>_t2",
+            "num_chars": 850
+        },
+        {
+            "panel_id": 4,
+            "x": 705.8754974003193,
+            "y": 723.9488059607754,
+            "width": 491.1245025996807,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Conclusion & Impact>_t0",
+            "num_chars": 170
+        },
+        {
+            "panel_id": 4,
+            "x": 705.8754974003193,
+            "y": 755.9488059607754,
+            "width": 491.1245025996807,
+            "height": 141.05119403922458,
+            "textbox_id": 1,
+            "textbox_name": "p<Conclusion & Impact>_t1",
+            "num_chars": 340
+        }
+    ],
+    "panel_arrangement_inches": [
+        {
+            "panel_name": "Poster Title & Author",
+            "panel_id": 0,
+            "x": 0.0,
+            "y": 0.0,
+            "width": 48.0,
+            "height": 3.6
+        },
+        {
+            "panel_name": "Motivation & Problem",
+            "panel_id": 1,
+            "x": 0.0,
+            "y": 3.6,
+            "width": 28.11501989601277,
+            "height": 7.571685167161467
+        },
+        {
+            "panel_name": "Proposed Methodology",
+            "panel_id": 2,
+            "x": 0.0,
+            "y": 11.171685167161467,
+            "width": 28.11501989601277,
+            "height": 24.828314832838533
+        },
+        {
+            "panel_name": "Experiments & Results",
+            "panel_id": 3,
+            "x": 28.11501989601277,
+            "y": 3.6,
+            "width": 19.88498010398723,
+            "height": 25.237952238431017
+        },
+        {
+            "panel_name": "Conclusion & Impact",
+            "panel_id": 4,
+            "x": 28.11501989601277,
+            "y": 28.837952238431015,
+            "width": 19.88498010398723,
+            "height": 7.162047761568983
+        }
+    ],
+    "figure_arrangement_inches": [
+        {
+            "panel_id": 2,
+            "x": 2.907501989601276,
+            "y": 19.718728507850535,
+            "width": 22.30001591681022,
+            "height": 7.734228151460399,
+            "figure_id": 0,
+            "figure_name": "p<Proposed Methodology>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach-picture-2.png"
+        },
+        {
+            "panel_id": 3,
+            "x": 30.199517906411494,
+            "y": 14.4132254227884,
+            "width": 15.715984083189783,
+            "height": 3.611501392854218,
+            "figure_id": 0,
+            "figure_name": "p<Experiments & Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach-table-1.png"
+        }
+    ],
+    "text_arrangement_inches": [
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 0.12,
+            "width": 47.76,
+            "height": 1.4933333333333334,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 1.6133333333333335,
+            "width": 47.76,
+            "height": 1.8666666666666665,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 3.72,
+            "width": 27.875019896012773,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Motivation & Problem>_t0",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 5.0,
+            "width": 27.875019896012773,
+            "height": 6.051685167161468,
+            "textbox_id": 1,
+            "textbox_name": "p<Motivation & Problem>_t1",
+            "num_chars": 480
+        },
+        {
+            "panel_id": 2,
+            "x": 0.12,
+            "y": 11.291685167161468,
+            "width": 27.875019896012773,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Proposed Methodology>_t0",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 2,
+            "x": 0.12,
+            "y": 12.571685167161467,
+            "width": 27.875019896012773,
+            "height": 7.147043340689067,
+            "textbox_id": 1,
+            "textbox_name": "p<Proposed Methodology>_t1",
+            "num_chars": 720
+        },
+        {
+            "panel_id": 2,
+            "x": 0.12,
+            "y": 27.452956659310935,
+            "width": 27.875019896012773,
+            "height": 8.427043340689066,
+            "textbox_id": 2,
+            "textbox_name": "p<Proposed Methodology>_t2",
+            "num_chars": 720
+        },
+        {
+            "panel_id": 3,
+            "x": 28.235019896012773,
+            "y": 3.72,
+            "width": 19.644980103987226,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Experiments & Results>_t0",
+            "num_chars": 170
+        },
+        {
+            "panel_id": 3,
+            "x": 28.235019896012773,
+            "y": 5.0,
+            "width": 19.644980103987226,
+            "height": 9.4132254227884,
+            "textbox_id": 1,
+            "textbox_name": "p<Experiments & Results>_t1",
+            "num_chars": 680
+        },
+        {
+            "panel_id": 3,
+            "x": 28.235019896012773,
+            "y": 18.02472681564262,
+            "width": 19.644980103987226,
+            "height": 10.693225422788398,
+            "textbox_id": 2,
+            "textbox_name": "p<Experiments & Results>_t2",
+            "num_chars": 850
+        },
+        {
+            "panel_id": 4,
+            "x": 28.235019896012773,
+            "y": 28.957952238431016,
+            "width": 19.644980103987226,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Conclusion & Impact>_t0",
+            "num_chars": 170
+        },
+        {
+            "panel_id": 4,
+            "x": 28.235019896012773,
+            "y": 30.237952238431017,
+            "width": 19.644980103987226,
+            "height": 5.642047761568984,
+            "textbox_id": 1,
+            "textbox_name": "p<Conclusion & Impact>_t1",
+            "num_chars": 340
+        }
+    ]
+}

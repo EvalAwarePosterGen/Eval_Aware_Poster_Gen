@@ -1,0 +1,40 @@
+[
+  {
+    "action": "emphasize_section",
+    "section_id": "experiments_single_degradation",
+    "priority": 1,
+    "rationale": "Right column utilization is only 28% and lacks visuals; adding result charts will balance layout and support claims.",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 0.85
+  },
+  {
+    "action": "compress_section",
+    "section_id": "abstract",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors. The scarcity of high-quality infrared data, coupled with",
+      "- This paper introduces DEAL (Data-Efficient Adversarial Learning), which integrates thermal degradation simulation into the training process via mini-max optimization by modeling degraded factors as adversarial",
+      "- Additionally, a dual-interaction network combines spiking neural networks with scale transformation to capture degraded features with sharp spike signal intensities. This architecture ensures compact model"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Infrared imaging plays a significant role in visual perception tasks including multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to",
+      "- However, infrared modality is characterized by complex degradation factors in real-world dynamic and extreme imaging conditions. These corruptions are detrimental to visual observation and downstream",
+      "- Two major obstacles hinder infrared enhancement research:"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  }
+]

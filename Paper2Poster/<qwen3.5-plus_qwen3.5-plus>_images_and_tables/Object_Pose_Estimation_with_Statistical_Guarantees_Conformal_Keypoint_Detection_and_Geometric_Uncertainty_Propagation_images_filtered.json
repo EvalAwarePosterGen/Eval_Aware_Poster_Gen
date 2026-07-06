@@ -1,0 +1,38 @@
+{
+    "2": {
+        "caption": "Figure 1. Probabilistically correct object pose estimation. Given (a) an input image and heatmap detections of the object semantic keypoints, our method first conformalizes the heatmaps into (b) circular or elliptical prediction sets that guarantee probabilistic coverage of the groundtruth keypoints ( e.g ., 90% ). Our method then propagates the uncertainty in the keypoints to the object pose, forming (c) a Pose UnceRtainty SEt ( PURSE ) that contains the groundtruth pose with the same probability. We develop RANdom SAmple averaGing ( RANSAG ) to sample from PURSE and generate (d) an average pose, and apply semidefinite relaxation to compute (e) worst-case error bounds: the blue duck attains the worst rotation error w.r.t. the (average pose) yellow duck; the red duck attains the worst translation error. Code available: https://github.com/NVlabs/ConformalKeypoint .",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation-picture-2.png",
+        "width": 2460,
+        "height": 605,
+        "figure_size": 1488300,
+        "figure_aspect": 4.066115702479339,
+        "min_width": 49,
+        "min_height": 12,
+        "max_width": 61,
+        "max_height": 15
+    },
+    "3": {
+        "caption": "Figure 2. Beta distribution of the conditional coverage in (5) with /epsilon1 = 0 . 1 and different n . Notice how the conditional probability becomes more concentrated around 1 -/epsilon1 when n increases.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation-picture-3.png",
+        "width": 702,
+        "height": 592,
+        "figure_size": 415584,
+        "figure_aspect": 1.1858108108108107,
+        "min_width": 14,
+        "min_height": 11,
+        "max_width": 17,
+        "max_height": 14
+    },
+    "4": {
+        "caption": "Figure 3. Empirical coverage (left) and worst-case error bounds (middle: rotation, right: translation). Top: /epsilon1 = 0 . 1 , bottom: /epsilon1 = 0 . 4 . For middle and right columns, x -axis represents the worst-case error bounds computed from (12), y -axis represents the actual error between average pose and groundtruth pose. The area below the diagonal y = x indicates correctness of the bounds ( i.e ., bound \u2265 error), and points that are closer to the diagonal from below indicate tighter bounds (perfect if precisely lie on the diagonal). Blue circles plot cases where the PURSE covers the groundtruth pose and red squares plot cases were the PURSE does not cover the groundtruth. Notice that blue circles never cross the diagonal and our bounds are correct when the PURSE contains the pose (which holds with 1 -/epsilon1 marginal probability).",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation-picture-4.png",
+        "width": 2077,
+        "height": 1195,
+        "figure_size": 2482015,
+        "figure_aspect": 1.7380753138075313,
+        "min_width": 41,
+        "min_height": 23,
+        "max_width": 51,
+        "max_height": 29
+    }
+}

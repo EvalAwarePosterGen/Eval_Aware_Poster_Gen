@@ -1,0 +1,50 @@
+{
+  "_page_2_Figure_0.jpeg": {
+    "block_id": "/page/2/Figure/0",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 1: An overview of our phishing detector, PhishAgent.\n"
+    ],
+    "page": 2
+  },
+  "_page_2_Figure_9.jpeg": {
+    "block_id": "/page/2/Figure/9",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 2: Our multimodal retriever; Left: Example of how\na webpage w and a brand b are encoded and how the re-\ntrieval score s is computed; Top right: Example of how\nthe top k brands are retrieved for the webpage w during\ninference; Bottom right: Example of our training process\nwhere contrastive learning is used to distinguish from N\nrandomly sampled negative brands (colored in blue ) the\npositive brand (colored in orange ) for the webpage w.\n"
+    ],
+    "page": 2
+  },
+  "_page_5_Table_0.jpeg": {
+    "block_id": "/page/5/Table/0",
+    "block_type": "Table",
+    "captions": [
+      "Table 1: Phishing detection performance comparison of different baselines across the TR-OP, SG-SCAN-1k, and TR-AP datasets,\nwhere a lower 'Time' metric, measured in seconds, indicates better performance, while higher values are preferable for the\nother metrics, all of which are presented as percentages.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Table_2.jpeg": {
+    "block_id": "/page/5/Table/2",
+    "block_type": "Table",
+    "captions": [
+      "Table 2: Phishing detection performance of different base-\nlines on SG-SCAN-unl dataset. #P represents the number of\nreported phishing instances, while #TP indicates the count\nof true positives.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Table_10.jpeg": {
+    "block_id": "/page/5/Table/10",
+    "block_type": "Table",
+    "captions": [
+      "Table 3: Recall of PhishAgent w/ and w/o the Recheck com-\nponent on different types of attacks; M.P.: MobrisPremier\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Table_12.jpeg": {
+    "block_id": "/page/5/Table/12",
+    "block_type": "Table",
+    "captions": [
+      "Table 4: Ablation study on TR-OP\n"
+    ],
+    "page": 5
+  }
+}

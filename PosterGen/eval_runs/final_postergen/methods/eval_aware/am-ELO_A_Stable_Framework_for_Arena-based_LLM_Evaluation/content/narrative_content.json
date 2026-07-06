@@ -1,0 +1,11 @@
+{
+  "and": "Current LLM evaluation arenas depend on the ELO rating system to rank models, assuming consistent results and uniform annotator reliability.",
+  "but": "Yet, existing methods suffer from ranking instability due to data ordering and fail to account for significant variations in human annotator abilities.",
+  "therefore": "Our Stable Arena Framework employs Maximum Likelihood Estimation and annotator modeling to cut inconsistency by 30% and filter unreliable judgments.",
+  "poster_hook": "Stop Guessing Model Rankings: A Stable Framework for Reliable LLM Evaluation.",
+  "key_impact": "Delivers robust, credible evaluation metrics essential for high-stakes AI deployment and research direction.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

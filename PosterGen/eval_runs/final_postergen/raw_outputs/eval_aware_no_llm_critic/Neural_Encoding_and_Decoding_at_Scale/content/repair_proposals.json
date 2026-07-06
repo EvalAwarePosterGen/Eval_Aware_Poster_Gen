@@ -1,0 +1,12 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "emergent_properties",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from right to middle.",
+    "layout_safe_status": "pending",
+    "from": "right",
+    "to": "middle",
+    "requires_layout_validation": true
+  }
+]

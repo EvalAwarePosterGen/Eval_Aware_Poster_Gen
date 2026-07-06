@@ -1,0 +1,16 @@
+[
+  {
+    "action": "add_takeaway",
+    "section_id": "results_analysis",
+    "rationale": "Results section references Tables 2, 3, 4 but has no visual assets - visual_area_ratio 0.0721 is too low for evidence-based claims",
+    "layout_health": 0.82,
+    "overflow_count": 0
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "results_analysis",
+    "rationale": "Reader coverage shows missing results role - design_role incorrectly set to 'method' instead of 'results'",
+    "layout_health": 0.82,
+    "overflow_count": 0
+  }
+]

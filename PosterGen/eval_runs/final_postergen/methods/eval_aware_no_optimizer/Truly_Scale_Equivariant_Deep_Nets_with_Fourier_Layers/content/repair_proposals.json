@@ -1,0 +1,44 @@
+[
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Introduction bullets exceed word budget; compressing frees space for visual anchors.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e.",
+      "- Recently, there has been a line of work on developing scale-equivariant convolutions networks to more effectively learn multi-resolution features. At a high level, these works",
+      "- Despite these successes, we point out that the aforementioned works are not truly scale-equivariant in practice. Specifically, these works are derived using a continuous domain"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "compress_section",
+    "section_id": "abstract",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is",
+      "- To address this shortcoming, we directly formulate downscaling in the discrete domain with consideration of anti-aliasing. We then propose a novel architecture based on Fourier",
+      "- Key Contributions:"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e.",
+      "- Recently, there has been a line of work on developing scale-equivariant convolutions networks to more effectively learn multi-resolution features. At a high level, these works",
+      "- Despite these successes, we point out that the aforementioned works are not truly scale-equivariant in practice. Specifically, these works are derived using a continuous domain"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  }
+]

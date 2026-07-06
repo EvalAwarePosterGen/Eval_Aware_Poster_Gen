@@ -1,0 +1,11 @@
+{
+  "and": "Phishing attacks cause billions in losses annually, and numerous automated methods have been developed to detect these malicious webpages.",
+  "but": "However, existing solutions face critical limitations: they are often too slow for real-time use, vulnerable to adversarial tricks, or miss local brands absent from search engines.",
+  "therefore": "Therefore, we introduce PhishAgent, a multimodal agent combining online and offline knowledge bases that achieves 96.1% accuracy with 5x faster detection than state-of-the-art methods.",
+  "poster_hook": "Stop Phishing in 2 Seconds: High-Accuracy Detection Without the Latency.",
+  "key_impact": "Delivers enterprise-grade security with real-time speed, significantly reducing financial risk from evolving phishing campaigns.",
+  "meta": {
+    "poster_title": "PhishAgent: A Robust Multimodal Agent for Phishing Webpage Detection",
+    "authors": "T. Cao, C. Huang, Y. Li, H. Wang, A. He, N. Oo, B. Hooi"
+  }
+}

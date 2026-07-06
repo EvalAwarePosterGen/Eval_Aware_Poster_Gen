@@ -1,0 +1,152 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.65,
+      "strengths": [
+        "Problem statement clearly positioned in left column top (Scale-Equivariance Challenge)",
+        "Method section in middle column with Figure 1 as designated key_visual",
+        "Left-to-right narrative flow follows standard poster convention"
+      ],
+      "failures": [
+        "key_visual_visible metric is false - Figure 1 may not anchor attention effectively",
+        "Column utilization below target (0.62-0.70 vs 0.85-0.95) suggests sparse visual presence",
+        "No clear takeaway headline visible in 5-second window"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.58,
+      "strengths": [
+        "Problem-method-result story structure is logically sequenced across columns",
+        "Bullet traceability score is 1.0 - all claims have source evidence",
+        "Middle column contains both core method sections for technical continuity"
+      ],
+      "failures": [
+        "paperquiz_coverage_proxy at 0.525 indicates readers may not recover full contribution",
+        "role_coverage only 0.5 - results validation role underrepresented",
+        "Right column has 2 result sections but only 1 visual (Figure 3) for dense experimental data"
+      ]
+    },
+    "deep_read": {
+      "score": 0.72,
+      "strengths": [
+        "All 6 sections have traceable evidence from paper sections",
+        "No overflow or overlap issues (layout_health: 0.8856)",
+        "Readability proxy is strong at 0.9564 with appropriate text density"
+      ],
+      "failures": [
+        "visual_area_ratio only 0.1473 - insufficient visual evidence for claims",
+        "validation_analysis section has no visual support despite containing 3 experimental claims",
+        "theoretical_background figure (Figure 2) in left column may distract from method visuals"
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.55,
+    "content_fidelity": 1.0,
+    "visual_hierarchy": 0.62,
+    "readability": 0.88
+  },
+  "repair_suggestions": [
+    {
+      "action": "emphasize_section",
+      "section_id": "core_method",
+      "target_column": "middle",
+      "priority": 1,
+      "rationale": "key_visual_visible is false - Figure 1 needs larger allocation or visual prominence to anchor reader attention in 5-second skim"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "validation_analysis",
+      "target_column": "right",
+      "priority": 2,
+      "rationale": "Section has 3 dense experimental claims with no visual support; reduce text to add small ablation study visualization"
+    },
+    {
+      "action": "move_section",
+      "section_id": "theoretical_background",
+      "target_column": "left",
+      "priority": 3,
+      "rationale": "Figure 2 in left column competes with method visuals; consider moving to appendix or reducing size to prioritize Figure 1 and Figure 3"
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "main_results",
+      "target_column": "right",
+      "priority": 2,
+      "rationale": "paperquiz_coverage at 0.525 suggests readers miss key contribution; add bold takeaway box highlighting zero equivariance-error achievement"
+    },
+    {
+      "action": "reduce_visual",
+      "section_id": "theoretical_background",
+      "target_column": "left",
+      "priority": 4,
+      "rationale": "visual_area_ratio is only 0.1473; redistribute visual space from theory to results where empirical evidence needs stronger support"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "core_method",
+      "target_column": "middle",
+      "priority": 2,
+      "rationale": "Reader simulation predicts weak problem-method-result recovery."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.8062,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.525,
+      "layout_health": 0.8856,
+      "readability": 0.9564,
+      "aesthetic_proxy": 0.6955
+    },
+    "layout": {
+      "layout_health": 0.8856,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.6238,
+        "middle": 0.6804,
+        "right": 0.6998
+      },
+      "column_balance_gap": 0.076,
+      "target_utilization_error": 0.232
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 0,
+      "total_bullet_count": 18,
+      "sections_with_evidence": 6
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.525,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": false
+    },
+    "design": {
+      "aesthetic_proxy": 0.6955,
+      "readability_proxy": 0.9564,
+      "text_area_ratio": 0.3757,
+      "visual_area_ratio": 0.1473,
+      "whitespace_ratio": 0.4769,
+      "visual_balance": 1.0,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 0.9053
+    },
+    "issues": [
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      }
+    ]
+  }
+}

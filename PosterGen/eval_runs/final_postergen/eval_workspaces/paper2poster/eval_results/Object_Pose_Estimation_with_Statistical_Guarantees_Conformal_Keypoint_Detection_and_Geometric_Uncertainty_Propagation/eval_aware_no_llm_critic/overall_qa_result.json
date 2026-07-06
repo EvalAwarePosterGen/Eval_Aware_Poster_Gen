@@ -1,0 +1,529 @@
+{
+    "avg_detail_accuracy": 0.56,
+    "avg_understanding_accuracy": 0.32653061224489793,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.56,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Top-left title text"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Top-left text under title"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "Top-right NVIDIA logo"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Problem & Motivation section, first bullet"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Problem & Motivation section, bullet 'Keypoints can be arbitrarily wrong'"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Problem & Motivation section, third bullet"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Problem & Motivation section, first bullet"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Title of the poster"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "Core Method: PURSE section, diagram label (b)"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Core Method: PURSE section, first bullet"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "RANSAG Algorithm section, name expansion"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Experimental Results section"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Experimental Results section"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Experimental Results section"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Core Method: PURSE section, diagram left part"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "RANSAG Algorithm section, mentions P3P solver"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Experimental Results chart legends (ball/ellipse)"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Core Method: PURSE section, diagram label (b) Circular/elliptical"
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "RANSAG Algorithm section"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Experimental Results section"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "RANSAG Algorithm section"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "A",
+                    "reference": "Experimental Results section, Coverage Validation bullet"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "Core Method: PURSE section, diagram label Semidefinite Relaxation"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Experimental Results section"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Experimental Results section"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Core Method: PURSE section, diagram label (a)"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Core Method: PURSE section, diagram label (b)"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "Error Bound Validation section, third bullet"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "Title Geometric Uncertainty Propagation"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Experimental Results section"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "D",
+                    "reference": "Title and Error Bound Validation section"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Core Method: PURSE section Propagates keypoint uncertainty"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Core Method: PURSE section, third bullet"
+                },
+                "Question 48": {
+                    "answer": "D",
+                    "reference": "Core Method: PURSE section, first bullet"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "RANSAG Algorithm section, first bullet"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Conformal Prediction Theory section, first bullet"
+                }
+            },
+            "understanding_accuracy": 0.32653061224489793,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Title and CVPR logo indicating Computer Vision"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "Problem & Motivation section ('Keypoints can be arbitrarily wrong')"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Problem & Motivation section ('Nonconvex optimization fails without notice')"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Title ('Statistical Guarantees') and Problem & Motivation"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Experimental Results section ('user-specified probability')"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Core Method: PURSE diagram ('Conformal Keypoint Detection')"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "RANSAG Algorithm section"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Core Method: PURSE diagram (First block)"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Title and Core Method: PURSE diagram (Second block)"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Core Method: PURSE section ('Groundtruth pose belongs to PURSE')"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "Core Method: PURSE diagram (Main figure)"
+                },
+                "Question 14": {
+                    "answer": "A",
+                    "reference": "Core Method: PURSE diagram (Visual convention, Blue=Groundtruth)"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "Problem & Motivation section ('Safety-Critical Gap')"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "Title and Error Bound Validation section"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Conformal Prediction Theory section (Implied by ICP description)"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Core Method: PURSE section (Propagation logic)"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Experimental Results section ('Dataset: LineMOD Occlusion')"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Conformal Prediction Theory section ('Inductive Conformal Prediction')"
+                },
+                "Question 22": {
+                    "answer": "A",
+                    "reference": "Problem & Motivation section ('Nonconvex optimization fails')"
+                },
+                "Question 23": {
+                    "answer": "D",
+                    "reference": "Title and Problem & Motivation section"
+                },
+                "Question 24": {
+                    "answer": "B",
+                    "reference": "Core Method: PURSE section"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Core Method: PURSE diagram label (b)"
+                },
+                "Question 26": {
+                    "answer": "D",
+                    "reference": "Conformal Prediction Theory graph (n=200 to 5000)"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Core Method: PURSE diagram label (e) ('Worst-case error bounds')"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Title and Problem & Motivation section"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "Problem & Motivation section ('lacks provable guarantees')"
+                },
+                "Question 33": {
+                    "answer": "D",
+                    "reference": "Core Method: PURSE diagram (a) ('heatmaps')"
+                },
+                "Question 34": {
+                    "answer": "D",
+                    "reference": "Core Method: PURSE diagram ('Semidefinite Relaxation')"
+                },
+                "Question 35": {
+                    "answer": "C",
+                    "reference": "RANSAG Algorithm section ('RANdom SAmple averaGing')"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Experimental Results section ('LineMOD Occlusion')"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Core Method: PURSE diagram label (a)"
+                },
+                "Question 38": {
+                    "answer": "C",
+                    "reference": "Problem & Motivation section ('lacks provable guarantees')"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Conformal Prediction Theory section (Implied by coverage guarantee)"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "Core Method text ('two-stage paradigm')"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "Problem & Motivation section ('fails without notice')"
+                },
+                "Question 43": {
+                    "answer": "C",
+                    "reference": "Core Method: PURSE diagram label (b)"
+                },
+                "Question 44": {
+                    "answer": "C",
+                    "reference": "Core Method: PURSE section ('Nonconvex set')"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "RANSAG Algorithm section ('leverages P3P minimal solver')"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Experimental Results section (Coverage stats)"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Error Bound Validation section ('Blue circles never violate')"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Title ('Statistical Guarantees')"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            }
+        }
+    }
+}

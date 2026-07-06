@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.26,
+    "avg_understanding_accuracy": 0.34,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.26,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "M": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Top title section of the poster"
+                },
+                "Question 2": {
+                    "answer": "B",
+                    "reference": "Top-right logo 'University of Amsterdam'"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Abstract section, first bullet point"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Abstract section, third bullet point"
+                },
+                "Question 7": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Introduction section, last bullet point"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Abstract section, last bullet point"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "D",
+                    "reference": "Abstract section, last bullet point"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Experimental Setup section ('kgv', 'npi')"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Experimental Setup section ('kgv BOOKpara has 4489 lines')"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Methodology section, first bullet point"
+                },
+                "Question 17": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Experimental Setup section, Models bullet"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "C",
+                    "reference": "Abstract section, last bullet point"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Abstract section, last bullet point"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "A",
+                    "reference": "Experimental Setup section, Models bullet"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Related Work section, first bullet point"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            },
+            "understanding_accuracy": 0.34,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Abstract section, first bullet point ('Extremely low-resource (XLR) languages')"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Abstract ('prompting long-context LLMs') and Experimental Setup ('handle the entire grammar')"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Introduction section, second bullet point ('Kalamang (kgv)\u2014a newly-documented language')"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Introduction section, second bullet point ('Machine Translation from One Book... claims LLMs can learn to translate')"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Abstract section ('parallel examples rather than its grammatical explanations')"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "Introduction section, last bullet point ('ask where and what kind of grammatical knowledge')"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Introduction section, last bullet point ('question the claimed utility of grammatical explanations')"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "Abstract section ('We investigate the source of this translation ability')"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Introduction section ('question the claimed utility of grammatical explanations')"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Methodology section ('Typological Feature Prompting')"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Abstract ('parallel examples rather than its grammatical explanations') and Experimental Setup ('BOOKpara... BOOKnon-para')"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Methodology section ('To compare the LLM-based approach with a standard MT approach')"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Experimental Setup section ('Models: We use the API-only Gemini-1.5-Flash-001')"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Methodology ('manually filter') and Experimental Setup ('preprocessed... BOOKpara... BOOKnon-para')"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "D",
+                    "reference": "Abstract section ('almost all improvements stem from the book's parallel examples')"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Abstract ('almost all improvements stem from the book's parallel examples rather than its grammatical explanations')"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Abstract ('rather than its grammatical explanations')"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Abstract ('almost all improvements stem from the book's parallel examples')"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Experimental Setup ('BOOKpara has... 17858 tokens, BOOKnon-para has... 81268 tokens')"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Experimental Setup ('due to its context window of 1M tokens... handle the entire grammar')"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Abstract ('rather than its grammatical explanations')"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Abstract ('almost all improvements stem from the book's parallel examples')"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Experimental Setup (Token counts) and Abstract (Improvements stem from parallel, not explanations)"
+                }
+            }
+        }
+    }
+}

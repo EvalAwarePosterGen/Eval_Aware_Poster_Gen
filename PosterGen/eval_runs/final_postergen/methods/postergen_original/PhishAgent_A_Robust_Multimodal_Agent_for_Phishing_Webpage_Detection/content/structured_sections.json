@@ -1,0 +1,91 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Phishing attacks pose a serious threat to online security, with 1,077,501 reported attacks in Q4 2023 alone, contributing to nearly five million attacks throughout the year. U.S. businesses suffered losses exceeding $12.5 billion due to phishing in 2023.\n\nExisting approaches face significant limitations:\n- Heuristic-based methods, blacklists, and rule-based systems are static and don't adapt to new phishing techniques\n- Reference-based approaches struggle with maintaining comprehensive and current knowledge bases\n- Search engine-based methods are prone to false positives and sensitive to algorithm changes\n- MLLM-based approaches are susceptible to adversarial attacks and struggle with local brands\n\nWe propose PhishAgent, a multimodal agent specifically designed for phishing webpage detection with low latency. Key innovations include:\n- Integration of both online and offline knowledge bases with MLLMs\n- Single iteration design (vs. multiple iterations in GEPAgent) reducing detection time from 10+ seconds to ~2.25 seconds\n- Multimodal information retrieval framework using logos and HTML to extract top k relevant items from offline knowledge bases\n- Enhanced robustness against adversarial attacks\n\nMain Contributions:\n1. PhishAgent: A multi-modal agent for low-latency phishing detection combining online/offline knowledge bases with MLLMs\n2. Multi-modal Retriever: Retrieves top k brands from offline knowledge base using logos and HTML\n3. Empirical Results: Enhanced detection accuracy on three real-world datasets while preserving model efficiency and demonstrating robustness against adversarial attacks",
+      "key_points": [
+        "Phishing attacks caused $12.5 billion in losses in 2023 with 5 million attacks recorded",
+        "Existing methods face limitations: static rules, outdated knowledge bases, adversarial vulnerability",
+        "PhishAgent reduces detection time from 10+ seconds to ~2.25 seconds with single iteration design",
+        "Combines online and offline knowledge bases for broader brand coverage"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Related Work",
+      "section_type": "foundation",
+      "content": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However, these methods are static and depend on fixed criteria that fail to adjust to new phishing techniques.\n\nReference-based Approaches: Compare target webpage information to a known set of brand information using a Brand Knowledge Base (BKB) containing logos, aliases, and legitimate domains. If a webpage has intent of a particular brand but domain doesn't align with authentic domains, it's classified as phishing. These approaches can become outdated and struggle to cover all brands comprehensively.\n\nSearch Engine-based Approaches: Detect phishing by querying search engines with key descriptors from webpage content. If the input URL's domain appears in search results, the website is deemed legitimate. This can lead to false positives as not all legitimate webpages are indexed or ranked highly.\n\nLLM/MLLM-based Approaches: Leverage advanced text and image processing capabilities. Prompts including webpage URL, HTML content, and screenshots help MLLMs predict phishing attempts. However, they are vulnerable to adversarial attacks and encounter difficulties with local brands due to limited unfamiliar information.\n\nAutonomous Agents: Powered by LLMs and tools, excel in handling complex tasks through efficient information processing. GEPAgent demonstrated high accuracy but faced major drawback regarding execution time (average 10 seconds per sample).\n\nMultimodal Retrievers: Information Retrieval methods where query and retrieved content span multiple modalities (image and text). Our retriever uses HTML and brand logo of webpage as query to retrieve potential target brands.",
+      "key_points": [
+        "Five categories of existing approaches each with distinct limitations",
+        "Conventional methods are static and don't adapt to new techniques",
+        "MLLM approaches vulnerable to adversarial attacks and struggle with local brands",
+        "GEPAgent achieved high accuracy but required 10 seconds per sample"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Multimodal Agent Architecture",
+      "section_type": "method",
+      "content": "PhishAgent consists of four main modules interconnected through the Agent Core:\n\n1. Preprocessing Module: Extracts logo image (w.logo), processes HTML to remove noninformative elements (w.p_html), and parses URL to extract domain (w.domain).\n\n2. Offline Knowledge-Based Module: Retrieves brands from Brand Knowledge Base (BKB) using multimodal retriever MR. Utilizes KnowPhish with ~20,000 potential phishing brands.\n\nWebpage Encoding:\nE_W(w) = Norm(c_t^w * C_t(w.p_html) + c_i^w * C_i(w.logo))\n\nBrand Encoding:\nE_B(b) = Norm(c_t^b * C_t(b.name \u2295 b.aka) + c_i^b * C_i(b.logo))\n\nRetrieval: Top k brands with highest cosine similarity between webpage and brand encodings.\n\n3. Online Knowledge-Based Module: Queries online sources using two query types:\n- Domain-based query (Q_domain): Evaluates input domain popularity\n- Brand name-based query (Q_brand): Searches for webpages belonging to specific brand\nCombined results: R_onl = R_domain \u222a R_brand\n\n4. Agent Core: Central module with four components executed in order:\n- Multimodal Brand Extractor (MBE): Uses Text-based (TBE) and Image-based (IBE) extractors\n- Domain Checker (DC): Verifies domain matches knowledge base\n- Target Brand Checker (TBC): Checks if target brand exists in knowledge base\n- Recheck Procedure (RP): Reduces false negatives and enhances adversarial robustness\n\nPhishing Condition:\nPhishing = True if (w.targetb \u2208 B_comb) AND (w.domain \u2209 D_comb)\n\nWhere B_comb and D_comb are from both Online and Offline Knowledge-based Modules.",
+      "key_points": [
+        "Four main modules: Preprocessing, Offline KB, Online KB, and Agent Core",
+        "Multimodal retriever combines CLIP text and image encoders for brand matching",
+        "Dual query system (domain-based and brand-based) ensures comprehensive search",
+        "Phishing detected when target brand recognized but domain doesn't match knowledge base"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1",
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Experiments and Results",
+      "section_type": "evaluation",
+      "content": "Datasets: Three datasets used for evaluation:\n- TR-OP: 4,000 samples (2,000 phishing, 2,000 benign) from OpenPhish and Tranco top 50k domains\n- SG-SCAN-1k: 1,000 local Singapore webpages (500 phishing, 500 benign)\n- TR-AP: 6,000 samples (3,000 phishing, 3,000 benign) from APWG\n\nBaselines: Phishpedia, PhishIntention, KPD, GEPAgent, ChatPhishDetector\n\nKey Results (TR-OP dataset):\n- Accuracy: 96.10% (vs. 92.95% GEPAgent, 95.80% ChatPhish)\n- F1 Score: 96.13%\n- Precision: 95.24%\n- Recall: 97.05%\n- Inference Time: 2.25s (vs. 12.35s GEPAgent)\n\nField Study (SG-SCAN-unl):\n- PhishAgent detected 4,139 phishing webpages vs. 681 by KnowPhish\n- Precision: 95.10% (slightly lower than KnowPhish 97.42% but significant increase in detections)\n\nAdversarial Robustness:\n- Tested against brand spoofing (HTML, screenshot, both) and brand obfuscation attacks\n- Greatest reduction: ~4% from original performance under combined attacks\n- Recheck Procedure significantly enhances robustness\n\nAblation Study:\n- Removing Offline KB: F1 drops to 94.83%\n- Removing Online KB: F1 drops to 81.58% (critical component)\n- Removing Text-based Extractor: Runtime increases from 2.25s to 3.35s\n- Removing Image-based Extractor: F1 drops to 85.88%\n- Removing Recheck: Minimal impact on overall performance but critical for adversarial scenarios",
+      "key_points": [
+        "PhishAgent achieves 96.10% accuracy with 2.25s inference time on TR-OP dataset",
+        "5x faster than GEPAgent (2.25s vs 12.35s) while maintaining higher accuracy",
+        "Detected 4,139 phishing webpages in field study vs 681 by KnowPhish",
+        "Robust against adversarial attacks with only ~4% performance reduction",
+        "Online knowledge base is critical component (F1 drops 15% without it)"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": [
+        "table_1",
+        "table_2",
+        "table_3",
+        "table_4"
+      ]
+    },
+    {
+      "section_name": "Conclusion",
+      "section_type": "foundation",
+      "content": "PhishAgent is a multimodal agent that integrates comprehensive modules leveraging both online and offline knowledge bases with Multimodal Large Language Models. The system effectively synthesizes various approaches, maximizing strengths while minimizing weaknesses.\n\nKey Achievements:\n- Effective and efficient performance across various settings including local brand phishing detection\n- Robust against wide range of adversarial attacks\n- Significant improvement in detection time (2.25s vs 10+s for previous agent-based approaches)\n- Enhanced brand coverage through combined knowledge base approach\n\nReal-world Applicability:\n- Operates efficiently in low-resource environments\n- Relies on external APIs for LLMs/MLLMs minimizing local computation\n- Retriever requires only 1.6GB GPU memory\n- Can function with just online knowledge and MLLMs if necessary\n\nThe experimental results demonstrate PhishAgent's potential for effective use in real-world scenarios, addressing the urgent necessity for robust automated phishing detection methods.",
+      "key_points": [
+        "PhishAgent synthesizes multiple approaches maximizing strengths and minimizing weaknesses",
+        "Effective across various settings including local brand detection",
+        "Low resource requirements: 1.6GB GPU memory for retriever",
+        "Demonstrates potential for real-world deployment"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 5,
+    "foundation_sections": 3,
+    "method_sections": 1,
+    "evaluation_sections": 1
+  }
+}

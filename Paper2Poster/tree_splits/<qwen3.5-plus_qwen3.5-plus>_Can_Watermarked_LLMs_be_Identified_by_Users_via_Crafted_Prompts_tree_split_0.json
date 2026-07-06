@@ -1,0 +1,542 @@
+{
+    "poster_width": 1200,
+    "poster_height": 900,
+    "poster_width_inches": 48.0,
+    "poster_height_inches": 36.0,
+    "panels": [
+        {
+            "panel_id": 0,
+            "section_name": "Poster Title & Author",
+            "tp": 0.09430159408782753,
+            "text_len": 1544,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.05191236830625347,
+            "rp": 2.597637373493635
+        },
+        {
+            "panel_id": 1,
+            "section_name": "Abstract & Motivation",
+            "tp": 0.1635619617663226,
+            "text_len": 2678,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.07362312189755134,
+            "rp": 2.417942976977071
+        },
+        {
+            "panel_id": 2,
+            "section_name": "Water-Probe Methodology",
+            "tp": 0.19098515849264033,
+            "text_len": 3127,
+            "gp": 0.2235879534009699,
+            "figure_size": 936402,
+            "figure_aspect": 4.098326359832636,
+            "sp": 0.1540697504915334,
+            "rp": 1.7615588483047242
+        },
+        {
+            "panel_id": 3,
+            "section_name": "Experimental Results",
+            "tp": 0.16960850180174677,
+            "text_len": 2777,
+            "gp": 0.5309963778064837,
+            "figure_size": 2223850,
+            "figure_aspect": 1.7539964476021315,
+            "sp": 0.24615515689134632,
+            "rp": 1.0123870262021255
+        },
+        {
+            "panel_id": 4,
+            "section_name": "Water-Bag Strategy",
+            "tp": 0.19513833750687107,
+            "text_len": 3195,
+            "gp": 0.24541566879254645,
+            "figure_size": 1027818,
+            "figure_aspect": 3.7720306513409962,
+            "sp": 0.1623860059352615,
+            "rp": 1.6936500811157311
+        },
+        {
+            "panel_id": 5,
+            "section_name": "Conclusion & Contributions",
+            "tp": 0.18640444634459172,
+            "text_len": 3052,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.08078345861990179,
+            "rp": 2.3586786874733714
+        }
+    ],
+    "panel_arrangement": [
+        {
+            "panel_name": "Poster Title & Author",
+            "panel_id": 0,
+            "x": 0,
+            "y": 0,
+            "width": 1200,
+            "height": 90.0
+        },
+        {
+            "panel_name": "Abstract & Motivation",
+            "panel_id": 1,
+            "x": 0,
+            "y": 90.0,
+            "width": 388.0127882356008,
+            "height": 257.21998168910375
+        },
+        {
+            "panel_name": "Water-Probe Methodology",
+            "panel_id": 2,
+            "x": 388.0127882356008,
+            "y": 90.0,
+            "width": 811.9872117643993,
+            "height": 257.21998168910375
+        },
+        {
+            "panel_name": "Experimental Results",
+            "panel_id": 3,
+            "x": 0,
+            "y": 347.21998168910375,
+            "width": 603.66099583629,
+            "height": 552.7800183108963
+        },
+        {
+            "panel_name": "Water-Bag Strategy",
+            "panel_id": 4,
+            "x": 603.66099583629,
+            "y": 347.21998168910375,
+            "width": 596.33900416371,
+            "height": 369.14067108933466
+        },
+        {
+            "panel_name": "Conclusion & Contributions",
+            "panel_id": 5,
+            "x": 603.66099583629,
+            "y": 716.3606527784384,
+            "width": 596.33900416371,
+            "height": 183.6393472215616
+        }
+    ],
+    "figure_arrangement": [
+        {
+            "panel_id": 2,
+            "x": 485.1319521958626,
+            "y": 143.24399633782076,
+            "width": 617.7488838438757,
+            "height": 150.73198901346225,
+            "figure_id": 0,
+            "figure_name": "p<Water-Probe Methodology>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-picture-1.png"
+        },
+        {
+            "panel_id": 3,
+            "x": 62.766099583629,
+            "y": 487.3130224776329,
+            "width": 478.128796669032,
+            "height": 272.593936733838,
+            "figure_id": 0,
+            "figure_name": "p<Experimental Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-table-1.png"
+        },
+        {
+            "panel_id": 4,
+            "x": 665.694896252661,
+            "y": 469.1885985596306,
+            "width": 472.27120333096804,
+            "height": 125.20343734828101,
+            "figure_id": 0,
+            "figure_name": "p<Water-Bag Strategy>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-table-2.png"
+        }
+    ],
+    "text_arrangement": [
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 3.0,
+            "width": 1194.0,
+            "height": 37.333333333333336,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 40.333333333333336,
+            "width": 1194.0,
+            "height": 46.666666666666664,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 93.0,
+            "width": 382.0127882356008,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Abstract & Motivation>_t0",
+            "num_chars": 130
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 125.0,
+            "width": 382.0127882356008,
+            "height": 219.21998168910375,
+            "textbox_id": 1,
+            "textbox_name": "p<Abstract & Motivation>_t1",
+            "num_chars": 520
+        },
+        {
+            "panel_id": 2,
+            "x": 391.0127882356008,
+            "y": 93.0,
+            "width": 805.9872117643993,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Water-Probe Methodology>_t0",
+            "num_chars": 270
+        },
+        {
+            "panel_id": 2,
+            "x": 391.0127882356008,
+            "y": 125.0,
+            "width": 805.9872117643993,
+            "height": 18.24399633782076,
+            "textbox_id": 1,
+            "textbox_name": "p<Water-Probe Methodology>_t1",
+            "num_chars": 270
+        },
+        {
+            "panel_id": 2,
+            "x": 391.0127882356008,
+            "y": 293.97598535128304,
+            "width": 805.9872117643993,
+            "height": 50.243996337820704,
+            "textbox_id": 2,
+            "textbox_name": "p<Water-Probe Methodology>_t2",
+            "num_chars": 270
+        },
+        {
+            "panel_id": 3,
+            "x": 3.0,
+            "y": 350.21998168910375,
+            "width": 597.66099583629,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Experimental Results>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 3,
+            "x": 3.0,
+            "y": 382.21998168910375,
+            "width": 597.66099583629,
+            "height": 105.09304078852915,
+            "textbox_id": 1,
+            "textbox_name": "p<Experimental Results>_t1",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 3,
+            "x": 3.0,
+            "y": 759.9069592114708,
+            "width": 597.66099583629,
+            "height": 137.09304078852915,
+            "textbox_id": 2,
+            "textbox_name": "p<Experimental Results>_t2",
+            "num_chars": 400
+        },
+        {
+            "panel_id": 4,
+            "x": 606.66099583629,
+            "y": 350.21998168910375,
+            "width": 590.33900416371,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Water-Bag Strategy>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 4,
+            "x": 606.66099583629,
+            "y": 382.21998168910375,
+            "width": 590.33900416371,
+            "height": 86.96861687052683,
+            "textbox_id": 1,
+            "textbox_name": "p<Water-Bag Strategy>_t1",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 4,
+            "x": 606.66099583629,
+            "y": 594.3920359079116,
+            "width": 590.33900416371,
+            "height": 118.96861687052683,
+            "textbox_id": 2,
+            "textbox_name": "p<Water-Bag Strategy>_t2",
+            "num_chars": 400
+        },
+        {
+            "panel_id": 5,
+            "x": 606.66099583629,
+            "y": 719.3606527784384,
+            "width": 590.33900416371,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Conclusion & Contributions>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 5,
+            "x": 606.66099583629,
+            "y": 751.3606527784384,
+            "width": 590.33900416371,
+            "height": 145.6393472215616,
+            "textbox_id": 1,
+            "textbox_name": "p<Conclusion & Contributions>_t1",
+            "num_chars": 400
+        }
+    ],
+    "panel_arrangement_inches": [
+        {
+            "panel_name": "Poster Title & Author",
+            "panel_id": 0,
+            "x": 0.0,
+            "y": 0.0,
+            "width": 48.0,
+            "height": 3.6
+        },
+        {
+            "panel_name": "Abstract & Motivation",
+            "panel_id": 1,
+            "x": 0.0,
+            "y": 3.6,
+            "width": 15.520511529424033,
+            "height": 10.28879926756415
+        },
+        {
+            "panel_name": "Water-Probe Methodology",
+            "panel_id": 2,
+            "x": 15.520511529424033,
+            "y": 3.6,
+            "width": 32.47948847057597,
+            "height": 10.28879926756415
+        },
+        {
+            "panel_name": "Experimental Results",
+            "panel_id": 3,
+            "x": 0.0,
+            "y": 13.88879926756415,
+            "width": 24.1464398334516,
+            "height": 22.11120073243585
+        },
+        {
+            "panel_name": "Water-Bag Strategy",
+            "panel_id": 4,
+            "x": 24.1464398334516,
+            "y": 13.88879926756415,
+            "width": 23.8535601665484,
+            "height": 14.765626843573386
+        },
+        {
+            "panel_name": "Conclusion & Contributions",
+            "panel_id": 5,
+            "x": 24.1464398334516,
+            "y": 28.654426111137536,
+            "width": 23.8535601665484,
+            "height": 7.3455738888624635
+        }
+    ],
+    "figure_arrangement_inches": [
+        {
+            "panel_id": 2,
+            "x": 19.405278087834503,
+            "y": 5.729759853512831,
+            "width": 24.709955353755028,
+            "height": 6.02927956053849,
+            "figure_id": 0,
+            "figure_name": "p<Water-Probe Methodology>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-picture-1.png"
+        },
+        {
+            "panel_id": 3,
+            "x": 2.51064398334516,
+            "y": 19.492520899105315,
+            "width": 19.12515186676128,
+            "height": 10.90375746935352,
+            "figure_id": 0,
+            "figure_name": "p<Experimental Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-table-1.png"
+        },
+        {
+            "panel_id": 4,
+            "x": 26.62779585010644,
+            "y": 18.767543942385224,
+            "width": 18.89084813323872,
+            "height": 5.00813749393124,
+            "figure_id": 0,
+            "figure_name": "p<Water-Bag Strategy>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-table-2.png"
+        }
+    ],
+    "text_arrangement_inches": [
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 0.12,
+            "width": 47.76,
+            "height": 1.4933333333333334,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 1.6133333333333335,
+            "width": 47.76,
+            "height": 1.8666666666666665,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 3.72,
+            "width": 15.280511529424032,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Abstract & Motivation>_t0",
+            "num_chars": 130
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 5.0,
+            "width": 15.280511529424032,
+            "height": 8.76879926756415,
+            "textbox_id": 1,
+            "textbox_name": "p<Abstract & Motivation>_t1",
+            "num_chars": 520
+        },
+        {
+            "panel_id": 2,
+            "x": 15.640511529424032,
+            "y": 3.72,
+            "width": 32.23948847057597,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Water-Probe Methodology>_t0",
+            "num_chars": 270
+        },
+        {
+            "panel_id": 2,
+            "x": 15.640511529424032,
+            "y": 5.0,
+            "width": 32.23948847057597,
+            "height": 0.7297598535128305,
+            "textbox_id": 1,
+            "textbox_name": "p<Water-Probe Methodology>_t1",
+            "num_chars": 270
+        },
+        {
+            "panel_id": 2,
+            "x": 15.640511529424032,
+            "y": 11.759039414051323,
+            "width": 32.23948847057597,
+            "height": 2.0097598535128283,
+            "textbox_id": 2,
+            "textbox_name": "p<Water-Probe Methodology>_t2",
+            "num_chars": 270
+        },
+        {
+            "panel_id": 3,
+            "x": 0.12,
+            "y": 14.00879926756415,
+            "width": 23.9064398334516,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Experimental Results>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 3,
+            "x": 0.12,
+            "y": 15.28879926756415,
+            "width": 23.9064398334516,
+            "height": 4.203721631541166,
+            "textbox_id": 1,
+            "textbox_name": "p<Experimental Results>_t1",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 3,
+            "x": 0.12,
+            "y": 30.396278368458834,
+            "width": 23.9064398334516,
+            "height": 5.483721631541166,
+            "textbox_id": 2,
+            "textbox_name": "p<Experimental Results>_t2",
+            "num_chars": 400
+        },
+        {
+            "panel_id": 4,
+            "x": 24.2664398334516,
+            "y": 14.00879926756415,
+            "width": 23.6135601665484,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Water-Bag Strategy>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 4,
+            "x": 24.2664398334516,
+            "y": 15.28879926756415,
+            "width": 23.6135601665484,
+            "height": 3.478744674821073,
+            "textbox_id": 1,
+            "textbox_name": "p<Water-Bag Strategy>_t1",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 4,
+            "x": 24.2664398334516,
+            "y": 23.775681436316464,
+            "width": 23.6135601665484,
+            "height": 4.758744674821073,
+            "textbox_id": 2,
+            "textbox_name": "p<Water-Bag Strategy>_t2",
+            "num_chars": 400
+        },
+        {
+            "panel_id": 5,
+            "x": 24.2664398334516,
+            "y": 28.774426111137537,
+            "width": 23.6135601665484,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Conclusion & Contributions>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 5,
+            "x": 24.2664398334516,
+            "y": 30.054426111137538,
+            "width": 23.6135601665484,
+            "height": 5.825573888862464,
+            "textbox_id": 1,
+            "textbox_name": "p<Conclusion & Contributions>_t1",
+            "num_chars": 400
+        }
+    ]
+}

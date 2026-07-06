@@ -1,0 +1,11 @@
+{
+  "and": "Phishing attacks reached record highs in 2023, costing businesses over $12.5 billion, which drives the critical need for automated detection systems.",
+  "but": "However, current methods are often too slow for real-time use, vulnerable to adversarial attacks, or fail to recognize local brands accurately.",
+  "therefore": "PhishAgent delivers 96.1% detection accuracy in just 2.25 seconds by combining multimodal AI with comprehensive online and offline knowledge bases.",
+  "poster_hook": "Secure Browsing: 96% Accuracy in Just 2.25 Seconds.",
+  "key_impact": "Enables real-time, robust security for users against evolving financial threats while resisting adversarial manipulation.",
+  "meta": {
+    "poster_title": "PhishAgent: A Robust Multimodal Agent for Phishing Webpage Detection",
+    "authors": "T. Cao, C. Huang, Y. Li, H. Wang, A. He, N. Oo, B. Hooi"
+  }
+}

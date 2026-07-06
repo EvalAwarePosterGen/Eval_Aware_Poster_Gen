@@ -1,0 +1,82 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- The rapid advancement of large language models (LLMs) has led to remarkable achievements across various tasks, but has also raised concerns regarding copyright protection and misuse. Text watermarking techniques have become an important.",
+          "- Current research on LLM watermarking has focused on improving detectability, minimizing impact on generated text, and enhancing robustness against text modifications. However, no work has considered the imperceptibility of watermarked.",
+          "- This work investigates the imperceptibility of watermarked LLMs. We propose Water-Probe, the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during the LLM's text generation process.."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "preliminaries",
+        "section_title": "Preliminaries",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Definition 1 (Large Language Model): An LLM M is a function that, given an input x and a partial output sequence y1:i\u22121, produces a probability distribution PM(yi |x, y1:i\u22121) over possible next tokens yi.",
+          "- Definition 2 (Watermark Rule): A watermark rule is typically a function F that adjusts the current LLM's predicted probability distribution based on a watermark key k to obtain a new probability distribution. Formally:",
+          "- P_M^F(yi|x,y1:i\u22121,k) = F(PM(yi|x,y1:i\u22121),k)"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "water_probe_methodology",
+        "section_title": "Water-Probe Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- The Water-Probe algorithm identifies watermarked LLMs through three main steps:",
+          "- Step 1: Construct highly correlated prompts. Construct N prompts x1, x2, ., xN such that their output probability distributions under M are highly similar:",
+          "- \u2200i,j\u2208{1,2,.,N}, KL(PM(\u00b7|xi)||PM(\u00b7|xj)) \u2264 \u03b5 and xi \u2260 xj"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "experimental_results",
+        "section_title": "Experimental Results",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Tested Watermarking Algorithms: We evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-Reweight) and Fixed-Key-List based (EXP-Edit, ITS-Edit).",
+          "- Tested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B.",
+          "- Key Findings from Table 1:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "water_bag_strategy",
+        "section_title": "Water-Bag Strategy",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- To enhance the imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using the same key.",
+          "- Definition 7 (Water-Bag Strategy): The Water-Bag strategy extends N-gram based watermarking by using a set of master keys K = {K1, K2, ., Kn} and their inversions K\u0304 = {K\u03041, K\u03042, ., K\u0304n}. For each generation, a master key Kj or its.",
+          "- P_M^WB(yi|x,yi:i\u22121,K,K\u0304) = F(PM(yi|x,yi:i\u22121),ki), where ki = f(Kj*,yi\u2212n:i\u22121), Kj* ~ Uniform(K\u222aK\u0304)"
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

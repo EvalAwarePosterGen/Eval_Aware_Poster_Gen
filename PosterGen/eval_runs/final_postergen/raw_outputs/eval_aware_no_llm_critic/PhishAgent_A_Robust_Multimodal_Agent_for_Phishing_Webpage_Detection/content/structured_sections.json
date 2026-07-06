@@ -1,0 +1,112 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Abstract",
+      "section_type": "foundation",
+      "content": "Phishing attacks are a major threat to online security, exploiting user vulnerabilities to steal sensitive information. Various methods have been developed to counteract phishing, each with varying levels of accuracy, but they also face notable limitations. In this study, we introduce PhishAgent, a multimodal agent that combines a wide range of tools, integrating both online and offline knowledge bases with Multimodal Large Language Models (MLLMs). This combination leads to broader brand coverage, which enhances brand recognition and recall. Furthermore, we propose a multimodal information retrieval framework designed to extract the relevant top k items from offline knowledge bases, using available information from a webpage, including logos and HTML. Our empirical results, based on three real-world datasets, demonstrate that the proposed framework significantly enhances detection accuracy and reduces both false positives and false negatives, while maintaining model efficiency. Additionally, PhishAgent shows strong resilience against various types of adversarial attacks.",
+      "key_points": [
+        "PhishAgent is a multimodal agent combining online and offline knowledge bases with MLLMs",
+        "Achieves broader brand coverage and enhanced brand recognition",
+        "Multimodal retrieval framework extracts top k items using logos and HTML",
+        "Significantly enhances detection accuracy while maintaining efficiency",
+        "Shows strong resilience against adversarial attacks"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Phishing attacks pose a serious threat to online security, as cybercriminals continuously improve their methods to trick users into disclosing sensitive information. According to the Anti-Phishing Working Group (APWG), there were 1,077,501 reported phishing attacks in Q4 2023, contributing to nearly five million attacks throughout the year. U.S. businesses suffered losses exceeding $12.5 billion due to phishing in 2023.\n\nMany approaches have been developed to combat phishing but face significant limitations:\n- Conventional approaches (heuristic-based, blacklists, rule-based systems) are often static and not up-to-date\n- Reference-based approaches struggle with maintaining comprehensive knowledge bases\n- Search engine-based methods are prone to false positives and sensitive to algorithm changes\n- MLLM-based approaches are susceptible to adversarial attacks and struggle with local brands\n\nTo solve these challenges, we propose PhishAgent, a multimodal agent specifically designed for phishing webpage detection with low latency. PhishAgent integrates a comprehensive set of tools, combining both online and offline knowledge bases. Unlike GEPAgent which requires multiple iterations (taking over 10 seconds per sample), PhishAgent uses only one iteration while achieving high performance, significantly reducing detection time to ~2.25 seconds.\n\nKey innovations:\n- Offline knowledge base covers local brands not indexed by search engines\n- Online knowledge base covers very new webpages\n- MLLMs make decisions based on queried information rather than internal knowledge\n- Multimodal information retrieval framework leverages logos and HTML to retrieve top k relevant items\n\nThree main contributions:\n1. PhishAgent: A multi-modal agent tailored for low-latency phishing detection\n2. Multi-modal Retriever: Retrieves top k brands using logos and HTML\n3. Empirical Results: Enhanced detection accuracy with robustness against adversarial attacks",
+      "key_points": [
+        "Phishing attacks reached 5 million in 2023 with $12.5 billion in losses",
+        "Existing methods face limitations: static rules, incomplete knowledge bases, adversarial vulnerability",
+        "PhishAgent achieves low latency (~2.25s vs 10+ seconds for GEPAgent)",
+        "Combines online and offline knowledge bases for broader brand coverage",
+        "Three contributions: agent system, multimodal retriever, empirical validation"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Related Work",
+      "section_type": "foundation",
+      "content": "Conventional Approaches: Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics (URL, HTML structure, suspicious keywords) and check against known phishing lists. However, these methods are static and depend on fixed criteria that fail to adjust to new phishing techniques.\n\nReference-based Approaches: Compare target webpage information to a known set of brand information using a Brand Knowledge Base (BKB) containing logos, aliases, and legitimate domains. These approaches can become outdated and struggle to cover all possible brands comprehensively.\n\nSearch Engine-based Approaches: Detect phishing by querying search engines with key descriptors from webpage content. If the input URL's domain appears in search results, the website is deemed legitimate. This can lead to false positives as not all legitimate webpages are indexed or ranked highly.\n\nLLM/MLLM-based Approaches: Leverage advanced text and image processing capabilities. Prompts including webpage URL, HTML content, and screenshots help MLLMs predict phishing attempts. However, they are vulnerable to adversarial attacks and encounter difficulties with local brands.\n\nAutonomous Agents: Powered by LLMs and tools, these excel in handling complex tasks. GEPAgent demonstrated high accuracy but faced major drawbacks in execution time (average 10 seconds per sample).\n\nMultimodal Retrievers: Information Retrieval methods where query and retrieved content span multiple modalities (image and text). We design a retriever using HTML and brand logo of the webpage as query to retrieve potential target brands.",
+      "key_points": [
+        "Five categories of existing approaches identified",
+        "Conventional methods are static and cannot adapt to new threats",
+        "Reference-based approaches struggle with comprehensive brand coverage",
+        "MLLMs vulnerable to adversarial attacks and local brand limitations",
+        "GEPAgent accurate but slow (10 seconds per sample)"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Multimodal Agent Architecture",
+      "section_type": "method",
+      "content": "PhishAgent consists of four main modules: Preprocessing Module, Online Knowledge-Based Module, Offline Knowledge-Based Module, and Agent Core.\n\n**Preprocessing Module:**\n- Extracts logo image (w.logo) using logo detection pipeline\n- Processes HTML to remove noninformative elements (w.p_html)\n- Parses URL to extract domain (w.domain)\n\n**Offline Knowledge-Based Module:**\nUses Brand Knowledge Base (BKB) with ~20,000 potential phishing brands. Each brand entry contains name, logo, aliases, and domains.\n\nMultimodal Retriever encodes webpage and brands:\n\nWebpage Encoding:\nE_W(w) = Norm(c_t^w * C_t(w.p_html) + c_i^w * C_i(w.logo))\n\nBrand Encoding:\nE_B(b) = Norm(c_t^b * C_t(b.name \u2295 b.aka) + c_i^b * C_i(b.logo))\n\nRetrieval uses dot product to get top k brand matches:\nR_off = MR(w, BKB, k) = TopK(E_W(w) \u00b7 E_B(b))\n\nTraining uses contrastive learning with CLIP encoders to improve retrieval recall.\n\n**Online Knowledge-Based Module:**\nQueries search engines with two query types:\n- Domain-based query (Q_domain): Evaluates domain popularity\n- Brand name-based query (Q_brand): Searches for brand-associated webpages\n\nCombined results: R_onl = R_domain \u222a R_brand\n\n**Agent Core:**\nFour components executed in order:\n1. Multimodal Brand Extractor (MBE): Identifies target brand using Text-based (TBE) and Image-based (IBE) extractors\n2. Domain Checker (DC): Verifies if w.domain matches known domains\n3. Target Brand Checker (TBC): Checks if target brand is recognized\n4. Recheck Procedure (RP): Reduces false negatives using screenshot re-extraction\n\nPhishing condition:\nPhishing = True if (w.targetb \u2208 B_comb) AND (w.domain \u2209 D_comb)",
+      "key_points": [
+        "Four main modules: Preprocessing, Online KB, Offline KB, Agent Core",
+        "Multimodal retriever combines CLIP text and image encoders",
+        "Contrastive learning improves retrieval recall",
+        "Two query types for online knowledge: domain and brand-based",
+        "Agent Core has 4 components with sequential execution",
+        "Phishing detected when brand recognized but domain unmatched"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1",
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Experiments and Results",
+      "section_type": "evaluation",
+      "content": "**Datasets:**\n- TR-OP: 4,000 samples (2,000 phishing, 2,000 benign), manually labeled\n- SG-SCAN-1k: 1,000 samples (500 phishing, 500 benign), local Singapore context\n- TR-AP: 6,000 samples (3,000 phishing, 3,000 benign)\n- SG-SCAN-unl: Unlabeled dataset for field study\n\n**Baselines:** Phishpedia, PhishIntention, KPD, GEPAgent, ChatPhishDetector\n\n**RQ1 - Effectiveness and Efficiency (Table 1):**\nPhishAgent achieves superior performance across all datasets:\n- TR-OP: 96.10% Accuracy, 96.13% F1, 2.25s inference time\n- TR-AP: 94.87% Accuracy, 94.86% F1, 2.43s inference time\n- SG-SCAN-1k: 94.30% Accuracy, 95.30% F1, 2.54s inference time\n\nPhishAgent improves >10% over SOTA methods on local webpage phishing while maintaining efficiency (2.25s vs 10+ seconds for GEPAgent).\n\n**RQ2 - Field Study (Table 2):**\nOn SG-SCAN-unl dataset, PhishAgent detected 4,139 phishing webpages vs 681 by KnowPhish, with 95.10% precision.\n\n**RQ3 - Adversarial Robustness (Table 3):**\nTested against brand spoofing (HTML, screenshot, both) and brand obfuscation attacks. PhishAgent maintains robustness with greatest reduction being ~4% from original performance. Recheck Procedure significantly enhances robustness.\n\n**RQ4 - Ablation Study (Table 4):**\nAll components contribute positively:\n- Without Offline KB: 94.83% F1 (vs 96.13%)\n- Without Online KB: 81.58% F1 (significant drop)\n- Without Recheck: 95.95% F1 (minor impact on accuracy, important for adversarial)\n- Without TBE: Runtime increases from 2.25s to 3.35s\n- Without IBE: F1 drops to 85.88%",
+      "key_points": [
+        "Tested on 3 datasets with 4,000-6,000 samples each",
+        "Achieves 96.10% accuracy on TR-OP with 2.25s inference",
+        "Detects 4,139 phishing pages in field study vs 681 by KnowPhish",
+        "Maintains robustness against adversarial attacks (max 4% reduction)",
+        "All components contribute positively in ablation study",
+        "Online KB most critical component (F1 drops to 81.58% without it)"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": [
+        "table_1",
+        "table_2",
+        "table_3",
+        "table_4"
+      ]
+    },
+    {
+      "section_name": "Conclusion",
+      "section_type": "foundation",
+      "content": "PhishAgent is a multimodal agent that integrates comprehensive modules leveraging both online and offline knowledge bases with Multimodal Large Language Models. It effectively synthesizes various approaches, maximizing strengths while minimizing weaknesses.\n\nKey achievements:\n- Effective and efficient across various settings including local brand phishing detection\n- Robust against wide range of adversarial attacks\n- Low latency (~2.25 seconds per sample)\n- Suitable for real-world deployment\n\nThe experimental results demonstrate PhishAgent's potential for effective use in real-world scenarios, addressing the urgent necessity for robust automated phishing detection methods.",
+      "key_points": [
+        "Integrates online and offline knowledge bases with MLLMs",
+        "Effective across various settings including local brands",
+        "Robust against adversarial attacks",
+        "Low latency suitable for real-world deployment",
+        "Addresses urgent need for automated phishing detection"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 6,
+    "foundation_sections": 4,
+    "method_sections": 1,
+    "evaluation_sections": 1
+  }
+}

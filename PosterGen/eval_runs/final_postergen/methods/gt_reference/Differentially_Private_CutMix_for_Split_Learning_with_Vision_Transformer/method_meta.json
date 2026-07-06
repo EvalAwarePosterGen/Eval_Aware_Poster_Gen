@@ -1,0 +1,11 @@
+{
+  "dataset": "postergen_enriched",
+  "method": "gt_reference",
+  "paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer",
+  "source_output": null,
+  "poster_png": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/poster.png",
+  "poster_pptx": null,
+  "poster_json": null,
+  "content_dir": null,
+  "normalized_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer"
+}

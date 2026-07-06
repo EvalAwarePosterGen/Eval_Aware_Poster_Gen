@@ -1,0 +1,111 @@
+{
+  "model": "eval_aware_no_optimizer",
+  "file_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers",
+  "common": {
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "The poster presents the frequency dependency condition for scale-equivariance.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster lists the three proposed scale-equivariant modules: Fourier layer, non-linearity, and pooling.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster identifies the lack of anti-aliasing in prior discrete down-scaling as the core problem.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster visually or textually defines Ideal Downsampling using frequency domain filtering.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster includes a visual comparison of feature maps across different resolutions.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster includes a results table comparing accuracy against baselines like SESN, DISCO, or CNN.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster maintains a logical flow from problem formulation to method architecture to experimental results.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster prominently displays the achievement of zero end-to-end equivariance error.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster specifies the use of MNIST-scale and STL-10 datasets for evaluation.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster explains the classifier design choice of scale-consistency over scale-invariance.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.0,
+  "specific_score": 0.0,
+  "duration_seconds": 29.17
+}

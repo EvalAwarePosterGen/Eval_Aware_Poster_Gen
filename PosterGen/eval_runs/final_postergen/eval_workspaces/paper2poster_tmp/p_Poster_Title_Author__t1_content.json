@@ -1,0 +1,26 @@
+[
+    {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+            {
+                "text": "Zhu Liu\u00b9,\u00b2, Zijun Wang\u00b9,\u00b2, Jinyuan Liu\u00b9,\u00b2, Fanqi Meng\u00b9,\u00b2, Long Ma\u00b9,\u00b2, Risheng Liu\u00b9,\u00b2",
+                "color": [
+                    0,
+                    0,
+                    0
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            },
+            {
+                "text": "\n\u00b9School of Software Technology, Dalian University of Technology; \u00b2School of Mechanical Engineering, Dalian University of Technology"
+            }
+        ]
+    }
+]

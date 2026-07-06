@@ -1,0 +1,25 @@
+[
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "rationale": "Metric report indicates overflow in Introduction section; compressing text will fix layout health score of 0.0474.",
+    "layout_health": 0.0814,
+    "overflow_count": 2,
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "compress_section",
+    "section_id": "abstract",
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_health": 0.1153,
+    "overflow_count": 2,
+    "before_bullets": 2,
+    "after_bullets": 2
+  },
+  {
+    "action": "compress_section_for_layout_rescue",
+    "section_id": "introduction",
+    "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+  }
+]

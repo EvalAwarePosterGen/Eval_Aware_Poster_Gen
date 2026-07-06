@@ -1,0 +1,11 @@
+{
+  "and": "Thousands of endangered languages lack digital training data, yet most possess grammar books that large language models can theoretically process.",
+  "but": "However, we find models ignore grammatical explanations for translation, gaining no significant advantage over simple example sentences alone.",
+  "therefore": "Therefore, resource collection should prioritize parallel examples for translation, reserving grammar books for specialized linguistic tasks.",
+  "poster_hook": "Can AI Really Learn a New Language from One Grammar Book?",
+  "key_impact": "Redirects scarce preservation resources toward data types that actually improve translation technology.",
+  "meta": {
+    "poster_title": "Can LLMs Really Learn to Translate a Low-Resource Language from One Grammar Book?",
+    "authors": "S. Aycock, D. Stap, D. Wu, C. Monz, K. Sima'an"
+  }
+}

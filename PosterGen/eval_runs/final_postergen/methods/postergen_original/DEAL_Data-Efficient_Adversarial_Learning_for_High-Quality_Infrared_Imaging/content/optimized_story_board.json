@@ -1,0 +1,144 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem context (left) \u2192 Core methodology with key visual (middle) \u2192 Experimental validation (right)",
+      "space_utilization_approach": "Balanced visual distribution with 5 strategic visuals across 3 columns, converting oversized figure_9 to text summary",
+      "column_balance_rationale": "Left builds motivation with 1 visual, middle anchors with key_visual figure_2, right demonstrates results with 2 comparison visuals"
+    },
+    "sections": [
+      {
+        "section_id": "intro_motivation",
+        "section_title": "Infrared Imaging Challenge",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Critical Problem:** Thermal imaging faces dynamic degradations from hardware limitations and environmental factors",
+          "\u25e6 Scarcity of high-quality infrared data limits model training effectiveness",
+          "\u25e6 Existing methods rely on visible-light models not optimized for thermal characteristics",
+          "\u2022 **Two Major Obstacles:** Data scarcity and lack of thermal-specific enhancement mechanisms",
+          "\u25e6 Temperature-driven thermal radiation causes dynamic changes in imaging conditions"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Comprehensive evaluation showing training data efficiency and perceptual comparisons",
+            "placement_rationale": "Establishes problem context and baseline performance in foundation column"
+          }
+        ],
+        "spatial_rationale": "Top-left position captures attention first, building problem understanding before methodology"
+      },
+      {
+        "section_id": "problem_formulation",
+        "section_title": "Adversarial Framework",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "\u2022 **Hierarchical Mini-Max Optimization:** Adversarial formulation separates degradation generation from enhancement",
+          "\u25e6 Lower-level maximization generates thermal degradation combinations adaptively",
+          "\u25e6 Upper-level optimization restores images from various degradation conditions with robustness",
+          "\u2022 **Three Major Degradations:** Stripe streaks, low-resolution, and low contrast modeled",
+          "\u25e6 Single-loop alternative optimization with warm-start enhancement network"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Supporting content below introduction, completes left column foundation narrative"
+      },
+      {
+        "section_id": "core_methodology",
+        "section_title": "DEAL Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "\u2022 **Dynamic Adversarial Solution:** Degradation generation guides image enhancement procedure",
+          "\u25e6 Classifier generates differentiable weight matrix to control degradation degrees",
+          "\u25e6 Gradient ascent on training objective adaptively simulates degraded imaging"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Schematic of major components showing DAS strategy and dual interaction network architecture",
+            "placement_rationale": "KEY_VISUAL mandatory placement - anchors entire poster around core contribution"
+          }
+        ],
+        "spatial_rationale": "Top-middle with key_visual creates poster focal point, highest importance level for core method"
+      },
+      {
+        "section_id": "dual_network",
+        "section_title": "Dual Interaction Network",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Scale Transform Module (STM):** Fine-tunes contextual information at feature level",
+          "\u25e6 Up-sampling and down-sampling enhance spatial structure with dense connections",
+          "\u2022 **Spiking-guided Separation Module (SSM):** Uses LIF neurons for spike sequences",
+          "\u25e6 Compact parameters with low energy consumption, only two paired operations"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_7",
+            "visual_purpose": "Feature visualization demonstrating SSM improvement in identifying degradation factors",
+            "placement_rationale": "Supports dual network explanation with visual evidence of SSM effectiveness"
+          }
+        ],
+        "spatial_rationale": "Completes middle column methodology narrative with technical architecture details"
+      },
+      {
+        "section_id": "single_degradation",
+        "section_title": "Single Degradation Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "\u2022 **Stripe Noise Restoration:** Outperforms 7 competitors with highest MI, VIF, SD metrics",
+          "\u25e6 Effectively removes stripe noise without visible residues or artifacts",
+          "\u2022 **Super-Resolution:** Superior performance across 9 methods at \u00d72 and \u00d74 scaling",
+          "\u25e6 Preserves high-frequency textural details without blurred artifacts"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Visual comparisons of stripe noise removal with advanced competitors",
+            "placement_rationale": "Primary result validation in right column, demonstrates quantitative superiority"
+          }
+        ],
+        "spatial_rationale": "Top-right position showcases first major experimental validation following methodology"
+      },
+      {
+        "section_id": "composited_validation",
+        "section_title": "Composited & Applications",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Composited Degradation:** Validated on TNO and RoadScene benchmarks",
+          "\u25e6 Optimal MI, EN, SD values with only 20-50 training images",
+          "\u2022 **Applications:** Depth estimation and object detection with 8% accuracy improvement",
+          "\u25e6 Successfully detects small dense objects where competitors fail"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_5",
+            "visual_purpose": "Visual comparisons of low-contrast enhancement under different corrupted degrees",
+            "placement_rationale": "Second result visual completes right column, shows real-world applicability"
+          }
+        ],
+        "spatial_rationale": "Bottom-right completes poster narrative with comprehensive validation and practical applications"
+      }
+    ]
+  }
+}

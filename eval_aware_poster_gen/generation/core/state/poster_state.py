@@ -43,7 +43,9 @@ class TimingMetrics:
     pipeline_start: float = 0.0
     pipeline_end: float = 0.0
     parser_time: float = 0.0
+    reader_goal_planner_time: float = 0.0
     curator_time: float = 0.0
+    goal_coverage_evaluator_time: float = 0.0
     layout_optimizer_time: float = 0.0
     color_agent_time: float = 0.0
     font_agent_time: float = 0.0
@@ -99,6 +101,8 @@ class PosterState(TypedDict):
     narrative_content: Optional[Dict[str, Any]]
     classified_visuals: Optional[Dict[str, Any]]
     structured_sections: Optional[Dict[str, Any]]
+    reader_goals: Optional[Dict[str, Any]]
+    goal_coverage_report: Optional[Dict[str, Any]]
     story_board: Optional[Dict[str, Any]]
     reader_simulation_state: Optional[Dict[str, Any]]
     source_evidence_graph: Optional[Dict[str, Any]]
@@ -168,6 +172,8 @@ def create_state(
         narrative_content=None,
         classified_visuals=None,
         structured_sections=None,
+        reader_goals=None,
+        goal_coverage_report=None,
         story_board=None,
         reader_simulation_state=None,
         source_evidence_graph=None,

@@ -1,0 +1,125 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem motivation (left) \u2192 Core methodology with PURSE framework (middle) \u2192 Experimental validation with error bounds (right)",
+      "space_utilization_approach": "Distribute 3 available visuals strategically across columns with text-heavy sections compensating for visual-light areas. Figure_1 anchors middle column, Figure_2 supports theory on left, Figure_3 validates results on right.",
+      "column_balance_rationale": "Left column builds theoretical foundation (2 sections), middle column presents core innovation (2 sections with key visual), right column demonstrates empirical validation (2 sections). Height distribution: 15% + 47% + 33% = 95% of available visual space utilized efficiently."
+    },
+    "sections": [
+      {
+        "section_id": "problem_motivation",
+        "section_title": "Problem & Motivation",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Safety-Critical Gap:** Object pose estimation lacks provable guarantees",
+          "- \u25e6 Keypoints can be arbitrarily wrong (outliers)",
+          "- \u25e6 Nonconvex optimization fails without notice"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Opens left column with problem context, establishes motivation before technical content. No visual needed as text effectively communicates the research gap."
+      },
+      {
+        "section_id": "conformal_theory",
+        "section_title": "Conformal Prediction Theory",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Inductive Conformal Prediction (ICP):** Provides set predictions with guaranteed coverage",
+          "- \u25e6 P[y \u2208 F^\u03b5(x)] \u2265 1-\u03b5 without distribution assumptions",
+          "- \u25e6 Requires only exchangeability condition (weaker than independence)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates Beta distribution of conditional coverage converging to 1-\u03b5 as calibration set size increases",
+            "placement_rationale": "Supports theoretical foundation in left column, demonstrates statistical validity of ICP framework before applying to keypoints"
+          }
+        ],
+        "spatial_rationale": "Completes left column with theoretical background. Figure_2 (47% height) provides visual anchor for statistical guarantees that underpin the entire method."
+      },
+      {
+        "section_id": "core_method",
+        "section_title": "Core Method: PURSE",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Pose UnceRtainty SEt (PURSE):** Propagates keypoint uncertainty to 6D object pose",
+          "- \u25e6 Groundtruth pose belongs to PURSE iff keypoints belong to ICP set",
+          "- \u25e6 Nonconvex set with guaranteed probabilistic coverage"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Complete workflow: heatmap detections \u2192 prediction sets \u2192 PURSE \u2192 average pose \u2192 error bounds",
+            "placement_rationale": "MANDATORY key visual placement. Anchors entire poster in middle column top, shows complete pipeline from input to uncertainty quantification"
+          }
+        ],
+        "spatial_rationale": "CRITICAL section with importance_level=1. Contains mandatory key_visual (figure_1) at middle column top priority. This is the poster's central contribution."
+      },
+      {
+        "section_id": "ransag_algorithm",
+        "section_title": "RANSAG Algorithm",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **RANdom SAmple averaGing:** Samples from PURSE efficiently",
+          "- \u25e6 Analogous to RANSAC, leverages P3P minimal solver",
+          "- \u25e6 Typically returns ~100 valid samples with T=1000 trials"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes middle column with algorithmic details. Text-heavy to balance figure_1 above. Explains how PURSE is sampled and bounds are computed."
+      },
+      {
+        "section_id": "experimental_results",
+        "section_title": "Experimental Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Dataset:** LineMOD Occlusion with 1214 test images (8 objects), 200 for calibration",
+          "- \u2022 **Empirical Coverage:** ~90% at \u03b5=0.1, ~60% at \u03b5=0.4 (within \u00b15% of theoretical 1-\u03b5)",
+          "- \u2022 **Coverage Validation:** PURSE contains groundtruth according to user-specified probability"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Shows empirical coverage (left) and worst-case error bounds for rotation/translation (middle/right)",
+            "placement_rationale": "Primary results visual for right column. Demonstrates both coverage guarantees and bound correctness in single comprehensive figure"
+          }
+        ],
+        "spatial_rationale": "Opens right column with main experimental validation. Figure_3 (33% height) provides critical evidence that theoretical guarantees hold in practice."
+      },
+      {
+        "section_id": "error_bound_validation",
+        "section_title": "Error Bound Validation",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Bound Correctness:** When PURSE covers groundtruth, bounds always larger than actual errors",
+          "- \u25e6 Never cross y=x diagonal (never underestimate)",
+          "- \u25e6 Blue circles never violate correctness guarantee"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes right column with detailed bound analysis. Text-heavy to complement figure_3 above. Emphasizes correctness guarantee and practical implications."
+      }
+    ]
+  }
+}

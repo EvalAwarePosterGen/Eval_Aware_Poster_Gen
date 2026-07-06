@@ -1,0 +1,111 @@
+{
+  "model": "postergen_original",
+  "file_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers",
+  "common": {
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster maintains a standard landscape aspect ratio similar to the official ground truth poster, which is appropriate for academic conference displays. The dimensions are balanced, avoiding extreme length or width proportions that would negatively impact readability or display suitability. The three-column layout effectively accommodates the content scope within these appropriate dimensions, ensuring the poster looks professional and fits standard presentation environments.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The evaluation criterion 'Contextual Relevance' requires that images align logically with adjacent text content to enhance comprehension. The official ground truth poster effectively uses diagrams (e.g., scale equivariance illustrations, architecture schematics, frequency graphs, and qualitative result images) placed directly next to the corresponding explanatory text. However, the generated poster contains no content-related images, diagrams, charts, or figures. It relies exclusively on text bullet points and logos. Without any visual aids to complement the text, it is impossible for images to align logically with the content or enhance comprehension, resulting in a complete failure to meet this specific criterion.",
+      "score": 0,
+      "max_score": 5
+    },
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster accurately displays the complete paper title ('Truly Scale-Equivariant Deep Nets with Fourier Layers'), matching the official poster. However, it fails to meet the requirement for 'full author names'. The official poster lists 'Md Ashiqur Rahman' and 'Raymond A. Yeh', whereas the generated poster abbreviates these to 'M.A. Rahman' and 'R.A. Yeh'. This deviation from the specific criterion regarding full names results in a point deduction.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster fails to meet the criteria for image quality and uniqueness in the context of a research presentation. While the logos (Purdue, NeurIPS) are clear and not duplicated, the poster completely lacks the substantive diagrams, figures, and visualizations present in the official ground truth poster (e.g., scale equivariance illustrations, Fourier layer architecture diagrams, frequency plots, and visual result comparisons). The generated version converts all visual information into text bullet points, resulting in a text-heavy document that lacks the visual clarity and explanatory power required for an effective poster presentation.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster significantly fails to meet the 'Optimal Visual-to-Text Ratio' criterion. The ground truth poster effectively utilizes a variety of visual elements, including diagrams of the network architecture, illustrations of scale equivariance, frequency domain plots, and visualizations of results (digit images), which balance the text and aid in quick comprehension. In stark contrast, the generated poster is almost entirely text-heavy, consisting solely of bullet points under section headers without a single research-related figure, chart, or diagram. The only images present are institutional logos, which do not help convey the research content. This lack of visual aids makes the poster dense and less effective for a presentation format where 'higher image content is preferable when contextually appropriate'.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster fails to meet the 'Balanced White Space' criterion primarily due to visual overcrowding. Unlike the official poster, which utilizes diagrams, plots, and distinct visual blocks to break up text and create breathing room, the generated poster is almost entirely text-heavy. The bullet points are packed densely within the columns, with minimal padding between sections or lines. While it avoids excessive emptiness, the lack of visual elements and tight text spacing makes the layout feel cramped and overwhelming, resembling a document summary rather than a visually balanced poster.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster demonstrates strong visual consistency regarding branding and academic standards. It correctly utilizes the Purdue University and NeurIPS logos and adopts a color scheme (gold, black, white) that aligns with the institutional branding seen in the ground truth. The typography is clear, hierarchical, and readable, adhering to academic norms, although it uses a sans-serif font for the title rather than the serif font found in the official poster. The design elements, such as the uniform section headers with colored bars, create a cohesive look. Points are deducted slightly because the layout is significantly more text-heavy and lacks the illustrative diagrams present in the ground truth, which are key design elements for visual engagement in academic posters, and the specific typographic style differs from the original.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster demonstrates excellent Information Flow Logic. It organizes the content in a standard, intuitive scientific narrative sequence: Abstract (summary) -> Introduction (problem/context) -> Preliminaries (definitions) -> Approach (methodology) -> Experiments (results). This structure guides the viewer logically from understanding the research gap to the proposed solution and finally the empirical validation. The left-to-right column layout reinforces this flow, making it easy for the audience to follow the research story step-by-step, comparable to the logical progression in the official poster.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The evaluation criterion 'Self-Contained Explanation' assesses whether the poster conveys the research clearly without presenter intervention. The generated poster includes comprehensive text sections (Abstract, Introduction, Approach, Experiments) that define the problem, mathematical formulation, and results, allowing a knowledgeable reader to understand the core contributions through text alone. However, it significantly deviates from the ground truth by completely lacking visual aids such as architecture diagrams, frequency domain illustrations, and qualitative result images. The ground truth relies heavily on these visuals to intuitively explain complex concepts like 'Scale Equivariance' and the specific 'Fourier Layer' architecture. The absence of figures in the generated poster makes the explanation text-heavy and requires higher cognitive effort to visualize the methods, reducing its effectiveness and accessibility as a self-contained visual explanation compared to the official poster.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster captures the main title, authors, and general research direction well. However, it fails the 'Content Fidelity' criterion in several key aspects: 1) Data Representations: The official poster uses detailed tables and diagrams (network architecture, qualitative digit examples) which are completely absent in the generated poster, replaced by text summaries. 2) Data Accuracy: There are numerical discrepancies. For example, the DISCO baseline scale-consistency is listed as 55.65% in the generated poster but 0.5585 (55.85%) in the official table. The 'Non-ideal Downsampling' accuracy for 'Ours' is 98.80% in the generated poster but 0.9889 (98.89%) in the official table. 3) Extraneous Content: The generated poster includes specific statistics for STL-10 (e.g., 73.32% accuracy) which are not present in the official poster's visible content, suggesting hallucination or reliance on external knowledge not in the ground truth. 4) Structure: The section organization is significantly different (Abstract, Preliminaries, Experiments vs. Motivation, Approach, Results).",
+      "score": 3,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "The poster lists the three proposed scale-equivariant modules: Fourier layer, non-linearity, and pooling.": {
+      "reason": "The evaluation criterion requires the poster to list three specific proposed scale-equivariant modules: Fourier layer, non-linearity, and pooling. In the generated poster, under the 'Approach' section, there are distinct bullet points explicitly titled 'Spatially Local Fourier Layer', 'Scale-Equivariant Non-linearity', and 'Scale-Equivariant Pooling'. Each of these sections describes the module and its role in achieving scale equivariance. This directly satisfies the requirement to list all three modules found in the official poster's methodology.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster identifies the lack of anti-aliasing in prior discrete down-scaling as the core problem.": {
+      "reason": "The generated poster explicitly meets the evaluation criterion. In the 'Abstract' section under 'Gap', it states: 'Recent scale-equivariant networks don't consider anti-aliasing in discrete domain down-scaling operations.' Furthermore, the 'Introduction' section reinforces this under 'Critical Gap', noting that 'Prior works use continuous domain down-scaling without anti-aliasing consideration.' This directly aligns with the official poster's motivation which highlights that 'Prior works do not consider aliasing, resulting in equivariance errors.' The generated poster successfully identifies the lack of anti-aliasing in prior discrete down-scaling as the core problem/gap.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster presents the frequency dependency condition for scale-equivariance.": {
+      "reason": "The evaluation criterion requires the poster to present the frequency dependency condition for scale-equivariance. The official poster explicitly states in the 'OUR APPROACH' section that 'the output's frequency terms can only depend on the terms in X that are equal or lower in frequencies.' The generated poster successfully meets this criterion in the 'Approach' section under 'Design Principle,' stating 'Output frequency terms can only depend on lower input frequencies for equivariance.' Furthermore, it reinforces this with 'Claim 1,' which provides the mathematical formulation Y[k] = G_k(X[-k:k]) and notes 'ensuring no higher-frequency dependency.' Thus, the condition is clearly presented.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster maintains a logical flow from problem formulation to method architecture to experimental results.": {
+      "reason": "The generated poster successfully maintains the required logical flow. It organizes the content into three clear columns: the left column covers problem formulation (Abstract, Introduction, Preliminaries), the middle column details the method architecture (Approach), and the right column presents experimental results (Experiments). This structure mirrors the logical progression from problem to method to results found in the official poster, ensuring a coherent narrative flow that meets the evaluation criteria perfectly.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster includes a visual comparison of feature maps across different resolutions.": {
+      "reason": "The evaluation criterion requires the poster to include a visual comparison of feature maps across different resolutions. The official poster (ground truth) contains a 'Qualitative Results' section with images of digits and corresponding feature map visualizations (heatmaps) to demonstrate scale equivariance. However, the generated poster is entirely text-based, consisting only of sections like Abstract, Introduction, Approach, and Experiments without any figures, images, or diagrams. Consequently, it completely fails to provide any visual comparison of feature maps.",
+      "score": 0,
+      "max_score": 5
+    },
+    "The poster prominently displays the achievement of zero end-to-end equivariance error.": {
+      "reason": "The generated poster prominently displays the achievement of zero end-to-end equivariance error, aligning well with the ground truth. Specifically, the 'Abstract' states 'Achieves zero equivariance-error on MNIST-scale', the 'Experiments' section lists '0.00 equivariance-error' for the ideal MNIST-scale case, and the 'Key Finding' explicitly highlights that 'our model achieves absolute zero error'. This accurately reflects the ground truth poster's quantitative results table, which shows an 'Equiv Err' of '0.00' for the proposed method ('Ours') under 'Ideal Downsampling'.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster includes a results table comparing accuracy against baselines like SESN, DISCO, or CNN.": {
+      "reason": "The generated poster contains the necessary semantic information, specifically comparing accuracy against baselines like DISCO, CNN, and SESN within the 'Experiments' section text. However, the evaluation criterion explicitly requires a 'results table'. The generated poster presents this data in bullet points rather than a structured table format. Due to the absence of the specific visual element (table) requested, points are deducted.",
+      "score": 2,
+      "max_score": 5
+    },
+    "The poster visually or textually defines Ideal Downsampling using frequency domain filtering.": {
+      "reason": "The official poster defines 'Ideal Downsampling' in the Introduction section using both text (mentioning a low-pass filter to avoid aliasing) and a visual diagram showing frequency domain filtering (spectra X, H, and H*X). The generated poster meets the criterion textually. In the 'Introduction' section, it states the approach formulates down-scaling as 'ideal downsampling... with anti-aliasing filter'. Furthermore, in the 'Preliminaries' section, it explicitly defines the 'Ideal filter' in the frequency domain ('Ideal filter H[k] = 1 if |k| <= N/2R, else 0'). Although it lacks the specific visual frequency spectrum diagram present in the ground truth, the textual definition clearly describes ideal downsampling using frequency domain filtering concepts, satisfying the 'visually or textually' requirement.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster explains the classifier design choice of scale-consistency over scale-invariance.": {
+      "reason": "The generated poster successfully defines the 'Scale-consistent classifier' and the 'Consistency Loss' (encouraging high-resolution predictions to outperform low-resolution ones). However, it does not explicitly explain the design choice of scale-consistency *over* scale-invariance. There is no mention of scale-invariance as a rejected alternative, nor is there a rationale provided for why consistency (performance relation) was chosen instead of invariance (output identity) for the classification task. The criterion requires an explanation of this specific design choice/contrast, which is missing.",
+      "score": 2,
+      "max_score": 5
+    },
+    "The poster specifies the use of MNIST-scale and STL-10 datasets for evaluation.": {
+      "reason": "The evaluation criterion requires the poster to specify the use of MNIST-scale and STL-10 datasets for evaluation. The generated poster explicitly meets this requirement in the 'Experiments' section under the 'Datasets' bullet point, where it states: 'Datasets: MNIST-scale and STL10-scale with ideal downsampling'. It further details results for 'STL10-scale' in the 'Experiments' section. Thus, the generated poster fully adheres to the specified criterion.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.54,
+  "specific_score": 0.78,
+  "duration_seconds": 179.73
+}

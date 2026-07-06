@@ -1,0 +1,69 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "PhishAgent"
+      ],
+      "bold": [
+        "multimodal agent"
+      ],
+      "italic": [
+        "vulnerabilities"
+      ]
+    },
+    "related_work": {
+      "bold_contrast": [
+        "Brand Knowledge Base"
+      ],
+      "bold": [
+        "Conventional Approaches",
+        "Reference-based Approaches"
+      ],
+      "italic": [
+        "heuristics"
+      ]
+    },
+    "multimodal_agent_architecture": {
+      "bold_contrast": [
+        "Agent Core"
+      ],
+      "bold": [
+        "Preprocessing Module",
+        "logo detection pipeline"
+      ],
+      "italic": [
+        "pipeline"
+      ]
+    },
+    "experiments_and_results": {
+      "bold_contrast": [
+        "SG-SCAN-1k"
+      ],
+      "bold": [
+        "TR-OP",
+        "4,000 samples"
+      ],
+      "italic": [
+        "manually"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "Phishing attacks"
+      ],
+      "bold": [
+        "Anti-Phishing Working Group (APWG)"
+      ],
+      "italic": [
+        "cybercriminals"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 5,
+    "total_bold": 7,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names and core contributions prioritized for contrast color, quantitative results and technical components in bold, defining terms in italic"
+  }
+}

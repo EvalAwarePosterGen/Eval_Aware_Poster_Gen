@@ -1,0 +1,107 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering, programming, and reasoning. However, extensive use of LLMs has raised concerns regarding copyright protection and misuse. Text watermarking techniques have become an important method to mitigate these issues by adding detectable features to LLM outputs.\n\nRecent research on LLM watermarking has focused on improving watermark detectability, minimizing impact on generated text, and enhancing robustness against text modifications. However, no work has considered the imperceptibility of watermarked LLMs - whether users can know if an LLM service is watermarked. In real-world scenarios, LLM service providers may not disclose the existence of watermarks, as it could reduce user willingness to use the service and make it more vulnerable to attacks.\n\nThis work investigates the imperceptibility of watermarked LLMs and proposes Water-Probe, the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during the LLM's text generation process. The motivation stems from a key observation: all current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key.\n\nKey contributions:\n- Water-Probe: First unified algorithm that can detect various types of watermarked LLMs by analyzing consistency of sampling distribution differences across different prompts under fixed watermark keys\n- Extensive experiments demonstrating high detection accuracy across different LLMs, watermarking methods, and sampling settings with low false positive rates\n- Water-Bag: Novel algorithm that enhances LLM watermark imperceptibility by combining multiple watermark keys, analyzing the trade-off between detectability and imperceptibility",
+      "key_points": [
+        "First study investigating imperceptibility of watermarked LLMs",
+        "Water-Probe can detect all types of watermarks during generation",
+        "Based on observation that watermarked LLMs expose consistent biases under same watermark key",
+        "Water-Bag strategy enhances imperceptibility by merging multiple watermark keys"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Preliminaries",
+      "section_type": "foundation",
+      "content": "Definition 1 (Large Language Model): An LLM M is a function that, given an input x and a partial output sequence y1:i\u22121, produces a probability distribution PM(yi |x, y1:i\u22121) over possible next tokens yi.\n\nDefinition 2 (Watermark Rule): A watermark rule is typically a function F that adjusts the current LLM's predicted probability distribution based on a watermark key k. Formally: P^F_M(yi|x,y1:i\u22121,k) = F(PM(yi|x,y1:i\u22121),k)\n\nWatermarking algorithms are categorized into two types:\n\nDefinition 3 (N-Gram Based Watermarking): The watermark key ki for generating token yi is determined by: ki = f(K, yi\u2212n:i\u22121) where K is a pre-selected master key, and yi\u2212n:i\u22121 represents the previous n tokens. Used in KGW, KGW-V2, Aar, DiPmark, and SIR.\n\nDefinition 4 (Fixed-Key-List Based Watermarking): Let K = {k1, k2, ..., km} be a fixed key list. For starting index s, the watermark key ki for the i-th token is: ki = k((s+i\u22121) mod m)+1. Used in Exp-Edit and ITS-Edit.\n\nDefinition 5 (Black-box Watermark Identification): A function D: PM \u2192 {0, 1} that classifies a language model PM as watermarked (1) or not (0), without access to internal parameters.\n\nDefinition 6 (Distortion-Free Watermark): A watermarking algorithm is distortion-free if the expected output distribution over all possible watermark keys is identical to the original model: E_k\u2208K[P^F_M(yi|x,y1:i\u22121,k)] = PM(yi|x,y1:i\u22121)",
+      "key_points": [
+        "Two categories of watermarking: N-Gram based and Fixed-Key-List based",
+        "Watermark rule modifies probability distribution based on watermark key",
+        "Black-box identification requires no access to internal parameters",
+        "Even distortion-free watermarks can be identified through distribution analysis"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Water-Probe Methodology",
+      "section_type": "method",
+      "content": "The Water-Probe algorithm identifies watermarked LLMs through three main steps:\n\nStep 1: Construct highly correlated prompts. Construct N prompts x1, x2, ..., xN such that their output probability distributions under M are highly similar: \u2200i,j\u2208{1,2,...,N}, KL(PM(\u00b7|xi)||PM(\u00b7|xj)) \u2264 \u03b5\n\nStep 2: Sampling with simulated fixed watermark keys. Since we cannot access logits under a given watermark key, we use repeated sampling to estimate the distribution. For each prompt xi and simulated key kj, we estimate: P\u0302^F_M(y|xi,kj) = (1/W) \u03a3 1_{y^w_i,j=y}\n\nStep 3: Analyze Cross-Prompt Watermark Consistency. Based on Lipschitz continuity assumption, we deduce that differences in output distributions produced by a watermark key pair for highly correlated prompts are similar.\n\nTheorem 1 (Consistency of Watermark Effect): For two different prompts satisfying similarity condition, the effect of applying two watermark keys on output distribution should be highly consistent: E[Sim(P^F_M(\u00b7|x1,k1)\u2212P^F_M(\u00b7|x1,k2), P^F_M(\u00b7|x2,k1)\u2212P^F_M(\u00b7|x2,k2))] \u2265 \u03c1\n\nWe calculate average similarity using rank transformation for stability across sampling temperatures, then perform z-test: z = (S\u0304 \u2212 \u03bc)/\u03c3. A z-score between 4-10 indicates moderate confidence, above 10 indicates high confidence.\n\nFor N-gram based watermarking, we design prompts that make LLM generate N irrelevant tokens before following the prompt (Water-Probe-v1). For fixed-key-list based watermarking, we prompt LLM to perform quasi-random generation initially, assuming identical sampling result prefixes are generated by same watermark key (Water-Probe-v2).",
+      "key_points": [
+        "Three-step pipeline: construct correlated prompts, sample with fixed keys, analyze consistency",
+        "Theorem 1 proves watermark effects are consistent across similar prompts",
+        "Z-test determines watermark presence (z>4 moderate, z>10 high confidence)",
+        "Two versions: v1 for N-gram based, v2 for fixed-key-list based watermarking"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1",
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Experimental Results",
+      "section_type": "evaluation",
+      "content": "Tested Watermarking Algorithms: Evaluated diverse LLM watermarking algorithms including N-Gram based (KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-reweighting) and Fixed-Key-List based (EXP-Edit, ITS-Edit).\n\nTested LLMs: Qwen2.5-1.5B, OPT-2.7B, Llama3.2-3B, Qwen2.5-3B, Llama2-7B, Mixtral-7B, Qwen2.5-7B, Llama-3.1-8B, Llama2-13B.\n\nKey Results from Table 1:\n- Water-Probe-v1 demonstrates high effectiveness for N-gram based watermarking but not applicable to fixed-key-list based\n- Water-Probe-v2 proves effective in identifying all watermarking algorithms tested\n- Even distortion-free algorithms (Aar, DiPMark, \u03b3-reweighting) can be effectively identified\n- Algorithm maintains low similarity for non-watermarked LLMs, ensuring minimal false positive rates\n- Aar algorithm is most easily detectable due to pronounced perturbation for individual keys\n\nInfluence of Sampling Temperature (Figure 3): As temperature increases from 0.1 to 1.5, both versions can distinguish watermarked from unwatermarked LLMs. At low temperatures (T<0.5), detection of unwatermarked LLMs may show fluctuations.\n\nInfluence of Sampling Number (Figure 3): Water-Probe-v1 achieves stable detection with 1,000 samples, while Water-Probe-v2 requires at least 10^4 samples. Z-score of watermarked LLMs tends to increase with sample number.\n\nClosed-source models (GPT-4o, GPT-3.5, Gemini) showed no evidence of watermarking in API tests.",
+      "key_points": [
+        "Tested 9 LLMs with 8 different watermarking algorithms",
+        "Water-Probe-v2 effective for all watermark types",
+        "Low false positive rate for non-watermarked LLMs",
+        "Stable performance across different temperatures and sampling settings"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_3"
+      ],
+      "contains_tables": [
+        "table_1"
+      ]
+    },
+    {
+      "section_name": "Water-Bag Strategy",
+      "section_type": "method",
+      "content": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using two separate keys.\n\nDefinition 7 (Water-Bag Strategy): Extends N-gram based watermarking by using a set of master keys K = {K1, K2, ..., Kn} and their inversions K\u0304 = {K\u03041, K\u03042, ..., K\u0304n}. For each generation, a master key Kj or its inversion K\u0304j is randomly selected:\n\nP^WB_M(yi|x,yi:i\u22121,K,K\u0304) = F(PM(yi|x,yi:i\u22121), ki), where ki = f(K*j, yi\u2212n:i\u22121), K*j ~ Uniform(K \u222a K\u0304)\n\nThe inverted key K\u0304j is defined such that: 1/2(F(PM, f(Kj)) + F(PM, f(K\u0304j))) = PM\n\nThis ensures the average effect of Kj and K\u0304j on logits is equivalent to original logits, making Water-Probe-v1 ineffective.\n\nFor watermarked text detection, we use maximum detection score across all master keys in the bag.\n\nTable 2 Results:\n- Water-Probe-v1 fails to effectively identify both Water-Bag and Exp-Edit\n- For Water-Probe-v2, detection difficulty increases with larger bag sizes\n- Water-Bag proves more challenging to identify than Exp-Edit\n- Water-Bag's detectability remains stable as n increases, while Exp-Edit becomes easier to identify\n- Key distribution is more uniform compared to Exp-Edit\n- Trade-off: increasing key randomness reduces watermark robustness",
+      "key_points": [
+        "Combines multiple master keys with inversion mechanism",
+        "Random key selection makes repeated sampling difficult",
+        "More uniform key distribution than Exp-Edit",
+        "Trade-off between imperceptibility and robustness"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_4"
+      ],
+      "contains_tables": [
+        "table_2"
+      ]
+    },
+    {
+      "section_name": "Related Work and Conclusion",
+      "section_type": "foundation",
+      "content": "Related Work:\nLLM watermarking techniques have become crucial for copyright protection, generated text detection, and preventing misuse. Two main categories:\n\n1. Post-processing watermarking: Modifies generated text using format-based, lexical-based, syntax-based, or generation-based approaches. Requires waiting for text generation to complete, not suitable for real-time LLM services.\n\n2. Watermarking during generation: Adjusts distribution of next generated token based on watermark key (e.g., KGW divides vocabulary into red/green lists). Important objective is maintaining imperceptibility of generated text.\n\nPrevious work overlooked imperceptibility of watermarked LLMs themselves - whether external users can detect if LLM service contains watermarks without disclosure. Most relevant work is Gloaguen et al. (2024), but our work differs:\n- Unified identification method for all watermarking during generation algorithms\n- Supports identification of complex watermark variants (like EXP-Edit with sampling)\n- Introduces Water-Bag algorithm to enhance imperceptibility\n\nConclusion:\nThis paper pioneered study of identifying watermarked LLMs. We theoretically demonstrated basis for identification, designed Water-Probe algorithm that identifies watermarked LLMs by comparing distribution differences of similar prompts under different watermark keys. Experiments showed applicability to all N-Gram and Fixed-Key-List based algorithms, independent of sampling temperature. We designed Water-Bag algorithm that sacrifices some robustness to make watermarked LLMs harder to identify. Future work should focus on watermark concealment as key research direction.",
+      "key_points": [
+        "First unified detection method for all watermarking-during-generation approaches",
+        "Broader applicability than prior work (Gloaguen et al., 2024)",
+        "Water-Probe applicable across all tested watermark types",
+        "Watermark concealment identified as important future research direction"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 6,
+    "foundation_sections": 3,
+    "method_sections": 2,
+    "evaluation_sections": 1
+  }
+}

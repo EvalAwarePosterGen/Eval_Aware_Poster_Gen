@@ -1,0 +1,542 @@
+{
+    "poster_width": 1200,
+    "poster_height": 900,
+    "poster_width_inches": 48.0,
+    "poster_height_inches": 36.0,
+    "panels": [
+        {
+            "panel_id": 0,
+            "section_name": "Title & Authors",
+            "tp": 0.07616689179048476,
+            "text_len": 1015,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.04622776012085107,
+            "rp": 2.6446874324892122
+        },
+        {
+            "panel_id": 1,
+            "section_name": "Abstract & Introduction",
+            "tp": 0.14077742758517184,
+            "text_len": 1876,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.06648095064030778,
+            "rp": 2.477056915537119
+        },
+        {
+            "panel_id": 2,
+            "section_name": "Methodology & Setup",
+            "tp": 0.15413477412576918,
+            "text_len": 2054,
+            "gp": 0.08845576066685881,
+            "figure_size": 370728,
+            "figure_aspect": 1.7828947368421053,
+            "sp": 0.09909344095336566,
+            "rp": 2.21087108474295
+        },
+        {
+            "panel_id": 3,
+            "section_name": "Translation Results",
+            "tp": 0.19120516283956177,
+            "text_len": 2548,
+            "gp": 0.6117288204180656,
+            "figure_size": 2563824,
+            "figure_aspect": 1.1579301075268817,
+            "sp": 0.27886848785760765,
+            "rp": 0.7450400591202442
+        },
+        {
+            "panel_id": 4,
+            "section_name": "Linguistic Analysis",
+            "tp": 0.21979588773825603,
+            "text_len": 2929,
+            "gp": 0.2998154189150755,
+            "figure_size": 1256560,
+            "figure_aspect": 2.6014388489208633,
+            "sp": 0.18759676222673488,
+            "rp": 1.4872868038249751
+        },
+        {
+            "panel_id": 5,
+            "section_name": "Conclusion & Recommendations",
+            "tp": 0.2179198559207564,
+            "text_len": 2904,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.09066246034298084,
+            "rp": 2.2769126978521577
+        }
+    ],
+    "panel_arrangement": [
+        {
+            "panel_name": "Title & Authors",
+            "panel_id": 0,
+            "x": 0,
+            "y": 0,
+            "width": 1200,
+            "height": 90.0
+        },
+        {
+            "panel_name": "Abstract & Introduction",
+            "panel_id": 1,
+            "x": 0,
+            "y": 90.0,
+            "width": 481.82052792406336,
+            "height": 185.57474347428837
+        },
+        {
+            "panel_name": "Methodology & Setup",
+            "panel_id": 2,
+            "x": 481.82052792406336,
+            "y": 90.0,
+            "width": 718.1794720759367,
+            "height": 185.57474347428837
+        },
+        {
+            "panel_name": "Translation Results",
+            "panel_id": 3,
+            "x": 0,
+            "y": 275.57474347428837,
+            "width": 600.6561496868551,
+            "height": 624.4252565257116
+        },
+        {
+            "panel_name": "Linguistic Analysis",
+            "panel_id": 4,
+            "x": 600.6561496868551,
+            "y": 275.57474347428837,
+            "width": 599.3438503131449,
+            "height": 420.97492868353464
+        },
+        {
+            "panel_name": "Conclusion & Recommendations",
+            "panel_id": 5,
+            "x": 600.6561496868551,
+            "y": 696.549672157823,
+            "width": 599.3438503131449,
+            "height": 203.45032784217693
+        }
+    ],
+    "figure_arrangement": [
+        {
+            "panel_id": 2,
+            "x": 744.8614044590078,
+            "y": 128.91494869485769,
+            "width": 192.09771900604792,
+            "height": 107.74484608457301,
+            "figure_id": 0,
+            "figure_name": "p<Methodology & Setup>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-2.png"
+        },
+        {
+            "panel_id": 3,
+            "x": 85.50010770758053,
+            "y": 402.25979477943065,
+            "width": 429.65593427169404,
+            "height": 371.05515391542696,
+            "figure_id": 0,
+            "figure_name": "p<Translation Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-3.png"
+        },
+        {
+            "panel_id": 4,
+            "x": 662.9905347181696,
+            "y": 394.8290272922425,
+            "width": 474.675080250516,
+            "height": 182.46636104762644,
+            "figure_id": 0,
+            "figure_name": "p<Linguistic Analysis>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-picture-1.png"
+        }
+    ],
+    "text_arrangement": [
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 3.0,
+            "width": 1194.0,
+            "height": 37.333333333333336,
+            "textbox_id": 0,
+            "textbox_name": "p<Title & Authors>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 40.333333333333336,
+            "width": 1194.0,
+            "height": 46.666666666666664,
+            "textbox_id": 0,
+            "textbox_name": "p<Title & Authors>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 93.0,
+            "width": 475.82052792406336,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Abstract & Introduction>_t0",
+            "num_chars": 160
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 125.0,
+            "width": 475.82052792406336,
+            "height": 147.57474347428837,
+            "textbox_id": 1,
+            "textbox_name": "p<Abstract & Introduction>_t1",
+            "num_chars": 320
+        },
+        {
+            "panel_id": 2,
+            "x": 484.82052792406336,
+            "y": 93.0,
+            "width": 712.1794720759367,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Methodology & Setup>_t0",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 2,
+            "x": 484.82052792406336,
+            "y": 125.0,
+            "width": 712.1794720759367,
+            "height": 3.914948694857685,
+            "textbox_id": 1,
+            "textbox_name": "p<Methodology & Setup>_t1",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 2,
+            "x": 484.82052792406336,
+            "y": 236.65979477943068,
+            "width": 712.1794720759367,
+            "height": 35.914948694857685,
+            "textbox_id": 2,
+            "textbox_name": "p<Methodology & Setup>_t2",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 3,
+            "x": 3.0,
+            "y": 278.57474347428837,
+            "width": 594.6561496868551,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Translation Results>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 3,
+            "x": 3.0,
+            "y": 310.57474347428837,
+            "width": 594.6561496868551,
+            "height": 91.68505130514228,
+            "textbox_id": 1,
+            "textbox_name": "p<Translation Results>_t1",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 3,
+            "x": 3.0,
+            "y": 773.3149486948575,
+            "width": 594.6561496868551,
+            "height": 123.68505130514245,
+            "textbox_id": 2,
+            "textbox_name": "p<Translation Results>_t2",
+            "num_chars": 400
+        },
+        {
+            "panel_id": 4,
+            "x": 603.6561496868551,
+            "y": 278.57474347428837,
+            "width": 593.3438503131449,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Linguistic Analysis>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 4,
+            "x": 603.6561496868551,
+            "y": 310.57474347428837,
+            "width": 593.3438503131449,
+            "height": 84.2542838179541,
+            "textbox_id": 1,
+            "textbox_name": "p<Linguistic Analysis>_t1",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 4,
+            "x": 603.6561496868551,
+            "y": 577.2953883398689,
+            "width": 593.3438503131449,
+            "height": 116.25428381795416,
+            "textbox_id": 2,
+            "textbox_name": "p<Linguistic Analysis>_t2",
+            "num_chars": 400
+        },
+        {
+            "panel_id": 5,
+            "x": 603.6561496868551,
+            "y": 699.549672157823,
+            "width": 593.3438503131449,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Conclusion & Recommendations>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 5,
+            "x": 603.6561496868551,
+            "y": 731.549672157823,
+            "width": 593.3438503131449,
+            "height": 165.45032784217693,
+            "textbox_id": 1,
+            "textbox_name": "p<Conclusion & Recommendations>_t1",
+            "num_chars": 600
+        }
+    ],
+    "panel_arrangement_inches": [
+        {
+            "panel_name": "Title & Authors",
+            "panel_id": 0,
+            "x": 0.0,
+            "y": 0.0,
+            "width": 48.0,
+            "height": 3.6
+        },
+        {
+            "panel_name": "Abstract & Introduction",
+            "panel_id": 1,
+            "x": 0.0,
+            "y": 3.6,
+            "width": 19.272821116962533,
+            "height": 7.422989738971535
+        },
+        {
+            "panel_name": "Methodology & Setup",
+            "panel_id": 2,
+            "x": 19.272821116962533,
+            "y": 3.6,
+            "width": 28.727178883037467,
+            "height": 7.422989738971535
+        },
+        {
+            "panel_name": "Translation Results",
+            "panel_id": 3,
+            "x": 0.0,
+            "y": 11.022989738971535,
+            "width": 24.026245987474205,
+            "height": 24.977010261028465
+        },
+        {
+            "panel_name": "Linguistic Analysis",
+            "panel_id": 4,
+            "x": 24.026245987474205,
+            "y": 11.022989738971535,
+            "width": 23.973754012525795,
+            "height": 16.838997147341384
+        },
+        {
+            "panel_name": "Conclusion & Recommendations",
+            "panel_id": 5,
+            "x": 24.026245987474205,
+            "y": 27.86198688631292,
+            "width": 23.973754012525795,
+            "height": 8.138013113687077
+        }
+    ],
+    "figure_arrangement_inches": [
+        {
+            "panel_id": 2,
+            "x": 29.79445617836031,
+            "y": 5.156597947794308,
+            "width": 7.683908760241917,
+            "height": 4.309793843382921,
+            "figure_id": 0,
+            "figure_name": "p<Methodology & Setup>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-2.png"
+        },
+        {
+            "panel_id": 3,
+            "x": 3.420004308303221,
+            "y": 16.090391791177225,
+            "width": 17.18623737086776,
+            "height": 14.842206156617078,
+            "figure_id": 0,
+            "figure_name": "p<Translation Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-3.png"
+        },
+        {
+            "panel_id": 4,
+            "x": 26.519621388726783,
+            "y": 15.793161091689699,
+            "width": 18.98700321002064,
+            "height": 7.298654441905057,
+            "figure_id": 0,
+            "figure_name": "p<Linguistic Analysis>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-picture-1.png"
+        }
+    ],
+    "text_arrangement_inches": [
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 0.12,
+            "width": 47.76,
+            "height": 1.4933333333333334,
+            "textbox_id": 0,
+            "textbox_name": "p<Title & Authors>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 1.6133333333333335,
+            "width": 47.76,
+            "height": 1.8666666666666665,
+            "textbox_id": 0,
+            "textbox_name": "p<Title & Authors>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 3.72,
+            "width": 19.032821116962534,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Abstract & Introduction>_t0",
+            "num_chars": 160
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 5.0,
+            "width": 19.032821116962534,
+            "height": 5.9029897389715345,
+            "textbox_id": 1,
+            "textbox_name": "p<Abstract & Introduction>_t1",
+            "num_chars": 320
+        },
+        {
+            "panel_id": 2,
+            "x": 19.392821116962534,
+            "y": 3.72,
+            "width": 28.48717888303747,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Methodology & Setup>_t0",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 2,
+            "x": 19.392821116962534,
+            "y": 5.0,
+            "width": 28.48717888303747,
+            "height": 0.1565979477943074,
+            "textbox_id": 1,
+            "textbox_name": "p<Methodology & Setup>_t1",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 2,
+            "x": 19.392821116962534,
+            "y": 9.466391791177227,
+            "width": 28.48717888303747,
+            "height": 1.4365979477943074,
+            "textbox_id": 2,
+            "textbox_name": "p<Methodology & Setup>_t2",
+            "num_chars": 240
+        },
+        {
+            "panel_id": 3,
+            "x": 0.12,
+            "y": 11.142989738971535,
+            "width": 23.786245987474203,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Translation Results>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 3,
+            "x": 0.12,
+            "y": 12.422989738971534,
+            "width": 23.786245987474203,
+            "height": 3.6674020522056914,
+            "textbox_id": 1,
+            "textbox_name": "p<Translation Results>_t1",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 3,
+            "x": 0.12,
+            "y": 30.932597947794303,
+            "width": 23.786245987474203,
+            "height": 4.947402052205698,
+            "textbox_id": 2,
+            "textbox_name": "p<Translation Results>_t2",
+            "num_chars": 400
+        },
+        {
+            "panel_id": 4,
+            "x": 24.146245987474202,
+            "y": 11.142989738971535,
+            "width": 23.733754012525797,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Linguistic Analysis>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 4,
+            "x": 24.146245987474202,
+            "y": 12.422989738971534,
+            "width": 23.733754012525797,
+            "height": 3.370171352718164,
+            "textbox_id": 1,
+            "textbox_name": "p<Linguistic Analysis>_t1",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 4,
+            "x": 24.146245987474202,
+            "y": 23.091815533594755,
+            "width": 23.733754012525797,
+            "height": 4.650171352718166,
+            "textbox_id": 2,
+            "textbox_name": "p<Linguistic Analysis>_t2",
+            "num_chars": 400
+        },
+        {
+            "panel_id": 5,
+            "x": 24.146245987474202,
+            "y": 27.98198688631292,
+            "width": 23.733754012525797,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Conclusion & Recommendations>_t0",
+            "num_chars": 200
+        },
+        {
+            "panel_id": 5,
+            "x": 24.146245987474202,
+            "y": 29.261986886312922,
+            "width": 23.733754012525797,
+            "height": 6.618013113687077,
+            "textbox_id": 1,
+            "textbox_name": "p<Conclusion & Recommendations>_t1",
+            "num_chars": 600
+        }
+    ]
+}

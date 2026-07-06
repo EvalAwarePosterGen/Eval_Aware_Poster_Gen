@@ -1,0 +1,11 @@
+{
+  "and": "Object pose estimation is fundamental for augmented reality and robotic manipulation. The standard approach detects semantic keypoints to compute 6D object pose.",
+  "but": "Despite their popularity, these methods lack provable guarantees on quality and uncertainty. This creates significant risks for safety-critical applications where errors cannot go unnoticed.",
+  "therefore": "We apply conformal prediction to keypoint detection, creating the first pose estimator with provable worst-case error bounds. Our method guarantees probabilistic coverage of the ground truth pose while maintaining competitive accuracy.",
+  "poster_hook": "What if your robot knew exactly how wrong its vision might be?",
+  "key_impact": "Enables trustworthy deployment in safety-critical systems by providing mathematically guaranteed uncertainty quantification.",
+  "meta": {
+    "poster_title": "Object Pose Estimation with Statistical Guarantees: Conformal Keypoint Detection and Geometric Uncertainty Propagation",
+    "authors": "H. Yang, M. Pavone"
+  }
+}

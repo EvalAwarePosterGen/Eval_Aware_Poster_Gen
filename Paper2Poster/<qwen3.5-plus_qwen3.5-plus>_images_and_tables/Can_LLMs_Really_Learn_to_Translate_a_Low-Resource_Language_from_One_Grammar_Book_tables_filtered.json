@@ -1,0 +1,62 @@
+{
+    "2": {
+        "caption": "Table 1: Dataset statistics for grammar book subsets, in lines and space-separated tokens.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-2.png",
+        "width": 813,
+        "height": 456,
+        "figure_size": 370728,
+        "figure_aspect": 1.7828947368421053,
+        "min_width": 8,
+        "min_height": 4,
+        "max_width": 10,
+        "max_height": 5
+    },
+    "3": {
+        "caption": "Table 2: Translation results for eng \u21cc kgv with Gemini , Llama-Instruct ( L-I ) and fine-tuned ( L-ft ), and prompt tokens counted with NLTK's tokenizer (Bird et al., 2009). Highest BOOKpara scores are underlined, highest overall are bolded . Grey rows indicate settings with data other than the book's parallel data; - indicates tests ruled out by context length. *W4W tests are not run with Gemini but are included for comparison. The subset of the book's parallel sentences almost matches or outperforms the whole grammar book, while its grammatical explanations perform poorly.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-3.png",
+        "width": 1723,
+        "height": 1488,
+        "figure_size": 2563824,
+        "figure_aspect": 1.1579301075268817,
+        "min_width": 17,
+        "min_height": 14,
+        "max_width": 21,
+        "max_height": 18
+    },
+    "4": {
+        "caption": "Table 3: Translation results for eng \u21cc npi and eng \u21cc gug with Gemini and Llama-I . Best BOOKpara (white rows) scores are underlined, best overall are bolded ; - indicates tests ruled out by context length. While BOOKall and BOOKnon-para decrease performance from 0-SHOT, BOOKpara has a neutral or positive effect into and from npi respectively, with a similar trend seen for gug .",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-4.png",
+        "width": 1824,
+        "height": 636,
+        "figure_size": 1160064,
+        "figure_aspect": 2.8679245283018866,
+        "min_width": 18,
+        "min_height": 6,
+        "max_width": 22,
+        "max_height": 7
+    },
+    "5": {
+        "caption": "Table 4: Translation results for eng \u21cc kgv with NLLB , an MT model, fine-tuned on PARAbook data; equivalent in-context learning results with Gemini are shown for comparison. Fine-tuned NLLB achieves competitive results with an LLM given the same parallel data, especially into kgv .",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-5.png",
+        "width": 1098,
+        "height": 438,
+        "figure_size": 480924,
+        "figure_aspect": 2.506849315068493,
+        "min_width": 10,
+        "min_height": 4,
+        "max_width": 13,
+        "max_height": 5
+    },
+    "6": {
+        "caption": "Table 5: IGT prediction results in kgv for supervised baselines and Gemini settings. Our TYP + BOOKpara prompt achieves the highest morpheme accuracy and high scores on other metrics, while BOOKall performs poorly overall.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-6.png",
+        "width": 1831,
+        "height": 652,
+        "figure_size": 1193812,
+        "figure_aspect": 2.808282208588957,
+        "min_width": 18,
+        "min_height": 6,
+        "max_width": 22,
+        "max_height": 8
+    }
+}

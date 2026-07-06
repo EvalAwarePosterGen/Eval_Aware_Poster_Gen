@@ -1,0 +1,88 @@
+{
+  "overall_score": 0.6751,
+  "subscores": {
+    "content_fidelity": 1.0,
+    "paperquiz_coverage": 0.725,
+    "layout_health": 0.0,
+    "readability": 0.9564,
+    "aesthetic_proxy": 0.6695
+  },
+  "layout": {
+    "layout_health": 0.0,
+    "overflow_count": 3,
+    "overlap_count": 0,
+    "overflow_elements": [
+      {
+        "id": "core_components",
+        "type": "section_container",
+        "right": 35.333,
+        "bottom": 47.257
+      },
+      {
+        "id": "core_components_figure_2",
+        "type": "visual",
+        "right": 35.033,
+        "bottom": 42.187
+      },
+      {
+        "id": "core_components_text",
+        "type": "text",
+        "right": 35.033,
+        "bottom": 47.257
+      }
+    ],
+    "overlap_pairs": [],
+    "column_utilization": {
+      "left": 0.2223,
+      "middle": 1.4396,
+      "right": 1.0281
+    },
+    "column_balance_gap": 1.2173,
+    "target_utilization_error": 0.4485
+  },
+  "content": {
+    "source_fidelity_proxy": 1.0,
+    "bullet_traceability": 1.0,
+    "long_bullet_count": 0,
+    "total_bullet_count": 18,
+    "sections_with_evidence": 6
+  },
+  "reader": {
+    "paperquiz_coverage_proxy": 0.725,
+    "role_coverage": 0.5,
+    "covered_roles": [
+      "method",
+      "result"
+    ],
+    "high_importance_question_score": 1.0,
+    "key_visual_visible": true
+  },
+  "design": {
+    "aesthetic_proxy": 0.6695,
+    "readability_proxy": 0.9564,
+    "text_area_ratio": 0.3569,
+    "visual_area_ratio": 0.3146,
+    "whitespace_ratio": 0.3285,
+    "visual_balance": 0.6667,
+    "visual_text_proximity": 0.25,
+    "typography_hierarchy": 0.8754,
+    "contrast_score": 1.0
+  },
+  "issues": [
+    {
+      "type": "overflow",
+      "severity": "high",
+      "message": "One or more elements overflow poster bounds."
+    },
+    {
+      "type": "reader_coverage",
+      "severity": "medium",
+      "message": "Reader simulation predicts weak PaperQuiz coverage."
+    },
+    {
+      "type": "visual_balance",
+      "severity": "medium",
+      "message": "At least one column lacks visual evidence."
+    }
+  ]
+}

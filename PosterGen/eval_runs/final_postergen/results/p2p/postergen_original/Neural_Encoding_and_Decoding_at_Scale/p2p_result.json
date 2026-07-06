@@ -1,0 +1,111 @@
+{
+  "model": "postergen_original",
+  "file_id": "Neural_Encoding_and_Decoding_at_Scale",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster completely fails to meet the 'Authorship and Title Accuracy' criterion. The official poster clearly displays the title 'Neural Encoding and Decoding at Scale' and a specific list of authors (Yizi Zhang, Yanchen Wang, etc.). In contrast, the generated poster uses placeholder text, displaying 'Untitled' for the title and 'Authors not found' for the author section. There is no accurate display of the paper title or author names.",
+      "score": 0,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster adheres to a standard landscape aspect ratio typical for academic conference posters, similar to the ground truth. The dimensions are appropriate for a display environment, avoiding extreme width or height that would hinder readability or physical display. The layout effectively accommodates the content scope (Introduction, Methods, Results) within these proportions, ensuring a balanced and professional appearance without distortion or awkward whitespace caused by dimension mismatches.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster fails to meet the 'Optimal Visual-to-Text Ratio' criterion. The ground truth poster effectively utilizes a high proportion of visual content, including a large architecture diagram, extensive bar charts, brain maps, and line plots, which occupy the majority of the layout to convey research findings quickly. In stark contrast, the generated poster is overwhelmingly text-heavy, with dense paragraphs in the 'Introduction', 'Related Work', 'Discussion', and 'Experiments and Results' sections. It lacks the key visualizations present in the ground truth, such as the model architecture flowchart and the main performance comparison charts, replacing them with textual descriptions. The only visuals are a small grid of scatter plots and logos. This low image coverage does not effectively convey the research content and violates the preference for higher image content in a poster format.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster significantly fails to meet the criteria for image uniqueness and quality compared to the official poster. The official poster contains a rich variety of distinct visual elements, including a detailed model architecture diagram, brain region maps, bar charts, and line graphs, all with high clarity. In contrast, the generated poster is text-heavy and lacks these critical diagrams. It features only one visual component: a grid of eight similar scatter plots in the 'Methods' section. These plots are repetitive in style and small, which compromises their clarity and utility. The absence of unique, high-quality images to illustrate the architecture, data, and diverse results (like the brain classification map) means the poster does not have sufficient visual clarity or variety for an effective scientific presentation.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster fails to meet the criterion for balanced white space primarily due to excessive emptiness. Unlike the ground truth, which efficiently utilizes the canvas to present dense information with strategic spacing, the generated poster leaves large areas of the background unused, particularly at the bottom of the columns and in the header region. The header is notably unbalanced, with small text on the left ('Untitled', 'Authors not found') and logos on the right, creating a large, awkward void in between. The content within the three columns does not extend to the bottom of the page, resulting in significant white space that makes the poster look sparse and unfinished rather than cleanly designed. This disproportionate distribution of white space detracts from the visual cohesion expected in a conference poster.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster demonstrates poor contextual relevance between images and text. In the official poster, visualizations (architecture diagrams, performance charts, brain maps) are strategically placed adjacent to the specific text sections they illustrate (e.g., method diagrams next to methodology text, result charts next to results text). In the generated poster, all images are clustered in the top half of the middle column under a 'Methods' header, despite appearing to be result plots (scatter plots with performance metrics). Meanwhile, the 'Experiments and Results' section in the right column is entirely text-heavy with no accompanying visualizations to support the claims about baseline comparisons or brain region classification. This segregation means the images do not align logically with the adjacent text to enhance comprehension; instead, they are disconnected from the specific narrative sections they should support.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster significantly fails to meet the criteria for visual consistency and academic standards. Firstly, it displays 'Untitled' and 'Authors not found' in the header, which is a critical violation of academic poster standards that require clear identification of the research and contributors. Secondly, the color scheme is stark and generic (black text on white background with light grey boxes), lacking the cohesive blue/purple gradient branding and colorful data visualizations present in the official poster. While the three-column layout mimics the general structure, the typography and design elements feel like a basic document template rather than a professionally designed academic poster, resulting in a lack of cohesive branding.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster demonstrates a weak information flow logic that disrupts the standard research narrative. Firstly, the 'Discussion' section is placed in the first column, before the 'Methods' and 'Experiments and Results'. This forces the viewer to read conclusions and implications before understanding the methodology or seeing the supporting evidence, which is counter-intuitive. Secondly, the 'Methods' column contains a large figure consisting of scatter plots with performance metrics, which are logically results, not methods. This creates confusion between the description of the approach and the evaluation of its performance. In contrast, the ground truth poster follows a clear logical sequence: Motivation/TLDR -> Method Architecture -> Results/Comparisons. The generated poster's layout fragments this narrative flow.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster scores poorly on the 'Self-Contained Explanation' criterion for several critical reasons. First, it lacks basic identifying information, displaying 'Untitled' and 'Authors not found,' which prevents the viewer from immediately knowing the subject or provenance of the work without verbal clarification. Second, it fails to provide visual explanations for complex concepts; while the official poster uses a detailed architecture flowchart to explain the NEDS model, the generated poster relies on dense text descriptions in the 'Methods' section, making the technical innovation hard to grasp visually. Third, the experimental results are presented as bulleted text claims (e.g., specific percentage gains) rather than the comparative bar charts and visualizations found in the official poster, removing the ability for the viewer to independently verify the performance claims. Finally, the single figure included is small and lacks clear axis labels or context, unlike the well-labeled figures in the ground truth. These factors make the poster dependent on a presenter to explain the context, methodology, and results.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster fails significantly on Content Fidelity. Firstly, it lacks the correct title ('Untitled') and author list ('Authors not found'), which are clearly present in the official poster. Secondly, there are critical data discrepancies: the official poster specifies '73 mice' and '22,380 neurons', while the generated poster claims '68 mice' (in Dataset section) and '27,380 neurons'. Thirdly, the visual data representations do not match; the official poster features specific architecture diagrams, bar charts for R^2/Correlation, and brain maps, whereas the generated poster uses generic scatter plots in the Methods section that do not correspond to the official figures. While some terminology (NEDS, POYO+, NDT2) is preserved, the specific data points, metadata, and visual evidence are not identical to the ground truth.",
+      "score": 2,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "Clearly states the limitation of unidirectional models and introduces NEDS for bidirectional neural-behavioral modeling.": {
+      "reason": "The generated poster fully meets the evaluation criterion. In the 'Related Work' section, it explicitly states the limitation of existing models: 'Existing large-scale models (POYO+, NDT2) focus exclusively on either encoding or decoding, limiting bidirectional neural-behavior modeling capabilities.' Furthermore, in the 'Introduction' section, it introduces the proposed solution: 'We propose Neural Encoding and Decoding at Scale (NEDS)... to jointly capture neural-behavior relationships for both encoding and decoding.' This clearly addresses both the limitation of unidirectional models and the introduction of NEDS for bidirectional modeling as required.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Ensures all figures and plots are legible with labeled axes, units, and descriptive captions.": {
+      "reason": "The generated poster fails to meet the evaluation criteria significantly. Firstly, the majority of the figures and plots present in the ground truth (such as performance comparison bar charts, brain region classification maps, and encoding/decoding visualizations) are completely missing, replaced instead by text summaries. Secondly, the few plots that are included (the grid of scatter plots in the 'Methods' section) are illegible; the resolution is too low to read axis labels, units, or tick marks. Finally, there are no descriptive captions for the individual plots to explain their content, violating the requirement for descriptive captions.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Visually explains the multi-task-masking strategy including neural, behavioral, within-modality, and cross-modal schemes.": {
+      "reason": "The evaluation criterion requires the poster to 'Visually explain' the multi-task-masking strategy, specifically covering neural, behavioral, within-modality, and cross-modal schemes. The official poster achieves this with a dedicated schematic diagram showing token blocks and masking patterns. The generated poster mentions all the required schemes (neural, behavioral, within-modality, and cross-modal) in the text under the 'Methods' section ('Multi-Task-Masking Innovation'). However, it fails to provide a visual explanation or diagram of the strategy itself. The image included in the 'Methods' section displays scatter plots (likely results or correlations) rather than a schematic of the masking mechanism. Therefore, while the textual content is present, the visual explanation requirement is not met.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Visualizes the emergent property where latent embeddings predict brain regions without explicit training.": {
+      "reason": "The evaluation criterion requires the poster to visualize the emergent property where latent embeddings predict brain regions without explicit training. The official poster (ground truth) clearly satisfies this with a dedicated 'Brain region classification' section featuring a brain map and a bar chart of classification accuracy. The generated poster mentions this finding in the text under 'Experiments and Results' (stating '83% accuracy predicting brain regions without explicit training'), but it fails to provide any visual representation (such as a brain map, UMAP projection, or classification bar chart) to illustrate this property. The existing plots in the 'Methods' section depict behavioral decoding correlations, not brain region classification. Therefore, the poster does not meet the 'Visualizes' requirement of the criterion.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Depicts the multimodal transformer architecture showing tokenization, shared encoder, and modality-specific decoders.": {
+      "reason": "The evaluation criterion requires the poster to depict the multimodal transformer architecture, specifically showing tokenization, a shared encoder, and modality-specific decoders. The official ground truth poster includes a detailed schematic diagram illustrating these components clearly. In contrast, the generated poster does not contain any architectural diagram or flowchart. The 'Methods' section features performance scatter plots instead of an architecture visualization. Additionally, while the text mentions 'Modality-specific tokenization' and a 'shared transformer encoder,' it fails to mention or depict the 'modality-specific decoders' required by the criterion. Consequently, the poster does not meet the visual or descriptive requirements of the criterion.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Organizes content into standard scientific poster sections with a clear logical flow from problem to conclusion.": {
+      "reason": "The generated poster successfully organizes content into standard scientific sections (Introduction, Related Work, Methods, Experiments and Results, Discussion), which meets the structural requirement. However, the logical flow is compromised by the layout. In a standard poster reading order (column-by-column, left-to-right), the 'Discussion' section is placed at the bottom of the first column, appearing before the 'Methods' and 'Experiments' sections located in the subsequent columns. This disrupts the natural progression from problem (Introduction) to solution (Methods) to evidence (Results) to conclusion (Discussion). The ground truth poster demonstrates a superior flow by positioning Motivation on the left, Method in the center, and Results on the right, ensuring a intuitive narrative path.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Summarizes the main contribution as a step towards a foundation model of the brain enabling seamless translation between modalities.": {
+      "reason": "The generated poster explicitly addresses the evaluation criterion. In the 'Introduction' section, it describes the NEDS solution as a model that 'jointly capture[s] neural-behavior relationships for both encoding and decoding,' which corresponds to 'enabling seamless translation between modalities' (neural and behavioral). Furthermore, the 'Discussion' section explicitly states that the work is 'advancing toward foundation models at single-cell resolution,' directly satisfying the requirement to summarize the contribution as 'a step towards a foundation model of the brain.' The content aligns well with the specific phrasing and intent of the criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Displays encoding performance metrics (e.g., co-bps) comparing NEDS against baselines like POYO+ and NDT2.": {
+      "reason": "The generated poster mentions the relevant metric ('co-bps') and baselines ('POYO+', 'NDT2') in the 'Evaluation Setup' and 'Related Work' sections. However, the specific quantitative comparison in the 'Experiments and Results' section ('Baseline Comparison') explicitly attributes the performance gains (11-37% and 1-13%) to 'decoding tasks'. While the 'Discussion' section claims 'superior encoding... performance', it does not display specific encoding performance metrics (e.g., co-bps values or comparative charts) comparing NEDS against the baselines, which is the core requirement. The ground truth poster features specific bar charts showing 'co-bps' for encoding tasks across models. Thus, the generated poster fails to explicitly display the encoding metric comparison data.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Specifies the use of the IBL repeated site dataset including scale (83 animals) and recording type (Neuropixels).": {
+      "reason": "The generated poster meets the evaluation criteria. It explicitly specifies the use of the 'IBL repeated site dataset' in the Methods section under 'Dataset'. It correctly identifies the recording type as 'Neuropixels recordings'. Furthermore, it specifies the scale as '83 mice' (stating 'from 83 mice across 5 brain regions'), which aligns with the criterion's requirement for '83 animals' (consistent with the ground truth's breakdown of 73 mice plus 10 held-out animals).",
+      "score": 5,
+      "max_score": 5
+    },
+    "Displays decoding performance metrics (e.g., accuracy, R2) comparing NEDS against baselines on held-out animals.": {
+      "reason": "The generated poster meets the core information requirements of the criterion. It explicitly states in the 'Experiments and Results' and 'Evaluation Setup' sections that NEDS is evaluated on '10 held-out animals' using 'R² metrics' and 'accuracy'. It also compares NEDS against baselines (NDT2, POYO+) by quantifying the performance improvement (e.g., 'outperforms NDT2 by 11-37%'). However, it falls slightly short of a perfect score because the comparison metrics are primarily presented as textual summary statistics (percentage gains) rather than visually displaying the absolute performance metrics (e.g., bar charts with R² values) for both NEDS and the baselines side-by-side, which is the standard way to 'display metrics comparing' models as seen in the ground truth.",
+      "score": 4,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.34,
+  "specific_score": 0.58,
+  "duration_seconds": 108.368
+}

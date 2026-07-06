@@ -1,0 +1,26 @@
+{
+    "1": {
+        "caption": "Figure 1: Grammaticality judgment accuracy in kgv ; for reference in eng tests, Gemini scores 100%, 99%, and 100% respectively. Our prompt TYP + BOOK p performs best overall suggesting grammar can help LLMs for linguistic tasks.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-picture-1.png",
+        "width": 1808,
+        "height": 695,
+        "figure_size": 1256560,
+        "figure_aspect": 2.6014388489208633,
+        "min_width": 36,
+        "min_height": 13,
+        "max_width": 45,
+        "max_height": 17
+    },
+    "2": {
+        "caption": "Figure 2: Regression models of CHRF++ score against test type coverage for eng -kgv and kgv -eng translation with Gemini . Prompt settings are labelled with abbreviations for clarity. The plots show that translation performance can be statistically modelled by test set vocabulary coverage.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-picture-2.png",
+        "width": 1971,
+        "height": 694,
+        "figure_size": 1367874,
+        "figure_aspect": 2.8400576368876083,
+        "min_width": 39,
+        "min_height": 13,
+        "max_width": 49,
+        "max_height": 17
+    }
+}

@@ -1,0 +1,1118 @@
+{
+    "detail": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the title of this paper?",
+                "options": [
+                    "A. Fourier Transform in Vision",
+                    "B. Deep Learning for Image Segmentation",
+                    "C. Truly Scale-Equivariant Deep Nets with Fourier Layers",
+                    "D. Scale-Invariant Neural Networks"
+                ]
+            },
+            "Question 2": {
+                "question": "Who is one of the authors of this paper?",
+                "options": [
+                    "A. Albert Einstein",
+                    "B. Md Ashiqur Rahman",
+                    "C. John Doe",
+                    "D. Jane Smith"
+                ]
+            },
+            "Question 3": {
+                "question": "What is the authors' affiliation?",
+                "options": [
+                    "A. Stanford University",
+                    "B. MIT Computer Science",
+                    "C. Google Research",
+                    "D. Department of Computer Science, Purdue University"
+                ]
+            },
+            "Question 4": {
+                "question": "What shortcoming do recent scale-equivariant networks have?",
+                "options": [
+                    "A. They are too computationally expensive",
+                    "B. They do not consider anti-aliasing",
+                    "C. They require too much memory",
+                    "D. They cannot handle color images"
+                ]
+            },
+            "Question 5": {
+                "question": "What is the canonical example of aliasing mentioned?",
+                "options": [
+                    "A. The blur effect",
+                    "B. The noise effect",
+                    "C. The pixelation effect",
+                    "D. The 'wagon-wheel effect'"
+                ]
+            },
+            "Question 6": {
+                "question": "Why are truly scale-invariant classifiers not desirable?",
+                "options": [
+                    "A. They cannot use Fourier layers",
+                    "B. They are too slow",
+                    "C. Limited by the lowest-resolution image",
+                    "D. They require labeled data"
+                ]
+            },
+            "Question 7": {
+                "question": "Why are invariant and equivariant properties important?",
+                "options": [
+                    "A. Objects in the scenes may come in different sizes",
+                    "B. They simplify the loss function",
+                    "C. They speed up training",
+                    "D. They reduce model size"
+                ]
+            },
+            "Question 8": {
+                "question": "What is the main goal of this work?",
+                "options": [
+                    "A. To reduce memory usage",
+                    "B. To simplify the architecture",
+                    "C. Design truly scale-equivariant deep nets",
+                    "D. To improve GPU utilization"
+                ]
+            },
+            "Question 9": {
+                "question": "What is the first contribution listed?",
+                "options": [
+                    "A. Formulate down-scaling in the discrete domain",
+                    "B. Reduce model parameters",
+                    "C. Create a new dataset",
+                    "D. Improve GPU performance"
+                ]
+            },
+            "Question 10": {
+                "question": "What is the second contribution listed?",
+                "options": [
+                    "A. Develop a new hardware",
+                    "B. Propose a family of deep nets based on Fourier layers",
+                    "C. Write a new library",
+                    "D. Create a new optimizer"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the third contribution listed?",
+                "options": [
+                    "A. Conduct extensive experiments",
+                    "B. Write a survey paper",
+                    "C. Release open source code",
+                    "D. Patent the technology"
+                ]
+            },
+            "Question 12": {
+                "question": "What property is more desirable than scale-invariance?",
+                "options": [
+                    "A. Scale-invariance",
+                    "B. Translation-invariance",
+                    "C. Rotation-equivariance",
+                    "D. Performance is scale 'consistent'"
+                ]
+            },
+            "Question 13": {
+                "question": "Which datasets are used for experiments?",
+                "options": [
+                    "A. COCO and VOC",
+                    "B. MNIST-scale and STL-10",
+                    "C. CIFAR-10 and ImageNet",
+                    "D. MNIST and Fashion-MNIST"
+                ]
+            },
+            "Question 14": {
+                "question": "What is the resolution range for MNIST-scale?",
+                "options": [
+                    "A. 8 \u00d7 8 to 28 \u00d7 28",
+                    "B. 16 \u00d7 16 to 32 \u00d7 32",
+                    "C. 10 \u00d7 10 to 20 \u00d7 20",
+                    "D. 4 \u00d7 4 to 14 \u00d7 14"
+                ]
+            },
+            "Question 15": {
+                "question": "What is the resolution range for STL10-scale?",
+                "options": [
+                    "A. 48 to 97",
+                    "B. 16 to 32",
+                    "C. 32 to 64",
+                    "D. 64 to 128"
+                ]
+            },
+            "Question 16": {
+                "question": "What is the train/val/test split for MNIST-scale?",
+                "options": [
+                    "A. 60k, 10k, 10k",
+                    "B. 50k, 10k, 10k",
+                    "C. 10k, 2k, and 50k",
+                    "D. 40k, 5k, 5k"
+                ]
+            },
+            "Question 17": {
+                "question": "What is the proposed architecture based on?",
+                "options": [
+                    "A. Recurrent layers",
+                    "B. Graph layers",
+                    "C. Fourier layers",
+                    "D. Attention layers"
+                ]
+            },
+            "Question 18": {
+                "question": "How is down-scaling formulated?",
+                "options": [
+                    "A. Ideal downsampling from signal processing",
+                    "B. Random subsampling",
+                    "C. Max pooling only",
+                    "D. Continuous domain operation"
+                ]
+            },
+            "Question 19": {
+                "question": "Which components are rethought in the deep net?",
+                "options": [
+                    "A. Convolution layers, nonlinearities, and pooling layers",
+                    "B. Only convolution layers",
+                    "C. Only nonlinearities",
+                    "D. Only pooling layers"
+                ]
+            },
+            "Question 20": {
+                "question": "What does Claim 1 state about output frequency terms?",
+                "options": [
+                    "A. They are independent of input",
+                    "B. They are always zero",
+                    "C. They depend on higher frequencies",
+                    "D. Output's frequency terms can only have dependencies on the terms in X that are even lower in frequencies"
+                ]
+            },
+            "Question 21": {
+                "question": "How is spatial locality enforced in the Fourier layer?",
+                "options": [
+                    "A. Constrain the degree of freedom in the kernel",
+                    "B. Add more layers",
+                    "C. Use larger kernels",
+                    "D. Increase batch size"
+                ]
+            },
+            "Question 22": {
+                "question": "What weight decay was included for Fourier CNN?",
+                "options": [
+                    "A. 0.01",
+                    "B. 0.001",
+                    "C. 1.0",
+                    "D. 0.1"
+                ]
+            },
+            "Question 23": {
+                "question": "What was the initial learning rate for STL10?",
+                "options": [
+                    "A. 0.0001",
+                    "B. 0.1",
+                    "C. 0.001",
+                    "D. 0.01"
+                ]
+            },
+            "Question 24": {
+                "question": "By what factor is the learning rate reduced?",
+                "options": [
+                    "A. 0.5",
+                    "B. 0.01",
+                    "C. 0.2",
+                    "D. 0.1"
+                ]
+            },
+            "Question 25": {
+                "question": "How many epochs were models trained for on STL10?",
+                "options": [
+                    "A. 50",
+                    "B. 250",
+                    "C. 100",
+                    "D. 500"
+                ]
+            },
+            "Question 26": {
+                "question": "What metric is reported for task performance?",
+                "options": [
+                    "A. Precision",
+                    "B. Classification accuracy",
+                    "C. F1 Score",
+                    "D. Recall"
+                ]
+            },
+            "Question 27": {
+                "question": "How is scale-consistency rate defined?",
+                "options": [
+                    "A. Cross entropy loss is less than or equal to the classification loss of its down-scaled version",
+                    "B. Equivariance error percentage",
+                    "C. Accuracy difference between scales",
+                    "D. Number of consistent predictions"
+                ]
+            },
+            "Question 28": {
+                "question": "What does the equivariance-error quantify?",
+                "options": [
+                    "A. Training loss",
+                    "B. Final feature map",
+                    "C. Input resolution",
+                    "D. Validation loss"
+                ]
+            },
+            "Question 29": {
+                "question": "How is the scale-consistent rate computed?",
+                "options": [
+                    "A. Sum over the dataset",
+                    "B. Maximum over the samples",
+                    "C. Percentage over the dataset",
+                    "D. Average over the epochs"
+                ]
+            },
+            "Question 30": {
+                "question": "What accuracy did 'Ours' achieve on MNIST-scale (ideal)?",
+                "options": [
+                    "A. 0.9889",
+                    "B. 0.9856",
+                    "C. 0.9737",
+                    "D. 0.9791"
+                ]
+            },
+            "Question 31": {
+                "question": "What equivariance-error did 'Ours' achieve on MNIST-scale (ideal)?",
+                "options": [
+                    "A. 0.44",
+                    "B. 0.00",
+                    "C. 0.28",
+                    "D. 0.05"
+                ]
+            },
+            "Question 32": {
+                "question": "What scale-consistency rate did 'Ours' achieve on MNIST-scale (ideal)?",
+                "options": [
+                    "A. 0.5585",
+                    "B. 0.6621",
+                    "C. 0.9716",
+                    "D. 0.664"
+                ]
+            },
+            "Question 33": {
+                "question": "What equivariance-error did 'Ours' achieve on MNIST-scale (non-ideal)?",
+                "options": [
+                    "A. 0.05",
+                    "B. 0.63",
+                    "C. 0.00",
+                    "D. 0.29"
+                ]
+            },
+            "Question 34": {
+                "question": "What does Figure 1 illustrate?",
+                "options": [
+                    "A. Structure described in Claim 1 for a linear function",
+                    "B. Comparison of scale-equivariance on CNN vs. our model",
+                    "C. Feature visualization for ideal and non-ideal downsampling",
+                    "D. Ideal low-pass filter showing high frequencies"
+                ]
+            },
+            "Question 35": {
+                "question": "What does Figure 2a illustrate?",
+                "options": [
+                    "A. Feature visualization for ideal downsampling",
+                    "B. Comparison of scale-equivariance on CNN",
+                    "C. Structure described in Claim 1",
+                    "D. Ideal low-pass filter"
+                ]
+            },
+            "Question 36": {
+                "question": "What features are learned in Figure 3?",
+                "options": [
+                    "A. Anti-aliasing filters",
+                    "B. Weight-sharing kernels",
+                    "C. Global frequency terms",
+                    "D. Digit contour and edges"
+                ]
+            },
+            "Question 37": {
+                "question": "What does Figure 2b illustrate?",
+                "options": [
+                    "A. Structure described in Claim 1 for a linear function",
+                    "B. Comparison of CNN vs our model",
+                    "C. Feature visualization for non-ideal downsampling",
+                    "D. Ideal low-pass filter"
+                ]
+            },
+            "Question 38": {
+                "question": "Which baseline is compared in the experiments?",
+                "options": [
+                    "A. ResNet-50",
+                    "B. BERT",
+                    "C. DISCO",
+                    "D. VGG-16"
+                ]
+            },
+            "Question 39": {
+                "question": "How does Per Res. CNN perform with fewer data points?",
+                "options": [
+                    "A. Suffers the most when trained with fewer data points",
+                    "B. It improves significantly",
+                    "C. It remains stable",
+                    "D. It performs the best"
+                ]
+            },
+            "Question 40": {
+                "question": "What is the effect of the consistency loss?",
+                "options": [
+                    "A. It increases equivariance error",
+                    "B. It decreases accuracy",
+                    "C. It has no effect",
+                    "D. Improves the accuracy of our model as well as the scale-consistency"
+                ]
+            },
+            "Question 41": {
+                "question": "What equivariance-error did Fourier CNN achieve on MNIST-scale (ideal)?",
+                "options": [
+                    "A. 0.44",
+                    "B. 0.00",
+                    "C. 0.05",
+                    "D. 0.28"
+                ]
+            },
+            "Question 42": {
+                "question": "What is the main achievement of the proposed model?",
+                "options": [
+                    "A. Simplest architecture",
+                    "B. Zero equivariance error",
+                    "C. Lowest memory usage",
+                    "D. Highest speed"
+                ]
+            },
+            "Question 43": {
+                "question": "What property was motivated for the classifier?",
+                "options": [
+                    "A. Translation-equivariance",
+                    "B. Scale-invariance",
+                    "C. Rotation-invariance",
+                    "D. Scale-consistency"
+                ]
+            },
+            "Question 44": {
+                "question": "How is the classification accuracy described?",
+                "options": [
+                    "A. State-of-the-art",
+                    "B. Unstable",
+                    "C. Competitive",
+                    "D. Poor"
+                ]
+            },
+            "Question 45": {
+                "question": "What is crucial before constructing the model?",
+                "options": [
+                    "A. Defining consistent scales or group actions",
+                    "B. Selecting the optimizer",
+                    "C. Tuning the batch size",
+                    "D. Choosing the GPU"
+                ]
+            },
+            "Question 46": {
+                "question": "What is a common challenge for equivariant techniques?",
+                "options": [
+                    "A. Difficult implementation",
+                    "B. Significant demands on memory and computational resources",
+                    "C. Lack of datasets",
+                    "D. Poor accuracy"
+                ]
+            },
+            "Question 47": {
+                "question": "What is one planned future work application?",
+                "options": [
+                    "A. Reinforcement learning",
+                    "B. Text classification",
+                    "C. High-resolution image datasets",
+                    "D. Audio processing"
+                ]
+            },
+            "Question 48": {
+                "question": "What is another planned future work task?",
+                "options": [
+                    "A. Dense prediction tasks",
+                    "B. Object detection",
+                    "C. Image generation",
+                    "D. Style transfer"
+                ]
+            },
+            "Question 49": {
+                "question": "How is scale-equivariance defined mathematically?",
+                "options": [
+                    "A. D R ( x ) = x",
+                    "B. g ( x ) = g ( D R ( x ))",
+                    "C. g ( D R ( x )) = D R ( g ( x ))",
+                    "D. g ( x ) = x"
+                ]
+            },
+            "Question 50": {
+                "question": "What is the mapping of the Discrete Fourier Transform (DFT)?",
+                "options": [
+                    "A. C N \u2192 R N",
+                    "B. R N \u2192 R N",
+                    "C. R N \u2192 C N",
+                    "D. C N \u2192 C N"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "C. Truly Scale-Equivariant Deep Nets with Fourier Layers",
+            "Question 2": "B. Md Ashiqur Rahman",
+            "Question 3": "D. Department of Computer Science, Purdue University",
+            "Question 4": "B. They do not consider anti-aliasing",
+            "Question 5": "D. The 'wagon-wheel effect'",
+            "Question 6": "C. Limited by the lowest-resolution image",
+            "Question 7": "A. Objects in the scenes may come in different sizes",
+            "Question 8": "C. Design truly scale-equivariant deep nets",
+            "Question 9": "A. Formulate down-scaling in the discrete domain",
+            "Question 10": "B. Propose a family of deep nets based on Fourier layers",
+            "Question 11": "A. Conduct extensive experiments",
+            "Question 12": "D. Performance is scale 'consistent'",
+            "Question 13": "B. MNIST-scale and STL-10",
+            "Question 14": "A. 8 \u00d7 8 to 28 \u00d7 28",
+            "Question 15": "A. 48 to 97",
+            "Question 16": "C. 10k, 2k, and 50k",
+            "Question 17": "C. Fourier layers",
+            "Question 18": "A. Ideal downsampling from signal processing",
+            "Question 19": "A. Convolution layers, nonlinearities, and pooling layers",
+            "Question 20": "D. Output's frequency terms can only have dependencies on the terms in X that are even lower in frequencies",
+            "Question 21": "A. Constrain the degree of freedom in the kernel",
+            "Question 22": "A. 0.01",
+            "Question 23": "D. 0.01",
+            "Question 24": "D. 0.1",
+            "Question 25": "B. 250",
+            "Question 26": "B. Classification accuracy",
+            "Question 27": "A. Cross entropy loss is less than or equal to the classification loss of its down-scaled version",
+            "Question 28": "B. Final feature map",
+            "Question 29": "C. Percentage over the dataset",
+            "Question 30": "A. 0.9889",
+            "Question 31": "B. 0.00",
+            "Question 32": "C. 0.9716",
+            "Question 33": "A. 0.05",
+            "Question 34": "B. Comparison of scale-equivariance on CNN vs. our model",
+            "Question 35": "D. Ideal low-pass filter",
+            "Question 36": "D. Digit contour and edges",
+            "Question 37": "A. Structure described in Claim 1 for a linear function",
+            "Question 38": "C. DISCO",
+            "Question 39": "A. Suffers the most when trained with fewer data points",
+            "Question 40": "D. Improves the accuracy of our model as well as the scale-consistency",
+            "Question 41": "D. 0.28",
+            "Question 42": "B. Zero equivariance error",
+            "Question 43": "D. Scale-consistency",
+            "Question 44": "C. Competitive",
+            "Question 45": "A. Defining consistent scales or group actions",
+            "Question 46": "B. Significant demands on memory and computational resources",
+            "Question 47": "C. High-resolution image datasets",
+            "Question 48": "A. Dense prediction tasks",
+            "Question 49": "C. g ( D R ( x )) = D R ( g ( x ))",
+            "Question 50": "C. R N \u2192 C N"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "B",
+            "Question 5": "B",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "C",
+            "Question 9": "C",
+            "Question 10": "C",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "D",
+            "Question 14": "D",
+            "Question 15": "D",
+            "Question 16": "D",
+            "Question 17": "E",
+            "Question 18": "E",
+            "Question 19": "E",
+            "Question 20": "E",
+            "Question 21": "E",
+            "Question 22": "F",
+            "Question 23": "F",
+            "Question 24": "F",
+            "Question 25": "F",
+            "Question 26": "G",
+            "Question 27": "G",
+            "Question 28": "G",
+            "Question 29": "G",
+            "Question 30": "H",
+            "Question 31": "H",
+            "Question 32": "H",
+            "Question 33": "H",
+            "Question 34": "I",
+            "Question 35": "I",
+            "Question 36": "I",
+            "Question 37": "I",
+            "Question 38": "J",
+            "Question 39": "J",
+            "Question 40": "J",
+            "Question 41": "J",
+            "Question 42": "K",
+            "Question 43": "K",
+            "Question 44": "K",
+            "Question 45": "K",
+            "Question 46": "L",
+            "Question 47": "L",
+            "Question 48": "L",
+            "Question 49": "M",
+            "Question 50": "M"
+        }
+    },
+    "understanding": {
+        "questions": {
+            "Question 1": {
+                "question": "In which research domain does this study primarily operate?",
+                "options": [
+                    "A. Natural language processing",
+                    "B. Computer vision",
+                    "C. Graph theory",
+                    "D. Reinforcement learning"
+                ]
+            },
+            "Question 2": {
+                "question": "What specific computer vision task is mentioned as requiring scale-equivariance?",
+                "options": [
+                    "A. Object detection",
+                    "B. Text recognition",
+                    "C. Video generation",
+                    "D. Image segmentation"
+                ]
+            },
+            "Question 3": {
+                "question": "What property implies that features extracted should change accordingly if an object is scaled?",
+                "options": [
+                    "A. Scale-invariance",
+                    "B. Rotation-equivariance",
+                    "C. Translation-invariance",
+                    "D. Scale-equivariance"
+                ]
+            },
+            "Question 4": {
+                "question": "Which classic hand-designed features are noted as having made contributions to scale-invariance?",
+                "options": [
+                    "A. LBP features",
+                    "B. SIFT features",
+                    "C. Haar features",
+                    "D. HOG features"
+                ]
+            },
+            "Question 5": {
+                "question": "What theorem from signal processing is cited regarding anti-alias filters?",
+                "options": [
+                    "A. Nyquist theorem",
+                    "B. Fourier theorem",
+                    "C. Shannon theorem",
+                    "D. Convolution theorem"
+                ]
+            },
+            "Question 6": {
+                "question": "What is the primary shortcoming of recent scale-equivariant convolutional neural networks identified in the text?",
+                "options": [
+                    "A. They are not truly scale-equivariant in practice",
+                    "B. They cannot handle color images",
+                    "C. They require too much training data",
+                    "D. They are too computationally expensive"
+                ]
+            },
+            "Question 7": {
+                "question": "Why do prior works fail to achieve true scale-equivariance according to the authors?",
+                "options": [
+                    "A. They do not consider anti-aliasing",
+                    "B. They use incorrect loss functions",
+                    "C. They ignore weight-sharing",
+                    "D. They avoid using Fourier layers"
+                ]
+            },
+            "Question 8": {
+                "question": "How do prior works typically formulate the down-scaling operation?",
+                "options": [
+                    "A. In the frequency domain",
+                    "B. In the spatial domain",
+                    "C. In the discrete domain",
+                    "D. In the continuous domain"
+                ]
+            },
+            "Question 9": {
+                "question": "What is the consequence of discretizing kernels formulated in the continuous domain?",
+                "options": [
+                    "A. It leads to non-negligible equivariance error",
+                    "B. It leads to better generalization",
+                    "C. It leads to faster training times",
+                    "D. It leads to lower memory usage"
+                ]
+            },
+            "Question 10": {
+                "question": "Why are truly scale-invariant classifiers considered not desirable by the authors?",
+                "options": [
+                    "A. They are too complex to train",
+                    "B. Their performance is limited by the lowest-resolution image",
+                    "C. They require specialized hardware",
+                    "D. They cannot process high-resolution inputs"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the primary goal of the proposed work?",
+                "options": [
+                    "A. To speed up CNN training using FFT",
+                    "B. To achieve truly scale-equivariant deep nets",
+                    "C. To improve image generation quality",
+                    "D. To reduce model parameter count"
+                ]
+            },
+            "Question 12": {
+                "question": "What specific equivariance-error target does the proposed model aim for?",
+                "options": [
+                    "A. Negative equivariance-error",
+                    "B. Minimal equivariance-error",
+                    "C. Absolute zero equivariance-error",
+                    "D. Variable equivariance-error"
+                ]
+            },
+            "Question 13": {
+                "question": "What property is considered more desirable than scale-invariance for classifiers?",
+                "options": [
+                    "A. Scale-consistency",
+                    "B. Rotation-invariance",
+                    "C. Scale-invariance",
+                    "D. Translation-equivariance"
+                ]
+            },
+            "Question 14": {
+                "question": "In which domain does the work formulate down-scaling to address the research gap?",
+                "options": [
+                    "A. Continuous domain",
+                    "B. Temporal domain",
+                    "C. Spectral domain",
+                    "D. Discrete domain"
+                ]
+            },
+            "Question 15": {
+                "question": "What type of layers are proposed to achieve the goal of scale-equivariance?",
+                "options": [
+                    "A. Recurrent layers",
+                    "B. Graph layers",
+                    "C. Attention layers",
+                    "D. Fourier layers"
+                ]
+            },
+            "Question 16": {
+                "question": "Which of the following is listed as a key contribution of the work?",
+                "options": [
+                    "A. Developing a new GPU architecture",
+                    "B. Formulating down-scaling in the discrete domain",
+                    "C. Designing a new optimization algorithm",
+                    "D. Creating a new image dataset"
+                ]
+            },
+            "Question 17": {
+                "question": "What consideration is included in the formulation of down-scaling?",
+                "options": [
+                    "A. Considerations of data augmentation",
+                    "B. Considerations of batch normalization",
+                    "C. Considerations of anti-aliasing",
+                    "D. Considerations of dropout rates"
+                ]
+            },
+            "Question 18": {
+                "question": "What type of modules are designed to enable the deep net to be truly scale-equivariant?",
+                "options": [
+                    "A. Standard convolutional modules",
+                    "B. Recurrent neural modules",
+                    "C. Novel scale-equivariant modules",
+                    "D. Transformer modules"
+                ]
+            },
+            "Question 19": {
+                "question": "The proposed family of deep nets is based on which specific type of layers?",
+                "options": [
+                    "A. Convolutional layers",
+                    "B. Pooling layers",
+                    "C. Fourier layers",
+                    "D. Fully connected layers"
+                ]
+            },
+            "Question 20": {
+                "question": "What architecture design is motivated by the desire for scale-consistency?",
+                "options": [
+                    "A. A discriminator architecture",
+                    "B. A generator architecture",
+                    "C. An encoder architecture",
+                    "D. A classifier architecture"
+                ]
+            },
+            "Question 21": {
+                "question": "Which components of the deep net are rethought to achieve scale-equivariance?",
+                "options": [
+                    "A. Input layers, output layers, and loss layers",
+                    "B. Convolution layers, nonlinearities, and pooling layers",
+                    "C. Attention layers, normalization layers, and activation layers",
+                    "D. Embedding layers, decoding layers, and encoding layers"
+                ]
+            },
+            "Question 22": {
+                "question": "According to Claim 1, an output's frequency terms can only depend on what?",
+                "options": [
+                    "A. Random noise terms",
+                    "B. Terms in X that are even lower in frequencies",
+                    "C. Spatial domain terms only",
+                    "D. Higher frequency terms of the input"
+                ]
+            },
+            "Question 23": {
+                "question": "How is the spatially local Fourier layer constrained?",
+                "options": [
+                    "A. By constraining the degree of freedom in the kernel",
+                    "B. By limiting the number of channels",
+                    "C. By reducing the input resolution",
+                    "D. By increasing the batch size"
+                ]
+            },
+            "Question 24": {
+                "question": "What non-linearity is chosen in practice for the scale-equivariant non-linearity implementation?",
+                "options": [
+                    "A. Tanh",
+                    "B. Sigmoid",
+                    "C. Softmax",
+                    "D. ReLU"
+                ]
+            },
+            "Question 25": {
+                "question": "What type of loss is used to encourage performance of high-resolution to be better than low-resolution?",
+                "options": [
+                    "A. A consistency loss",
+                    "B. A reconstruction loss",
+                    "C. A regularization loss",
+                    "D. A contrastive loss"
+                ]
+            },
+            "Question 26": {
+                "question": "What equivariance-error does the proposed model achieve on MNIST and STL datasets?",
+                "options": [
+                    "A. A high equivariance error",
+                    "B. An absolute zero end-to-end scale-equivariance error",
+                    "C. A variable equivariance error",
+                    "D. A minimal but non-zero error"
+                ]
+            },
+            "Question 27": {
+                "question": "How does the proposed model's classification accuracy compare to recent scale-equivariant CNNs?",
+                "options": [
+                    "A. It is slightly lower",
+                    "B. It is competitive",
+                    "C. It is not reported",
+                    "D. It is significantly worse"
+                ]
+            },
+            "Question 28": {
+                "question": "In what setting does the proposed approach exhibit better data efficiency?",
+                "options": [
+                    "A. Unsupervised settings",
+                    "B. High-resource settings",
+                    "C. Low-resource settings",
+                    "D. Synthetic data settings"
+                ]
+            },
+            "Question 29": {
+                "question": "What metric shows a more notable difference compared to accuracy among models?",
+                "options": [
+                    "A. Training time",
+                    "B. Inference speed",
+                    "C. Scale consistency rate",
+                    "D. Parameter count"
+                ]
+            },
+            "Question 30": {
+                "question": "How does the model perform under non-ideal downsampling compared to baselines?",
+                "options": [
+                    "A. It achieves lower equivariance error",
+                    "B. It performs identically",
+                    "C. It fails to converge",
+                    "D. It achieves higher equivariance error"
+                ]
+            },
+            "Question 31": {
+                "question": "What canonical example is given to illustrate aliasing?",
+                "options": [
+                    "A. The moire pattern effect",
+                    "B. The noise effect",
+                    "C. The blur effect",
+                    "D. The wagon-wheel effect"
+                ]
+            },
+            "Question 32": {
+                "question": "What does Figure 1 illustrate regarding regular CNNs?",
+                "options": [
+                    "A. They are scale-equivariant",
+                    "B. They require less memory",
+                    "C. They are faster than Fourier nets",
+                    "D. They are not scale-equivariant"
+                ]
+            },
+            "Question 33": {
+                "question": "What does Figure 2a illustrate?",
+                "options": [
+                    "A. An ideal low-pass filter",
+                    "B. A high-pass filter",
+                    "C. A data distribution",
+                    "D. A neural network architecture"
+                ]
+            },
+            "Question 34": {
+                "question": "What do the learned features look like in the feature visualization?",
+                "options": [
+                    "A. Random noise patterns",
+                    "B. Spatially local features such as digit contour and edges",
+                    "C. Textual embeddings",
+                    "D. Global color histograms"
+                ]
+            },
+            "Question 35": {
+                "question": "What visual artifact is associated with ideal interpolation?",
+                "options": [
+                    "A. The saturation effect",
+                    "B. The ringing effect",
+                    "C. The pixelation effect",
+                    "D. The blurring effect"
+                ]
+            },
+            "Question 36": {
+                "question": "Why are invariant and equivariant properties important to many computer vision tasks?",
+                "options": [
+                    "A. Due to hardware limitations",
+                    "B. Due to the nature of images",
+                    "C. Due to software constraints",
+                    "D. Due to data scarcity"
+                ]
+            },
+            "Question 37": {
+                "question": "What does the ideal anti-aliasing filter do to high-frequency content?",
+                "options": [
+                    "A. It zeros it out",
+                    "B. It shifts it",
+                    "C. It duplicates it",
+                    "D. It amplifies it"
+                ]
+            },
+            "Question 38": {
+                "question": "What benefit does the model provide in low-resource settings?",
+                "options": [
+                    "A. Better data efficiency",
+                    "B. Faster inference",
+                    "C. Simpler architecture",
+                    "D. Lower memory usage"
+                ]
+            },
+            "Question 39": {
+                "question": "Why do baseline models suffer on the STL10-scale dataset regarding padding?",
+                "options": [
+                    "A. Padding causes artifacts on diverse backgrounds",
+                    "B. Padding is not supported",
+                    "C. Padding increases model size",
+                    "D. Padding reduces accuracy intentionally"
+                ]
+            },
+            "Question 40": {
+                "question": "How does the proposed work measure equivariance error differently from some prior works?",
+                "options": [
+                    "A. From synthetic data only",
+                    "B. From end-to-end over trained models",
+                    "C. From randomly initialized weights",
+                    "D. From theoretical bounds only"
+                ]
+            },
+            "Question 41": {
+                "question": "What is a limitation regarding GPU optimization for the proposed approach?",
+                "options": [
+                    "A. GPUs require specific drivers",
+                    "B. GPUs are too expensive",
+                    "C. FFT does not fully capitalize on GPUs' advantages",
+                    "D. GPUs cannot run Fourier transforms"
+                ]
+            },
+            "Question 42": {
+                "question": "What common challenge do all equivariant and invariant techniques face?",
+                "options": [
+                    "A. Significant demands on memory and computational resources",
+                    "B. Inability to process images",
+                    "C. Lack of theoretical foundation",
+                    "D. Poor accuracy on all tasks"
+                ]
+            },
+            "Question 43": {
+                "question": "What is crucial before constructing the model regarding scales?",
+                "options": [
+                    "A. Selecting the optimizer",
+                    "B. Defining consistent scales or group actions",
+                    "C. Choosing the right color space",
+                    "D. Determining the batch size"
+                ]
+            },
+            "Question 44": {
+                "question": "What is a planned direction for upcoming research regarding datasets?",
+                "options": [
+                    "A. Applying it to text datasets",
+                    "B. Applying it to audio datasets",
+                    "C. Applying it to tabular datasets",
+                    "D. Applying it to high-resolution image datasets"
+                ]
+            },
+            "Question 45": {
+                "question": "What type of tasks are mentioned for future application?",
+                "options": [
+                    "A. Dense prediction tasks, such as instance segmentation",
+                    "B. Speech recognition tasks",
+                    "C. Recommendation tasks",
+                    "D. Language translation tasks"
+                ]
+            },
+            "Question 46": {
+                "question": "What is the main conclusion regarding the equivariance error?",
+                "options": [
+                    "A. Error is reduced but not zero",
+                    "B. Error is increased for stability",
+                    "C. Zero equivariance error is achieved",
+                    "D. Error is irrelevant"
+                ]
+            },
+            "Question 47": {
+                "question": "What formulation is key to achieving the proposed goals?",
+                "options": [
+                    "A. Down-scaling in the discrete domain",
+                    "B. Up-scaling in the continuous domain",
+                    "C. Down-scaling in the continuous domain",
+                    "D. Up-scaling in the discrete domain"
+                ]
+            },
+            "Question 48": {
+                "question": "What layers are leveraged to achieve truly scale-equivariant deep nets?",
+                "options": [
+                    "A. Convolutional layers",
+                    "B. Recurrent layers",
+                    "C. Dense layers",
+                    "D. Fourier layers"
+                ]
+            },
+            "Question 49": {
+                "question": "What property is motivated for the classifier architecture?",
+                "options": [
+                    "A. Rotation-equivariance property",
+                    "B. Translation-invariance property",
+                    "C. Scale-consistency property",
+                    "D. Scale-invariance property"
+                ]
+            },
+            "Question 50": {
+                "question": "How does the approach perform empirically on image classification tasks?",
+                "options": [
+                    "A. Achieves competitive accuracy",
+                    "B. Requires no training",
+                    "C. Fails to classify",
+                    "D. Achieves poor accuracy"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "B. Computer vision",
+            "Question 2": "D. Image segmentation",
+            "Question 3": "D. Scale-equivariance",
+            "Question 4": "C. Haar features",
+            "Question 5": "A. Nyquist theorem",
+            "Question 6": "A. They are not truly scale-equivariant in practice",
+            "Question 7": "A. They do not consider anti-aliasing",
+            "Question 8": "D. In the continuous domain",
+            "Question 9": "A. It leads to non-negligible equivariance error",
+            "Question 10": "B. Their performance is limited by the lowest-resolution image",
+            "Question 11": "B. To achieve truly scale-equivariant deep nets",
+            "Question 12": "C. Absolute zero equivariance-error",
+            "Question 13": "A. Scale-consistency",
+            "Question 14": "D. Discrete domain",
+            "Question 15": "D. Fourier layers",
+            "Question 16": "B. Formulating down-scaling in the discrete domain",
+            "Question 17": "C. Considerations of anti-aliasing",
+            "Question 18": "C. Novel scale-equivariant modules",
+            "Question 19": "C. Fourier layers",
+            "Question 20": "D. A classifier architecture",
+            "Question 21": "B. Convolution layers, nonlinearities, and pooling layers",
+            "Question 22": "B. Terms in X that are even lower in frequencies",
+            "Question 23": "A. By constraining the degree of freedom in the kernel",
+            "Question 24": "D. ReLU",
+            "Question 25": "A. A consistency loss",
+            "Question 26": "B. An absolute zero end-to-end scale-equivariance error",
+            "Question 27": "B. It is competitive",
+            "Question 28": "C. Low-resource settings",
+            "Question 29": "C. Scale consistency rate",
+            "Question 30": "A. It achieves lower equivariance error",
+            "Question 31": "D. The wagon-wheel effect",
+            "Question 32": "D. They are not scale-equivariant",
+            "Question 33": "A. An ideal low-pass filter",
+            "Question 34": "B. Spatially local features such as digit contour and edges",
+            "Question 35": "B. The ringing effect",
+            "Question 36": "B. Due to the nature of images",
+            "Question 37": "A. It zeros it out",
+            "Question 38": "A. Better data efficiency",
+            "Question 39": "A. Padding causes artifacts on diverse backgrounds",
+            "Question 40": "B. From end-to-end over trained models",
+            "Question 41": "C. FFT does not fully capitalize on GPUs' advantages",
+            "Question 42": "A. Significant demands on memory and computational resources",
+            "Question 43": "B. Defining consistent scales or group actions",
+            "Question 44": "D. Applying it to high-resolution image datasets",
+            "Question 45": "A. Dense prediction tasks, such as instance segmentation",
+            "Question 46": "C. Zero equivariance error is achieved",
+            "Question 47": "A. Down-scaling in the discrete domain",
+            "Question 48": "D. Fourier layers",
+            "Question 49": "C. Scale-consistency property",
+            "Question 50": "A. Achieves competitive accuracy"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "A",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "B",
+            "Question 10": "B",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "C",
+            "Question 14": "C",
+            "Question 15": "C",
+            "Question 16": "D",
+            "Question 17": "D",
+            "Question 18": "D",
+            "Question 19": "D",
+            "Question 20": "D",
+            "Question 21": "E",
+            "Question 22": "E",
+            "Question 23": "E",
+            "Question 24": "E",
+            "Question 25": "E",
+            "Question 26": "F",
+            "Question 27": "F",
+            "Question 28": "F",
+            "Question 29": "F",
+            "Question 30": "F",
+            "Question 31": "G",
+            "Question 32": "G",
+            "Question 33": "G",
+            "Question 34": "G",
+            "Question 35": "G",
+            "Question 36": "H",
+            "Question 37": "H",
+            "Question 38": "H",
+            "Question 39": "H",
+            "Question 40": "H",
+            "Question 41": "I",
+            "Question 42": "I",
+            "Question 43": "I",
+            "Question 44": "I",
+            "Question 45": "I",
+            "Question 46": "J",
+            "Question 47": "J",
+            "Question 48": "J",
+            "Question 49": "J",
+            "Question 50": "J"
+        }
+    }
+}

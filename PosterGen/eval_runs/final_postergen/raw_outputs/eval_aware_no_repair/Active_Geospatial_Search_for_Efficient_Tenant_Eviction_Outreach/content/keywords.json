@@ -1,0 +1,74 @@
+{
+  "section_keywords": {
+    "introduction": {
+      "bold_contrast": [],
+      "bold": [
+        "Tenant evictions",
+        "housing stability",
+        "canvassing"
+      ],
+      "italic": [
+        "labor intensive"
+      ]
+    },
+    "active_geospatial_search_problem": {
+      "bold_contrast": [
+        "active geospatial search",
+        "AGS"
+      ],
+      "bold": [
+        "parcels",
+        "feature vector",
+        "geospatial location"
+      ],
+      "italic": [
+        "exploration"
+      ]
+    },
+    "related_work": {
+      "bold_contrast": [],
+      "bold": [
+        "active search",
+        "nonmyopic algorithms",
+        "Geospatial Applications"
+      ],
+      "italic": [
+        "Garnett et al."
+      ]
+    },
+    "proposed_approach": {
+      "bold_contrast": [
+        "hierarchical reinforcement learning",
+        "HAGS"
+      ],
+      "bold": [
+        "REINFORCE algorithm",
+        "search policy",
+        "prediction module"
+      ],
+      "italic": [
+        "scalable"
+      ]
+    },
+    "experiments_and_results": {
+      "bold_contrast": [
+        "HAGS approach"
+      ],
+      "bold": [
+        "average number of targets",
+        "ANT",
+        "NAIP"
+      ],
+      "italic": [
+        "mid-sized"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 5,
+    "total_bold": 15,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

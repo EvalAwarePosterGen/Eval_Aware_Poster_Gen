@@ -1,0 +1,98 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the scale-equivariance problem and anti-aliasing gap. Middle column details the Fourier-based solution and architecture. Right column validates zero equivariance-error and performance benchmarks.",
+      "space_utilization_approach": "Aggressive text reduction in left column to eliminate overflow. Significant content expansion in middle and right columns using available structured sections while maintaining conservative approach."
+    },
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Problem:** Models must adapt to image resolution changes for tasks like segmentation; this is scale-equivariance.",
+          "\u2022 **Gap:** Recent scale-equivariant networks don't consider anti-aliasing in discrete domain down-scaling operations.",
+          "\u2022 **Solution:** We formulate downscaling in discrete domain with anti-aliasing using novel Fourier layer architecture.",
+          "\u2022 **Results:** Achieves zero equivariance-error on MNIST-scale and STL-10 with competitive classification accuracy."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "\u2022 **Scale-equivariance:** Object masks should scale accordingly in semantic segmentation tasks.",
+          "\u2022 **Critical Gap:** Prior works use continuous domain down-scaling without anti-aliasing consideration.",
+          "\u2022 **Our Approach:** Formulate down-scaling as ideal downsampling in discrete domain with anti-aliasing filter."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "preliminaries",
+        "section_title": "Preliminaries",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "\u2022 **DFT:** Convolution becomes element-wise multiplication in Fourier domain: F(x \u229b k) = X \u2299 K",
+          "\u2022 **Anti-aliasing:** Ideal filter H[k] = 1 if |k| \u2264 N/2R, else 0, prevents frequency aliasing.",
+          "\u2022 **Scale-equivariance:** Network g satisfies g(D_R(x)) = D_R(g(x)) for all scales R."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "approach",
+        "section_title": "Approach",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "\u2022 **Design Principle:** Output frequency terms can only depend on lower input frequencies for equivariance.",
+          "\u2022 **Claim 1:** Deep net g is scale-equivariant if Y[k] = G\u0303_k(X[-k:k]) \u2200 k, ensuring no higher-frequency dependency.",
+          "\u2022 **Spatially Local Fourier Layer:** Standard Fourier layer is global; we propose localized version with receptive field size l. Kernel k is spatially local, directly parameterizing K^l to enforce spatial localization. Claim 2: Spatially local Fourier layer is scale-equivariant.",
+          "\u2022 **Scale-Equivariant Non-linearity:** Element-wise non-linearities (ReLU) in spatial domain are not scale-equivariant. We construct \u03c3_s where Y[k] = F(\u03c3 \u2218 F^(-1)(X[-|k|:|k|]))[k]. Enforce equivariance over set of scales R for computational efficiency.",
+          "\u2022 **Scale-Equivariant Pooling:** Common max/average pooling is not scale-equivariant. We propose Pool^s_w where Y[k] = F(Pool^v(F^(-1)(X[-w|k|:w|k|])))[k] \u2200 k \u2264 d/2w.",
+          "\u2022 **Time Complexity:** O(|A|N log(N) + KN) per layer, more efficient than group convolutions when K << |A| and log(N) < |A|K.",
+          "\u2022 **Classifier:** Scale-consistent classifier outputs prediction per scale: \u0177[k] = MLP \u2218 Pool(F^(-1)(Pad_H(\u03a6[-|k|/2:|k|/2]))) \u2200 k \u2208 R(x). Training uses sum of cross-entropy loss over scales plus consistency loss.",
+          "\u2022 **Consistency Loss:** Encourages high-resolution predictions to outperform low-resolution predictions during training."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "experiments",
+        "section_title": "Experiments",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "\u2022 **Datasets:** MNIST-scale and STL10-scale with ideal downsampling. Also tested non-ideal downsampling (Gaussian blur).",
+          "\u2022 **Metrics:** Classification Accuracy, Scale-Consistency Rate (high-res loss \u2264 low-res loss), Equivariance Error.",
+          "\u2022 **Baselines:** DISCO, SI-ConvNet, SS-CNN, DSS, SESN, standard CNN, Per Res. CNN, Fourier CNN.",
+          "\u2022 **MNIST-scale (Ideal):** Our model: 98.89% accuracy, 97.16% scale-consistency, 0.00 equivariance-error. Best baseline (DISCO): 98.56% accuracy, 55.85% scale-consistency, 0.44 equivariance-error.",
+          "\u2022 **Key Finding:** All baselines show non-zero equivariance error; our model achieves absolute zero error.",
+          "\u2022 **Generalization:** Zero equivariance error guaranteed even for unseen scales, comparable to baselines with data augmentation.",
+          "\u2022 **Data Efficiency:** With limited training samples (1k-5k), our model outperforms baselines. Per Res. CNN suffers most without parameter sharing across scales.",
+          "\u2022 **STL10-scale:** Our model: 73.32% accuracy, 67.70% scale-consistency, 0.00 equivariance-error. Best baseline (Fourier CNN): 58.44% accuracy, 28.12% scale-consistency, 0.19 equivariance-error.",
+          "\u2022 **Non-ideal Downsampling:** Our model: 98.80% accuracy, 97.60% scale-consistency, 0.05 equivariance-error. Still lower error than baselines despite theory-practice gap.",
+          "\u2022 **Ablation:** Consistency loss improves both accuracy and scale-consistency across all training set sizes."
+        ],
+        "visual_assets": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.46,
+    "avg_understanding_accuracy": 0.5,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.46,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "I": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Affiliation text under author names: 'Institute for Logic, Language and Computation...'"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Abstract & Introduction section: 'XLR languages lack corpora'"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Conclusion & Recommendations section: 'LLMs rely on parallel sentences, not grammar...'"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Abstract & Introduction section: 'Parallel examples drive translation'"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Linguistic Analysis section: 'Typological prompt leads in Kalamang IGT morpheme accuracy metrics'"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Conclusion & Recommendations section: 'Data collection should prioritize parallel data over linguistic descriptions'"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Methodology & Setup table and bullets: 'kgv', 'npi', 'gug', 'Nepali/Guarani'"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Methodology & Setup table: 'kgv BOOKpara Lines 4489'"
+                },
+                "Question 15": {
+                    "answer": "B",
+                    "reference": "Methodology & Setup section: '100-ex set'"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Methodology & Setup table splits: 'BOOKpara', 'BOOKnon-para'"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Bottom left bullet: 'NLLB fine-tuning competes...'"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "D",
+                    "reference": "Linguistic Analysis chart labels: 'Swap', 'Shuffle'"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Methodology & Setup section and Translation Results table header: 'CHRF++'"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Linguistic Analysis section: 'morpheme accuracy metrics'"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Translation Results table: BOOKpara (30.8) - BOOKnon-para (22.6) = 8.2"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "A",
+                    "reference": "Linguistic Analysis section: 'Typological prompt leads...' and chart green bar 'Typ + Bookp'"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "C",
+                    "reference": "Translation Results table: BOOKpara (30.8) vs BOOKnon-para (22.6)"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Bottom left bullet: 'Parallel settings match or outperform whole book usage'"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Translation Results table: 5*-SHOT Tokens 0.8k vs Score 38.9"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "C",
+                    "reference": "Conclusion & Recommendations section: 'LLMs rely on parallel sentences, not grammar'"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Conclusion & Recommendations section: 'Data collection should prioritize parallel data'"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Conclusion & Recommendations section: 'Typological data aids linguistic tasks; parallel data for MT'"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "Conclusion & Recommendations section: 'grammar prompts are less token-efficient'"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            },
+            "understanding_accuracy": 0.5,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Abstract & Introduction section, first bullet point"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Linguistic Analysis section, bullet point about Kalamang IGT"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Methodology & Setup section, third bullet point"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Translation Results section, Grammar Book Subsets table rows"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "Conclusion & Recommendations section, third bullet point"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Conclusion & Recommendations section, first bullet point"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "Translation Results section, bottom bullet points"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Conclusion & Recommendations section, first bullet point"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Linguistic Analysis section, bar chart"
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Linguistic Analysis section, first bullet point"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Translation Results section, Grammar Book Subsets table"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Translation Results section, bottom bullet points"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Linguistic Analysis section, bullet points"
+                },
+                "Question 20": {
+                    "answer": "C",
+                    "reference": "Conclusion & Recommendations section, third bullet point"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Translation Results section, Table header"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Translation Results section, Grammar Book Subsets table"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "D",
+                    "reference": "Linguistic Analysis section, bar chart labels"
+                },
+                "Question 26": {
+                    "answer": "D",
+                    "reference": "Abstract & Introduction section, second bullet point"
+                },
+                "Question 27": {
+                    "answer": "D",
+                    "reference": "Translation Results section, bottom bullet points"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Translation Results section, Grammar Book Subsets table"
+                },
+                "Question 29": {
+                    "answer": "D",
+                    "reference": "Linguistic Analysis section, bar chart"
+                },
+                "Question 30": {
+                    "answer": "C",
+                    "reference": "Linguistic Analysis section, last bullet point"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "B",
+                    "reference": "Linguistic Analysis section, first bullet point"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Translation Results section, Grammar Book Subsets table"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Conclusion & Recommendations section, last bullet point"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Conclusion & Recommendations section, second bullet point"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "A",
+                    "reference": "Conclusion & Recommendations section, second bullet point"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Conclusion & Recommendations section, first bullet point"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Conclusion & Recommendations section, third bullet point"
+                },
+                "Question 48": {
+                    "answer": "A",
+                    "reference": "Conclusion & Recommendations section, second bullet point"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Conclusion & Recommendations section, last bullet point"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Conclusion & Recommendations section, second bullet point"
+                }
+            }
+        }
+    }
+}

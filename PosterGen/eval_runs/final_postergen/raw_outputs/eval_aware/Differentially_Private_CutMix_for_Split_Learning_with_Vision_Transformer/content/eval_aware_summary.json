@@ -1,0 +1,183 @@
+{
+  "metric_scores": {
+    "overall_score": 0.8027,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.6744,
+      "readability": 0.8464,
+      "aesthetic_proxy": 0.5013
+    },
+    "layout": {
+      "layout_health": 0.6744,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.2427,
+        "middle": 0.6195,
+        "right": 0.46
+      },
+      "column_balance_gap": 0.3768,
+      "target_utilization_error": 0.4593
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 3,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.5013,
+      "readability_proxy": 0.8464,
+      "text_area_ratio": 0.3196,
+      "visual_area_ratio": 0.0733,
+      "whitespace_ratio": 0.6071,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  },
+  "optimizer_rounds": 1,
+  "repair_count": 2,
+  "repair_proposal_count": 3,
+  "repair_actions": [
+    {
+      "action": "add_takeaway",
+      "section_id": "key_results",
+      "rationale": "Current text is meta-placeholder; replace with specific claim 'Highest accuracy compared to DP-SL' from paper_section_5.",
+      "layout_health": 0.6857,
+      "overflow_count": 0
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.6744,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 3,
+    "accepted": [
+      {
+        "action": "add_takeaway",
+        "section_id": "key_results",
+        "rationale": "Current text is meta-placeholder; replace with specific claim 'Highest accuracy compared to DP-SL' from paper_section_5.",
+        "layout_health": 0.6857,
+        "overflow_count": 0
+      },
+      {
+        "action": "compress_section",
+        "section_id": "introduction",
+        "rationale": "Bullet text exceeds the target word budget.",
+        "layout_health": 0.6744,
+        "overflow_count": 0,
+        "before_bullets": 3,
+        "after_bullets": 3
+      }
+    ],
+    "rejected": [
+      {
+        "action": "move_section",
+        "section_id": "differential_privacy_analysis",
+        "reason": "layout_hard_gate_failed",
+        "candidate": {
+          "overall_score": 0.7958,
+          "layout_health": 0.6402,
+          "overflow_count": 0,
+          "column_utilization": {
+            "left": 0.2427,
+            "middle": 0.3817,
+            "right": 0.6978
+          }
+        }
+      }
+    ],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.8072,
+      "layout_health": 0.6737,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.2631,
+        "middle": 0.6195,
+        "right": 0.3564
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.8027,
+      "layout_health": 0.6744,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.2427,
+        "middle": 0.6195,
+        "right": 0.46
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.6,
+      "strengths": [
+        "Problem statement clearly positioned in top-left Introduction.",
+        "Key visual (Figure 3) placed centrally in Methodology."
+      ],
+      "failures": [
+        "Key Results section contains meta-text ('Summarizes key results') instead of actual findings.",
+        "Right column lacks visual anchor for results despite being the result column."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.7,
+      "strengths": [
+        "Logical left-to-right flow from Problem to Method to Results.",
+        "High content fidelity ensures traceability to paper sections."
+      ],
+      "failures": [
+        "Middle column overloaded (0.62 utilization) disrupts visual balance.",
+        "Differential Privacy Analysis math density may block story flow."
+      ]
+    },
+    "deep_read": {
+      "score": 0.7,
+      "strengths": [
+        "Bullet traceability is perfect (1.0) ensuring claims are grounded.",
+        "Methodology details align with paper evidence."
+      ],
+      "failures": [
+        "Visual area ratio too low (0.0733) for deep evidence verification.",
+        "Numerical Evaluation lacks specific accuracy tables or graphs in right column."
+      ]
+    }
+  }
+}

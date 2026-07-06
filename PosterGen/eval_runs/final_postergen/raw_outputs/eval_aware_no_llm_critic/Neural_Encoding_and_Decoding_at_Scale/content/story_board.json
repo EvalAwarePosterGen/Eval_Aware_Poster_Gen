@@ -1,0 +1,129 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the bidirectional modeling gap in neuroscience \u2192 Middle column presents NEDS architecture and multi-task-masking innovation \u2192 Right column demonstrates superior performance and emergent properties",
+      "space_utilization_approach": "Balanced 2-section-per-column layout with strategic visual placement: 1 visual left (method schematic), 2 visuals middle (key results + architecture), 2 visuals right (comparisons + emergent properties). Text density adjusted per column to achieve 85-95% height utilization",
+      "column_balance_rationale": "Left column (foundation): 2 sections with 1 visual (25% height) allows moderate text. Middle column (method): 2 sections with 2 visuals (26% + 25% = 51%) requires minimal text. Right column (results): 2 sections with 2 visuals (21% + 40% = 61%) needs concise text to prevent overflow"
+    },
+    "sections": [
+      {
+        "section_id": "problem_gap",
+        "section_title": "The Bidirectional Gap",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Current Limitation:** Large-scale models focus exclusively on encoding OR decoding",
+          "- \u25e6 Encoding: predicts neural activity from behavior",
+          "- \u25e6 Decoding: predicts behavior from neural activity"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Opens poster with problem motivation in left column top position, following human reading patterns. Sets up need for unified approach before method presentation"
+      },
+      {
+        "section_id": "ned_overview",
+        "section_title": "NEDS Architecture",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Core Innovation:** Multimodal transformer with multi-task-masking strategy",
+          "- \u25e6 Alternates between neural, behavioral, within-modality, and cross-modal masking",
+          "- \u25e6 Enables conditional expectation learning E[X|Y] and E[Y|X] simultaneously"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Illustrates NEDS architecture and multi-task-masking workflow",
+            "placement_rationale": "Method schematic in left column provides visual foundation before detailed method section. 25% height allows pairing with substantial text content"
+          }
+        ],
+        "spatial_rationale": "Completes left column with method overview. Figure 1's architecture diagram naturally follows problem statement, creating logical flow into middle column's technical details"
+      },
+      {
+        "section_id": "ned_method_core",
+        "section_title": "Multi-Task Masking",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "low",
+        "text_content": [
+          "- \u2022 **Four Masking Schemes:** Neural, behavioral, within-modality, cross-modal",
+          "- \u2022 **Unified Framework:** Single model performs both encoding and decoding"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Key visual showing NEDS performance comparison against baselines",
+            "placement_rationale": "MANDATORY key_visual placement per classified_visuals. Positioned middle column top as primary anchor. 26% height leaves room for minimal text to prevent overflow"
+          }
+        ],
+        "spatial_rationale": "CRITICAL: This section contains the key_visual (figure_3) and MUST be middle column, top priority, importance_level=1. Core methodology section anchors entire poster layout"
+      },
+      {
+        "section_id": "training_details",
+        "section_title": "Training & Evaluation",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Dataset:** IBL repeated site dataset, 73 animals for pretraining, 10 held-out",
+          "- \u25e6 20ms temporal binning, 2-second trial windows",
+          "- \u25e6 Five brain regions: PO, LP, DG, CA1, VISa"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Supporting technical details in middle column bottom. No visual allows expanded text content to balance column height with visual-heavy top section"
+      },
+      {
+        "section_id": "performance_results",
+        "section_title": "State-of-the-Art Performance",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "low",
+        "text_content": [
+          "- \u2022 **Multi-session NEDS:** Encoding improves 24%, decoding improves 4-11%",
+          "- \u2022 **vs. Baselines:** Outperforms NDT2 by 11-37%, POYO+ by 1-13%"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_4",
+            "visual_purpose": "Shows main decoding performance comparisons across task variables",
+            "placement_rationale": "Primary results visual in right column top. 21% height is compact, allowing pairing with key performance metrics text"
+          }
+        ],
+        "spatial_rationale": "Right column opens with primary performance results. Figure 4's compact height (21%) balances well with larger figure_2 below while showcasing main claims"
+      },
+      {
+        "section_id": "emergent_properties",
+        "section_title": "Emergent Brain Representations",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "low",
+        "text_content": [
+          "- \u2022 **Brain Region Classification:** 83% accuracy without explicit training",
+          "- \u25e6 Embeddings naturally separate posterior thalamus regions (PO, LP)",
+          "- \u2022 **Generalization:** Validated on primate motor task (R\u00b2 = 0.72)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Displays brain region classification accuracy and UMAP embeddings",
+            "placement_rationale": "Emergent properties visual in right column bottom. 40% height is largest visual but positioned bottom with minimal text to prevent column overflow"
+          }
+        ],
+        "spatial_rationale": "Completes right column with emergent properties validation. Figure 2's 40% height requires minimal accompanying text. Demonstrates key impact claim about foundation model properties"
+      }
+    ]
+  }
+}

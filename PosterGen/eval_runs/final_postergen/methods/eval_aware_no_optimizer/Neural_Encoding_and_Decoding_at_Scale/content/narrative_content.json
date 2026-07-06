@@ -1,0 +1,11 @@
+{
+  "and": "Large-scale models are revolutionizing neuroscience by linking neural activity to behavior across many animals. Currently, these tools specialize exclusively in either predicting brain activity from behavior or vice versa.",
+  "but": "This separation prevents a unified understanding of how brain and behavior interact, limiting scientific insight. Researchers lack a single framework capable of seamlessly translating between neural signals and actions in both directions.",
+  "therefore": "We introduce NEDS, a unified model that simultaneously performs both tasks using an innovative multi-task approach. It achieves state-of-the-art performance across 83 animals and unexpectedly identifies brain regions from learned embeddings without explicit training.",
+  "poster_hook": "Unlocking the Brain's Code: A Unified Model for Neural Encoding and Decoding.",
+  "key_impact": "This work advances scalable models that improve understanding of the brain-behavior relationship, driving innovations in brain-computer interfaces and neurological therapies.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

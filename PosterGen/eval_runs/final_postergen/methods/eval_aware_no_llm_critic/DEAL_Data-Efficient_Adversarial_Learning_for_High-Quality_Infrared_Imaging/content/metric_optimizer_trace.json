@@ -1,0 +1,47 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.7531,
+    "top_candidates": [
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "single_degradation_results",
+          "from": "right",
+          "to": "left"
+        },
+        "score": 0.7531,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.1694,
+          "readability": 0.9564,
+          "aesthetic_proxy": 0.7342
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "single_degradation_results",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.7531,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.1694,
+          "readability": 0.9564,
+          "aesthetic_proxy": 0.7342
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": 0.0
+  }
+]

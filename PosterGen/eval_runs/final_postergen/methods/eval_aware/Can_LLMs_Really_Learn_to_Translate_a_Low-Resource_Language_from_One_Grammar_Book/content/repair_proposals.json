@@ -1,0 +1,37 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Introduction overflows left column (bottom: 36.254); moving to middle balances utilization (left: 1.045, right: 0.0)",
+    "layout_safe_status": "pending",
+    "from": "left",
+    "to": "middle",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "experimental_setup",
+    "priority": 1,
+    "rationale": "Right column is empty (0.0 utilization); add Results section with CHRF++ comparison charts to show parallel vs. explanation performance",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** Data collection should prioritize parallel sentences over linguistic descriptions for translation tasks. For linguistic analysis, structured typological features work best, and small fine-tuned models",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "Data collection should prioritize parallel sentences over linguistic descriptions for translation tasks. For linguistic analysis, structured typological features work best, and small fine-tuned models match expensive long-context systems.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "methodology",
+    "priority": 2,
+    "rationale": "Method visuals should be key anchors; add diagram showing BOOKall/BOOKpara/BOOKnon-para ablation to improve visual_balance from 0.0",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 0.85
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "The poster explicitly states the research question regarding whether LLMs can learn translation from grammar books versus parallel examples.",
+      "max_score": 5
+    },
+    {
+      "description": "The methodology section distinguishes between parallel examples (BOOKpara) and grammatical explanations (BOOKnon-para) as separate input conditions.",
+      "max_score": 5
+    },
+    {
+      "description": "Translation performance results (e.g., CHRF++ scores) are presented comparing the full grammar book against subsets containing only parallel data.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster includes a comparison between long-context LLMs (e.g., Gemini) and fine-tuned smaller models (e.g., NLLB) on translation tasks.",
+      "max_score": 5
+    },
+    {
+      "description": "Results for linguistic tasks such as grammaticality judgment or gloss prediction are included to show where grammatical knowledge is effective.",
+      "max_score": 5
+    },
+    {
+      "description": "The typological feature prompting method is described as a way to incorporate high-level grammatical knowledge.",
+      "max_score": 5
+    },
+    {
+      "description": "The conclusion clearly recommends prioritizing parallel data collection over linguistic descriptions for low-resource machine translation.",
+      "max_score": 5
+    },
+    {
+      "description": "Experimental results are summarized using visual aids like tables or bar charts rather than purely textual paragraphs.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster layout follows a logical scientific narrative flow from introduction to methods, results, and conclusions.",
+      "max_score": 5
+    },
+    {
+      "description": "Text density is managed with bullet points or concise summaries to ensure key findings are legible.",
+      "max_score": 5
+    }
+  ]
+}

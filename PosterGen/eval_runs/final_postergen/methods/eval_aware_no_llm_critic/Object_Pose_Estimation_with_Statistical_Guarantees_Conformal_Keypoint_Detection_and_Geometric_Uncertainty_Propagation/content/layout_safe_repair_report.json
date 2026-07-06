@@ -1,0 +1,27 @@
+{
+  "status": "complete",
+  "proposal_count": 0,
+  "accepted": [],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.8887,
+    "layout_health": 0.8451,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.8303,
+      "middle": 0.5959,
+      "right": 0.8248
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.8887,
+    "layout_health": 0.8451,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.8303,
+      "middle": 0.5959,
+      "right": 0.8248
+    }
+  }
+}

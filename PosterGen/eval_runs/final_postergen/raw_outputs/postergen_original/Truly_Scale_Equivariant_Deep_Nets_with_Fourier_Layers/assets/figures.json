@@ -1,0 +1,23 @@
+{
+  "1": {
+    "caption": "(a) Illustration that regular CNNs are not scale-equivariant.\n(b) Illustration that our model is scale-equivaraint.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/assets/figure-1.png",
+    "width": 1063,
+    "height": 349,
+    "aspect": 3.0458452722063036
+  },
+  "2": {
+    "caption": "Figure 2. In (a), we illustrate an ideal low-pass filter showing that it zeros out the high frequencies. In (b), we\nillustrate the structure described in Claim 1 for a linear G\u02dc. The gray regions correspond to the value being zero.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/assets/figure-2.png",
+    "width": 1260,
+    "height": 290,
+    "aspect": 4.344827586206897
+  },
+  "3": {
+    "caption": "",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/assets/figure-3.png",
+    "width": 1078,
+    "height": 352,
+    "aspect": 3.0625
+  }
+}

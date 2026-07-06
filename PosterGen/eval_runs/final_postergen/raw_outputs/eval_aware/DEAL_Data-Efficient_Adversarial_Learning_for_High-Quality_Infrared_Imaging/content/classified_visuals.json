@@ -1,0 +1,20 @@
+{
+  "key_visual": "figure_2",
+  "problem_illustration": [],
+  "method_workflow": [
+    "figure_2",
+    "figure_4",
+    "figure_8"
+  ],
+  "main_results": [],
+  "comparative_results": [
+    "figure_1",
+    "figure_3",
+    "figure_5",
+    "figure_9"
+  ],
+  "supporting": [
+    "figure_6",
+    "figure_7"
+  ]
+}

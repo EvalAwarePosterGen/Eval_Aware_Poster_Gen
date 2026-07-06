@@ -1,0 +1,487 @@
+[
+  {
+    "column_id": 0,
+    "sections": [
+      {
+        "section_id": "left_motivation",
+        "section_title": "Scale-Equivariance Challenge",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Problem:** Existing CNNs lack true scale-equivariance due to missing anti-aliasing",
+          "- \u25e6 Continuous domain formulation ignores discrete downsampling artifacts",
+          "- \u25e6 Leads to non-negligible equivariance error in practice"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Illustrates regular CNN failure vs. proposed model success",
+            "placement_rationale": "Anchors the problem statement visually at the start of the reading flow"
+          }
+        ],
+        "spatial_rationale": "Top-left position captures immediate attention; defines the research gap before methodology.",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Scale-Equivariance Challenge establish?",
+        "visual_role": "supporting",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then its corresponding mask should also be scaled accordingly, i.e.,",
+            "match_score": 0.5
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+            "match_score": 0.318
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+            "match_score": 0.318
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "supporting",
+            "evidence_text": "(a) Illustration that regular CNNs are not scale-equivariant.\n(b) Illustration that our model is scale-equivaraint.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Problem:** Existing CNNs lack true scale-equivariance due to missing anti-aliasing",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.318
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Continuous domain formulation ignores discrete downsampling artifacts",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.318
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Leads to non-negligible equivariance error in practice",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.318
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then.",
+          "- Recently, there has been a line of work on developing scale-equivariant convolutions networks to more effectively learn multi-resolution features. At a high level, these works achieve scale-equivariant convolution layers through.",
+          "- Despite these successes, we point out that the aforementioned works are not truly scale-equivariant in practice. Specifically, these works are derived using a continuous domain down-scaling operation, i.e., there is no need to consider."
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Introduction establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then its corresponding mask should also be scaled accordingly, i.e.,",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+            "match_score": 0.389
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Scale-equivariance and invariance. The notation of scale-equivariance is deeply rooted in image processing and computer vision. Classic hand-designed scale-invariant features such as SIFT have made tremendous contributions to the field. Earlier works propose to use an image or spatial pyramid to capture the multi-resolution aspect",
+            "match_score": 0.389
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then its corresponding mask should also be scaled accordingly, i.e.,",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Recently, there has been a line of work on developing scale-equivariant convolutions networks to more effectively learn multi-resolution features. At a high level, these works achieve scale-equivariant convolution layers through.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+              "match_score": 0.389
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Despite these successes, we point out that the aforementioned works are not truly scale-equivariant in practice. Specifically, these works are derived using a continuous domain down-scaling operation, i.e., there is no need to consider.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+              "match_score": 0.389
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4
+      },
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is",
+          "- To address this shortcoming, we directly formulate downscaling in the discrete domain with consideration of anti-aliasing. We then propose a novel architecture based on Fourier",
+          "- Key Contributions:"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Abstract explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.53,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then its corresponding mask should also be scaled accordingly, i.e.,",
+            "match_score": 0.455
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Scale-equivariance and invariance. The notation of scale-equivariance is deeply rooted in image processing and computer vision. Classic hand-designed scale-invariant features such as SIFT have made tremendous contributions to the field. Earlier works propose to use an image or spatial pyramid to capture the multi-resolution aspect",
+            "match_score": 0.455
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- To address this shortcoming, we directly formulate downscaling in the discrete domain with consideration of anti-aliasing. We then propose a novel architecture based on Fourier layers to achieve truly scale-equivariant deep nets, i.e..",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Key Contributions:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Scale-equivariance and invariance. The notation of scale-equivariance is deeply rooted in image processing and computer vision. Classic hand-designed scale-invariant features such as SIFT have made tremendous contributions to the field. Earlier works propose to use an image or spatial pyramid to capture the multi-resolution aspect",
+              "match_score": 0.455
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3,
+        "repair_note": "compressed_by_layout_safe_balancer"
+      },
+      {
+        "section_id": "left_background",
+        "section_title": "Theoretical Foundations",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Nyquist Theorem:** Anti-alias filter required for discrete domain downscaling",
+          "- \u25e6 Prevents high-frequency content aliasing into lower frequencies",
+          "- \u2022 **Scale-Consistency:** High-resolution input should outperform low-resolution"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Supports the motivation with necessary theoretical context; fills remaining left column space.",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Theoretical Foundations establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then its corresponding mask should also be scaled accordingly, i.e.,",
+            "match_score": 0.691
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Preliminaries",
+            "section_type": "foundation",
+            "evidence_text": "Discrete Fourier Transform (DFT). Given an input vector x \u2208 R^N, we consider F: R^N \u2192 C^N be the discrete Fourier Transform (DFT) which has the form: X = F(x) such that X[k] = (1/N) \u03a3(n=0 to N-1) x[n]e^(-j2\u03c0kn/N) The corresponding inverse DFT (IDFT) is",
+            "match_score": 0.509
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+            "match_score": 0.464
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Nyquist Theorem:** Anti-alias filter required for discrete domain downscaling",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.464
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Prevents high-frequency content aliasing into lower frequencies",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.464
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 **Scale-Consistency:** High-resolution input should outperform low-resolution",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then its corresponding mask should also be scaled accordingly, i.e.,",
+              "match_score": 0.691
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1
+      }
+    ]
+  },
+  {
+    "column_id": 1,
+    "sections": [
+      {
+        "section_id": "middle_core_method",
+        "section_title": "Fourier-Based Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Core Innovation:** Spatially local Fourier layers constrain kernel freedom",
+          "- \u25e6 Ensures output frequency terms depend only on lower input frequencies",
+          "- \u25e6 Satisfies Claim 1 for true scale-equivariance"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Fourier-Based Architecture explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Preliminaries",
+            "section_type": "foundation",
+            "evidence_text": "Discrete Fourier Transform (DFT). Given an input vector x \u2208 R^N, we consider F: R^N \u2192 C^N be the discrete Fourier Transform (DFT) which has the form: X = F(x) such that X[k] = (1/N) \u03a3(n=0 to N-1) x[n]e^(-j2\u03c0kn/N) The corresponding inverse DFT (IDFT) is",
+            "match_score": 0.5
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Methodology",
+            "section_type": "method",
+            "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. Spatially local Fourier layer. For computer vision, learning local features is crucial. The Fourier layer is global in nature. To efficiently learn",
+            "match_score": 0.375
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+            "match_score": 0.375
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Core Innovation:** Spatially local Fourier layers constrain kernel freedom",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Methodology",
+              "section_type": "method",
+              "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. Spatially local Fourier layer. For computer vision, learning local features is crucial. The Fourier layer is global in nature. To efficiently learn",
+              "match_score": 0.375
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Ensures output frequency terms depend only on lower input frequencies",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Preliminaries",
+              "section_type": "foundation",
+              "evidence_text": "Discrete Fourier Transform (DFT). Given an input vector x \u2208 R^N, we consider F: R^N \u2192 C^N be the discrete Fourier Transform (DFT) which has the form: X = F(x) such that X[k] = (1/N) \u03a3(n=0 to N-1) x[n]e^(-j2\u03c0kn/N) The corresponding inverse DFT (IDFT) is",
+              "match_score": 0.5
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Satisfies Claim 1 for true scale-equivariance",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.375
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 2
+      }
+    ]
+  },
+  {
+    "column_id": 2,
+    "sections": []
+  }
+]

@@ -1,0 +1,42 @@
+{
+    "1": {
+        "caption": "Figure 1: Illustration of our Water-Probe algorithm for identifying watermarked LLMs. We first construct two prompts with similar output distributions, then sample repeatedly using two fixed watermark keys for each prompt. The presence of a watermark is determined by comparing the similarity of distribution differences between the two prompts. Details in \u00a73.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-picture-1.png",
+        "width": 1959,
+        "height": 478,
+        "figure_size": 936402,
+        "figure_aspect": 4.098326359832636
+    },
+    "2": {
+        "caption": "Figure 2: Distribution of start keys for identical prefixes in Exp-Edit watermarking. Analysis based on prompts described in Section 3.3 for Watermark-Probe-v2 . Each subplot represents a specific prefix(in title).",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-picture-2.png",
+        "width": 1953,
+        "height": 378,
+        "figure_size": 738234,
+        "figure_aspect": 5.166666666666667
+    },
+    "3": {
+        "caption": "Figure 3: The left plot shows the variation of z-scores detected by Watermark-Probe-v1 and Watermark-Probe-v2 as a function of sampling temperature. The right plot illustrates the change in z-scores detected by Watermark-Probe-v1 and Watermark-Probe-v2 with different sampling numbers.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-picture-3.png",
+        "width": 1952,
+        "height": 516,
+        "figure_size": 1007232,
+        "figure_aspect": 3.7829457364341086
+    },
+    "4": {
+        "caption": "Figure 4: Distribution of start keys for identical prefixes in Water-Bag strategy. Analysis based on prompts described in Section 3.3 for Water-Probe-v2 . Each subplot represents a specific prefix (showed in title).",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-picture-4.png",
+        "width": 1946,
+        "height": 376,
+        "figure_size": 731696,
+        "figure_aspect": 5.175531914893617
+    },
+    "5": {
+        "caption": "Figure 5: The variation of z-scores at different temperatures when calculating similarity without using rank transformation in Equation 9.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-picture-5.png",
+        "width": 1734,
+        "height": 914,
+        "figure_size": 1584876,
+        "figure_aspect": 1.8971553610503282
+    }
+}

@@ -1,0 +1,111 @@
+{
+  "model": "postergen_original",
+  "file_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The poster displays the correct paper title. However, it fails to meet the criterion for 'full author names'. The generated poster lists authors using only initials (e.g., 'A. Liu, S. Guan...'), whereas the ground truth and the evaluation criteria require full names (e.g., 'Aiwei Liu, Sheng Guan...').",
+      "score": 3,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster adheres well to the image uniqueness and quality criteria. There are no duplicated images within the poster itself; each section utilizes distinct visual aids (charts for performance data, a diagram for the method pipeline). The visual clarity is sufficient for a presentation context: the 'Water-Probe Method' diagram is clear and legible, effectively communicating the process. The line charts in the 'Hidden Watermark Problem' and 'Water-Bag Countermeasure' sections are readable enough to convey trends, although the text within the smaller charts is dense. The logos at the top are high quality. Overall, the visual elements are unique to their sections and maintain good clarity.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster adheres to a standard landscape aspect ratio, very similar to the official ground truth. It avoids extreme length or width proportions, making it suitable for typical academic conference display environments. The layout effectively accommodates the content scope without appearing stretched or cramped, indicating appropriate dimensioning.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster demonstrates a good balance of white space. It utilizes a modular grid layout that clearly separates different sections (e.g., 'Hidden Watermark Problem', 'Water-Probe Method') with consistent spacing, preventing visual overcrowding. While the official poster is denser, the generated version uses white space effectively to enhance readability and structure. There are minor areas, such as the right side of the 'Detection Performance' section, where space is not fully utilized, but overall, the distribution avoids excessive emptiness and maintains a professional, organized appearance.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster demonstrates partial success in contextual relevance. The 'Water-Probe Method' section effectively pairs the pipeline diagram with the corresponding textual description of the three-step process, enhancing comprehension. Similarly, the 'Water-Bag Countermeasure' section includes charts that align with the discussion of detection results. However, the 'Watermarking Background' section lacks the conceptual diagrams (present in the official poster) that would explain the N-gram and Fixed-Key mechanisms, relying solely on text. Furthermore, the primary performance chart (Z-score comparison) is placed under 'Hidden Watermark Problem' rather than the 'Detection Performance' section, creating a logical disconnect between the visual data and the section dedicated to analyzing that performance.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster demonstrates strong visual consistency with the official poster by adopting the primary purple and white color scheme, particularly in section headers and accent elements. The typography is clean, legible, and adheres to academic standards. Logos (ICLR, Tsinghua) are correctly placed, maintaining institutional branding. However, the main title header in the generated poster uses a white background, whereas the official poster features a distinctive solid purple header bar. This is a minor deviation in the overall branding layout, but the internal consistency of the generated poster remains high.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster includes visual elements such as line charts and a pipeline diagram, which is positive. However, it relies heavily on dense text blocks to explain concepts that are effectively conveyed through diagrams in the ground truth (e.g., the 'Watermarking Background' section is text-only in the generated poster, while the ground truth uses clear flowcharts). Additionally, results and method details are often presented as bulleted lists rather than tables or larger visual schemas, leading to a lower image-to-text ratio compared to the ground truth. While the charts add value, the overall balance leans too much towards text, reducing the visual efficiency expected in a research poster.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster disrupts the intuitive research narrative found in the official poster. Most notably, it places the 'Watermarking Background' section at the bottom of the first column, appearing after the 'Hidden Watermark Problem' section which already displays complex result graphs (Z-scores). Logically, viewers need to understand the background concepts (like N-gram vs. Fixed-Key watermarking) before they can comprehend the problem gaps or interpret the initial data. The official poster correctly prioritizes 'What is LLM Watermarking?' at the top left. Furthermore, the generated poster presents a high-level 'Detection Performance' summary before explaining the 'Water-Bag Countermeasure,' whereas the official poster introduces the countermeasure methodology before presenting the detailed experiment results. This reordering forces the viewer to process conclusions before fully understanding the methods and context.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster demonstrates a moderate level of content fidelity but fails to meet the 'identical' requirement for formulas and data representations. Specifically, the official poster explicitly displays mathematical formulas for the Water-Bag method and the Z-test statistic, which are completely absent in the generated poster. Furthermore, the official poster presents experiment results using detailed tables of Z-scores for specific models (Qwen, Llama, etc.), whereas the generated poster replaces these with a line graph and bulleted text summaries that do not match the ground truth's data representation. While the terminology (Water-Probe, Water-Bag, N-gram) and high-level findings are consistent, the omission of specific equations and the alteration of data presentation from tables to graphs/text prevents a higher score.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster is highly self-contained. It includes a dedicated 'Watermarking Background' section that defines key concepts (N-gram Base, Fixed-Key-List), ensuring the reader understands the context without prior knowledge. The 'Water-Probe Method' is explained through a clear 'Three-Step Pipeline' text list alongside a diagram, making the process easy to follow. Experimental results are summarized in concise bullet points with specific metrics (e.g., z-scores, sample sizes) rather than relying solely on dense tables, which aids quick comprehension. The logical flow from Problem -> Background -> Method -> Results -> Countermeasure allows a reader to grasp the full narrative of the research independently.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "Explains the Water-Probe method's core logic: comparing consistency of sampling distribution differences across correlated prompts.": {
+      "reason": "The generated poster explicitly addresses the Water-Probe method's core logic in the 'Water-Probe Method' section. It details a 'Three-Step Pipeline' that includes constructing 'highly correlated prompts' and analyzing 'cross-prompt watermark consistency'. Furthermore, 'Theorem 1' states that 'Watermark effects remain consistent across similar prompts', which directly aligns with the criterion of comparing consistency of sampling distribution differences across correlated prompts.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Includes the Water-Bag defense strategy proposal for enhancing watermark imperceptibility through key merging.": {
+      "reason": "The generated poster includes a dedicated section titled 'Water-Bag Countermeasure' in the bottom right corner. This section explicitly describes the core principle of the strategy: 'Combine multiple master keys with inversion mechanism for imperceptibility' and notes that 'Random key selection makes repeated sampling scenarios difficult to construct'. This aligns with the official poster's description of the Water-Bag method which uses a key-bag to enhance imperceptibility. The generated content accurately reflects the proposal of using multiple keys (key merging/selection) to defend against identification.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Differentiates between the two prompt construction strategies used for n-gram based versus fixed-key-list based watermarking.": {
+      "reason": "The generated poster explicitly differentiates between the two prompt construction strategies. In the 'Probe Variants & Theory' section, it clearly states that 'Water-Probe-v1' is designed for 'N-gram based watermarking algorithms' and involves prompting the model to 'generate N irrelevant tokens before following the main instruction.' Conversely, it states that 'Water-Probe-v2' is designed for 'fixed-key-list based watermarking algorithms' and involves prompting the LLM to 'perform quasi-random generation initially.' This distinction mirrors the ground truth's separation of Probe-v1 and Probe-v2 corresponding to the different watermarking mechanisms.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Displays experimental results covering multiple watermarking algorithms such as KGW, Aar, and Exp-Edit.": {
+      "reason": "The generated poster meets the criterion. In the top-left section titled 'Hidden Watermark Problem', there is a line chart displaying 'Z-score Comparison of Llama2-7B with Different Watermarking Methods'. The legend of this chart explicitly includes 'Water-Probe-v1 (KGW)', 'Water-Probe-v1 (Aar)', and 'Water-Probe-v1 (Exp-Edit)', which demonstrates experimental results covering the required multiple watermarking algorithms. Additionally, the 'Detection Performance' section text mentions testing '8 watermarking algorithms'.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Contains a visual diagram or flowchart illustrating the Water-Probe identification pipeline.": {
+      "reason": "The generated poster includes a clear visual diagram in the 'Water-Probe Method' section (top middle). This diagram illustrates the pipeline by showing prompts being fed into LLMs, generating outputs, and undergoing 'V-Stat Similarity Analysis', which effectively depicts the identification process described in the official poster.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Clearly states the primary research goal of identifying watermarked LLMs using crafted prompts in a black-box setting.": {
+      "reason": "The generated poster includes the exact same title as the official ground truth ('Can Watermarked LLMs Be Identified by Users via Crafted Prompts?'), which explicitly and clearly states the primary research goal. The content sections, particularly 'Water-Probe Method' and 'Detection Performance', detail the process of using crafted prompts to identify watermarks. The setting is implicitly and effectively defined as black-box through the focus on 'Users' interacting via 'Prompts' and analyzing output distributions without internal model access, aligning perfectly with the evaluation criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Highlights the low false positive rate achieved when testing against non-watermarked LLMs.": {
+      "reason": "The generated poster explicitly meets the criterion. In the 'Detection Performance' section, the third bullet point clearly states: 'Low false positive rates for non-watermarked LLMs across all tests'. This directly highlights the specific finding required by the evaluation criteria. Additionally, the 'Hidden Watermark Problem' graph visually supports this by showing the 'Water-Probe-v1 (No Watermark)' line remaining at low z-scores compared to watermarked variants, reinforcing the low false positive claim.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Presents quantitative detection metrics such as similarity scores or z-scores in a table or chart format.": {
+      "reason": "The generated poster meets the criterion by including a line chart in the 'Hidden Watermark Problem' section (top left) that explicitly plots 'Z-score' on the y-axis against temperature for various watermarking methods. This satisfies the requirement to present quantitative detection metrics (specifically z-scores) in a chart format, even though it does not include the specific data tables found in the official poster.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Maintains readable text density appropriate for a poster format using bullet points and concise phrasing.": {
+      "reason": "The generated poster adheres excellently to the criterion of readable text density. It consistently uses bullet points to organize information across all sections (e.g., 'Hidden Watermark Problem', 'Water-Probe Method', 'Detection Performance'), avoiding dense paragraphs. The phrasing is concise and direct, summarizing key findings and methods efficiently. The layout balances text with visual elements, ensuring the content is scannable and appropriate for a poster presentation format.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Organizes content into logical sections including Introduction, Method, Experiments, and Conclusion.": {
+      "reason": "The generated poster organizes content into clear, logical sections that largely align with the criteria. It includes an Introduction ('Hidden Watermark Problem', 'Watermarking Background'), Method ('Water-Probe Method', 'Probe Variants & Theory'), and Experiments ('Detection Performance', 'Water-Bag Countermeasure'). However, it lacks a distinct section explicitly labeled or dedicated to 'Conclusion'. While key findings and conclusions are presented within the 'Detection Performance' section, the absence of a dedicated Conclusion section means it does not fully meet all parts of the specific criteria.",
+      "score": 4,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.74,
+  "specific_score": 0.98,
+  "duration_seconds": 119.634
+}

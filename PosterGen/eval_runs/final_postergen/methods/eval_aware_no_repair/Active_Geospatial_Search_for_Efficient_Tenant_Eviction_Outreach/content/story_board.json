@@ -1,0 +1,88 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Tenant evictions threaten housing stability and are a major concern for many cities. Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable.",
+          "- While one way to mitigate the risks and consequences of evictions is through policy, a complementary approach canvasses households at risk of eviction to provide resources to help tenants avoid it. For example, providing information about.",
+          "- Canvassing tenants at risk of eviction, however, is labor intensive. Canvassers working individually or in teams struggle to reach the vast number of low-income housing units behind on rent. It is, consequently, crucial to make efficient."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Our work is part of a larger body of literature focusing on geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains. This includes developing solutions for collaborative recycling, the.",
+          "- Active Search: AGS builds on conventional active search, first proposed by Garnett et al. Previous work in active search has focused on developing nonmyopic algorithms, minimizing the cost to find a given number of examples of the target.",
+          "- Geospatial Applications of Visual Data: Geospatial information linked with images has proved useful for the dynamic modeling of traffic and the enhancement of near/remote sensing. The use of imagery as a source of property information is."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "active_geospatial_search_problem",
+        "section_title": "Active Geospatial Search Problem",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model.",
+          "- Formally, a geospatial search task consists of a set of K parcels (e.g., rental buildings) embedded as points in a geographic region. Each parcel i is associated with a feature vector xi as well as a geospatial location li \u2208 R\u00b2. Attributes.",
+          "- A central feature of AGS is that at the beginning of the search, we have label information for a subset of parcels obtained, for example, using a recent history of evictions. For the rest, our task amounts to both learning (exploration)."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "proposed_approach",
+        "section_title": "Proposed Approach",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We propose a hierarchical reinforcement learning (RL) approach for scalable AGS. Our first step is a key building block: composing prediction and search modules, with the latter trained using RL loss, while the parameters of the prediction.",
+          "- Small-Area Search: For relatively small geographical areas, we propose an RL approach using the REINFORCE algorithm to directly learn a search policy \u03c8\u03b8(x, o, B). The search policy is comprised of two key components: (1) the prediction.",
+          "- Large-Area Search (HAGS): To address scalability for large geographical regions with thousands of parcels, we propose Hierarchical AGS (HAGS). The geospatial area is divided into N regions, each containing (at most) K parcels. This induces."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "experiments_and_results",
+        "section_title": "Experiments and Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We evaluate the efficacy of the AGS framework and HAGS approach using observed eviction filings in a mid-sized region. Our evaluation metric is the average number of targets (ANT) found within a given budget (averaged over search runs). We.",
+          "- Data: Features from two sources - tabular data (eviction court filings, owner information, property-level attributes, neighborhood features from ACS) and overhead satellite images from NAIP (60cm resolution). We restrict analysis to.",
+          "- Baselines: (1) Random selection, (2) Greedy classifier, (3) Greedy by unit count, (4) Greedy adaptive, (5) Conventional active search, (6) Small-area AGS."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

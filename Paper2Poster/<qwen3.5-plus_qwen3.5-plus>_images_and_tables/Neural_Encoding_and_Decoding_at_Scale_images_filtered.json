@@ -1,0 +1,50 @@
+{
+    "1": {
+        "caption": "Figure 1. Schematic illustration of NEDS . (A) Neural encoding and decoding can be interpreted as modeling the conditional probability distributions between neural activity and behavior (Schulz et al., 2025). In NEDS, we utilize a multi-task-masking approach (Tay et al., 2022; Zhang et al., 2024a) to model the conditional expectations of these distributions as well as to encourage cross-modal and within-modality representation learning. This is achieved by alternating between neural, behavioral, within-modality, and cross-modal masking during training. (B) We implement NEDS using a multimodal transformer-based architecture. We utilize modality-specific tokenizers that convert spike counts and continuous behaviors into 20ms temporal tokens and discrete behaviors into sequences of repeated tokens, aligning with the temporal resolution of the continuous data. We then add temporal, modality, and session embeddings to the tokens. We train NEDS by masking out tokens according to the masking schemes from (A) and then predicting them with modality-specific decoders. Our multimodal architecture builds on work from other domains (He et al., 2022; Mizrahi et al., 2023; Fang et al., 2024).",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-picture-1.png",
+        "width": 2420,
+        "height": 1099,
+        "figure_size": 2659580,
+        "figure_aspect": 2.2020018198362146,
+        "min_width": 48,
+        "min_height": 21,
+        "max_width": 60,
+        "max_height": 27
+    },
+    "2": {
+        "caption": "Figure 2. Quantitative and qualitative evaluation of single-session and multi-session NEDS. (A) We evaluate multi-session NEDS and single-session NEDS models against our linear baselines and the single-session, unimodal variant of NEDS. Our results show that multi-session NEDS consistently outperforms all baselines across all tasks, while single-session NEDS outperforms all baselines except in block decoding. These findings demonstrate the advantages of multimodal training and cross-animal pretraining for neural encoding and decoding. Among the baseline models, RRR has the fewest parameters (1,000 \u223c 20,000 on average). Linear models contain approximately 40,000 to 70,000 parameters on average. Both the single-session unimodal and multimodal NEDS share the same transformer encoder size ( \u223c 3 million parameters). The multi-session NEDS is the largest model with \u223c 12 million parameters in its transformer encoder. (B) A scatterplot comparison of multi-session NEDS pretrained on 74 sessions vs. single-session NEDS. Each dot corresponds to an individual session. The green value in the bottom right of each subplot displays the relative improvement of the 74-session NEDS over single-session NEDS. (C) A comparison of the predicted trial-averaged firing rates for single-session and multi-session NEDS against the ground truth trial-averaged spike counts for selected neurons. Predictions from multi-session NEDS more closely matches the ground truth. (D) Each row compares single-session and multi-session NEDS predictions of single-trial variability for a neuron against the ground truth. Single-trial variability is obtained by subtracting the neuron's peristimulus time histogram (PSTH) from its activity in each trial. Only selected trials are shown for visualization purposes. (E, F) The predicted wheel speed and whisker motion energy from both the single-session and multi-session NEDS are shown alongside ground truth behaviors for each trial.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-picture-2.png",
+        "width": 2428,
+        "height": 1717,
+        "figure_size": 4168876,
+        "figure_aspect": 1.4140943506115318,
+        "min_width": 48,
+        "min_height": 34,
+        "max_width": 60,
+        "max_height": 42
+    },
+    "3": {
+        "caption": "Figure 3. Comparing NEDS to POYO+ and NDT2. We compare multi-session NEDS to POYO+ and NDT2 after pretraining on 74 sessions, evaluating all models on neural decoding tasks across 10 held-out sessions. We measure the performance of choice and block decoding with accuracy and the wheel speed and whisker motion energy using single-trial R 2 . Each dot corresponds to an individual session. The green value in the bottom right of each subplot displays the relative improvement of NEDS over POYO+ and NDT2.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-picture-3.png",
+        "width": 1806,
+        "height": 848,
+        "figure_size": 1531488,
+        "figure_aspect": 2.1297169811320753,
+        "min_width": 36,
+        "min_height": 16,
+        "max_width": 45,
+        "max_height": 21
+    },
+    "4": {
+        "caption": "Figure 4. Brain region classification with neuron embeddings from NEDS. (A) a UMAP projection of NEDS neuron embeddings (detailed in Section 5.3), color-coded by distinct brain regions. (B) Classification accuracy of brain regions using neuron embeddings obtained from single-session unimodal, multimodal NEDs, and multi-session, mulit-modal NEDS. (C) Confusion matrix showing the brain region classification performance of the neuron embeddings from multi-session NEDS.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-picture-4.png",
+        "width": 2170,
+        "height": 761,
+        "figure_size": 1651370,
+        "figure_aspect": 2.8515111695137976,
+        "min_width": 43,
+        "min_height": 15,
+        "max_width": 54,
+        "max_height": 19
+    }
+}

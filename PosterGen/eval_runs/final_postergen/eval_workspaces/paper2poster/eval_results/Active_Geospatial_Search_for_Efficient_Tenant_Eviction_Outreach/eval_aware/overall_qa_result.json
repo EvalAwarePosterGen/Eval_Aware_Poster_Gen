@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.42,
+    "avg_understanding_accuracy": 0.5,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.42,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Title at the top-left of the poster"
+                },
+                "Question 2": {
+                    "answer": "C",
+                    "reference": "Washington University in St. Louis logo at the top-right"
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "Author list under the title (A. Sarkar, A. DiChristofano, S. Das, P.J. Fowler, N. Jacobs, Y. Vorobeychik)"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Introduction section: 'Evictions threaten housing stability'"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Introduction section: '$46 billion in Emergency Rental Assistance spent'"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Eviction Crisis & Search section: '3.6 million eviction cases filed annually'"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "Eviction Crisis & Search section: 'Disproportionately affects marginalized communities (Black, female, families)'"
+                },
+                "Question 9": {
+                    "answer": "D",
+                    "reference": "Problem Formulation section: 'models the problem of discovering properties with tenants at risk'"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Title and Introduction section context"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Experiments and Data section: '26,700 residential, non-vacant parcels'"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Proposed Approach section: 'Hierarchical AGS'"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Proposed Approach section: 'State at time t includes: (1) aggregated feature vectors..., (2) outcomes of past..., (3) remaining budget'"
+                },
+                "Question 19": {
+                    "answer": "B",
+                    "reference": "Proposed Approach section: 'Level-1 policy... level-2'"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "D",
+                    "reference": "Experiments and Data section: 'Evaluation metric: Average Number of Targets (ANT)'"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Experiments and Data section: 'Two query cost settings: (i) uniform costs..., (ii) distance-based'"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Problem Formulation section: 'yi=1 iff parcel has target property'"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Proposed Approach section diagram (left)"
+                },
+                "Question 34": {
+                    "answer": "D",
+                    "reference": "Proposed Approach section diagram (right)"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Proposed Approach section: 'For scalability, we propose Hierarchical AGS'"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "B",
+                    "reference": "Problem Formulation section: 'Active Geospatial Search (AGS)'"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "Problem Formulation section: 'target property (likely eviction filing in next 3 months)'"
+                }
+            },
+            "understanding_accuracy": 0.5,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Introduction section: 'Evictions threaten housing stability'"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Eviction Crisis & Search section: 'Disproportionately affects marginalized communities (Black, female, families)'"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "Introduction section: '$46 billion in Emergency Rental Assistance spent'"
+                },
+                "Question 4": {
+                    "answer": "A",
+                    "reference": "Eviction Crisis & Search section: '3.6 million eviction cases filed annually in the US'"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Eviction Crisis & Search section: 'Canvassing is labor-intensive'"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Eviction Crisis & Search section: 'unknown prior risk'"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "A",
+                    "reference": "Introduction section: 'COVID-19 eviction moratoria lifted'"
+                },
+                "Question 11": {
+                    "answer": "D",
+                    "reference": "Experiments and Data section: 'Average Number of Targets (ANT) found within given budget'"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Problem Formulation section: 'queries locations embedded in a geographical area'"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Problem Formulation section: 'With budget constraint C'"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Proposed Approach section: 'Large-Area Search (HAGS)'"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Introduction section: 'Providing information about legal representation, utility payment subsidies, and housing'"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Introduction section: 'We introduce Active Geospatial Search (AGS), a novel framework'"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Proposed Approach section: 'Hierarchical AGS' and 'REINFORCE algorithm'"
+                },
+                "Question 18": {
+                    "answer": "D",
+                    "reference": "Proposed Approach section: 'REINFORCE algorithm' (RL) and 'prediction module' (Supervised)"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Proposed Approach section: 'budget-constrained Markov Decision Process (MDP)'"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Proposed Approach section: 'Policy comprises two components: (1) prediction module...'"
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "Proposed Approach section: 'Area divided into N regions, each with K parcels'"
+                },
+                "Question 24": {
+                    "answer": "B",
+                    "reference": "Proposed Approach section: 'use REINFORCE algorithm'"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "Experiments and Data section: 'St. Louis City and County'"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "B",
+                    "reference": "Introduction section: 'utility payment subsidies'"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "C",
+                    "reference": "Proposed Approach section: 'outcomes of past' and 'UPDATE' arrow"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "Proposed Approach section: 'Small-Area Search: For small K' vs 'Large-Area Search (HAGS): For scalability'"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "C",
+                    "reference": "Proposed Approach section: 'Small-Area Search: For small K'"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Introduction section: 'canvasses at-risk households to provide resources. Providing information about legal representation'"
+                }
+            }
+        }
+    }
+}

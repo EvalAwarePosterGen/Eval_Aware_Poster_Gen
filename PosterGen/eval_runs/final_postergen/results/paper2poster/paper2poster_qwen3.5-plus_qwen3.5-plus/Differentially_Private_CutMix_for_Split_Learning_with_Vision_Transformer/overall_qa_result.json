@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.42,
+    "avg_understanding_accuracy": 0.8,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.42,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 2,
+                    "accuracy": 1.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "D",
+                    "reference": "Title at the top of the poster"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Author list and affiliations at the top (Seong-Lyun Kim has superscript 4, corresponding to University of Oulu)"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Author list and affiliations at the top (Praneeth Vepakomma has superscript 1, corresponding to Yonsei University)"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Author list at the top (Envelope icon next to Mehdi Bennis)"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Motivation section ('ViT outperforms CNN but burdens FL')"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Motivation section ('Split Learning reduces cost but risks privacy', 'ViT smashed data resembles input data')"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Proposed Method section ('ViT lacks pooling layers, reducing feature distortion in hidden representations')"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Motivation section ('Edge devices generate vast data locally')"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "Title and Motivation section ('Propose DP-CutMixSL for ViT')"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Proposed Method section ('Mixer generates random sequences to mask smashed data via patch-level Cutout')"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Proposed Method section ('Reduces privacy leakage and communication cost')"
+                },
+                "Question 12": {
+                    "answer": "A",
+                    "reference": "Privacy Analysis section ('Theorem 1: DP-MixSL achieves tightest RDP bound', 'Proves DP amplification bounds')"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Proposed Method section ('Gaussian DP mechanism @Clients')"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Proposed Method section ('Mixer generates random sequences')"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Proposed Method section ('Server aggregates DP-Cutout data to create DP-CutMix smashed data')"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Experimental Results section ('outperforms state-of-the-art SL algorithms in top-1 accuracy')"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Experimental Results section ('Robust vs reconstruction attacks') and Question context implying Reconstruction loss"
+                },
+                "Question 27": {
+                    "answer": "A",
+                    "reference": "Privacy Analysis section ('Theorem 1: DP-MixSL achieves tightest RDP bound')"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Proposed Method section (Diagram illustrates DP-CutMixSL operations)"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Experimental Results section ('CutMixSL outperforms state-of-the-art SL algorithms') and Conclusion ('Highest accuracy vs. baselines')"
+                },
+                "Question 38": {
+                    "answer": "A",
+                    "reference": "Privacy Analysis section ('Theorem 1: DP-MixSL achieves tightest RDP bound')"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "A",
+                    "reference": "Title and Proposed Method ('Differentially Private CutMix', 'Uses DP patch-level CutMix')"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Conclusion section ('Highest accuracy vs. baselines')"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "Conclusion section ('Future: multiple outputs & architectures')"
+                },
+                "Question 44": {
+                    "answer": "B",
+                    "reference": "Conclusion section ('Future: multiple outputs & architectures')"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "A",
+                    "reference": "Conclusion section ('Future: multiple outputs' implies current limitation is single output)"
+                },
+                "Question 47": {
+                    "answer": "B",
+                    "reference": "Experimental Results section ('Robust vs reconstruction attacks')"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Title ('Vision Transformer')"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "Title ('Split Learning')"
+                }
+            },
+            "understanding_accuracy": 0.8,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "D",
+                    "reference": "Title and Motivation section"
+                },
+                "Question 2": {
+                    "answer": "B",
+                    "reference": "Motivation section, first bullet point"
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "Motivation section ('Edge devices generate vast data locally')"
+                },
+                "Question 4": {
+                    "answer": "C",
+                    "reference": "Title and Proposed Method diagram (Client/Server split)"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Motivation section, last bullet point"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Motivation section ('ViT outperforms CNN but burdens FL')"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Motivation section ('risks privacy', 'ViT smashed data resembles input data')"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Proposed Method section, first bullet point"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Motivation section ('ViT smashed data resembles input data')"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Proposed Method section, last bullet point"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Title and Motivation section"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Motivation section ('Uses DP patch-level CutMix')"
+                },
+                "Question 13": {
+                    "answer": "C",
+                    "reference": "Motivation section ('Proves DP amplification bounds')"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Experimental Results section (Graph axes)"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "Motivation and Experimental Results sections"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Title and Motivation section"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Motivation and Proposed Method sections"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Proposed Method section and Diagram"
+                },
+                "Question 19": {
+                    "answer": "D",
+                    "reference": "Motivation section ('Proves DP amplification bounds')"
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "Privacy Analysis section (Context of Split Learning)"
+                },
+                "Question 21": {
+                    "answer": "C",
+                    "reference": "Privacy Analysis and Motivation sections"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "Proposed Method diagram (Step 1 to Step 2)"
+                },
+                "Question 23": {
+                    "answer": "D",
+                    "reference": "Proposed Method section ('Mixer generates random sequences')"
+                },
+                "Question 24": {
+                    "answer": "D",
+                    "reference": "Proposed Method section ('Server aggregates')"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "A",
+                    "reference": "Experimental Results section and Graph"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Motivation and Conclusion sections"
+                },
+                "Question 28": {
+                    "answer": "C",
+                    "reference": "Privacy Analysis section ('Theorem 1: DP-MixSL achieves tightest RDP bound')"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "Experimental Results graph (Accuracy line trend)"
+                },
+                "Question 30": {
+                    "answer": "B",
+                    "reference": "Experimental Results section ('ViT models benefit')"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Motivation section (Image and text 'ViT smashed data resembles input data')"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "Proposed Method section (Diagram showing data steps)"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Proposed Method section ('Self-attention captures global spatial information')"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Experimental Results section ('Robust vs reconstruction attacks')"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "Proposed Method section ('enhancing noise robustness')"
+                },
+                "Question 36": {
+                    "answer": "B",
+                    "reference": "Proposed Method section ('Reduces... communication cost')"
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "Proposed Method section and Title"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Proposed Method section ('mask smashed data')"
+                },
+                "Question 39": {
+                    "answer": "A",
+                    "reference": "Experimental Results section ('Scalable with increasing clients')"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Experimental Results section ('Epsilon drops with group size')"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Privacy Analysis section"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "Conclusion section ('Future: multiple outputs')"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "Conclusion section ('Future: ... architectures')"
+                },
+                "Question 44": {
+                    "answer": "A",
+                    "reference": "Experimental Results section"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Conclusion section"
+                },
+                "Question 47": {
+                    "answer": "A",
+                    "reference": "Title and Conclusion"
+                },
+                "Question 48": {
+                    "answer": "D",
+                    "reference": "Proposed Method section ('ViT lacks pooling layers')"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Experimental Results graph"
+                },
+                "Question 50": {
+                    "answer": "A",
+                    "reference": "Title and Motivation section"
+                }
+            }
+        }
+    }
+}

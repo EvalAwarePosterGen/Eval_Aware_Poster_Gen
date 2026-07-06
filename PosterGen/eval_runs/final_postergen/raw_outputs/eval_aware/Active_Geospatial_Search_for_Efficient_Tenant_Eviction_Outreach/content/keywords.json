@@ -1,0 +1,52 @@
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": [
+        "Active Geospatial Search",
+        "AGS"
+      ],
+      "bold": [
+        "3.6 million",
+        "eviction cases",
+        "budget constraint",
+        "binary label"
+      ],
+      "italic": [
+        "marginalized",
+        "canvassing"
+      ]
+    },
+    "method": {
+      "bold_contrast": [
+        "Hierarchical AGS",
+        "HAGS"
+      ],
+      "bold": [
+        "Markov Decision Process",
+        "MDP",
+        "REINFORCE"
+      ],
+      "italic": [
+        "policy"
+      ]
+    },
+    "results": {
+      "bold_contrast": [],
+      "bold": [
+        "26,700",
+        "ANT",
+        "St. Louis"
+      ],
+      "italic": [
+        "Tabular"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 10,
+    "total_italic": 4,
+    "sections_processed": 3,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

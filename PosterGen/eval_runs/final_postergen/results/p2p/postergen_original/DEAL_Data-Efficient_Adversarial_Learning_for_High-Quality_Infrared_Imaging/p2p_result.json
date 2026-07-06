@@ -1,0 +1,111 @@
+{
+  "model": "postergen_original",
+  "file_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging",
+  "common": {
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster demonstrates excellent image uniqueness and quality. It effectively utilizes distinct visual elements for different sections: statistical charts for the 'Challenge' section, a clear architectural diagram for 'DEAL Architecture', specific feature maps for the 'Dual Interaction Network', and comprehensive result grids for 'Single Degradation' and 'Composited & Applications'. There is no evidence of image duplication within the poster itself. The resolution and clarity of the images, particularly the result comparisons and the method diagrams, are sufficient for presentation purposes, allowing viewers to distinguish details and compare methods effectively.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster accurately displays the complete paper title. However, it fails to strictly meet the 'full author names' requirement, as it lists authors using initials (e.g., 'Z. Liu') instead of their full names (e.g., 'Zhu Liu') as shown in the official poster. Additionally, the corresponding author indicator (asterisk) is missing.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster demonstrates a well-structured layout with a proportional distribution of white space. It effectively uses margins to separate the header, the three main columns, and individual sections within those columns. The spacing around image grids (e.g., in the 'Single Degradation Results' section) is generous, preventing visual clutter. While the text blocks in the 'Adversarial Framework' and 'DEAL Architecture' sections are slightly denser than the ground truth, creating a somewhat tighter feel in those specific areas, the overall design avoids excessive emptiness and maintains a clean, readable appearance without significant overcrowding.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster adheres to standard academic poster dimensions, utilizing a landscape orientation similar to the official ground truth. The aspect ratio is balanced and appropriate for a conference display environment, allowing for a structured multi-column layout that accommodates the content scope without extreme length or width proportions. It effectively avoids layout issues associated with incorrect dimensions, such as overcrowding or excessive whitespace, ensuring readability and visual balance.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster demonstrates an excellent visual-to-text ratio, arguably improving upon the ground truth in terms of visual density. It successfully converts dense text blocks found in the ground truth's 'Method' section (such as mathematical formulations and algorithm pseudocode) into concise bullet points. Additionally, it introduces a new visual component ('Dual Interaction Network' with heatmaps/feature maps) that provides visual insight into the method without increasing text load. The experimental sections maintain the high image content of the ground truth (grids of results), and the introduction includes charts. This effectively conveys the research content with a higher proportion of appropriate imagery.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster exhibits excellent contextual relevance. Images are strategically placed adjacent to the text they illustrate, creating a logical flow that enhances comprehension. For instance, the 'DEAL Architecture' diagram is positioned directly above the description of the adversarial solution. The 'Single Degradation Results' section places the visual grid of restored images immediately above the text detailing stripe noise restoration and super-resolution performance. Similarly, the 'Dual Interaction Network' section features specific feature map visualizations (heatmaps) directly above the text explaining the Scale Transform Module, providing concrete visual evidence for the technical description. The 'Composited & Applications' section aligns comparison images with the text describing benchmark validation. This consistent pairing of visual and textual information meets the criteria effectively.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster fails to meet the 'Content Fidelity' criterion in several key areas. Firstly, it omits the specific mathematical formulas for the 'Problem Formulation' and 'Solution of Adversarial Learning' that are prominently displayed in the official poster. Secondly, there is a significant discrepancy in the experimental findings: the 'Composited Degradation' section in the official poster compares specific methods (LINF-SEID, KNN-UV, etc.), whereas the generated poster lists entirely different baselines (AirNet, DALE, IAT, MBLEN), indicating a hallucination or mismatch in data representation. Additionally, specific numerical findings differ (e.g., 'fifty training images' in the official poster vs '20-50' in the generated poster). While the architecture diagram and title are accurate, the deviation in formulas and specific result data lowers the fidelity score.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster is highly self-contained. It features a logical flow starting with the 'Infrared Imaging Challenge' to establish context, followed by the 'DEAL Architecture' and 'Adversarial Framework' to explain the methodology. Each section includes descriptive bullet points that explain the figures and technical concepts (e.g., explaining what STM does under the network section). The results sections ('Single Degradation Results', 'Composited & Applications') clearly label comparisons and summarize performance outcomes in text, allowing a viewer to understand the efficacy of the method without verbal aid. The text is structured hierarchically with clear headers, making it easy to navigate and comprehend independently.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster exhibits a fragmented information flow that disrupts the standard research narrative. While the content is loosely organized into columns, the layout encourages a top-to-bottom, left-to-right reading pattern due to the visual weight of the top row. This causes the 'Single Degradation Results' (top right) to appear before the detailed methodological explanations like 'Adversarial Framework' and 'Dual Interaction Network' (bottom row). Consequently, viewers are presented with proof of efficacy before fully understanding the underlying mechanism. The official poster, by contrast, uses clear, distinct columns for Overview, Method, and Experiments, ensuring a linear and intuitive logical progression from problem definition to solution to validation.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster demonstrates internal visual consistency but fails to align with the specific design language and branding of the official poster (ground truth). While it correctly includes the logos and title, it deviates significantly in typography (using sans-serif instead of the official serif font), color scheme (using teal accents instead of the official blue/orange/black borders), and layout structure (using a grid layout instead of the official three-column format with distinct section boxes). Consequently, it does not maintain the cohesive branding established by the official poster.",
+      "score": 2,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "The introduction section clearly identifies the dual challenges of infrared image degradation and high-quality data scarcity.": {
+      "reason": "The generated poster includes a section titled 'Infrared Imaging Challenge' which explicitly addresses the required criteria. Under 'Critical Problem', it states that 'Thermal imaging faces dynamic degradations from hardware limitations and environmental factors' and notes the 'Scarcity of high-quality infrared data limits model training effectiveness'. Furthermore, under 'Two Major Obstacles', it reiterates 'Data scarcity'. This clearly identifies both the challenge of image degradation and the scarcity of high-quality data, matching the ground truth's intent.",
+      "score": 5,
+      "max_score": 5
+    },
+    "A diagram or flowchart illustrates the Dynamic Adversarial Solution (DAS) showing the mini-max optimization between degradation generation and enhancement.": {
+      "reason": "The generated poster includes a 'DEAL Architecture' section containing a diagram that visually depicts the interaction between 'Degradation Generation' and the 'Enhancement Network' connected by 'Optimization Loss', which represents the core of the Dynamic Adversarial Solution. Additionally, the text sections 'Dynamic Adversarial Solution' and 'Adversarial Framework' explicitly describe the 'Hierarchical Mini-Max Optimization' and the adversarial nature of the process. This combination of diagram and text successfully illustrates the mini-max optimization between degradation generation and enhancement as required by the criteria.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Numerical comparison tables are included showing performance metrics (e.g., MI, VIF, SD) against state-of-the-art methods for tasks like stripe noise removal or super-resolution.": {
+      "reason": "The official poster includes a specific numerical comparison table in the 'Overview' section listing performance metrics (MI, VIF, SD) for various methods. The generated poster mentions these metrics in text bullet points (e.g., 'Outperforms 7 competitors with highest MI, VIF, SD metrics') but does not include the actual numerical comparison table required by the evaluation criteria.",
+      "score": 0,
+      "max_score": 5
+    },
+    "Visual comparison figures display original degraded infrared images alongside enhanced results and competitor outputs to demonstrate quality improvement.": {
+      "reason": "The generated poster includes a 'Composited & Applications' section in the bottom right corner that explicitly displays visual comparisons. It shows rows labeled 'Original' (degraded images), alongside competitor outputs like 'AirNet', 'DALE', 'IAT', 'MBLLEN', and finally 'Ours' (enhanced results). Additionally, the 'Single Degradation Results' section at the top right presents a grid of images comparing performance, likely against competitors as mentioned in the text ('Outperforms 7 competitors'). These elements satisfy the criterion of displaying original degraded infrared images alongside enhanced results and competitor outputs to demonstrate quality improvement.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The claim of data efficiency is highlighted, specifically mentioning training on only fifty (50) clear images.": {
+      "reason": "The generated poster highlights 'Data-Efficient' in the main title, which addresses the general claim. However, the specific criterion requires mentioning training on 'only fifty (50) clear images'. The generated poster mentions 'with only 20-50 training' in the bottom-right section under 'Composited & Applications'. While this conveys the concept of data efficiency and low sample count, it uses a range ('20-50') instead of the specific 'fifty (50)' and omits the descriptor 'clear images' in that specific bullet point. Therefore, it partially meets the specific detailing requirement.",
+      "score": 3,
+      "max_score": 5
+    },
+    "The Dual-Interaction Network architecture is depicted, explicitly labeling the Scale Transform Module (STM) and Spiking-guided Separation Module (SSM).": {
+      "reason": "The generated poster includes a 'DEAL Architecture' section which depicts the 'Dual Interaction Network' diagram, mirroring the official poster's method section. Although the text within the diagram is small, the structure is identical to the ground truth where 'Scale Transform Module (STM)' and 'Spiking-guided Separation Module (SSM)' are labeled. Furthermore, the 'Dual Interaction Network' section at the bottom explicitly defines 'Scale Transform Module (STM)' in the text and uses 'SSM' in the image headers ('W/O SSM', 'W/ SSM'), ensuring the modules are explicitly labeled and identified in the context of the network.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster explicitly lists the specific degradation types addressed: stripe noise, low resolution, and low contrast.": {
+      "reason": "The generated poster explicitly meets the criterion. Under the 'Adversarial Framework' section, there is a bullet point titled 'Three Major Degradations' which lists 'Stripe streaks, low-resolution, and low contrast modeled'. Additionally, the 'Single Degradation Results' section details 'Stripe Noise Restoration' and 'Super-Resolution'. All three specific degradation types required by the criteria (stripe noise, low resolution, and low contrast) are clearly present in the text.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster layout follows a logical scientific flow (e.g., Problem, Method, Experiments, Conclusion) with clear section headers.": {
+      "reason": "The generated poster follows a logical scientific flow similar to the official poster. It begins with the 'Infrared Imaging Challenge' (Problem/Background), moves into 'DEAL Architecture', 'Adversarial Framework', and 'Dual Interaction Network' (Method), and concludes with 'Single Degradation Results' and 'Composited & Applications' (Experiments/Results). The section headers are clear, bold, and distinct, effectively guiding the reader through the scientific narrative.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Infrared images and heatmaps are rendered with sufficient contrast and resolution to allow visual assessment of texture and detail preservation.": {
+      "reason": "The generated poster includes sections for infrared images and heatmaps (e.g., 'Single Degradation Results', 'Dual Interaction Network', 'Composited & Applications'). However, the resolution and size of these images are significantly lower than the ground truth. In the 'Single Degradation Results' and 'Composited & Applications' sections, the images are rendered as small thumbnails, making it difficult to visually assess texture and detail preservation as required. The heatmaps in the 'Dual Interaction Network' section are visible but appear pixelated and lack the clarity needed for detailed assessment. While contrast is generally acceptable, the lack of resolution prevents effective visual evaluation of the specific details mentioned in the criterion.",
+      "score": 2,
+      "max_score": 5
+    },
+    "The poster displays the exact paper title 'DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging' and author affiliations prominently at the top.": {
+      "reason": "The generated poster displays the exact paper title 'DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging' prominently at the top left. It also includes the university and conference logos at the top right, which serves as the display of author affiliations, consistent with the official poster's ground truth which relies on logos for affiliation representation. Although the author names are abbreviated compared to the official poster, the specific criterion only mandates the title and affiliations, both of which are present and prominent.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.78,
+  "specific_score": 0.8,
+  "duration_seconds": 189.738
+}

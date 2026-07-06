@@ -1,0 +1,21 @@
+{
+  "paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book",
+  "title": "Can LLMs Really Learn to Translate a Low-Resource Language from One Grammar Book",
+  "dataset": "postergen_enriched",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/paper.pdf",
+  "logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/logo.png",
+  "aff_logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/aff.png",
+  "reference_poster_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/poster.png",
+  "qa_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/o3_qa.json",
+  "checklist_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/checklist.yaml",
+  "poster_pdf_path": null,
+  "meta_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/meta.json",
+  "qa_source": "existing",
+  "reference_poster_source": null,
+  "reference_poster_is_official": false,
+  "checklist_source": "existing",
+  "paper2poster_eval_available": true,
+  "gt_dependent_eval_available": true,
+  "p2p_eval_available": true,
+  "diagnostic_checklist": false
+}

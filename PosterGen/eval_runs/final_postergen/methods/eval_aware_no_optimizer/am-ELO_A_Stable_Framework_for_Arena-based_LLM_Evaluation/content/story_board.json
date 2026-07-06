@@ -1,0 +1,108 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem (Left) \u2192 Solution (Middle) \u2192 Validation (Right). Readers first understand ELO instability in LLM evaluation, then discover our MLE-based stable framework, finally see experimental proof of 30% inconsistency reduction.",
+      "space_utilization_approach": "5 strategic visuals distributed 1-2-2 across columns. Left column uses 38% height visual with dense text. Middle column anchors with key_visual (figure_3) plus method diagram. Right column showcases convergence and stability results.",
+      "column_balance_rationale": "Left: 1 visual (10.6\") + 2 sections text. Middle: 2 visuals (16\" total) + 2 sections text. Right: 2 visuals (14.3\" total) + 2 sections text. All columns target 85-95% utilization without exceeding 27.9\" limit."
+    },
+    "sections": [
+      {
+        "section_id": "problem_elo_instability",
+        "section_title": "ELO Instability Problem",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Critical Flaw:** Traditional ELO ratings are order-sensitive for static LLM evaluation",
+          "- \u25e6 Same data shuffled \u2192 inconsistent scores undermine reliability",
+          "- \u25e6 Iterative updates introduce algorithmic instability, not data variance"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Illustrates ELO score variability with error bars showing standard deviation across annotators",
+            "placement_rationale": "Left column top visually establishes the problem before presenting solution, showing concrete evidence of instability"
+          }
+        ],
+        "spatial_rationale": "Left column top follows human reading pattern (top-left start). Problem definition creates urgency before methodology. Figure_1 at 38% height leaves room for dense problem text."
+      },
+      {
+        "section_id": "background_arena_eval",
+        "section_title": "Arena Evaluation Context",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Battle Scenarios:** Models compete head-to-head on same prompts (e.g., Chatbot Arena)",
+          "- \u2022 **Current Ranking:** ELO system based on Bradley-Terry model dominates arenas",
+          "- \u25e6 Dynamic updates designed for games, not static evaluation"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Left column bottom provides necessary context without visual clutter. Text-only section balances visual-heavy top section. Sets stage for methodology in middle column."
+      },
+      {
+        "section_id": "stable_arena_framework",
+        "section_title": "Stable Arena Framework",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Core Innovation:** Replace iterative ELO updates with Maximum Likelihood Estimation (MLE)",
+          "- \u25e6 MLE inherently order-independent for static evaluation tasks",
+          "- \u25e6 Theoretical proof: concave log-likelihood with unique extreme point"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "KEY VISUAL: Shows normalized ELO scores and log-likelihood loss across evaluation methods, demonstrating framework effectiveness",
+            "placement_rationale": "MANDATORY: key_visual must be middle column top priority. Figure_3 at 24% height provides strong visual anchor while leaving space for critical methodology text"
+          }
+        ],
+        "spatial_rationale": "Middle column top is poster's focal point. Importance level 1 (only one per poster) marks this as core contribution. Figure_3 placement satisfies mandatory key_visual constraint."
+      },
+      {
+        "section_id": "method_melo_amelo",
+        "section_title": "m-ELO and am-ELO Methods",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **m-ELO:** MLE-driven estimation solves gradient descent on full dataset",
+          "- \u25e6 Gradient: \u2202lnL/\u2202Rn = \u03a3 C(Wnj - P(Rn, Rj))",
+          "- \u25e6 Converges to unique solution when fixing one model score"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Compares traditional iterative ELO workflow with proposed am-ELO MLE-based approach",
+            "placement_rationale": "Middle column bottom complements key_visual above. Figure_2 at 34% height shows method workflow clearly. Combined with figure_3 (24%), middle column uses 60% for visuals, 40% for text."
+          }
+        ],
+        "spatial_rationale": "Technical details support framework overview above. Figure_2 provides visual workflow comparison. Two visuals in middle column (figures_2+3) stay within 2-visual"
+      },
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs).",
+          "- Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of annotators.",
+          "- In this paper, we introduce a novel stable arena framework to address these issues by enhancing the ELO Rating System."
+        ],
+        "visual_assets": []
+      }
+    ]
+  }
+}

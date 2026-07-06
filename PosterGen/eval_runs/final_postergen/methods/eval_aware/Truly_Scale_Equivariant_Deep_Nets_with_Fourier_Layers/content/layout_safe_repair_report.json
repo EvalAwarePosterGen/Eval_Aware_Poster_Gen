@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "preliminaries",
+      "rationale": "Moving math support to middle balances columns (gap 0.7205) and aligns with Approach.",
+      "layout_health": 0.6672,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "middle"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "experiments",
+      "rationale": "Right column utilization is 0.20; emphasizing results improves visual balance and evidence visibility.",
+      "layout_health": 0.6672,
+      "overflow_count": 0
+    }
+  ],
+  "rejected": [
+    {
+      "action": "add_takeaway",
+      "section_id": "approach",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.7016,
+        "layout_health": 0.6429,
+        "overflow_count": 0,
+        "column_utilization": {
+          "left": 0.6234,
+          "middle": 0.7066,
+          "right": 0.2019
+        }
+      }
+    }
+  ],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.6824,
+    "layout_health": 0.5312,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.9224,
+      "middle": 0.304,
+      "right": 0.2019
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.7096,
+    "layout_health": 0.6672,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.6234,
+      "middle": 0.603,
+      "right": 0.2019
+    }
+  }
+}

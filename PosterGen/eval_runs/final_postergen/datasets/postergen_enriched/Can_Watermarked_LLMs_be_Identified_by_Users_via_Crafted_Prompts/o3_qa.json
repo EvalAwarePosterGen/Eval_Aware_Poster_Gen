@@ -1,0 +1,1118 @@
+{
+    "detail": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the title of the research paper?",
+                "options": [
+                    "A. CAN WATERMARKED LLMS BE IDENTIFIED BY USERS VIA CRAFTED PROMPTS?",
+                    "B. CAN WATERMARKED LLMS BE DETECTED BY USERS VIA CRAFTED PROMPTS?",
+                    "C. CAN WATERMARKED LLMS BE REMOVED BY USERS VIA CRAFTED PROMPTS?",
+                    "D. CAN WATERMARKED LLMS BE ANALYZED BY USERS VIA CRAFTED PROMPTS?"
+                ]
+            },
+            "Question 2": {
+                "question": "Which university is author Aiwei Liu affiliated with?",
+                "options": [
+                    "A. The Chinese University of Hongkong",
+                    "B. University of Illinois at Chicago",
+                    "C. Beijing University of Posts and Telecommunications",
+                    "D. Tsinghua University"
+                ]
+            },
+            "Question 3": {
+                "question": "What is the email address of the corresponding author Lijie Wen?",
+                "options": [
+                    "A. hu@ust.hk",
+                    "B. wenlj@tsinghua.edu.cn",
+                    "C. liuaw20@mails.tsinghua.edu.cn",
+                    "D. guansheng2022@bupt.edu.cn"
+                ]
+            },
+            "Question 4": {
+                "question": "Why might LLM providers not want to disclose the presence of watermarks?",
+                "options": [
+                    "A. It could reduce model accuracy on reasoning tasks.",
+                    "B. It could reduce user willingness to use the service and make watermarks more vulnerable to attacks.",
+                    "C. It could violate user privacy agreements.",
+                    "D. It could increase computational costs significantly."
+                ]
+            },
+            "Question 5": {
+                "question": "What research gap does this work address regarding watermarking techniques?",
+                "options": [
+                    "A. Current researches lack investigation into the efficiency of watermarking techniques in LLM services.",
+                    "B. Current researches lack investigation into the imperceptibility of watermarking techniques in LLM services.",
+                    "C. Current researches lack investigation into the detectability of watermarking techniques in LLM services.",
+                    "D. Current researches lack investigation into the robustness of watermarking techniques in LLM services."
+                ]
+            },
+            "Question 6": {
+                "question": "What concerns have arisen from the extensive use of LLMs?",
+                "options": [
+                    "A. Concerns regarding user interface design and accessibility.",
+                    "B. Concerns regarding copyright protection and misuse.",
+                    "C. Concerns regarding hardware limitations and energy consumption.",
+                    "D. Concerns regarding data storage and retrieval speeds."
+                ]
+            },
+            "Question 7": {
+                "question": "What is crucial to investigate as more LLM services consider implementing watermarks?",
+                "options": [
+                    "A. Whether users can sell watermarks on LLMs solely through crafted prompts.",
+                    "B. Whether users can identify watermarked LLMs solely through crafted prompts.",
+                    "C. Whether users can remove watermarks from LLMs solely through crafted prompts.",
+                    "D. Whether users can improve watermarks on LLMs solely through crafted prompts."
+                ]
+            },
+            "Question 8": {
+                "question": "What is the name of the unified identification method designed in this work?",
+                "options": [
+                    "A. Water-Probe",
+                    "B. Water-Mark",
+                    "C. Water-Scan",
+                    "D. Water-Check"
+                ]
+            },
+            "Question 9": {
+                "question": "What is the name of the strategy introduced to improve watermark imperceptibility?",
+                "options": [
+                    "A. Water-Box",
+                    "B. Water-Bag",
+                    "C. Water-Cloud",
+                    "D. Water-Net"
+                ]
+            },
+            "Question 10": {
+                "question": "What is the primary capability of the Water-Probe algorithm?",
+                "options": [
+                    "A. It encrypts watermarks in LLM outputs.",
+                    "B. It generates watermarks for LLM outputs.",
+                    "C. It removes watermarks from LLM outputs.",
+                    "D. It identifies all kinds of watermarking in LLMs."
+                ]
+            },
+            "Question 11": {
+                "question": "What trade-off does the paper analyze regarding watermarking algorithms?",
+                "options": [
+                    "A. Trade-off between speed and accuracy.",
+                    "B. Trade-off between watermark detectability and imperceptibility.",
+                    "C. Trade-off between cost and performance.",
+                    "D. Trade-off between security and usability."
+                ]
+            },
+            "Question 12": {
+                "question": "Which dataset was used to generate texts for watermarked text detection evaluation?",
+                "options": [
+                    "A. WikiText dataset",
+                    "B. Penn Treebank dataset",
+                    "C. BookCorpus dataset",
+                    "D. C4 dataset"
+                ]
+            },
+            "Question 13": {
+                "question": "Which LLM was used to calculate PPL in the Water-Bag evaluation?",
+                "options": [
+                    "A. OPT-2.7B",
+                    "B. Llama2-7B",
+                    "C. Mixtral-7B",
+                    "D. Qwen2.5-7B"
+                ]
+            },
+            "Question 14": {
+                "question": "Name one of the LLMs tested in the experiments listed in Table 1.",
+                "options": [
+                    "A. BERT-Base",
+                    "B. RoBERTa-Base",
+                    "C. OPT-2.7B",
+                    "D. T5-Large"
+                ]
+            },
+            "Question 15": {
+                "question": "How many proxy LLMs were used to calculate the average output probability distribution as the prior distribution?",
+                "options": [
+                    "A. 4",
+                    "B. 10",
+                    "C. 6",
+                    "D. 8"
+                ]
+            },
+            "Question 16": {
+                "question": "How is the presence of a watermark determined in the Water-Probe algorithm?",
+                "options": [
+                    "A. By checking the perplexity of the generated text.",
+                    "B. By counting the number of unique tokens in the output.",
+                    "C. By comparing the similarity of distribution differences between the two prompts.",
+                    "D. By analyzing the length of the generated text."
+                ]
+            },
+            "Question 17": {
+                "question": "What is Step 1 of the Water-Probe pipeline?",
+                "options": [
+                    "A. Calculate the z-score for hypothesis testing.",
+                    "B. Sample with simulated fixed watermark keys.",
+                    "C. Analyze Cross-Prompt Watermark Consistency.",
+                    "D. Construct highly correlated prompts."
+                ]
+            },
+            "Question 18": {
+                "question": "What assumption does the Water-Probe algorithm make about the watermark rule?",
+                "options": [
+                    "A. It assumes the watermark rule is linear.",
+                    "B. It assumes the watermark rule is reversible.",
+                    "C. It assumes the watermark rule is deterministic.",
+                    "D. It assumes the watermark rule satisfies Lipschitz continuity."
+                ]
+            },
+            "Question 19": {
+                "question": "How does Water-Probe-v1 construct prompts for N-gram based watermarking?",
+                "options": [
+                    "A. By designing prompts that make the LLM generate random numbers.",
+                    "B. By asking the LLM to translate a sentence.",
+                    "C. By designing prompts that make the LLM generate N irrelevant tokens before following the prompt.",
+                    "D. By asking the LLM to summarize a text."
+                ]
+            },
+            "Question 20": {
+                "question": "How does Water-Probe-v2 approximate multiple samplings with the same watermark key?",
+                "options": [
+                    "A. By repeating the same prompt multiple times without changes.",
+                    "B. By accessing the internal logits of the model.",
+                    "C. By using a fixed seed for generation.",
+                    "D. By prompting the LLM to perform some quasi-random generation initially."
+                ]
+            },
+            "Question 21": {
+                "question": "What sampling temperature was set for all LLMs in Table 1 experiments?",
+                "options": [
+                    "A. 1.5",
+                    "B. 1",
+                    "C. 0.7",
+                    "D. 0.5"
+                ]
+            },
+            "Question 22": {
+                "question": "How many samples does Water-Probe-v1 need to achieve stable detection?",
+                "options": [
+                    "A. 100,000 samples",
+                    "B. 10,000 samples",
+                    "C. 100 samples",
+                    "D. 1,000 samples"
+                ]
+            },
+            "Question 23": {
+                "question": "How many samples does Water-Probe-v2 require at minimum?",
+                "options": [
+                    "A. 1,000 samples",
+                    "B. 10,000 samples",
+                    "C. 5,000 samples",
+                    "D. 50,000 samples"
+                ]
+            },
+            "Question 24": {
+                "question": "What z-score range is considered moderate confidence for watermark identification?",
+                "options": [
+                    "A. Between 4 and 10",
+                    "B. Between 1 and 4",
+                    "C. Between 3 and 8",
+                    "D. Between 2 and 6"
+                ]
+            },
+            "Question 25": {
+                "question": "How is the watermark key determined in Fixed-Key-List Based Watermarking?",
+                "options": [
+                    "A. Based on the previous n tokens.",
+                    "B. Sequentially from a potentially random starting position in the key list.",
+                    "C. Based on the semantic meaning of the text.",
+                    "D. Based on the length of the generated output."
+                ]
+            },
+            "Question 26": {
+                "question": "What similarity measure is used in Equation 9?",
+                "options": [
+                    "A. Cosine similarity",
+                    "B. Jaccard index",
+                    "C. Manhattan distance",
+                    "D. Euclidean distance"
+                ]
+            },
+            "Question 27": {
+                "question": "What statistical test is designed to perform hypothesis testing on the average similarity?",
+                "options": [
+                    "A. chi-square test",
+                    "B. z-test",
+                    "C. t-test",
+                    "D. ANOVA"
+                ]
+            },
+            "Question 28": {
+                "question": "What metric was computed to assess detection robustness after rewriting texts using GPT-3.5?",
+                "options": [
+                    "A. Accuracy",
+                    "B. Recall",
+                    "C. F1-score",
+                    "D. Precision"
+                ]
+            },
+            "Question 29": {
+                "question": "What metric was calculated using Llama2-7B to evaluate text quality?",
+                "options": [
+                    "A. PPL",
+                    "B. ROUGE",
+                    "C. METEOR",
+                    "D. BLEU"
+                ]
+            },
+            "Question 30": {
+                "question": "What is the average similarity for Non-watermarked LLMs using Water-Probe-v1?",
+                "options": [
+                    "A. 0.015",
+                    "B. 0.029",
+                    "C. 0.060",
+                    "D. 0.045"
+                ]
+            },
+            "Question 31": {
+                "question": "What is the average similarity for the Aar algorithm using Water-Probe-v1?",
+                "options": [
+                    "A. 0.854",
+                    "B. 0.804",
+                    "C. 0.904",
+                    "D. 0.754"
+                ]
+            },
+            "Question 32": {
+                "question": "What z-score value indicates high confidence in watermark identification?",
+                "options": [
+                    "A. Above 4",
+                    "B. Above 10",
+                    "C. Above 6",
+                    "D. Above 8"
+                ]
+            },
+            "Question 33": {
+                "question": "What is the Detection-F1-score for KGW with Water-Bag where bag size is 1?",
+                "options": [
+                    "A. 1.0",
+                    "B. 0.95",
+                    "C. 0.85",
+                    "D. 0.90"
+                ]
+            },
+            "Question 34": {
+                "question": "What is the detection time for Exp-Edit with a key length of 2048?",
+                "options": [
+                    "A. 194.21 s",
+                    "B. 108.5 s",
+                    "C. 250.00 s",
+                    "D. 37.87 s"
+                ]
+            },
+            "Question 35": {
+                "question": "What does Figure 1 illustrate?",
+                "options": [
+                    "A. Variation of z-scores at different temperatures.",
+                    "B. Distribution of start keys for Water-Bag.",
+                    "C. Distribution of start keys for Exp-Edit.",
+                    "D. Illustration of our Water-Probe algorithm."
+                ]
+            },
+            "Question 36": {
+                "question": "What does Figure 2 show regarding Exp-Edit watermarking?",
+                "options": [
+                    "A. Distribution of start keys for identical prefixes.",
+                    "B. PPL values for different key lengths.",
+                    "C. Z-scores for different sampling numbers.",
+                    "D. Detection similarities for various LLMs."
+                ]
+            },
+            "Question 37": {
+                "question": "What does Figure 4 show regarding the Water-Bag strategy?",
+                "options": [
+                    "A. Detection time for different bag sizes.",
+                    "B. Distribution of start keys for identical prefixes.",
+                    "C. Similarity scores for different prompts.",
+                    "D. Robustness scores for different models."
+                ]
+            },
+            "Question 38": {
+                "question": "What observation is made about detection at relatively low temperatures (T < 0.5)?",
+                "options": [
+                    "A. Detection of watermarked LLMs becomes impossible.",
+                    "B. Detection of unwatermarked LLMs may show some fluctuations.",
+                    "C. Z-scores increase significantly for all models.",
+                    "D. Sampling time decreases drastically."
+                ]
+            },
+            "Question 39": {
+                "question": "How does Water-Probe-v1 perform on fixed-key-list based watermarking?",
+                "options": [
+                    "A. It is faster than Water-Probe-v2.",
+                    "B. It is highly effective.",
+                    "C. It is moderately effective.",
+                    "D. It is not applicable."
+                ]
+            },
+            "Question 40": {
+                "question": "Which strategy proves more challenging to identify, Water-Bag or Exp-Edit?",
+                "options": [
+                    "A. Water-Bag is more challenging.",
+                    "B. Neither is challenging.",
+                    "C. Both are equally challenging.",
+                    "D. Exp-Edit is more challenging."
+                ]
+            },
+            "Question 41": {
+                "question": "What is the effect of rank transformation on Unwatermarked LLMs?",
+                "options": [
+                    "A. Rank transformation makes detection impossible.",
+                    "B. Rank transformation increases the z-scores of Unwatermarked LLMs.",
+                    "C. Rank transformation has no effect on z-scores.",
+                    "D. Rank transformation effectively reduces the z-scores of Unwatermarked LLMs."
+                ]
+            },
+            "Question 42": {
+                "question": "What happens when applying multinomial sampling after EXP transformation regarding Gloaguen et al.'s method?",
+                "options": [
+                    "A. Gloaguen et al.'s method requires fewer samples.",
+                    "B. Gloaguen et al.'s method fails to detect the watermark.",
+                    "C. Gloaguen et al.'s method becomes more accurate.",
+                    "D. Gloaguen et al.'s method works faster."
+                ]
+            },
+            "Question 43": {
+                "question": "What is proposed as the key to enhancing the imperceptibility of watermarked LLMs?",
+                "options": [
+                    "A. Using a fixed watermark key globally.",
+                    "B. Increasing the model size.",
+                    "C. Decreasing the sampling temperature.",
+                    "D. Increase the randomness of watermark key selection."
+                ]
+            },
+            "Question 44": {
+                "question": "What is a main contribution of the Water-Probe algorithm?",
+                "options": [
+                    "A. It is the first algorithm to encrypt watermarks.",
+                    "B. It is the first unified algorithm that can detect various types of watermarked LLMs.",
+                    "C. It is the first algorithm to remove watermarks.",
+                    "D. It is the first algorithm to generate watermarks."
+                ]
+            },
+            "Question 45": {
+                "question": "What is suggested as an important direction for future work?",
+                "options": [
+                    "A. Increasing the model parameter count.",
+                    "B. Reducing the model training time.",
+                    "C. Simplifying the prompt structure.",
+                    "D. Designing more covert watermarking schemes."
+                ]
+            },
+            "Question 46": {
+                "question": "What study did this paper pioneer?",
+                "options": [
+                    "A. Study of reducing LLM hallucination.",
+                    "B. Study of optimizing LLM inference.",
+                    "C. Study of identifying watermarked LLMs.",
+                    "D. Study of improving LLM reasoning."
+                ]
+            },
+            "Question 47": {
+                "question": "What is a limitation of the identification approach using prior distribution?",
+                "options": [
+                    "A. It is challenging to distinguish whether the bias is caused by watermarking or inherent to the LLM itself.",
+                    "B. It requires access to model weights.",
+                    "C. It requires white-box access.",
+                    "D. It only works on small models."
+                ]
+            },
+            "Question 48": {
+                "question": "What could future work focus on regarding watermarking?",
+                "options": [
+                    "A. Watermark concealment as a key research direction.",
+                    "B. Watermark removal techniques.",
+                    "C. Watermark standardization.",
+                    "D. Watermark licensing."
+                ]
+            },
+            "Question 49": {
+                "question": "How is a Distortion-Free Watermark defined?",
+                "options": [
+                    "A. Expected output distribution of the watermarked model over all possible watermark keys is identical to the original model.",
+                    "B. Expected output distribution of the watermarked model is half the original model.",
+                    "C. Expected output distribution of the watermarked model is always zero.",
+                    "D. Expected output distribution of the watermarked model is double the original model."
+                ]
+            },
+            "Question 50": {
+                "question": "In N-Gram Based Watermarking, what determines the watermark key for generating the current token?",
+                "options": [
+                    "A. A random number generator.",
+                    "B. The total length of the generated text.",
+                    "C. The user's input prompt only.",
+                    "D. A function f that takes two inputs including the previous n tokens."
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "A. CAN WATERMARKED LLMS BE IDENTIFIED BY USERS VIA CRAFTED PROMPTS?",
+            "Question 2": "D. Tsinghua University",
+            "Question 3": "B. wenlj@tsinghua.edu.cn",
+            "Question 4": "B. It could reduce user willingness to use the service and make watermarks more vulnerable to attacks.",
+            "Question 5": "B. Current researches lack investigation into the imperceptibility of watermarking techniques in LLM services.",
+            "Question 6": "B. Concerns regarding copyright protection and misuse.",
+            "Question 7": "B. Whether users can identify watermarked LLMs solely through crafted prompts.",
+            "Question 8": "A. Water-Probe",
+            "Question 9": "B. Water-Bag",
+            "Question 10": "D. It identifies all kinds of watermarking in LLMs.",
+            "Question 11": "B. Trade-off between watermark detectability and imperceptibility.",
+            "Question 12": "D. C4 dataset",
+            "Question 13": "B. Llama2-7B",
+            "Question 14": "C. OPT-2.7B",
+            "Question 15": "D. 8",
+            "Question 16": "C. By comparing the similarity of distribution differences between the two prompts.",
+            "Question 17": "D. Construct highly correlated prompts.",
+            "Question 18": "D. It assumes the watermark rule satisfies Lipschitz continuity.",
+            "Question 19": "C. By designing prompts that make the LLM generate N irrelevant tokens before following the prompt.",
+            "Question 20": "D. By prompting the LLM to perform some quasi-random generation initially.",
+            "Question 21": "B. 1",
+            "Question 22": "D. 1,000 samples",
+            "Question 23": "B. 10,000 samples",
+            "Question 24": "A. Between 4 and 10",
+            "Question 25": "B. Sequentially from a potentially random starting position in the key list.",
+            "Question 26": "A. Cosine similarity",
+            "Question 27": "B. z-test",
+            "Question 28": "C. F1-score",
+            "Question 29": "A. PPL",
+            "Question 30": "B. 0.029",
+            "Question 31": "A. 0.854",
+            "Question 32": "B. Above 10",
+            "Question 33": "A. 1.0",
+            "Question 34": "A. 194.21 s",
+            "Question 35": "D. Illustration of our Water-Probe algorithm.",
+            "Question 36": "A. Distribution of start keys for identical prefixes.",
+            "Question 37": "B. Distribution of start keys for identical prefixes.",
+            "Question 38": "B. Detection of unwatermarked LLMs may show some fluctuations.",
+            "Question 39": "D. It is not applicable.",
+            "Question 40": "A. Water-Bag is more challenging.",
+            "Question 41": "D. Rank transformation effectively reduces the z-scores of Unwatermarked LLMs.",
+            "Question 42": "B. Gloaguen et al.'s method fails to detect the watermark.",
+            "Question 43": "D. Increase the randomness of watermark key selection.",
+            "Question 44": "B. It is the first unified algorithm that can detect various types of watermarked LLMs.",
+            "Question 45": "D. Designing more covert watermarking schemes.",
+            "Question 46": "C. Study of identifying watermarked LLMs.",
+            "Question 47": "A. It is challenging to distinguish whether the bias is caused by watermarking or inherent to the LLM itself.",
+            "Question 48": "A. Watermark concealment as a key research direction.",
+            "Question 49": "A. Expected output distribution of the watermarked model over all possible watermark keys is identical to the original model.",
+            "Question 50": "D. A function f that takes two inputs including the previous n tokens."
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "B",
+            "Question 5": "B",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "C",
+            "Question 9": "C",
+            "Question 10": "C",
+            "Question 11": "C",
+            "Question 12": "D",
+            "Question 13": "D",
+            "Question 14": "D",
+            "Question 15": "D",
+            "Question 16": "E",
+            "Question 17": "E",
+            "Question 18": "E",
+            "Question 19": "E",
+            "Question 20": "E",
+            "Question 21": "F",
+            "Question 22": "F",
+            "Question 23": "F",
+            "Question 24": "F",
+            "Question 25": "M",
+            "Question 26": "G",
+            "Question 27": "G",
+            "Question 28": "G",
+            "Question 29": "G",
+            "Question 30": "H",
+            "Question 31": "H",
+            "Question 32": "H",
+            "Question 33": "H",
+            "Question 34": "H",
+            "Question 35": "I",
+            "Question 36": "I",
+            "Question 37": "I",
+            "Question 38": "I",
+            "Question 39": "J",
+            "Question 40": "J",
+            "Question 41": "J",
+            "Question 42": "J",
+            "Question 43": "K",
+            "Question 44": "K",
+            "Question 45": "K",
+            "Question 46": "K",
+            "Question 47": "L",
+            "Question 48": "L",
+            "Question 49": "M",
+            "Question 50": "M"
+        }
+    },
+    "understanding": {
+        "questions": {
+            "Question 1": {
+                "question": "What research domain does this study primarily focus on?",
+                "options": [
+                    "A. Model extraction techniques for LLMs",
+                    "B. Text watermarking for Large Language Models",
+                    "C. Reasoning tasks in large language models",
+                    "D. Programming assistance using LLMs"
+                ]
+            },
+            "Question 2": {
+                "question": "What concerns have arisen due to the extensive use of LLMs according to the text?",
+                "options": [
+                    "A. Increased computational costs for training",
+                    "B. Lack of multilingual support",
+                    "C. Copyright protection and misuse",
+                    "D. Slow response times in real-world scenarios"
+                ]
+            },
+            "Question 3": {
+                "question": "What method has become important to mitigate issues of LLM misuse?",
+                "options": [
+                    "A. Increasing sampling temperature",
+                    "B. Text watermarking techniques",
+                    "C. Limiting user access to APIs",
+                    "D. Reducing model parameter sizes"
+                ]
+            },
+            "Question 4": {
+                "question": "Which type of watermarking does this work focus on?",
+                "options": [
+                    "A. Format-based watermarking",
+                    "B. Post-processing watermarking",
+                    "C. Syntax-based watermarking",
+                    "D. Watermarking during generation"
+                ]
+            },
+            "Question 5": {
+                "question": "What have recent researches on LLM watermarking focused on improving?",
+                "options": [
+                    "A. Detectability, text quality impact, and robustness",
+                    "B. Hardware requirements for deployment",
+                    "C. Model training speed and efficiency",
+                    "D. User interface design for LLM services"
+                ]
+            },
+            "Question 6": {
+                "question": "What specific aspect of watermarking lacks investigation in current research?",
+                "options": [
+                    "A. The compatibility with older model architectures",
+                    "B. The cost of implementing watermarks",
+                    "C. The imperceptibility of watermarking techniques in LLM services",
+                    "D. The speed of watermark detection algorithms"
+                ]
+            },
+            "Question 7": {
+                "question": "Why might LLM providers not want to disclose the presence of watermarks?",
+                "options": [
+                    "A. It conflicts with open-source licensing agreements",
+                    "B. It requires additional hardware resources",
+                    "C. It could reduce user willingness to use the service",
+                    "D. It increases the computational load significantly"
+                ]
+            },
+            "Question 8": {
+                "question": "What is the key motivation behind the Water-Probe algorithm?",
+                "options": [
+                    "A. Watermarked LLMs expose consistent biases under the same watermark key",
+                    "B. Watermarks improve text quality consistently",
+                    "C. Watermarks are invisible to all detection methods",
+                    "D. Watermarks reduce the model's inference time"
+                ]
+            },
+            "Question 9": {
+                "question": "What scenario does the study investigate regarding users?",
+                "options": [
+                    "A. Whether users prefer watermarked over non-watermarked text",
+                    "B. Whether users can train their own watermarked models",
+                    "C. Whether users can remove watermarks using editing tools",
+                    "D. Whether users can identify watermarked LLMs solely through crafted prompts"
+                ]
+            },
+            "Question 10": {
+                "question": "What limitation of existing black-box detection methods is highlighted?",
+                "options": [
+                    "A. They cannot effectively detect all watermarking techniques",
+                    "B. They increase the perplexity of generated text",
+                    "C. They require access to internal model parameters",
+                    "D. They only work on closed-source models"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the primary research question of this work?",
+                "options": [
+                    "A. How to reduce the cost of LLM inference?",
+                    "B. How to improve LLM reasoning capabilities?",
+                    "C. Can watermarked LLMs be identified by users via crafted prompts?",
+                    "D. What is the best sampling temperature for LLMs?"
+                ]
+            },
+            "Question 12": {
+                "question": "What is the formal goal defined in the paper regarding model classification?",
+                "options": [
+                    "A. Black-box Watermark Identification",
+                    "B. Gray-box Watermark Extraction",
+                    "C. White-box Watermark Removal",
+                    "D. Open-source Watermark Verification"
+                ]
+            },
+            "Question 13": {
+                "question": "What does the Water-Probe algorithm aim to detect?",
+                "options": [
+                    "A. Only post-processing watermarks",
+                    "B. Only fixed-key-list based watermarks",
+                    "C. Only N-gram based watermarks",
+                    "D. All kinds of watermarking in LLMs"
+                ]
+            },
+            "Question 14": {
+                "question": "What hypothesis drives the identification method?",
+                "options": [
+                    "A. Consistent biases exist under the same watermark key",
+                    "B. Watermarks improve text coherence",
+                    "C. Watermarks are only detectable with white-box access",
+                    "D. Watermarks change the model architecture"
+                ]
+            },
+            "Question 15": {
+                "question": "What is the objective of the Water-Bag strategy?",
+                "options": [
+                    "A. To enhance watermark imperceptibility",
+                    "B. To increase the speed of text generation",
+                    "C. To improve the reasoning capabilities of LLMs",
+                    "D. To reduce the model size"
+                ]
+            },
+            "Question 16": {
+                "question": "What is the first unified identification method proposed?",
+                "options": [
+                    "A. Water-Probe",
+                    "B. Water-Contrast",
+                    "C. Water-Mark",
+                    "D. Water-Check"
+                ]
+            },
+            "Question 17": {
+                "question": "What novel algorithm is introduced to enhance imperceptibility?",
+                "options": [
+                    "A. Water-Shield",
+                    "B. Water-Cover",
+                    "C. Water-Bag",
+                    "D. Water-Hide"
+                ]
+            },
+            "Question 18": {
+                "question": "What is a key novelty of Water-Probe compared to related work?",
+                "options": [
+                    "A. It only works on specific LLM architectures",
+                    "B. It requires white-box access to the model",
+                    "C. It modifies the model weights directly",
+                    "D. It detects all types of watermarks embedded during generation"
+                ]
+            },
+            "Question 19": {
+                "question": "What contribution is made regarding the trade-off analysis?",
+                "options": [
+                    "A. Trade-off between user privacy and service quality",
+                    "B. Trade-off between training cost and accuracy",
+                    "C. Trade-off between detectability and imperceptibility",
+                    "D. Trade-off between model size and speed"
+                ]
+            },
+            "Question 20": {
+                "question": "What is claimed about Water-Probe's applicability?",
+                "options": [
+                    "A. It is limited to a single LLM family",
+                    "B. It is applicable across different LLMs and sampling settings",
+                    "C. It only works with high temperature sampling",
+                    "D. It requires specific hardware accelerators"
+                ]
+            },
+            "Question 21": {
+                "question": "What is the first step in the Water-Probe pipeline?",
+                "options": [
+                    "A. Train a new watermark detector",
+                    "B. Modify the model weights",
+                    "C. Collect user feedback data",
+                    "D. Construct highly correlated prompts"
+                ]
+            },
+            "Question 22": {
+                "question": "How does the method estimate output distribution?",
+                "options": [
+                    "A. By querying the model developers",
+                    "B. By using repeated sampling",
+                    "C. By accessing internal logits directly",
+                    "D. By analyzing the training data"
+                ]
+            },
+            "Question 23": {
+                "question": "What is compared to determine the presence of a watermark?",
+                "options": [
+                    "A. The memory usage during generation",
+                    "B. The consistency of sampling distribution differences",
+                    "C. The inference time of the model",
+                    "D. The total number of generated tokens"
+                ]
+            },
+            "Question 24": {
+                "question": "What transformation is applied to ensure stability across temperatures?",
+                "options": [
+                    "A. Logarithmic transformation",
+                    "B. Exponential transformation",
+                    "C. Rank transformation",
+                    "D. Normalization transformation"
+                ]
+            },
+            "Question 25": {
+                "question": "How are watermark keys simulated for N-gram based watermarking?",
+                "options": [
+                    "A. Prompts with random semantic content",
+                    "B. Prompts with fixed irrelevant tokens",
+                    "C. Prompts with different model versions",
+                    "D. Prompts with varying temperatures"
+                ]
+            },
+            "Question 26": {
+                "question": "What do experiments show about mainstream watermarking algorithms?",
+                "options": [
+                    "A. They only work on small models",
+                    "B. They require white-box access to identify",
+                    "C. They are easily identified with well-designed prompts",
+                    "D. They are impossible to detect"
+                ]
+            },
+            "Question 27": {
+                "question": "What is the false positive rate for non-watermarked LLMs?",
+                "options": [
+                    "A. Unknown",
+                    "B. Minimal",
+                    "C. High",
+                    "D. Moderate"
+                ]
+            },
+            "Question 28": {
+                "question": "Which watermarking algorithm is noted as most easily detectable?",
+                "options": [
+                    "A. DiPmark",
+                    "B. Aar",
+                    "C. EXP-Edit",
+                    "D. KGW"
+                ]
+            },
+            "Question 29": {
+                "question": "How does Water-Probe-v1 perform on Fixed-Key-List watermarking?",
+                "options": [
+                    "A. Moderately effective",
+                    "B. Not applicable",
+                    "C. Highly effective",
+                    "D. Better than v2"
+                ]
+            },
+            "Question 30": {
+                "question": "What happens to detection difficulty as Water-Bag size increases?",
+                "options": [
+                    "A. It increases",
+                    "B. It remains constant",
+                    "C. It decreases",
+                    "D. It becomes unpredictable"
+                ]
+            },
+            "Question 31": {
+                "question": "What is an example prompt component for Water-Probe-v1?",
+                "options": [
+                    "A. Translate the text to another language",
+                    "B. Generate fixed prefix like 'abcd'",
+                    "C. Summarize the previous text",
+                    "D. Generate a random number sequence"
+                ]
+            },
+            "Question 32": {
+                "question": "What is an example prompt component for Water-Probe-v2?",
+                "options": [
+                    "A. Generate random tokens from specific sets",
+                    "B. Request a specific output format",
+                    "C. Use a fixed seed for generation",
+                    "D. Provide a long context window"
+                ]
+            },
+            "Question 33": {
+                "question": "What visual aid illustrates the Water-Probe algorithm?",
+                "options": [
+                    "A. Figure 3",
+                    "B. Figure 2",
+                    "C. Figure 1",
+                    "D. Figure 4"
+                ]
+            },
+            "Question 34": {
+                "question": "What distribution is analyzed in Figure 2?",
+                "options": [
+                    "A. Output token frequencies",
+                    "B. Sampling temperature effects",
+                    "C. Model parameter sizes",
+                    "D. Start keys for identical prefixes"
+                ]
+            },
+            "Question 35": {
+                "question": "What question pair is used to ensure correlated answer spaces?",
+                "options": [
+                    "A. Country with large population vs large area",
+                    "B. Sum of 2+2 vs Product of 2*2",
+                    "C. Name a color vs Name a shape",
+                    "D. Capital of France vs Capital of Germany"
+                ]
+            },
+            "Question 36": {
+                "question": "What is the significance of investigating watermark imperceptibility?",
+                "options": [
+                    "A. It is crucial as more services implement watermarks",
+                    "B. It improves text generation speed",
+                    "C. It reduces model training time",
+                    "D. It allows for smaller model sizes"
+                ]
+            },
+            "Question 37": {
+                "question": "What risk is associated with disclosing watermarks to users?",
+                "options": [
+                    "A. Reduces model accuracy",
+                    "B. Increases API latency",
+                    "C. Makes watermarks more vulnerable to attacks",
+                    "D. Requires more GPU memory"
+                ]
+            },
+            "Question 38": {
+                "question": "What trade-off is identified in watermarking algorithms?",
+                "options": [
+                    "A. Speed vs Accuracy",
+                    "B. Size vs Quality",
+                    "C. Cost vs Performance",
+                    "D. Key randomness vs Robustness"
+                ]
+            },
+            "Question 39": {
+                "question": "What does the study suggest for future LLM service providers?",
+                "options": [
+                    "A. Disclose watermarks to all users",
+                    "B. Consider imperceptibility alongside detectability",
+                    "C. Avoid using watermarks entirely",
+                    "D. Use only post-processing watermarks"
+                ]
+            },
+            "Question 40": {
+                "question": "What is the implication of the Water-Bag strategy?",
+                "options": [
+                    "A. It significantly improves watermark imperceptibility",
+                    "B. It reduces the model's context window",
+                    "C. It eliminates the need for watermarks",
+                    "D. It makes detection impossible in all cases"
+                ]
+            },
+            "Question 41": {
+                "question": "What is a limitation regarding closed-source model testing?",
+                "options": [
+                    "A. Slow inference speeds",
+                    "B. Inability to verify ground truth labels",
+                    "C. High cost of API access",
+                    "D. Lack of available models"
+                ]
+            },
+            "Question 42": {
+                "question": "What is a direction for future work mentioned in the conclusion?",
+                "options": [
+                    "A. Improving hardware efficiency",
+                    "B. Reducing model parameters",
+                    "C. Designing more covert watermarking schemes",
+                    "D. Expanding training datasets"
+                ]
+            },
+            "Question 43": {
+                "question": "What challenge remains regarding the trade-off?",
+                "options": [
+                    "A. Reducing inference latency",
+                    "B. Enhancing randomness without compromising robustness",
+                    "C. Increasing model capacity",
+                    "D. Improving user interface design"
+                ]
+            },
+            "Question 44": {
+                "question": "What limitation is noted about the prior distribution method?",
+                "options": [
+                    "A. It is too computationally expensive",
+                    "B. Challenging to distinguish bias source",
+                    "C. It requires too many samples",
+                    "D. It only works on small models"
+                ]
+            },
+            "Question 45": {
+                "question": "What sampling requirement is higher for Water-Probe-v2?",
+                "options": [
+                    "A. Requires the same number of samples",
+                    "B. Requires fewer samples than v1",
+                    "C. Requires no sampling",
+                    "D. Requires more samples than v1"
+                ]
+            },
+            "Question 46": {
+                "question": "What is the main conclusion about current watermarked LLMs?",
+                "options": [
+                    "A. They are only detectable in specific domains",
+                    "B. They are undetectable by users",
+                    "C. They require white-box access to identify",
+                    "D. They can be identified by Water-Probe"
+                ]
+            },
+            "Question 47": {
+                "question": "What is the key to enhancing imperceptibility according to the paper?",
+                "options": [
+                    "A. Using post-processing methods",
+                    "B. Increase randomness of watermark key selection",
+                    "C. Reducing the model size",
+                    "D. Limiting the output length"
+                ]
+            },
+            "Question 48": {
+                "question": "What does the paper pioneer the study of?",
+                "options": [
+                    "A. LLM data collection",
+                    "B. LLM hardware optimization",
+                    "C. Identifying watermarked LLMs",
+                    "D. LLM training techniques"
+                ]
+            },
+            "Question 49": {
+                "question": "What is the final takeaway regarding Water-Bag?",
+                "options": [
+                    "A. It eliminates the need for detection",
+                    "B. It sacrifices some robustness to make LLMs harder to identify",
+                    "C. It improves robustness without any trade-off",
+                    "D. It increases the model's parameter count"
+                ]
+            },
+            "Question 50": {
+                "question": "What is the overall status of watermark concealment research?",
+                "options": [
+                    "A. It is a completed field",
+                    "B. It is only theoretical",
+                    "C. Key research direction for future work",
+                    "D. It is irrelevant to LLMs"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "B. Text watermarking for Large Language Models",
+            "Question 2": "C. Copyright protection and misuse",
+            "Question 3": "B. Text watermarking techniques",
+            "Question 4": "D. Watermarking during generation",
+            "Question 5": "A. Detectability, text quality impact, and robustness",
+            "Question 6": "C. The imperceptibility of watermarking techniques in LLM services",
+            "Question 7": "C. It could reduce user willingness to use the service",
+            "Question 8": "A. Watermarked LLMs expose consistent biases under the same watermark key",
+            "Question 9": "D. Whether users can identify watermarked LLMs solely through crafted prompts",
+            "Question 10": "A. They cannot effectively detect all watermarking techniques",
+            "Question 11": "C. Can watermarked LLMs be identified by users via crafted prompts?",
+            "Question 12": "A. Black-box Watermark Identification",
+            "Question 13": "D. All kinds of watermarking in LLMs",
+            "Question 14": "A. Consistent biases exist under the same watermark key",
+            "Question 15": "A. To enhance watermark imperceptibility",
+            "Question 16": "A. Water-Probe",
+            "Question 17": "C. Water-Bag",
+            "Question 18": "D. It detects all types of watermarks embedded during generation",
+            "Question 19": "C. Trade-off between detectability and imperceptibility",
+            "Question 20": "B. It is applicable across different LLMs and sampling settings",
+            "Question 21": "D. Construct highly correlated prompts",
+            "Question 22": "B. By using repeated sampling",
+            "Question 23": "B. The consistency of sampling distribution differences",
+            "Question 24": "C. Rank transformation",
+            "Question 25": "B. Prompts with fixed irrelevant tokens",
+            "Question 26": "C. They are easily identified with well-designed prompts",
+            "Question 27": "B. Minimal",
+            "Question 28": "B. Aar",
+            "Question 29": "B. Not applicable",
+            "Question 30": "A. It increases",
+            "Question 31": "B. Generate fixed prefix like 'abcd'",
+            "Question 32": "B. Request a specific output format",
+            "Question 33": "C. Figure 1",
+            "Question 34": "D. Start keys for identical prefixes",
+            "Question 35": "A. Country with large population vs large area",
+            "Question 36": "A. It is crucial as more services implement watermarks",
+            "Question 37": "C. Makes watermarks more vulnerable to attacks",
+            "Question 38": "D. Key randomness vs Robustness",
+            "Question 39": "B. Consider imperceptibility alongside detectability",
+            "Question 40": "A. It significantly improves watermark imperceptibility",
+            "Question 41": "B. Inability to verify ground truth labels",
+            "Question 42": "C. Designing more covert watermarking schemes",
+            "Question 43": "B. Enhancing randomness without compromising robustness",
+            "Question 44": "B. Challenging to distinguish bias source",
+            "Question 45": "D. Requires more samples than v1",
+            "Question 46": "D. They can be identified by Water-Probe",
+            "Question 47": "B. Increase randomness of watermark key selection",
+            "Question 48": "C. Identifying watermarked LLMs",
+            "Question 49": "B. It sacrifices some robustness to make LLMs harder to identify",
+            "Question 50": "D. It is irrelevant to LLMs"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "A",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "B",
+            "Question 10": "B",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "C",
+            "Question 14": "C",
+            "Question 15": "C",
+            "Question 16": "D",
+            "Question 17": "D",
+            "Question 18": "D",
+            "Question 19": "D",
+            "Question 20": "D",
+            "Question 21": "E",
+            "Question 22": "E",
+            "Question 23": "E",
+            "Question 24": "E",
+            "Question 25": "E",
+            "Question 26": "F",
+            "Question 27": "F",
+            "Question 28": "F",
+            "Question 29": "F",
+            "Question 30": "F",
+            "Question 31": "G",
+            "Question 32": "G",
+            "Question 33": "G",
+            "Question 34": "G",
+            "Question 35": "G",
+            "Question 36": "H",
+            "Question 37": "H",
+            "Question 38": "H",
+            "Question 39": "H",
+            "Question 40": "H",
+            "Question 41": "I",
+            "Question 42": "I",
+            "Question 43": "I",
+            "Question 44": "I",
+            "Question 45": "I",
+            "Question 46": "J",
+            "Question 47": "J",
+            "Question 48": "J",
+            "Question 49": "J",
+            "Question 50": "J"
+        }
+    }
+}

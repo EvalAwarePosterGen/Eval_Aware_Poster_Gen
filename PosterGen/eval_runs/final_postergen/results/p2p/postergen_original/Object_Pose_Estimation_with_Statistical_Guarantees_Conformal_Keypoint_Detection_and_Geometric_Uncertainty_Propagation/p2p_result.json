@@ -1,0 +1,111 @@
+{
+  "model": "postergen_original",
+  "file_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation",
+  "common": {
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster adheres well to the 'Dimension Appropriateness' criterion. It maintains a standard landscape aspect ratio similar to the official ground truth poster, which is typical for academic conference displays (e.g., CVPR). The layout utilizes a three-column structure that fits comfortably within the width, avoiding extreme length-to-width proportions. The content scope, including text, figures, and charts, is distributed effectively across the canvas without appearing cramped or excessively sparse, indicating the chosen dimensions are suitable for the amount of information presented.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster accurately displays the complete paper title, matching the official poster exactly. However, regarding the author names, the generated poster uses initials ('H. Yang, M. Pavone') instead of the full names ('Heng Yang and Marco Pavone') found in the official poster. While the authors are correctly identified, this abbreviation technically does not meet the specific criterion requirement for 'full author names'.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster maintains a standard three-column layout with consistent margins, avoiding excessive emptiness. However, compared to the official poster, it suffers from visual overcrowding. The official poster utilizes large graphical elements (such as the central method diagram and large heatmaps) to create visual breathing room and balance the text density. In contrast, the generated poster shrinks these key visuals into small thumbnails and fills the majority of the space with dense text blocks (e.g., 'Existing Approaches Fall Short', 'RANSAG and Error Bounds'). This high text-to-image ratio reduces the effective white space, making the content feel cramped and less visually balanced than the ground truth.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster fails to meet the 'Optimal Visual-to-Text Ratio' criterion effectively. The evaluation criteria state that higher image content is preferable when contextually appropriate. For a computer vision research poster (Object Pose Estimation), visual elements like pipeline diagrams, 3D models, and result plots are essential for conveying the method and findings. The ground truth poster maintains a strong balance, using large, clear diagrams for the method section and spreading visual results throughout. In contrast, the generated poster is heavily text-dominated. It shrinks the critical method pipeline diagram into a small, hard-to-read thumbnail and replaces visual mathematical steps with dense text blocks. The bottom two-thirds of the generated poster consist almost entirely of text, significantly reducing the image coverage proportion compared to the ground truth. This makes the content less visually engaging and harder to grasp quickly, which is a key purpose of a poster.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster demonstrates strong contextual relevance. Images are logically placed adjacent to the text they illustrate. For example, the 'Our Conformal Framework' section places the method diagram directly above the textual description of the stages, and the 'Coverage and Accuracy Results' section positions the experimental charts above the corresponding analysis bullet points. The thematic connection is clear, as the visualizations (probability distributions, flowcharts, bar charts) directly support the claims made in the adjacent text. However, the score is not a perfect 5 because the method diagram in the generated poster is compressed into a small thumbnail compared to the ground truth, which slightly diminishes its ability to enhance comprehension of the specific steps (Step 1 vs Step 2) compared to the more spacious and integrated layout of the official poster.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster generally meets the criteria for image uniqueness (no internal duplication) and basic visual clarity (text and graphs are legible). However, points are deducted for visual quality and fidelity issues. Specifically, the 'Our Conformal Framework' section includes a low-resolution, shrunk thumbnail of the original poster, which is poor practice for visual presentation. Furthermore, the top-left section features a line graph (probability density function) that does not exist in the ground truth poster, indicating a hallucination of visual content. The charts on the right, while clear, appear to be lower-fidelity recreations of the original vector graphics.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster demonstrates strong visual consistency with academic standards and branding requirements. It effectively utilizes the NVIDIA and CVPR logos, maintaining the required branding presence, although the placement is clustered on the top right rather than split like the ground truth. The color scheme is cohesive, employing a professional palette of black text on a white background with blue accents for section headers, which aligns well with the CVPR branding and the official poster's use of blue. Typography is clean, sans-serif, and hierarchical, ensuring readability and adhering to academic norms. The overall design structure (three columns, distinct sections) mirrors the ground truth's layout logic, creating a unified and professional appearance.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster demonstrates excellent self-contained explanation capabilities. It restructures the content into a logical narrative flow that guides the reader from the problem statement ('Why Safety Guarantees Matter' and 'Existing Approaches Fall Short') to the solution ('Our Conformal Framework' and 'RANSAG and Error Bounds') and finally to the validation ('Coverage and Accuracy Results' and 'Worst-case Error Bound Quality'). Unlike the ground truth which relies heavily on dense mathematical blocks and a complex flowchart, the generated poster uses clear bullet points to explain the methodology and algorithm steps. Crucially, the results sections include interpretive text that explains what the charts demonstrate (e.g., specific coverage percentages and bound behaviors), ensuring a viewer can understand the findings without verbal assistance. The context provided at the beginning ensures the motivation is clear without needing the presenter to elaborate on why safety guarantees are needed.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster exhibits excellent information flow logic. It organizes the content into a clear three-column layout that aligns with the standard research narrative: Problem/Motivation (Left Column), Method (Center Column), and Results (Right Column). Specifically, it starts with 'Why Safety Guarantees Matter' and 'Existing Approaches Fall Short' to establish context and gaps, moves to 'Our Conformal Framework' and 'RANSAG and Error Bounds' to explain the solution, and concludes with 'Coverage and Accuracy Results' and 'Worst-case Error Bound Quality' to validate the work. This left-to-right, top-to-bottom progression is intuitive and effectively guides the viewer through the research story without confusion, matching the logical structure of the ground truth while offering a clean, structured presentation.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster demonstrates high fidelity in terminology (e.g., PURSE, RANSAG, Conformal Keypoint Detection) and general findings (statistical guarantees, coverage results). However, it fails to meet the 'identical' requirement for data representations and formulas. Specifically: 1) The key mathematical formulas defining the method (e.g., the PURSE set definition, nonconformity score calculation) present in the official poster are omitted or replaced with a generic conformal prediction formula in a new section. 2) The detailed performance table ('Performance guarantees without sacrificing performance') from the official poster is completely missing, replaced by text summaries. 3) The generated poster adds sections not present in the official poster (e.g., 'Existing Approaches Fall Short') and includes graphs not found in the ground truth. While the core message is preserved, the specific content representations are not identical.",
+      "score": 3,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "The poster title explicitly includes key terms such as 'Object Pose', 'Statistical Guarantees', and 'Conformal'.": {
+      "reason": "The evaluation criterion requires the poster title to explicitly include the key terms 'Object Pose', 'Statistical Guarantees', and 'Conformal'. The generated poster's title is 'Object Pose Estimation with Statistical Guarantees: Conformal Keypoint Detection and Geometric Uncertainty Propagation'. This title clearly contains all three required phrases ('Object Pose', 'Statistical Guarantees', and 'Conformal'), matching the ground truth title perfectly in this regard. Therefore, the criterion is fully met.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The RANSAG algorithm is explicitly named and described as the method for computing the average pose.": {
+      "reason": "The evaluation criterion requires that the RANSAG algorithm be explicitly named and described as the method for computing the average pose. In the generated poster, there is a dedicated section titled 'RANSAG and Error Bounds'. Within this section, the text explicitly states: 'RANSAG Algorithm: Samples 1000 trials from PURSE, accepts valid poses, computes rotation/translation averaging'. This clearly names the algorithm and describes its function as computing the average pose (rotation/translation averaging), fully satisfying the criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Experimental results include a plot or table validating that PURSE coverage probability matches the user-specified confidence level.": {
+      "reason": "The generated poster meets the evaluation criteria effectively. It includes a dedicated section titled 'Coverage and Accuracy Results' which features bar charts (plots) comparing empirical coverage against theoretical coverage. Furthermore, the text explicitly validates the match between PURSE coverage probability and the user-specified confidence level, stating: 'Empirical Coverage: LMO dataset shows ~90% coverage at ε=0.1, ~60% at ε=0.4 (within ±5% of theoretical 1-ε)'. This directly corresponds to the requirement of validating that coverage probability matches the confidence level through plots or tables.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster layout logically separates sections into Motivation, Methodology (Conformal/Propagation), and Experimental Validation.": {
+      "reason": "The generated poster successfully meets the evaluation criterion by logically separating the content into the three required sections. 1) Motivation is covered in the left column under 'Why Safety Guarantees Matter' and 'Existing Approaches Fall Short'. 2) Methodology is clearly presented in the middle column with 'Our Conformal Framework' (covering Conformal Keypoint Detection) and 'RANSAG and Error Bounds' (covering Geometric Uncertainty Propagation). 3) Experimental Validation is located in the right column with 'Coverage and Accuracy Results' and 'Worst-case Error Bound Quality'. This structure mirrors the logical flow of the official poster (Motivation -> Method -> Experiments), ensuring clear separation and organization of the scientific narrative.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Quantitative results compare the average pose accuracy against representative baseline methods (e.g., PVNet or sparse keypoint methods).": {
+      "reason": "The evaluation criterion requires quantitative results comparing average pose accuracy against representative baseline methods (e.g., PVNet). The official poster (ground truth) includes a detailed table at the bottom right titled 'Performance guarantees without sacrificing performance' which explicitly compares accuracy metrics (like ADD) against methods such as PVNet, DenseFusion, and PoseCNN. The generated poster, however, lacks this specific quantitative comparison. While it mentions baseline methods textually in the 'Existing Approaches Fall Short' section and presents charts in the 'Coverage and Accuracy Results' section, these charts focus on empirical coverage probabilities and error bound quality rather than comparing average pose accuracy metrics against the specified baselines. Therefore, the specific requirement for quantitative accuracy comparison is not met.",
+      "score": 0,
+      "max_score": 5
+    },
+    "Key mathematical equations (e.g., nonconformity functions or coverage guarantees) are displayed legibly with defined variables.": {
+      "reason": "The generated poster does not adequately meet the criterion. While the official poster prominently displays specific mathematical equations for the nonconformity score (e.g., r = max(...)), the validity condition, and the Pose Uncertainty Set (PURSE) with clearly defined variables, the generated poster largely omits these. It includes only one generic conformal prediction probability equation at the top left, without explicitly defining the variables within it. The core mathematical formulations describing the method's nonconformity functions and uncertainty propagation are replaced by textual bullet points rather than being displayed as legible equations.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Visual elements clearly distinguish between probabilistic uncertainty sets and deterministic point estimates.": {
+      "reason": "The generated poster does not clearly satisfy the criterion. While it includes a thumbnail of the original method diagram (which contains heatmaps and 3D shapes distinguishing sets from points), this image is too small to be legible or effective as a primary visual element. The new visual element added ('Why Safety Guarantees Matter') is a probability density function graph, which represents uncertainty abstractly but does not visually contrast a deterministic point estimate against a probabilistic uncertainty set in the context of the object pose (e.g., showing a point vs. a region on an object). The distinction is largely reliant on text descriptions ('prediction sets', 'PURSE') rather than clear, prominent visual metaphors.",
+      "score": 2,
+      "max_score": 5
+    },
+    "A pipeline diagram visually demonstrates the transformation from input heatmaps to circular or elliptical keypoint prediction sets.": {
+      "reason": "The generated poster includes a pipeline diagram within the 'Our Conformal Framework' section, which corresponds to the 'Method' section of the official poster. This diagram visually outlines the flow from inputs to outputs. Additionally, the text below the diagram explicitly states 'Heatmaps converted to circular/elliptical prediction sets', reinforcing the visual content. However, the official poster features a dedicated, large, and clear visualization for 'Step 1: Conformal Keypoint Detection' that explicitly shows a heatmap with a circular prediction set. In the generated poster, this specific detail is compressed into a small thumbnail, making the visual demonstration of the 'heatmap to circular/elliptical set' transformation less distinct and harder to see compared to the ground truth. Therefore, while the criterion is largely met through the combination of the diagram and text, the visual clarity is slightly compromised.",
+      "score": 4,
+      "max_score": 5
+    },
+    "The Pose Uncertainty Set (PURSE) is defined and visually represented (e.g., via 3D bounds or manifold plots).": {
+      "reason": "The generated poster meets the evaluation criteria. The Pose Uncertainty Set (PURSE) is visually represented in the 'Our Conformal Framework' section, which includes a composite image of the method pipeline containing the 3D manifold plot (yellow/green surface) seen in the ground truth. Additionally, PURSE is defined textually in the 'RANSAG and Error Bounds' and 'Worst-case Error Bound Quality' sections, where its properties and usage (e.g., sampling trials, covering ground truth) are described. The criterion allows for definition via 3D bounds, which is present in the visual.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Worst-case error bounds are illustrated, showing the difference between average pose and groundtruth (e.g., using colored duck models).": {
+      "reason": "The evaluation criterion requires that worst-case error bounds be illustrated, specifically suggesting the use of colored duck models to show the difference between average pose and ground truth. The generated poster does include the relevant image (the yellow 3D model with the blue uncertainty shape) within the 'Our Conformal Framework' section as a small thumbnail. However, points are deducted because this illustration is not prominent; it is buried within a composite image and is too small to clearly convey the details of the error bounds. Additionally, the section specifically titled 'Worst-case Error Bound Quality' does not feature this illustration, relying instead on text and scatter plots, which makes the connection between the visual model and the specific bounds less direct than in the official poster.",
+      "score": 3,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.78,
+  "specific_score": 0.7,
+  "duration_seconds": 101.129
+}

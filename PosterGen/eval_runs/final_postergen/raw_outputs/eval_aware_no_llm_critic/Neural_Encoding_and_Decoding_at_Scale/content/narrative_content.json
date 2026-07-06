@@ -1,0 +1,11 @@
+{
+  "and": "Large-scale models now leverage multi-animal data to characterize relationships between neural activity and behavior.",
+  "but": "However, existing models focus exclusively on either encoding or decoding, failing to capture the bidirectional relationship between brain and behavior.",
+  "therefore": "We introduce NEDS, a unified model enabling simultaneous encoding and decoding via novel multitask-masking. It achieves state-of-the-art performance on both tasks and reveals emergent brain region predictions without explicit training.",
+  "poster_hook": "One Model, Two Ways: Unlocking the Bidirectional Brain-Behavior Code",
+  "key_impact": "This work advances towards a foundation model of the brain, enabling seamless translation between neural activity and behavior for neurotechnology and neuroscience.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

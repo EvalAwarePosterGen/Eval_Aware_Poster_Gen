@@ -1,0 +1,51 @@
+{
+  "visual_scores": {
+    "visual_hierarchy": 0.4,
+    "readability": 0.8,
+    "layout_balance": 0.5,
+    "figure_text_alignment": 0.85,
+    "aesthetic_coherence": 0.6
+  },
+  "observations": [
+    "Header contains placeholder text 'Untitled' and 'Authors not found', breaking the primary visual hierarchy.",
+    "Right column is significantly denser (96% utilization) compared to left (72%) and middle (66%).",
+    "'Emergent Brain Representations' section contains a complex 6-panel figure grid that may be hard to parse quickly.",
+    "Header logos are unbalanced; ICML logo is much larger than Columbia University logo.",
+    "Typography is consistent and legible with good contrast."
+  ],
+  "risks": [
+    "Identity Risk: Viewers cannot identify the paper title or authors, reducing credibility and recall.",
+    "Fatigue Risk: The overloaded right column may cause viewers to skip the final results section.",
+    "Comprehension Risk: Dense figure grids in the bottom right require close inspection, hindering the 5-second skim."
+  ],
+  "suggested_next_repairs": [
+    {
+      "action": "emphasize_section",
+      "target": "Header Title and Authors",
+      "rationale": "Replace placeholder text to establish clear visual hierarchy and identity."
+    },
+    {
+      "action": "move_section",
+      "target": "Emergent Brain Representations",
+      "rationale": "Column balance gap is high (0.297); move content from overloaded right column to middle."
+    },
+    {
+      "action": "reduce_visual",
+      "target": "Emergent Brain Representations Figure",
+      "rationale": "Complex 6-panel grid reduces readability; simplify or enlarge for poster scale."
+    }
+  ],
+  "status": "complete",
+  "image_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/eval_aware_no_llm_critic/Neural_Encoding_and_Decoding_at_Scale/poster.png",
+  "input_tokens": 200,
+  "output_tokens": 2003.3000000000002,
+  "score_normalization_version": "vlm_score_norm_v1",
+  "visual_scores_raw": {
+    "visual_hierarchy": 0.4,
+    "readability": 0.8,
+    "layout_balance": 0.5,
+    "figure_text_alignment": 0.85,
+    "aesthetic_coherence": 0.6
+  },
+  "score_scale_detected": "unit"
+}

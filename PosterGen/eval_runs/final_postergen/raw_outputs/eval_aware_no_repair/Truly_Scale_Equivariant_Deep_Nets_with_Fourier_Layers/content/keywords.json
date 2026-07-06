@@ -1,0 +1,49 @@
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": [],
+      "bold": [
+        "anti-aliasing",
+        "discrete domain",
+        "Scale-Equivariance"
+      ],
+      "italic": [
+        "Nyquist"
+      ]
+    },
+    "method": {
+      "bold_contrast": [
+        "Fourier layers"
+      ],
+      "bold": [
+        "frequency dependency constraints",
+        "Kernel localization",
+        "Scale-Equivariant Pooling"
+      ],
+      "italic": [
+        "Scale-Equivariant"
+      ]
+    },
+    "results": {
+      "bold_contrast": [],
+      "bold": [
+        "MNIST-Scale",
+        "0.9889 accuracy",
+        "Scale-consistency rate",
+        "0.9716",
+        "0.9606 accuracy",
+        "1k samples"
+      ],
+      "italic": [
+        "Ablation Study"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 1,
+    "total_bold": 12,
+    "total_italic": 3,
+    "sections_processed": 3,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

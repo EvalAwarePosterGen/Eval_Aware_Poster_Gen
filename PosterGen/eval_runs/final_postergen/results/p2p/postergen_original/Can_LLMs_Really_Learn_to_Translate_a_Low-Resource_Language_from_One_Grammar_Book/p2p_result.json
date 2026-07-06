@@ -1,0 +1,111 @@
+{
+  "model": "postergen_original",
+  "file_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book",
+  "common": {
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster fails to meet the criterion for optimal visual-to-text ratio. It is overwhelmingly text-heavy, relying on dense bullet points to convey information that is visually represented in the official poster. The official poster effectively uses multiple charts (for Translation, Grammaticality Judgment, Gloss Prediction) and diagrams (Grammar Book structure) to break up text and illustrate data. In contrast, the generated poster includes only one small chart and lacks visual representations for the results and experimental setup, making the content difficult to scan and less engaging.",
+      "score": 1,
+      "max_score": 5
+    },
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The poster accurately displays the complete paper title. However, the author names are abbreviated to initials (e.g., 'S. Aycock' instead of 'Seth Aycock'), which does not fully satisfy the criterion requiring 'full author names'.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster fails to align images logically with adjacent text. The only significant data visualization (a bar chart showing accuracy) is placed under the 'Methodology' section, but its content (performance metrics) logically belongs to the 'Results & Analysis' section. Consequently, the 'Results & Analysis' section, which makes specific quantitative claims, lacks the visual support needed to enhance comprehension. This misplacement disrupts the thematic connection between the text and the visuals, unlike the ground truth where specific graphs are placed directly next to the corresponding analysis sections (e.g., Translation graph next to Translation text).",
+      "score": 1,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster significantly lacks the unique visual elements present in the ground truth, such as the central grammar book illustration and the translation scatter plot. It relies heavily on dense text blocks to convey information that should be visualized, reducing the visual clarity and effectiveness expected of a research poster. While the single bar chart included is clear and not duplicated within the poster, the overall absence of key diagrams and plots results in poor image quality and uniqueness relative to the official version.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster utilizes a standard landscape orientation with a balanced aspect ratio, similar to the official ground truth. It avoids extreme proportions (neither too wide nor too tall), making it suitable for a typical conference display environment. The content is organized into a three-column layout that fits well within the dimensions, ensuring the scope of the information is appropriately accommodated without distortion or excessive whitespace.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster exhibits excellent balanced white space. It employs a clean three-column layout with consistent margins and clear gutters between sections, preventing visual overcrowding. The spacing between text blocks, bullet points, and headers is sufficient to ensure readability without creating excessive empty areas. The content is distributed evenly across the columns, avoiding large, awkward gaps while maintaining a professional and uncluttered appearance.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster fails to maintain the visual consistency and cohesive branding of the official ground truth poster. The official poster features a distinctive dark blue color scheme used in the header, footer, and a central highlight box, along with specific color-coding for text (green for grammar, purple for typology). The generated poster uses a generic white background with standard black text and a basic three-column layout, lacking the specific design elements, color palette, and visual hierarchy of the original. While it adheres to general academic standards for readability, it does not replicate the specific branding or design language of the ground truth.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster is highly self-contained. It follows a logical academic structure (Abstract, Introduction, Methodology, Experimental Setup, Results & Analysis) that clearly guides the reader through the research narrative without needing verbal explanation. It explicitly defines the problem context, research question, methodology (including specific techniques like 'Grammar Book Filtering' and 'Typological Prompting'), and detailed results with specific metrics. The key findings are summarized in multiple sections (Abstract, Introduction, and Results), ensuring the main takeaways are immediately clear to a standalone reader.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster accurately captures the core research findings, conclusions, and key terminology presented in the official poster (e.g., the superiority of parallel examples over grammar explanations for translation, and the utility of typological prompts for linguistic tasks). The text summaries in the 'Results & Analysis' section align well with the official poster's data trends. However, there are fidelity issues: the venue logo is incorrect (ICLR instead of ILC/University of Amsterdam), and specific experimental details (e.g., the use of 'Gemini-1.5-Flash') are included in the generated poster but are not present in the official poster's text. Additionally, visual data representations are reorganized (a results chart is placed under 'Methodology') and some charts from the official poster are omitted as images.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster follows a standard academic paper structure (Abstract/Introduction -> Methodology -> Results), which provides a basic, intuitive left-to-right narrative sequence. However, the information flow logic is flawed in several ways compared to the ground truth. Firstly, there is significant redundancy between the 'Abstract' and 'Introduction' sections, which disrupts the flow by forcing the viewer to read similar information twice. Secondly, a results graph (Grammaticality Judgment) is incorrectly placed within the 'Methodology' section, creating a logical disconnect between the visual evidence and the text describing the methods. Finally, unlike the ground truth which centrally highlights key findings to guide the viewer immediately to the core contribution, the generated poster buries the main findings within text blocks, making the narrative less engaging and harder to scan.",
+      "score": 3,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "The poster explicitly states the research question regarding whether LLMs can learn translation from grammar books versus parallel examples.": {
+      "reason": "The generated poster explicitly states the research question in multiple sections. In the 'Abstract' under 'Research Question', it says 'We question the claimed utility of grammatical explanations for XLR MT with LLMs.' In the 'Introduction' section, it reiterates this: 'Research Question: We question the claimed utility of grammatical explanations for XLR MT with LLMs.' Furthermore, the 'Key Finding' in the abstract and the 'Results & Analysis' section explicitly contrast 'parallel examples' against 'grammatical explanations' (e.g., 'Almost all improvements stem from parallel examples rather than grammatical explanations' and 'Parallel vs Explanations: BOOKpara outperforms BOOKnon-para'). This directly addresses the criterion of stating the research question regarding learning from grammar books (explanations) versus parallel examples.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Results for linguistic tasks such as grammaticality judgment or gloss prediction are included to show where grammatical knowledge is effective.": {
+      "reason": "The generated poster meets the criterion. It includes a bar chart (located in the top middle section) that visually corresponds to the 'Grammaticality Judgment' results from the official poster, showing accuracy across different conditions. Furthermore, the 'Results & Analysis' section explicitly textually reports results for 'IGT Prediction' (gloss prediction), noting that specific prompting strategies lead to improved morpheme accuracy. Both linguistic tasks are represented to demonstrate the effectiveness of grammatical knowledge in those specific areas.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster includes a comparison between long-context LLMs (e.g., Gemini) and fine-tuned smaller models (e.g., NLLB) on translation tasks.": {
+      "reason": "The generated poster explicitly satisfies the criterion. In the 'Experimental Setup' section, it lists 'Gemini-1.5-Flash (1M context)' representing long-context LLMs and 'NLLB-1.3B' representing fine-tuned smaller models. Furthermore, the 'Results & Analysis' section directly compares their performance, stating that 'NLLB achieves competitive results within 0.2 CHRF++ of Gemini', which confirms a comparison on translation tasks.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The methodology section distinguishes between parallel examples (BOOKpara) and grammatical explanations (BOOKnon-para) as separate input conditions.": {
+      "reason": "The generated poster successfully meets the criterion. The 'Methodology' section explicitly states 'Manually separate parallel examples from grammatical explanations to disentangle translation signal.' Furthermore, the 'Experimental Setup' section defines the specific data subsets 'BOOKpara (parallel only)' and 'BOOKnon-para (explanations only)', clearly establishing them as separate input conditions for the evaluation, which aligns with the requirement to distinguish between these two types of inputs.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The conclusion clearly recommends prioritizing parallel data collection over linguistic descriptions for low-resource machine translation.": {
+      "reason": "The generated poster explicitly meets the criterion. In the 'Abstract' section, under 'Recommendation', it clearly states: 'Data collection for XLR translation should focus on parallel data over linguistic description.' This directly corresponds to the requirement to recommend prioritizing parallel data collection over linguistic descriptions. Furthermore, the 'Key Finding' and 'Key Conclusion' sections reinforce this by noting that improvements stem from parallel examples rather than grammatical explanations.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Translation performance results (e.g., CHRF++ scores) are presented comparing the full grammar book against subsets containing only parallel data.": {
+      "reason": "The generated poster mentions CHRF++ scores in the 'Results & Analysis' section, but it uses them to compare the parallel data subset ('BOOKpara') against the non-parallel/explanation subset ('BOOKnon-para'), stating 'BOOKpara outperforms BOOKnon-para'. It does not explicitly present translation performance results comparing the *full grammar book* against the *subset containing only parallel data* as required by the criterion. The visual chart provided displays 'Accuracy (%)' for linguistic tasks (Gloss Prediction, etc.), not translation performance (CHRF++).",
+      "score": 1,
+      "max_score": 5
+    },
+    "The typological feature prompting method is described as a way to incorporate high-level grammatical knowledge.": {
+      "reason": "The generated poster meets the criterion. In the 'Methodology' section, it explicitly lists 'Typological Prompting' and describes it as a method to 'Extract categorical features from Grambank using rule-based templates for linguistic tasks.' This accurately reflects the concept of incorporating high-level grammatical knowledge (typological features) into the prompting method, consistent with the official poster's description of capturing phenomena like word order and noun cases.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster layout follows a logical scientific narrative flow from introduction to methods, results, and conclusions.": {
+      "reason": "The generated poster adheres strictly to a logical scientific narrative flow. It is organized into clear, labeled sections that progress naturally: starting with an Abstract and Introduction (defining the problem and research questions), moving to Methodology and Experimental Setup (describing the approach and data), and concluding with Results & Analysis (presenting findings and key conclusions). The column-based layout guides the reader from left to right through this standard IMRaD (Introduction, Methods, Results, and Discussion) structure effectively.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Experimental results are summarized using visual aids like tables or bar charts rather than purely textual paragraphs.": {
+      "reason": "The generated poster fails to fully meet the criterion. While it includes one bar chart (placed under the 'Methodology' section), the dedicated 'Results & Analysis' section summarizes key experimental findings (such as translation performance and gloss prediction accuracy) using purely textual bullet points. In contrast, the ground truth poster visualizes these specific results using a scatter plot and bar charts. The generated poster converts the ground truth's visual data representations into text, violating the preference for visual aids over textual paragraphs for results.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Text density is managed with bullet points or concise summaries to ensure key findings are legible.": {
+      "reason": "The generated poster excellently meets the criterion by consistently using bullet points across all sections (Abstract, Introduction, Methodology, Results & Analysis, Experimental Setup) to manage text density. The content within these bullets is concise, often employing bold headers for quick scanning (e.g., '**Key Finding**', '**Problem Context**'). This structure ensures that the text is not overwhelming and that key findings remain legible and easy to digest, adhering strictly to the requirement for bullet points or concise summaries.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.64,
+  "specific_score": 0.86,
+  "duration_seconds": 162.566
+}

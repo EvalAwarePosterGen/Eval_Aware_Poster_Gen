@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "The poster clearly states the problem of tenant eviction outreach and the objective of maximizing identified at-risk households within a limited budget.",
+      "max_score": 5
+    },
+    {
+      "description": "The Active Geospatial Search (AGS) framework is defined, distinguishing it from conventional active search methods.",
+      "max_score": 5
+    },
+    {
+      "description": "The Hierarchical AGS (HAGS) architecture is visualized, showing the separation between region-level and parcel-level policies.",
+      "max_score": 5
+    },
+    {
+      "description": "The reinforcement learning approach is explained, specifically how exploration and exploitation are balanced during the search.",
+      "max_score": 5
+    },
+    {
+      "description": "Input data types are specified, including both tabular features and overhead or satellite imagery.",
+      "max_score": 5
+    },
+    {
+      "description": "Quantitative results are presented showing HAGS performance against baseline methods, such as targets found versus cost.",
+      "max_score": 5
+    },
+    {
+      "description": "A map or geospatial visualization is included to illustrate the search area, regions, or parcel distribution.",
+      "max_score": 5
+    },
+    {
+      "description": "The budget constraint and travel cost components are explicitly mentioned in the problem formulation or method section.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster follows a logical flow with clear section headings organizing Problem, Method, Results, and Conclusion.",
+      "max_score": 5
+    },
+    {
+      "description": "Text density is appropriate for a poster format, with font sizes and contrast sufficient for readability at a distance.",
+      "max_score": 5
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "_page_0_Figure_8.jpeg": {
+    "block_id": "/page/0/Figure/8",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 1. An example of ELO score. The error bar represents\nthe standard deviation and the error line represents the difference\nbetween the maximum or minimum value and the mean value. The\nline chart represents the ELO scores estimated from the records of\nthe specific annotator.\n"
+    ],
+    "page": 0
+  },
+  "_page_1_Figure_1.jpeg": {
+    "block_id": "/page/1/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 2. The traditional iterative ELO method and our proposed\nam-ELO method based on MLE.\n"
+    ],
+    "page": 1
+  },
+  "_page_5_Figure_1.jpeg": {
+    "block_id": "/page/5/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 3. The result of each LLMs on different evaluation method. Specifically, the line chart represents the normalized ELO scores↑\n(ranging from 0 to 1) of each LLM under different evaluation methods. The bar chart represents the Loss↓ (log-likelihood function) of\neach LLM's match records under different evaluation methods.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Table_3.jpeg": {
+    "block_id": "/page/5/Table/3",
+    "block_type": "Table",
+    "captions": [
+      "The bar chart in Figure 3 presents the mean log-likelihood\nloss for each method. As shown, the loss difference be-\ntween m-ELO and ELO, which share the same probability\nfunction, is minimal, while the loss for am-ELO is signifi-\ncantly lower than the other two methods. This indicates that\nam-ELO demonstrates better fitting ability. Furthermore, as\nshown in Table 2, am-ELO significantly outperforms the\nother two baseline models in prediction tasks, suggesting\nthat am-ELO exhibits superior generalization ability. This\n",
+      "Figure 4. The heatmap shows the number of victories in battles\nbetween various models (Three models with similar abilities, koala-\n13b, vicuna-7b, gpt-13b, and the better or worse models than them).\nEach number in the figure represents the times the row model wins\nthe column model in the battle.\n",
+      "Meanwhile, the line chart in Figure 3 illustrates the ELO\nscores obtained from the three ELO methods. It is clear that\nthe ranking trends of our proposed methods align closely\nwith the traditional ELO method. However, there are some\ndifferences in the rankings of specific models, such as koala-\n13b, vicuna-7b, and gpt-13b.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Table_9.jpeg": {
+    "block_id": "/page/5/Table/9",
+    "block_type": "Table",
+    "captions": [
+      "The bar chart in Figure 3 presents the mean log-likelihood\nloss for each method. As shown, the loss difference be-\ntween m-ELO and ELO, which share the same probability\nfunction, is minimal, while the loss for am-ELO is signifi-\ncantly lower than the other two methods. This indicates that\nam-ELO demonstrates better fitting ability. Furthermore, as\nshown in Table 2, am-ELO significantly outperforms the\nother two baseline models in prediction tasks, suggesting\nthat am-ELO exhibits superior generalization ability. This\n",
+      "Figure 4. The heatmap shows the number of victories in battles\nbetween various models (Three models with similar abilities, koala-\n13b, vicuna-7b, gpt-13b, and the better or worse models than them).\nEach number in the figure represents the times the row model wins\nthe column model in the battle.\n",
+      "Meanwhile, the line chart in Figure 3 illustrates the ELO\nscores obtained from the three ELO methods. It is clear that\nthe ranking trends of our proposed methods align closely\nwith the traditional ELO method. However, there are some\ndifferences in the rankings of specific models, such as koala-\n13b, vicuna-7b, and gpt-13b.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Table_10.jpeg": {
+    "block_id": "/page/5/Table/10",
+    "block_type": "Table",
+    "captions": [
+      "The bar chart in Figure 3 presents the mean log-likelihood\nloss for each method. As shown, the loss difference be-\ntween m-ELO and ELO, which share the same probability\nfunction, is minimal, while the loss for am-ELO is signifi-\ncantly lower than the other two methods. This indicates that\nam-ELO demonstrates better fitting ability. Furthermore, as\nshown in Table 2, am-ELO significantly outperforms the\nother two baseline models in prediction tasks, suggesting\nthat am-ELO exhibits superior generalization ability. This\n",
+      "Figure 4. The heatmap shows the number of victories in battles\nbetween various models (Three models with similar abilities, koala-\n13b, vicuna-7b, gpt-13b, and the better or worse models than them).\nEach number in the figure represents the times the row model wins\nthe column model in the battle.\n",
+      "Meanwhile, the line chart in Figure 3 illustrates the ELO\nscores obtained from the three ELO methods. It is clear that\nthe ranking trends of our proposed methods align closely\nwith the traditional ELO method. However, there are some\ndifferences in the rankings of specific models, such as koala-\n13b, vicuna-7b, and gpt-13b.\n"
+    ],
+    "page": 5
+  },
+  "_page_6_Figure_1.jpeg": {
+    "block_id": "/page/6/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 5. The Loss and Consistency of the evaluation method at\neach epoch on the Chatbot dataset.\n"
+    ],
+    "page": 6
+  },
+  "_page_7_Figure_1.jpeg": {
+    "block_id": "/page/7/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 6. This figure contains four line charts and four scatter plots, corresponding to the ELO score consistency under the four types of\nperturbation, as well as the changes in annotator abilities obtained from am-ELO as the level of perturbation increases.\n"
+    ],
+    "page": 7
+  },
+  "_page_7_Figure_3.jpeg": {
+    "block_id": "/page/7/Figure/3",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 7. The line chart of F1-score for outlier detection at different\nthresholds under the four types of perturbation.\n"
+    ],
+    "page": 7
+  }
+}

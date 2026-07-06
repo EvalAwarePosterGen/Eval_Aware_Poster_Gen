@@ -1,0 +1,130 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the thermal imaging problem and adversarial formulation; Middle column details the core Dual Interaction Network architecture; Right column validates performance through comparative restoration and super-resolution results.",
+      "space_utilization_approach": "Visual-heavy middle column anchors the design with the key architecture diagram; Left and Right columns balance text and comparative visuals to maximize 27.9-inch column height without overflow.",
+      "column_balance_rationale": "Left column uses one tall visual (Fig 6) to illustrate problem context; Middle column pairs key visual (Fig 2) with feature visualization (Fig 7); Right column uses two compact result figures (Fig 3, 4) to allow space for metric descriptions."
+    },
+    "sections": [
+      {
+        "section_id": "left_foundation_challenge",
+        "section_title": "Infrared Imaging Challenges",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Limitations:** Hardware constraints and environmental factors cause dynamic degradations",
+          "- \u25e6 Stripe noise, low contrast, and resolution loss impair perception",
+          "- \u25e6 Scarcity of high-quality thermal data hinders model training"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_6",
+            "visual_purpose": "Illustrates challenging degraded scenarios requiring enhancement",
+            "placement_rationale": "Visually establishes the problem context at the start of the reading flow"
+          }
+        ],
+        "spatial_rationale": "Top-left position captures initial attention; visual demonstrates the real-world degradation problem before introducing solutions."
+      },
+      {
+        "section_id": "left_foundation_formulation",
+        "section_title": "Adversarial Degradation Simulation",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Mini-Max Optimization:** Hierarchical adversarial framework for dynamic degradation",
+          "- \u25e6 Lower-level maximization generates thermal-specific corruptions",
+          "- \u25e6 Upper-level optimization restores images with high robustness"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Bottom-left completes the problem definition; text-heavy section balances the visual-heavy top section."
+      },
+      {
+        "section_id": "middle_method_core",
+        "section_title": "Dual Interaction Network",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Core Architecture:** Combines Scale Transform Module (STM) and Spiking-Guided Separation",
+          "- \u25e6 STM enhances spatial structure via up/down-sampling with dense connections",
+          "- \u25e6 Ensures compact parameters while preserving efficient feature representation"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Schematic of the major components including DAS and Dual Interaction Network",
+            "placement_rationale": "MANDATORY Key Visual placement; anchors the methodology column at top priority"
+          }
+        ],
+        "spatial_rationale": "Top-middle position holds the highest importance level; contains the mandatory key visual to drive the technical narrative."
+      },
+      {
+        "section_id": "middle_method_spiking",
+        "section_title": "Spiking-Guided Separation",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **SSM Mechanism:** Uses LIF neurons to convert spatial features into spike sequences",
+          "- \u25e6 Isolates degraded features like stripe streaks via threshold-dependent normalization",
+          "- \u25e6 Aligns thermal-specific noise patterns more effectively than standard convolutions"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_7",
+            "visual_purpose": "Feature visualization comparing performance with and without SSM",
+            "placement_rationale": "Supports the technical claim of spiking mechanism effectiveness directly below core architecture"
+          }
+        ],
+        "spatial_rationale": "Bottom-middle provides technical depth; visual evidence reinforces the methodological innovation described above."
+      },
+      {
+        "section_id": "right_results_stripe",
+        "section_title": "Stripe Noise Removal",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Performance:** Outperforms 7 competitive methods including MaskedDN and SEID",
+          "- \u25e6 Highest MI ensures inherent characteristics restored with high data fidelity",
+          "- \u25e6 Highest SD and SCD indicate superior contrast effects"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Visual comparisons of stripe noise removing with advanced competitors",
+            "placement_rationale": "Primary result visual placed top-right to immediately demonstrate efficacy"
+          }
+        ],
+        "spatial_rationale": "Top-right starts the results column with a strong comparative visual; validates the noise removal capability."
+      },
+      {
+        "section_id": "right_results_superres",
+        "section_title": "Super-Resolution Performance",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Benchmark Results:** Superior performance across five representative metrics at \u00d72 and \u00d74 scales",
+          "- \u25e6 Outperforms 9 state-of-the-art methods including SwinIR and HAT",
+          "- \u25e6 Informative metrics (MI and EN) underscore ability to preserve text"
+        ],
+        "visual_assets": []
+      }
+    ]
+  }
+}

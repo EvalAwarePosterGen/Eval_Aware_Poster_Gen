@@ -1,0 +1,17 @@
+{
+  "dataset": "postergen_enriched",
+  "method": "paper2poster_qwen3.5-plus_qwen3.5-plus",
+  "paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer",
+  "source_output": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/qwen3.5-plus_qwen3.5-plus_generated_posters/Paper2Poster-data/final_postergen/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer",
+  "poster_png": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/paper2poster_qwen3.5-plus_qwen3.5-plus/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/poster.png",
+  "poster_pptx": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/paper2poster_qwen3.5-plus_qwen3.5-plus/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/poster.pptx",
+  "poster_json": null,
+  "content_dir": null,
+  "normalized_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/paper2poster_qwen3.5-plus_qwen3.5-plus/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/paper.pdf",
+  "source_generator": "Paper2Poster.PosterAgent.new_pipeline",
+  "requested_model_name_t": "qwen3.5-plus",
+  "requested_model_name_v": "qwen3.5-plus",
+  "upstream_model_alias_t": "qwen3.5-plus",
+  "upstream_model_alias_v": "qwen3.5-plus"
+}

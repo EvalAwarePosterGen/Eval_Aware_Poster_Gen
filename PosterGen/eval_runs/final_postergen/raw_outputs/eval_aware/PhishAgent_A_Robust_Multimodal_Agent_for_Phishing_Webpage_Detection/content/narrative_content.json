@@ -1,0 +1,11 @@
+{
+  "and": "Phishing attacks cause billions in annual losses, and existing detectors rely on static rules or limited data sources.",
+  "but": "However, these approaches struggle with evolving threats, suffer from high latency, and remain vulnerable to sophisticated adversarial attacks.",
+  "therefore": "Therefore, we introduce PhishAgent, a low-latency multimodal agent achieving 96% accuracy and robust security at 5x the speed of current methods.",
+  "poster_hook": "Stop Phishing in its Tracks: 96% Accuracy at 5x the Speed.",
+  "key_impact": "Delivers real-time protection against evolving cyber threats, safeguarding users from significant financial loss.",
+  "meta": {
+    "poster_title": "PhishAgent: A Robust Multimodal Agent for Phishing Webpage Detection",
+    "authors": "T. Cao, C. Huang, Y. Li, H. Wang, A. He, N. Oo, B. Hooi"
+  }
+}

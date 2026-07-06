@@ -1,0 +1,1118 @@
+{
+    "detail": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the exact title of the research paper?",
+                "options": [
+                    "A. CAN LLMS REALLY LEARN TO TRANSLATE A LOWRESOURCE LANGUAGE FROM MULTIPLE GRAMMAR BOOKS?",
+                    "B. CAN LLMS REALLY LEARN TO TRANSLATE A LOWRESOURCE LANGUAGE FROM ONE GRAMMAR BOOK?",
+                    "C. CAN LLMS REALLY LEARN TO TRANSLATE A LOWRESOURCE LANGUAGE FROM ONE DICTIONARY?",
+                    "D. CAN LLMS REALLY LEARN TO TRANSLATE A HIGHRESOURCE LANGUAGE FROM ONE GRAMMAR BOOK?"
+                ]
+            },
+            "Question 2": {
+                "question": "Which institution is listed as the first affiliation for the authors?",
+                "options": [
+                    "A. Department of Computational Linguistics",
+                    "B. Language Technology Lab University of Amsterdam",
+                    "C. Center for Low-Resource NLP",
+                    "D. Institute for Logic, Language and Computation"
+                ]
+            },
+            "Question 3": {
+                "question": "What is the email address provided for the first author?",
+                "options": [
+                    "A. s.aycock@uva.nl",
+                    "B. s.aycock@language.lab",
+                    "C. seth.aycock@illc.nl",
+                    "D. d.stap@uva.nl"
+                ]
+            },
+            "Question 4": {
+                "question": "What motivates the use of resources like dictionaries and grammar books for XLR languages?",
+                "options": [
+                    "A. They are the only resources available for high-resource languages",
+                    "B. They lack substantial corpora for training NLP models",
+                    "C. They have too many parallel sentences for training",
+                    "D. They are easier to process than standard corpora"
+                ]
+            },
+            "Question 5": {
+                "question": "According to the text, what percentage of languages have both a dictionary and a grammar?",
+                "options": [
+                    "A. over 75%",
+                    "B. under 25%",
+                    "C. over 50%",
+                    "D. exactly 10%"
+                ]
+            },
+            "Question 6": {
+                "question": "Why are Large language models (LLMs) considered a potential solution for grammar texts?",
+                "options": [
+                    "A. They are pre-trained only on grammar books",
+                    "B. They cannot process unstructured formats",
+                    "C. They require structured data formats",
+                    "D. They can handle free-form textual instructions"
+                ]
+            },
+            "Question 7": {
+                "question": "How does the level of resources for Kalamang compare to other XLR languages?",
+                "options": [
+                    "A. unavailable compared to other XLR languages",
+                    "B. comparable to or more than thousands of XLR languages have",
+                    "C. exactly the same as high-resource languages have",
+                    "D. significantly less than most XLR languages have"
+                ]
+            },
+            "Question 8": {
+                "question": "What is the primary research question regarding grammar books and LLMs?",
+                "options": [
+                    "A. identify the best font for grammar books in prompts",
+                    "B. prove that grammar books are useless for all NLP tasks",
+                    "C. determine the cost of printing grammar books for LLMs",
+                    "D. question the claimed utility of grammatical explanations for XLR MT with LLMs"
+                ]
+            },
+            "Question 9": {
+                "question": "What is the finding regarding parallel examples for translation?",
+                "options": [
+                    "A. Parallel examples are detrimental to translation",
+                    "B. Parallel examples are essential for translation",
+                    "C. Parallel examples are only useful for high-resource languages",
+                    "D. Parallel examples are optional for translation"
+                ]
+            },
+            "Question 10": {
+                "question": "What does the typological prompting method achieve?",
+                "options": [
+                    "A. Typological prompting requires more tokens than grammar books",
+                    "B. Typological prompting is only useful for translation tasks",
+                    "C. Typological prompting underperforms explanations for all tasks",
+                    "D. Typological prompting outperforms explanations and helps linguistic tasks"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the recommendation for data collection for XLR MT?",
+                "options": [
+                    "A. data collection for XLR MT is thus better focused on parallel data over linguistic description",
+                    "B. data collection for XLR MT should ignore parallel data completely",
+                    "C. data collection for XLR MT should focus on human evaluation only",
+                    "D. data collection for XLR MT is thus better focused on linguistic description over parallel data"
+                ]
+            },
+            "Question 12": {
+                "question": "Which three languages are investigated in the study?",
+                "options": [
+                    "A. Nepali, Guarani, and English",
+                    "B. Kalamang, Spanish, and French",
+                    "C. Kalamang, Dutch, and German",
+                    "D. Kalamang, Nepali, and Guarani"
+                ]
+            },
+            "Question 13": {
+                "question": "How many pages is the Kalamang grammar book?",
+                "options": [
+                    "A. 300-page grammar book",
+                    "B. 500-page grammar book",
+                    "C. 1000-page grammar book",
+                    "D. 50-page grammar book"
+                ]
+            },
+            "Question 14": {
+                "question": "How many parallel sentences does Kalamang have?",
+                "options": [
+                    "A. over 10,000 parallel sentences",
+                    "B. under 1,000 parallel sentences",
+                    "C. exactly 500 parallel sentences",
+                    "D. over 3,000 parallel sentences"
+                ]
+            },
+            "Question 15": {
+                "question": "What is the size of the combined test set for Kalamang?",
+                "options": [
+                    "A. combined 1000 example test set for kgv",
+                    "B. combined 100 example test set for kgv",
+                    "C. combined 500 example test set for kgv",
+                    "D. combined 50 example test set for kgv"
+                ]
+            },
+            "Question 16": {
+                "question": "How are the grammar books processed for the methodology?",
+                "options": [
+                    "A. summarize the grammar books into single paragraphs",
+                    "B. remove all parallel examples from the grammar books",
+                    "C. automatically translate the grammar books into English",
+                    "D. manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text"
+                ]
+            },
+            "Question 17": {
+                "question": "Which model is fine-tuned for the Neural Machine Translation approach?",
+                "options": [
+                    "A. fine-tuning Gemini-1.5-Flash",
+                    "B. fine-tuning BERT-base",
+                    "C. fine-tuning Llama-3.1-8B",
+                    "D. fine-tuning NLLB-1.3B"
+                ]
+            },
+            "Question 18": {
+                "question": "From where are typological feature specifications extracted?",
+                "options": [
+                    "A. extract categorical typological feature specifications from parallel corpora",
+                    "B. extract categorical typological feature specifications from Grambank",
+                    "C. extract categorical typological feature specifications from dictionaries",
+                    "D. extract categorical typological feature specifications from Wikipedia"
+                ]
+            },
+            "Question 19": {
+                "question": "What is the task for the grammaticality judgment experiment?",
+                "options": [
+                    "A. identify the author of the Kalamang test sentence",
+                    "B. generate new Kalamang sentences from scratch",
+                    "C. translate the Kalamang test sentence into English",
+                    "D. choose the original Kalamang test sentence against a modified example"
+                ]
+            },
+            "Question 20": {
+                "question": "What is the context window size for the Gemini model used?",
+                "options": [
+                    "A. context window of 128k tokens",
+                    "B. context window of 1M tokens",
+                    "C. context window of 500k tokens",
+                    "D. context window of 32k tokens"
+                ]
+            },
+            "Question 21": {
+                "question": "What is the context window size for the Llama model used?",
+                "options": [
+                    "A. context of 256k tokens",
+                    "B. context of 128k tokens",
+                    "C. context of 1M tokens",
+                    "D. context of 64k tokens"
+                ]
+            },
+            "Question 22": {
+                "question": "What learning rate is used for fine-tuning Llama with LoRA?",
+                "options": [
+                    "A. constant learning rate of 1e-4",
+                    "B. constant learning rate of 1e-5",
+                    "C. constant learning rate of 1e-3",
+                    "D. variable learning rate of 1e-4"
+                ]
+            },
+            "Question 23": {
+                "question": "How many epochs are used for fine-tuning Llama with LoRA?",
+                "options": [
+                    "A. 3 epochs",
+                    "B. 10 epochs",
+                    "C. 1 epoch",
+                    "D. 5 epochs"
+                ]
+            },
+            "Question 24": {
+                "question": "How is translation evaluated automatically?",
+                "options": [
+                    "A. evaluate translation automatically with ROUGE",
+                    "B. evaluate translation automatically with METEOR",
+                    "C. evaluate translation automatically with CHRF++",
+                    "D. evaluate translation automatically with BLEU"
+                ]
+            },
+            "Question 25": {
+                "question": "Why is CHRF++ favoured over CHRF?",
+                "options": [
+                    "A. takes into account semantic meaning only",
+                    "B. takes into account word order as well as character n -gram overlap",
+                    "C. takes into account only word order",
+                    "D. takes into account only character n -gram overlap"
+                ]
+            },
+            "Question 26": {
+                "question": "What is the primary evaluation metric for IGT prediction?",
+                "options": [
+                    "A. primarily sentence accuracy",
+                    "B. primarily word accuracy",
+                    "C. primarily morpheme accuracy",
+                    "D. primarily BLEU score"
+                ]
+            },
+            "Question 27": {
+                "question": "What is the significance threshold for the regression models?",
+                "options": [
+                    "A. p < 0 . 001",
+                    "B. p < 0 . 05",
+                    "C. p < 0 . 005",
+                    "D. p < 0 . 01"
+                ]
+            },
+            "Question 28": {
+                "question": "How much does BOOKp outperform BOOKnon-para into Kalamang?",
+                "options": [
+                    "A. BOOK p outperforms BOOK \u00ac p by over 20 points",
+                    "B. BOOK p outperforms BOOK \u00ac p by over 8 points",
+                    "C. BOOK p outperforms BOOK \u00ac p by exactly 5 points",
+                    "D. BOOK p outperforms BOOK \u00ac p by under 2 points"
+                ]
+            },
+            "Question 29": {
+                "question": "How does fine-tuning compare to Gemini with a grammar book into Kalamang?",
+                "options": [
+                    "A. significantly worse than Gemini with a grammar book",
+                    "B. within 0.2 CHRF++ of the performance of Gemini with a grammar book",
+                    "C. within 10.0 CHRF++ of the performance of Gemini with a grammar book",
+                    "D. within 5.0 CHRF++ of the performance of Gemini with a grammar book"
+                ]
+            },
+            "Question 30": {
+                "question": "What improvement does the typological prompt achieve on grammaticality judgment?",
+                "options": [
+                    "A. improves up to 3% over the book's 1.2k parallel sentences",
+                    "B. shows no improvement over the book's 1.2k parallel sentences",
+                    "C. improves up to 10% over the book's 1.2k parallel sentences",
+                    "D. improves up to 1% over the book's 1.2k parallel sentences"
+                ]
+            },
+            "Question 31": {
+                "question": "Which setting achieves the highest morpheme accuracy for IGT prediction?",
+                "options": [
+                    "A. TYP + BOOKpara prompt achieves the highest morpheme accuracy",
+                    "B. BOOKall prompt achieves the highest morpheme accuracy",
+                    "C. 0-SHOT prompt achieves the highest morpheme accuracy",
+                    "D. BOOKnon-para prompt achieves the highest morpheme accuracy"
+                ]
+            },
+            "Question 32": {
+                "question": "How is the 0-SHOT performance described in the qualitative evaluation?",
+                "options": [
+                    "A. 0-SHOT is predictably irrelevant but fluent",
+                    "B. 0-SHOT is predictably relevant but fluent",
+                    "C. 0-SHOT is predictably relevant and unfluent",
+                    "D. 0-SHOT is predictably irrelevant and unfluent"
+                ]
+            },
+            "Question 33": {
+                "question": "How does BOOKp compare to the reference target in Example 1?",
+                "options": [
+                    "A. BOOK p is therefore significantly less grammatically correct and fluent",
+                    "B. BOOK p is therefore completely irrelevant to the reference target",
+                    "C. BOOK p is therefore marginally more grammatically correct and fluent",
+                    "D. BOOK p is therefore identical to the reference target"
+                ]
+            },
+            "Question 34": {
+                "question": "Why is qualitative evaluation of English to Kalamang translation not possible?",
+                "options": [
+                    "A. qualitative evaluation of English to Kalamang translation is not possible without a dictionary",
+                    "B. qualitative evaluation of English to Kalamang translation is not possible without an LLM",
+                    "C. qualitative evaluation of English to Kalamang translation is not possible without a Kalamang speaker",
+                    "D. qualitative evaluation of English to Kalamang translation is not possible without a grammar book"
+                ]
+            },
+            "Question 35": {
+                "question": "What happens to quality when parallel data is removed?",
+                "options": [
+                    "A. quality increases up to 8 points with parallel data removed",
+                    "B. quality remains the same with parallel data removed",
+                    "C. quality drops up to 8 points with parallel data removed",
+                    "D. quality drops up to 1 point with parallel data removed"
+                ]
+            },
+            "Question 36": {
+                "question": "How do BOOKp settings compare to BOOKall for Nepali and Guarani?",
+                "options": [
+                    "A. BOOK p settings are identical to BOOKall",
+                    "B. BOOK p settings largely underperform BOOKall",
+                    "C. BOOK p settings largely match or outperform BOOKall",
+                    "D. BOOK p settings are not tested against BOOKall"
+                ]
+            },
+            "Question 37": {
+                "question": "How is the 5*-SHOT setting described regarding its prompt length?",
+                "options": [
+                    "A. 5*-SHOT is generally uncompetitive despite its long average prompt",
+                    "B. 5*-SHOT is generally competitive because of its long average prompt",
+                    "C. 5*-SHOT is generally competitive despite its short average prompt",
+                    "D. 5*-SHOT is generally uncompetitive due to its short average prompt"
+                ]
+            },
+            "Question 38": {
+                "question": "What is the impact of a single backtranslation iteration into Kalamang?",
+                "options": [
+                    "A. A single BT iteration with PARAtrain is not tested into kgv",
+                    "B. A single BT iteration with PARAtrain has no impact into kgv",
+                    "C. A single BT iteration with PARAtrain has a negative impact into kgv",
+                    "D. A single BT iteration with PARAtrain has a positive impact into kgv"
+                ]
+            },
+            "Question 39": {
+                "question": "What is the main conclusion regarding grammatical explanations for XLR translation?",
+                "options": [
+                    "A. find no evidence that LLMs can effectively exploit parallel data for XLR translation",
+                    "B. find strong evidence that LLMs cannot exploit any data for XLR translation",
+                    "C. find no evidence that LLMs can effectively exploit grammatical explanations for XLR translation",
+                    "D. find strong evidence that LLMs can effectively exploit grammatical explanations for XLR translation"
+                ]
+            },
+            "Question 40": {
+                "question": "What is the recommendation for data collection focus?",
+                "options": [
+                    "A. recommend that data collection for XLR MT is thus better focused on linguistic description",
+                    "B. recommend that data collection for XLR MT is thus better focused on typological features",
+                    "C. recommend that data collection for XLR MT is thus better focused on human evaluation",
+                    "D. recommend that data collection for XLR MT is thus better focused on parallel data"
+                ]
+            },
+            "Question 41": {
+                "question": "What importance is emphasised regarding data?",
+                "options": [
+                    "A. emphasise the importance of large-scale data",
+                    "B. emphasise the importance of task-appropriate data",
+                    "C. emphasise the importance of diverse data",
+                    "D. emphasise the importance of high-quality data"
+                ]
+            },
+            "Question 42": {
+                "question": "How do grammar books compare to parallel sentences for prompting efficiency?",
+                "options": [
+                    "A. grammar books are not used for prompting in this study",
+                    "B. grammar books are equally token-efficient for prompting as parallel sentences",
+                    "C. grammar books are more token-efficient for prompting than parallel sentences",
+                    "D. grammar books are less token-efficient for prompting than parallel sentences"
+                ]
+            },
+            "Question 43": {
+                "question": "What is a limitation regarding the Kalamang test set size?",
+                "options": [
+                    "A. 100 example set is exactly the standard translation test set size",
+                    "B. 100 example set also falls well below standard translation test sets in size",
+                    "C. 100 example set is not mentioned as a limitation",
+                    "D. 100 example set exceeds standard translation test sets in size"
+                ]
+            },
+            "Question 44": {
+                "question": "What is a limitation regarding model choice for long-context experiments?",
+                "options": [
+                    "A. no other model family can handle context lengths over 200k tokens",
+                    "B. only open-weight models can handle context lengths over 200k tokens",
+                    "C. only small models can handle context lengths over 200k tokens",
+                    "D. all model families can handle context lengths over 200k tokens"
+                ]
+            },
+            "Question 45": {
+                "question": "What is a limitation regarding API model inference costs?",
+                "options": [
+                    "A. running long-context inference of paid API models for >1k examples is not possible",
+                    "B. running long-context inference of paid API models for >1k examples becomes prohibitively expensive",
+                    "C. running long-context inference of paid API models for >1k examples is free",
+                    "D. running long-context inference of paid API models for >1k examples is very cheap"
+                ]
+            },
+            "Question 46": {
+                "question": "Why is human evaluation omitted in this study?",
+                "options": [
+                    "A. omit human evaluation... given the availability of proficient Kalamang speakers",
+                    "B. omit human evaluation... given the infeasibility of engaging proficient Kalamang speakers",
+                    "C. omit human evaluation... given the lack of interest from proficient Kalamang speakers",
+                    "D. omit human evaluation... given the high cost of engaging proficient Kalamang speakers"
+                ]
+            },
+            "Question 47": {
+                "question": "How are low and extremely-low resource languages defined in terms of parallel examples?",
+                "options": [
+                    "A. low and extremely-low resource languages (here meaning < 10k and 100k parallel examples respectively)",
+                    "B. low and extremely-low resource languages (here meaning > 100k and 10k parallel examples respectively)",
+                    "C. low and extremely-low resource languages (here meaning < 1M and 100k parallel examples respectively)",
+                    "D. low and extremely-low resource languages (here meaning < 100k and 10k parallel examples respectively)"
+                ]
+            },
+            "Question 48": {
+                "question": "What does Interlinear Glossed Text (IGT) comprise?",
+                "options": [
+                    "A. Interlinear Glossed Text (IGT), comprising a morphologically segmented transcription... a free text gloss... and a sentence-level translation",
+                    "B. Interlinear Glossed Text (IGT), comprising a morphologically segmented transcription... an aligned interlinear gloss... and a sentence-level translation",
+                    "C. Interlinear Glossed Text (IGT), comprising a phonetically segmented transcription... an aligned interlinear gloss... and a word-level translation",
+                    "D. Interlinear Glossed Text (IGT), comprising a morphologically segmented transcription... an aligned interlinear gloss... and a paragraph-level translation"
+                ]
+            },
+            "Question 49": {
+                "question": "What do typological features describe?",
+                "options": [
+                    "A. features describe languages in terms of phenomena such as writing system, alphabet, and punctuation",
+                    "B. features describe languages in terms of phenomena such as dialect, accent, and pronunciation",
+                    "C. features describe languages in terms of phenomena such as vocabulary size, speaker count, and location",
+                    "D. features describe languages in terms of phenomena such as word order rules, verb tenses, and noun cases"
+                ]
+            },
+            "Question 50": {
+                "question": "What is the distinction between types and tokens in the analysis?",
+                "options": [
+                    "A. distinguish between types, meaning sentences in a vocabulary, and tokens, i.e. individual words in a text",
+                    "B. distinguish between types, meaning unique words in a vocabulary, and tokens, i.e. individual occurrences of types in a text",
+                    "C. distinguish between types, meaning individual occurrences of words, and tokens, i.e. unique words in a vocabulary",
+                    "D. distinguish between types, meaning unique characters in a vocabulary, and tokens, i.e. individual occurrences of characters in a text"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "B. CAN LLMS REALLY LEARN TO TRANSLATE A LOWRESOURCE LANGUAGE FROM ONE GRAMMAR BOOK?",
+            "Question 2": "D. Institute for Logic, Language and Computation",
+            "Question 3": "A. s.aycock@uva.nl",
+            "Question 4": "B. They lack substantial corpora for training NLP models",
+            "Question 5": "C. over 50%",
+            "Question 6": "D. They can handle free-form textual instructions",
+            "Question 7": "B. comparable to or more than thousands of XLR languages have",
+            "Question 8": "D. question the claimed utility of grammatical explanations for XLR MT with LLMs",
+            "Question 9": "B. Parallel examples are essential for translation",
+            "Question 10": "D. Typological prompting outperforms explanations and helps linguistic tasks",
+            "Question 11": "A. data collection for XLR MT is thus better focused on parallel data over linguistic description",
+            "Question 12": "D. Kalamang, Nepali, and Guarani",
+            "Question 13": "B. 500-page grammar book",
+            "Question 14": "D. over 3,000 parallel sentences",
+            "Question 15": "B. combined 100 example test set for kgv",
+            "Question 16": "D. manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text",
+            "Question 17": "D. fine-tuning NLLB-1.3B",
+            "Question 18": "B. extract categorical typological feature specifications from Grambank",
+            "Question 19": "D. choose the original Kalamang test sentence against a modified example",
+            "Question 20": "B. context window of 1M tokens",
+            "Question 21": "B. context of 128k tokens",
+            "Question 22": "A. constant learning rate of 1e-4",
+            "Question 23": "D. 5 epochs",
+            "Question 24": "C. evaluate translation automatically with CHRF++",
+            "Question 25": "B. takes into account word order as well as character n -gram overlap",
+            "Question 26": "C. primarily morpheme accuracy",
+            "Question 27": "C. p < 0 . 005",
+            "Question 28": "B. BOOK p outperforms BOOK \u00ac p by over 8 points",
+            "Question 29": "B. within 0.2 CHRF++ of the performance of Gemini with a grammar book",
+            "Question 30": "A. improves up to 3% over the book's 1.2k parallel sentences",
+            "Question 31": "A. TYP + BOOKpara prompt achieves the highest morpheme accuracy",
+            "Question 32": "A. 0-SHOT is predictably irrelevant but fluent",
+            "Question 33": "C. BOOK p is therefore marginally more grammatically correct and fluent",
+            "Question 34": "C. qualitative evaluation of English to Kalamang translation is not possible without a Kalamang speaker",
+            "Question 35": "C. quality drops up to 8 points with parallel data removed",
+            "Question 36": "C. BOOK p settings largely match or outperform BOOKall",
+            "Question 37": "C. 5*-SHOT is generally competitive despite its short average prompt",
+            "Question 38": "C. A single BT iteration with PARAtrain has a negative impact into kgv",
+            "Question 39": "C. find no evidence that LLMs can effectively exploit grammatical explanations for XLR translation",
+            "Question 40": "D. recommend that data collection for XLR MT is thus better focused on parallel data",
+            "Question 41": "B. emphasise the importance of task-appropriate data",
+            "Question 42": "D. grammar books are less token-efficient for prompting than parallel sentences",
+            "Question 43": "B. 100 example set also falls well below standard translation test sets in size",
+            "Question 44": "A. no other model family can handle context lengths over 200k tokens",
+            "Question 45": "B. running long-context inference of paid API models for >1k examples becomes prohibitively expensive",
+            "Question 46": "B. omit human evaluation... given the infeasibility of engaging proficient Kalamang speakers",
+            "Question 47": "D. low and extremely-low resource languages (here meaning < 100k and 10k parallel examples respectively)",
+            "Question 48": "B. Interlinear Glossed Text (IGT), comprising a morphologically segmented transcription... an aligned interlinear gloss... and a sentence-level translation",
+            "Question 49": "D. features describe languages in terms of phenomena such as word order rules, verb tenses, and noun cases",
+            "Question 50": "B. distinguish between types, meaning unique words in a vocabulary, and tokens, i.e. individual occurrences of types in a text"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "B",
+            "Question 5": "B",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "C",
+            "Question 9": "C",
+            "Question 10": "C",
+            "Question 11": "C",
+            "Question 12": "D",
+            "Question 13": "D",
+            "Question 14": "D",
+            "Question 15": "D",
+            "Question 16": "E",
+            "Question 17": "E",
+            "Question 18": "E",
+            "Question 19": "E",
+            "Question 20": "F",
+            "Question 21": "F",
+            "Question 22": "F",
+            "Question 23": "F",
+            "Question 24": "G",
+            "Question 25": "G",
+            "Question 26": "G",
+            "Question 27": "G",
+            "Question 28": "H",
+            "Question 29": "H",
+            "Question 30": "H",
+            "Question 31": "H",
+            "Question 32": "I",
+            "Question 33": "I",
+            "Question 34": "I",
+            "Question 35": "J",
+            "Question 36": "J",
+            "Question 37": "J",
+            "Question 38": "J",
+            "Question 39": "K",
+            "Question 40": "K",
+            "Question 41": "K",
+            "Question 42": "K",
+            "Question 43": "L",
+            "Question 44": "L",
+            "Question 45": "L",
+            "Question 46": "L",
+            "Question 47": "M",
+            "Question 48": "M",
+            "Question 49": "M",
+            "Question 50": "M"
+        }
+    },
+    "understanding": {
+        "questions": {
+            "Question 1": {
+                "question": "What type of languages are the primary focus of this study?",
+                "options": [
+                    "A. High-resource languages with large corpora",
+                    "B. Extremely low-resource (XLR) languages",
+                    "C. Ancient languages with no modern speakers",
+                    "D. Programming languages for NLP models"
+                ]
+            },
+            "Question 2": {
+                "question": "What existing resource do over 50% of languages possess according to the introduction?",
+                "options": [
+                    "A. Large parallel corpora for training",
+                    "B. Pre-trained language models",
+                    "C. Standardized typological feature databases",
+                    "D. Both a dictionary and a grammar"
+                ]
+            },
+            "Question 3": {
+                "question": "What capability of LLMs motivates their use for unstructured grammar texts?",
+                "options": [
+                    "A. Skill in performing mathematical reasoning",
+                    "B. Proficiency in image recognition tasks",
+                    "C. Ability to generate code snippets",
+                    "D. Capacity to handle free-form textual instructions"
+                ]
+            },
+            "Question 4": {
+                "question": "Which specific extremely low-resource language is highlighted as newly documented?",
+                "options": [
+                    "A. Guarani",
+                    "B. English",
+                    "C. Nepali",
+                    "D. Kalamang"
+                ]
+            },
+            "Question 5": {
+                "question": "What standard metric is favored over CHRF in this study for evaluation?",
+                "options": [
+                    "A. METEOR",
+                    "B. ROUGE",
+                    "C. CHRF++",
+                    "D. BLEU"
+                ]
+            },
+            "Question 6": {
+                "question": "What claim by prior work does this paper investigate?",
+                "options": [
+                    "A. Fine-tuning is always superior to prompting",
+                    "B. LLMs cannot learn any new languages",
+                    "C. Grammar books are useless for NLP tasks",
+                    "D. LLMs learn translation from one grammar book"
+                ]
+            },
+            "Question 7": {
+                "question": "What specific component of grammar books does the paper aim to disentangle?",
+                "options": [
+                    "A. Digital vs physical book formats",
+                    "B. Parallel examples vs grammatical explanations",
+                    "C. Syntax trees vs semantic graphs",
+                    "D. Author names and publication dates"
+                ]
+            },
+            "Question 8": {
+                "question": "What issue regarding the prior work test set is noted in the related work?",
+                "options": [
+                    "A. It lacks any translation examples",
+                    "B. It uses only high-resource languages",
+                    "C. It contains too many languages",
+                    "D. It is potentially too small for generalisations"
+                ]
+            },
+            "Question 9": {
+                "question": "What limitation of grammar texts makes them difficult for most NLP models?",
+                "options": [
+                    "A. Non-standard, unstructured format",
+                    "B. They are too short to be useful",
+                    "C. They contain only images",
+                    "D. They are written in code"
+                ]
+            },
+            "Question 10": {
+                "question": "What question does the paper ask regarding grammatical knowledge?",
+                "options": [
+                    "A. How much do grammar books cost?",
+                    "B. When were the books published?",
+                    "C. Where and what kind helps",
+                    "D. Who wrote the grammar books?"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the central research question regarding grammatical explanations?",
+                "options": [
+                    "A. Who funded the grammar book creation",
+                    "B. What font is used in the texts",
+                    "C. Whether LLMs learn effectively from them",
+                    "D. How many pages are in the books"
+                ]
+            },
+            "Question 12": {
+                "question": "What hypothesis is held regarding typological features combined with parallel sentences?",
+                "options": [
+                    "A. They will confuse the language model",
+                    "B. They will have no effect on results",
+                    "C. Will match performance of grammar book",
+                    "D. They will decrease performance significantly"
+                ]
+            },
+            "Question 13": {
+                "question": "What goal drives the comparison between fine-tuning and in-context learning?",
+                "options": [
+                    "A. To confirm signal stems from parallel sentences",
+                    "B. To increase the context window size",
+                    "C. To reduce the number of authors",
+                    "D. To prove LLMs are obsolete"
+                ]
+            },
+            "Question 14": {
+                "question": "What does the study aim to determine about LLMs and grammar books for translation?",
+                "options": [
+                    "A. If they can print the books",
+                    "B. If they effectively exploit explanations",
+                    "C. If they can write new grammar books",
+                    "D. If they prefer digital formats"
+                ]
+            },
+            "Question 15": {
+                "question": "What is the objective of the grammaticality judgment experiment?",
+                "options": [
+                    "A. To test ability to acquire grammar knowledge",
+                    "B. To evaluate the paper writing style",
+                    "C. To count the number of words",
+                    "D. To measure reading speed of the model"
+                ]
+            },
+            "Question 16": {
+                "question": "What novel prompting method is introduced in this work?",
+                "options": [
+                    "A. Image-based prompting",
+                    "B. Typological feature prompt",
+                    "C. Code-based prompting",
+                    "D. Audio-based prompting"
+                ]
+            },
+            "Question 17": {
+                "question": "What key ablation is performed on the grammar books?",
+                "options": [
+                    "A. Filtering into parallel vs explanatory text",
+                    "B. Removing all punctuation",
+                    "C. Translating them into French",
+                    "D. Summarizing them into one page"
+                ]
+            },
+            "Question 18": {
+                "question": "What comparison is made to validate the source of translation signal?",
+                "options": [
+                    "A. Fine-tuning small models vs LLM prompting",
+                    "B. Human vs Machine translation",
+                    "C. English vs Spanish translation",
+                    "D. Paper vs Digital books"
+                ]
+            },
+            "Question 19": {
+                "question": "What task is introduced to test exploitation of grammar beyond translation?",
+                "options": [
+                    "A. Interlinear Glossed Text prediction",
+                    "B. Question answering",
+                    "C. Sentiment analysis",
+                    "D. Summarization"
+                ]
+            },
+            "Question 20": {
+                "question": "What distinction does the paper make regarding data utility?",
+                "options": [
+                    "A. Data is only useful for high-resource languages",
+                    "B. Data utility depends on the author",
+                    "C. Parallel for MT, grammatical for linguistic tasks",
+                    "D. All data is equally useful for all tasks"
+                ]
+            },
+            "Question 21": {
+                "question": "Which models are used for the long-context experiments?",
+                "options": [
+                    "A. BERT",
+                    "B. Gemini-1.5-Flash",
+                    "C. GPT-4",
+                    "D. T5"
+                ]
+            },
+            "Question 22": {
+                "question": "How are the grammar books processed for the experiments?",
+                "options": [
+                    "A. They are ignored completely",
+                    "B. Manually filtered into subsets",
+                    "C. They are scanned into images",
+                    "D. They are translated by humans"
+                ]
+            },
+            "Question 23": {
+                "question": "What dataset is used for testing Nepali and Guarani translation?",
+                "options": [
+                    "A. GLUE",
+                    "B. ImageNet",
+                    "C. FLORES",
+                    "D. SQuAD"
+                ]
+            },
+            "Question 24": {
+                "question": "What technique is used to fine-tune the Llama base model?",
+                "options": [
+                    "A. LoRA",
+                    "B. Prompt engineering only",
+                    "C. Full parameter tuning",
+                    "D. Reinforcement learning"
+                ]
+            },
+            "Question 25": {
+                "question": "What specific linguistic task involves choosing original sentences against modified ones?",
+                "options": [
+                    "A. Sentiment classification",
+                    "B. Named entity recognition",
+                    "C. Text summarization",
+                    "D. Grammaticality judgment"
+                ]
+            },
+            "Question 26": {
+                "question": "What is the main source of improvement in translation performance found?",
+                "options": [
+                    "A. Author reputation",
+                    "B. Book cover design",
+                    "C. Grammatical explanations",
+                    "D. Parallel examples"
+                ]
+            },
+            "Question 27": {
+                "question": "How does fine-tuning NLLB compare to prompting Gemini with parallel data?",
+                "options": [
+                    "A. It is not tested",
+                    "B. It is exactly the same",
+                    "C. It is significantly worse",
+                    "D. Competitive or improved"
+                ]
+            },
+            "Question 28": {
+                "question": "What happens to translation quality when parallel data is removed from the book prompt?",
+                "options": [
+                    "A. It stays the same",
+                    "B. Quality plummets",
+                    "C. It improves slightly",
+                    "D. It becomes perfect"
+                ]
+            },
+            "Question 29": {
+                "question": "How does the typological prompt perform on grammaticality judgment compared to the whole book?",
+                "options": [
+                    "A. Is not measured",
+                    "B. Has no effect",
+                    "C. Decreases by 50%",
+                    "D. Improves up to 8%"
+                ]
+            },
+            "Question 30": {
+                "question": "What statistical relationship is found between translation performance and vocabulary coverage?",
+                "options": [
+                    "A. No relationship exists",
+                    "B. Exponential decay",
+                    "C. Significant linear correlation",
+                    "D. Negative correlation"
+                ]
+            },
+            "Question 31": {
+                "question": "What does the qualitative analysis suggest about 0-SHOT translations?",
+                "options": [
+                    "A. They are too short",
+                    "B. They are irrelevant but fluent",
+                    "C. They are perfect",
+                    "D. They are grammatically correct"
+                ]
+            },
+            "Question 32": {
+                "question": "In the IGT prediction task, what does the typological prompt achieve?",
+                "options": [
+                    "A. No change in performance",
+                    "B. Leading performance on morpheme accuracy",
+                    "C. Average performance",
+                    "D. Lowest performance"
+                ]
+            },
+            "Question 33": {
+                "question": "What observation is made about BOOKnon-para performance in translation?",
+                "options": [
+                    "A. It is equal to 0-SHOT",
+                    "B. It is the best method",
+                    "C. It performs poorly compared to parallel",
+                    "D. It is not tested"
+                ]
+            },
+            "Question 34": {
+                "question": "How do LLMs learn translation compared to human learners according to the discussion?",
+                "options": [
+                    "A. LLMs cannot learn translation",
+                    "B. More effectively from unannotated examples",
+                    "C. Both learn exactly the same way",
+                    "D. Humans learn faster from examples"
+                ]
+            },
+            "Question 35": {
+                "question": "What does the extract from the Kalamang grammar book illustrate?",
+                "options": [
+                    "A. The author's biography",
+                    "B. The price of the book",
+                    "C. The printing process",
+                    "D. Format of parallel vs non-parallel text"
+                ]
+            },
+            "Question 36": {
+                "question": "What is recommended for data collection for XLR MT?",
+                "options": [
+                    "A. Focus on grammar books only",
+                    "B. Focus on linguistic description",
+                    "C. Focus on parallel data over linguistic description",
+                    "D. Focus on dictionaries only"
+                ]
+            },
+            "Question 37": {
+                "question": "Why are parallel examples considered more token-efficient than grammar books?",
+                "options": [
+                    "A. They are written in English",
+                    "B. They contain more images",
+                    "C. They are shorter in total tokens",
+                    "D. They are easier to print"
+                ]
+            },
+            "Question 38": {
+                "question": "What is the potential impact of IGT prediction for XLR languages?",
+                "options": [
+                    "A. Reducing paper usage",
+                    "B. Increasing book sales",
+                    "C. Improving font quality",
+                    "D. Assisting annotators for documentation"
+                ]
+            },
+            "Question 39": {
+                "question": "How does the study suggest reducing computational cost for XLR translation?",
+                "options": [
+                    "A. Fine-tuning small models",
+                    "B. Using cloud services only",
+                    "C. Using larger models",
+                    "D. Buying more GPUs"
+                ]
+            },
+            "Question 40": {
+                "question": "What advantage does the typological prompt offer for linguistic tasks?",
+                "options": [
+                    "A. Bridging cross-lingual grammatical differences",
+                    "B. It changes the language",
+                    "C. It makes the model faster",
+                    "D. It reduces the need for data"
+                ]
+            },
+            "Question 41": {
+                "question": "What limitation is acknowledged regarding the Kalamang test set size?",
+                "options": [
+                    "A. It is not available online",
+                    "B. Far below standard MT test sets",
+                    "C. It is too large to process",
+                    "D. It contains too many languages"
+                ]
+            },
+            "Question 42": {
+                "question": "Why are long-context experiments limited to specific models?",
+                "options": [
+                    "A. Lack of internet connection",
+                    "B. Necessity of handling over 200k tokens",
+                    "C. Cost of electricity",
+                    "D. Preference for open-source models"
+                ]
+            },
+            "Question 43": {
+                "question": "What cost issue is noted regarding API models for large test sets?",
+                "options": [
+                    "A. They require hardware purchase",
+                    "B. Prohibitively expensive",
+                    "C. They are free to use",
+                    "D. They are too slow"
+                ]
+            },
+            "Question 44": {
+                "question": "What limitation exists regarding the authors' knowledge of Kalamang?",
+                "options": [
+                    "A. They live in Kalamang region",
+                    "B. They wrote the grammar book",
+                    "C. No author speaks Kalamang",
+                    "D. They are all fluent speakers"
+                ]
+            },
+            "Question 45": {
+                "question": "What future work is suggested regarding model testing?",
+                "options": [
+                    "A. Using only human evaluation",
+                    "B. Tests with other long-context models",
+                    "C. Testing on high-resource languages only",
+                    "D. Stopping all future research"
+                ]
+            },
+            "Question 46": {
+                "question": "What is the main conclusion regarding grammatical explanations for MT?",
+                "options": [
+                    "A. They are essential for success",
+                    "B. They are better than parallel data",
+                    "C. No evidence LLMs effectively exploit them",
+                    "D. They should be the only data source"
+                ]
+            },
+            "Question 47": {
+                "question": "What is the take-home message regarding task-appropriate data?",
+                "options": [
+                    "A. All data is the same",
+                    "B. Only English data is useful",
+                    "C. Data does not matter",
+                    "D. Parallel for MT, grammatical for linguistic tasks"
+                ]
+            },
+            "Question 48": {
+                "question": "What does the study conclude about fine-tuning small MT models?",
+                "options": [
+                    "A. Cheap method for competitive results",
+                    "B. It is too expensive",
+                    "C. It is not possible",
+                    "D. It is ineffective"
+                ]
+            },
+            "Question 49": {
+                "question": "What is the final recommendation for multilingual XLR tasks like translation?",
+                "options": [
+                    "A. Focus on typological features",
+                    "B. Focus on parallel data",
+                    "C. Focus on grammar books",
+                    "D. Focus on dictionaries"
+                ]
+            },
+            "Question 50": {
+                "question": "How does the paper characterize the utility of grammar books for translation?",
+                "options": [
+                    "A. The only viable method",
+                    "B. Token-inefficient way to learn",
+                    "C. Highly efficient",
+                    "D. Superior to all other methods"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "B. Extremely low-resource (XLR) languages",
+            "Question 2": "D. Both a dictionary and a grammar",
+            "Question 3": "A. Skill in performing mathematical reasoning",
+            "Question 4": "D. Kalamang",
+            "Question 5": "C. CHRF++",
+            "Question 6": "D. LLMs learn translation from one grammar book",
+            "Question 7": "A. Digital vs physical book formats",
+            "Question 8": "A. It lacks any translation examples",
+            "Question 9": "D. They are written in code",
+            "Question 10": "C. Where and what kind helps",
+            "Question 11": "C. Whether LLMs learn effectively from them",
+            "Question 12": "C. Will match performance of grammar book",
+            "Question 13": "A. To confirm signal stems from parallel sentences",
+            "Question 14": "A. If they can print the books",
+            "Question 15": "C. To count the number of words",
+            "Question 16": "B. Typological feature prompt",
+            "Question 17": "B. Removing all punctuation",
+            "Question 18": "A. Fine-tuning small models vs LLM prompting",
+            "Question 19": "A. Interlinear Glossed Text prediction",
+            "Question 20": "C. Parallel for MT, grammatical for linguistic tasks",
+            "Question 21": "B. Gemini-1.5-Flash",
+            "Question 22": "B. Manually filtered into subsets",
+            "Question 23": "D. SQuAD",
+            "Question 24": "B. Prompt engineering only",
+            "Question 25": "D. Grammaticality judgment",
+            "Question 26": "D. Parallel examples",
+            "Question 27": "D. Competitive or improved",
+            "Question 28": "B. Quality plummets",
+            "Question 29": "D. Improves up to 8%",
+            "Question 30": "D. Negative correlation",
+            "Question 31": "D. They are grammatically correct",
+            "Question 32": "B. Leading performance on morpheme accuracy",
+            "Question 33": "B. It is the best method",
+            "Question 34": "C. Both learn exactly the same way",
+            "Question 35": "D. Format of parallel vs non-parallel text",
+            "Question 36": "C. Focus on parallel data over linguistic description",
+            "Question 37": "C. They are shorter in total tokens",
+            "Question 38": "D. Assisting annotators for documentation",
+            "Question 39": "D. Buying more GPUs",
+            "Question 40": "A. Bridging cross-lingual grammatical differences",
+            "Question 41": "B. Far below standard MT test sets",
+            "Question 42": "A. Lack of internet connection",
+            "Question 43": "A. They require hardware purchase",
+            "Question 44": "A. They live in Kalamang region",
+            "Question 45": "B. Tests with other long-context models",
+            "Question 46": "C. No evidence LLMs effectively exploit them",
+            "Question 47": "D. Parallel for MT, grammatical for linguistic tasks",
+            "Question 48": "A. Cheap method for competitive results",
+            "Question 49": "B. Focus on parallel data",
+            "Question 50": "B. Token-inefficient way to learn"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "A",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "B",
+            "Question 10": "B",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "C",
+            "Question 14": "C",
+            "Question 15": "C",
+            "Question 16": "D",
+            "Question 17": "D",
+            "Question 18": "D",
+            "Question 19": "D",
+            "Question 20": "D",
+            "Question 21": "E",
+            "Question 22": "E",
+            "Question 23": "E",
+            "Question 24": "E",
+            "Question 25": "E",
+            "Question 26": "F",
+            "Question 27": "F",
+            "Question 28": "F",
+            "Question 29": "F",
+            "Question 30": "F",
+            "Question 31": "G",
+            "Question 32": "G",
+            "Question 33": "G",
+            "Question 34": "G",
+            "Question 35": "G",
+            "Question 36": "H",
+            "Question 37": "H",
+            "Question 38": "H",
+            "Question 39": "H",
+            "Question 40": "H",
+            "Question 41": "I",
+            "Question 42": "I",
+            "Question 43": "I",
+            "Question 44": "I",
+            "Question 45": "I",
+            "Question 46": "J",
+            "Question 47": "J",
+            "Question 48": "J",
+            "Question 49": "J",
+            "Question 50": "J"
+        }
+    }
+}

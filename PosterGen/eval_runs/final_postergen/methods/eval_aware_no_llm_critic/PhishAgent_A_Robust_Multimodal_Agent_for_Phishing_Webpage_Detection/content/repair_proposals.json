@@ -1,0 +1,22 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "introduction",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+    "layout_safe_status": "pending",
+    "from": "left",
+    "to": "right",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "multimodal_agent_architecture",
+    "priority": 2,
+    "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 1.0
+  }
+]

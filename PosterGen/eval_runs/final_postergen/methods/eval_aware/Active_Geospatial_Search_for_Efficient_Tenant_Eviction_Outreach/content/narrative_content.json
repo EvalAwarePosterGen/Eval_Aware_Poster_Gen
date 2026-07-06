@@ -1,0 +1,11 @@
+{
+  "and": "Eviction rates are rising nationally, and proactive outreach provides crucial legal and financial resources to help tenants avoid displacement.",
+  "but": "However, manual canvassing is labor-intensive, and existing predictive models fail to scale across large urban areas or account for travel costs.",
+  "therefore": "Therefore, we developed Hierarchical Active Geospatial Search (HAGS) to optimize outreach routes, identifying up to 70% more at-risk households than baseline methods.",
+  "poster_hook": "AI-Optimized Outreach: Preventing Evictions at Scale",
+  "key_impact": "Dramatically increases the effectiveness of door-to-door outreach, connecting more tenants with life-saving resources before eviction.",
+  "meta": {
+    "poster_title": "Active Geospatial Search for Efficient Tenant Eviction Outreach",
+    "authors": "A. Sarkar, A. DiChristofano, S. Das, P.J. Fowler, N. Jacobs, Y. Vorobeychik"
+  }
+}

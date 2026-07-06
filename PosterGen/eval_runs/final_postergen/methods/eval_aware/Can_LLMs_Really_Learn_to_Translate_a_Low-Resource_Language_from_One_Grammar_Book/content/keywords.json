@@ -1,0 +1,76 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "parallel examples"
+      ],
+      "bold": [
+        "XLR",
+        "LLMs",
+        "grammar book"
+      ],
+      "italic": [
+        "almost all"
+      ]
+    },
+    "related_work": {
+      "bold_contrast": [],
+      "bold": [
+        "fine-tuning",
+        "dictionary prompting",
+        "IGT"
+      ],
+      "italic": [
+        "mixed results"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "Parallel examples"
+      ],
+      "bold": [
+        "XLR",
+        "50%",
+        "CHRF++"
+      ],
+      "italic": [
+        "essential"
+      ]
+    },
+    "experimental_setup": {
+      "bold_contrast": [
+        "BOOKall",
+        "BOOKpara"
+      ],
+      "bold": [
+        "Gemini-1.5-Flash-001",
+        "1M token",
+        "CHRF++"
+      ],
+      "italic": [
+        "automatically"
+      ]
+    },
+    "methodology": {
+      "bold_contrast": [
+        "Typological Feature Prompting",
+        "novel ablation"
+      ],
+      "bold": [
+        "NLLB-1.3B",
+        "Grambank",
+        "encoder-decoder"
+      ],
+      "italic": [
+        "manually"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 6,
+    "total_bold": 15,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

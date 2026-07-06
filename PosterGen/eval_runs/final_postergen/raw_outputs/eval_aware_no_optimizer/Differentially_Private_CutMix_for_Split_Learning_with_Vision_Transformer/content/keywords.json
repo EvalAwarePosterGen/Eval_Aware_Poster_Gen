@@ -1,0 +1,68 @@
+{
+  "section_keywords": {
+    "problem_motivation": {
+      "bold_contrast": [],
+      "bold": [
+        "Vision Transformers",
+        "CNNs",
+        "privacy risks"
+      ],
+      "italic": [
+        "Smashed data"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [],
+      "bold": [
+        "vision transformer",
+        "CNN",
+        "Privacy-Preserving"
+      ],
+      "italic": [
+        "FL"
+      ]
+    },
+    "core_method": {
+      "bold_contrast": [
+        "DP-CutMixSL",
+        "CutMix"
+      ],
+      "bold": [
+        "differential privacy",
+        "Gaussian noise",
+        "ViT-based"
+      ],
+      "italic": [
+        "Patch-level"
+      ]
+    },
+    "technical_workflow": {
+      "bold_contrast": [],
+      "bold": [
+        "Three-Stage Process",
+        "Gaussian mechanism"
+      ],
+      "italic": [
+        "patch masking"
+      ]
+    },
+    "privacy_challenges": {
+      "bold_contrast": [],
+      "bold": [
+        "Federated Learning",
+        "ViT model size",
+        "Split Learning"
+      ],
+      "italic": [
+        "reconstruction attacks"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 2,
+    "total_bold": 13,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Method names prioritized for contrast color in core_method section; established technical terms in bold; specialized terminology in italic"
+  }
+}

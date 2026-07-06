@@ -1,0 +1,111 @@
+{
+  "model": "gt_reference",
+  "file_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster accurately displays the complete paper title 'DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging' and lists all author names (Zhu Liu, Zijun Wang, Jinyuan Liu, Fanqi Meng, Long Ma, Risheng Liu*) exactly as they appear in the official ground truth poster. There are no spelling errors or omissions in the title or author list.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster is identical to the official ground truth poster. Consequently, it fully inherits the high quality of the original design. All images, including the diagrams in the 'Method' section and the result grids in the 'Experiment' section, are unique to their respective contexts and free from unnecessary duplication. The visual clarity is excellent, with legible text and distinct visual elements suitable for a professional academic presentation.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster is identical to the official ground truth poster. It exhibits a well-structured layout with consistent margins between the three main columns (Overview, Method, Experiment). White space is effectively used to separate distinct sections (e.g., Background, Target, Contribution) and subsections within the Method and Experiment columns. The text blocks are dense but readable due to adequate line spacing, and the image grids in the Experiment section are neatly arranged without appearing cluttered. There is no excessive emptiness, nor is there visual overcrowding, indicating a proportional distribution of white space.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster is identical to the official ground truth poster. It effectively utilizes a high visual-to-text ratio, particularly in the 'Method' and 'Experiment' sections. The 'Method' column uses clear diagrams to explain the architecture, and the 'Experiment' column is dominated by image grids demonstrating results (stripe noise restoration, super-resolution, etc.), which is contextually appropriate for an imaging research poster. This aligns perfectly with the criterion that higher image content is preferable when appropriate.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster is identical to the official ground truth poster. Consequently, all images align perfectly with their adjacent text content. For instance, the experimental result grids are placed directly under their corresponding headers ('Stripe noise restoration', 'Infrared super-resolution'), and the method diagrams are situated within the 'Method' column to visually explain the proposed architecture. The placement and thematic connections are logical and enhance comprehension exactly as intended in the original design.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster is identical to the official ground truth poster. It maintains a standard landscape aspect ratio typical for academic conference posters (likely A0 size), which is suitable for display environments. The layout effectively organizes the content into three balanced columns without extreme length or width proportions, ensuring readability and appropriate content scope.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. It maintains the exact same three-column layout, header design with logos and title, color scheme (white background, black text, specific colors in diagrams), and typography (fonts, sizes, bolding for headings). All design elements such as section borders, bullet points, and image placements are consistent with the academic standards shown in the reference. There are no deviations in visual consistency.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster is identical to the official ground truth poster. It employs a standard and effective three-column layout that guides the viewer logically from left to right. The 'Overview' section on the left establishes the background and contributions, the 'Method' section in the center details the technical approach and algorithms, and the 'Experiment' section on the right provides visual evidence of the results. This sequence creates a clear research narrative that is easy to follow.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster is an exact replica of the official ground truth poster. All textual content, including the title, author affiliations, section headers (Overview, Method, Experiment), and body text, matches perfectly. The mathematical formulas in the 'Problem Formulation' and 'Solution of Adversarial Learning' sections are identical. Furthermore, all visual elements, such as the network architecture diagrams, data tables, and experimental result images (Stripe noise restoration, Infrared super-resolution, etc.), are preserved without any alteration or loss of fidelity. There are no discrepancies in terminology or findings.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster is identical to the official ground truth poster. It features a well-structured layout with distinct sections for Overview (Background, Target, Contribution), Method (Problem Formulation, Solution), and Experiments. The text provides sufficient context and technical detail, such as mathematical formulations and algorithmic steps, while the figures and charts visually demonstrate the results. All essential information, including title, authors, and contact details, is clearly visible. Consequently, the poster effectively communicates the research findings and methodology independently, allowing a viewer to understand the work without needing a verbal presentation.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "The claim of data efficiency is highlighted, specifically mentioning training on only fifty (50) clear images.": {
+      "reason": "The generated poster explicitly includes the required claim under the 'Contribution' section within the 'Overview' column. The text states: 'Experiment: Demonstrates significant improvements in various degraded scenarios and semantic tasks (e.g., depth estimation, detection) with only fifty training images.' This perfectly matches the evaluation criterion regarding data efficiency and the specific mention of fifty images.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The introduction section clearly identifies the dual challenges of infrared image degradation and high-quality data scarcity.": {
+      "reason": "The 'Background' section in the 'Overview' column of the generated poster explicitly states: 'Thermal imaging is often compromised by dynamic, complex degradations... The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations...'. This text clearly identifies both the challenge of infrared image degradation (caused by hardware/environment) and the scarcity of high-quality data, fully meeting the evaluation criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster displays the exact paper title 'DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging' and author affiliations prominently at the top.": {
+      "reason": "The generated poster perfectly matches the official poster (ground truth). It displays the exact paper title 'DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging' prominently at the top center. It also lists the authors (Zhu Liu, Zijun Wang, etc.) and contact information immediately below the title, satisfying the requirement for author information/affiliations at the top.",
+      "score": 5,
+      "max_score": 5
+    },
+    "A diagram or flowchart illustrates the Dynamic Adversarial Solution (DAS) showing the mini-max optimization between degradation generation and enhancement.": {
+      "reason": "The generated poster is identical to the official ground truth poster. In the 'Method' section, specifically subsection (a), there is a detailed flowchart illustrating the 'Data-Efficient Adversarial Learning' process. This diagram clearly depicts the interaction between 'Degradation Generation' and the 'Enhancement Network'. Additionally, the mathematical formulation presented alongside the diagram explicitly shows the min-max optimization objective, and the text under 'Problem Formulation' and 'Solution of Adversarial Learning' further describes this adversarial mini-max procedure. Therefore, the poster fully satisfies the criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual comparison figures display original degraded infrared images alongside enhanced results and competitor outputs to demonstrate quality improvement.": {
+      "reason": "The generated poster includes an 'Experiment' section on the right side which contains visual comparison figures. Specifically, under 'Composited Degradation', there is a clear grid showing 'Input' (original degraded images), several intermediate columns representing competitor methods (e.g., LINF+SEID, KNN+UV), and a final column labeled 'Ours' (enhanced results). This layout directly satisfies the criterion of displaying original degraded images alongside enhanced results and competitor outputs to demonstrate quality improvement.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster layout follows a logical scientific flow (e.g., Problem, Method, Experiments, Conclusion) with clear section headers.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It exhibits a clear and logical scientific flow, organized into three main columns: 'Overview' (covering Background, Target, and Contribution), 'Method' (covering Problem Formulation and Solution), and 'Experiment' (showing results like Stripe noise restoration and Infrared super-resolution). The section headers are bold, distinct, and effectively guide the reader through the standard scientific narrative of Problem -> Method -> Experiments.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster explicitly lists the specific degradation types addressed: stripe noise, low resolution, and low contrast.": {
+      "reason": "The generated poster is identical to the official ground truth poster. In the 'Overview' section, there is a table titled 'Lacking of High-quality Benchmark' that explicitly lists 'Stripe Noise', 'Low Resolution', and 'Low Contrast' as column headers representing degradation types. Additionally, the 'Experiment' section includes specific headers for 'Stripe noise restoration' and 'Infrared super-resolution'. Therefore, the poster explicitly lists the required degradation types.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Infrared images and heatmaps are rendered with sufficient contrast and resolution to allow visual assessment of texture and detail preservation.": {
+      "reason": "The generated poster is identical to the official ground truth poster. Therefore, the infrared images and heatmaps in the 'Experiment' section (Stripe noise restoration, Infrared super-resolution, Composited Degradation) maintain the same level of contrast and resolution. The visual differences between the input, baseline methods, and the proposed 'Ours' method are clearly distinguishable, allowing for an effective visual assessment of texture and detail preservation as required by the criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The Dual-Interaction Network architecture is depicted, explicitly labeling the Scale Transform Module (STM) and Spiking-guided Separation Module (SSM).": {
+      "reason": "The generated poster is identical to the official ground truth poster. In the 'Method' section, the 'Dual-Interaction Network' architecture is depicted in diagram (b). This diagram explicitly labels the 'Scale Transform Module (STM)' and the 'Spiking-guided Separation Module (SSM)' as key components of the network structure, satisfying the evaluation criteria perfectly.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Numerical comparison tables are included showing performance metrics (e.g., MI, VIF, SD) against state-of-the-art methods for tasks like stripe noise removal or super-resolution.": {
+      "reason": "The generated poster is identical to the official poster provided as ground truth. It includes a numerical comparison table in the 'Overview' section under 'Background' (titled 'Lacking of high-quality benchmark'). This table explicitly lists performance metrics such as MI, VIF, SD, and Entropy for various state-of-the-art methods (e.g., HE, CLAHE, LIME) compared against the proposed method, fully satisfying the evaluation criteria.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "common_score": 1.0,
+  "specific_score": 1.0,
+  "duration_seconds": 155.05
+}

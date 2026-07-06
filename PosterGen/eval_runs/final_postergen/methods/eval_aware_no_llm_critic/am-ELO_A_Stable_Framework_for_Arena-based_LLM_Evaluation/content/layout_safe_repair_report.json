@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "proposal_count": 0,
+  "accepted": [],
+  "rejected": [],
+  "rescue_actions": [
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "stability_analysis",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    },
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "method_workflow",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    }
+  ],
+  "pre_repair": {
+    "overall_score": 0.7227,
+    "layout_health": 0.0,
+    "overflow_count": 4,
+    "column_utilization": {
+      "left": 0.8518,
+      "middle": 1.0383,
+      "right": 1.097
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.9055,
+    "layout_health": 0.9122,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.8518,
+      "middle": 0.9713,
+      "right": 0.9953
+    }
+  }
+}

@@ -1,0 +1,383 @@
+[
+  {
+    "title": [
+      {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 85,
+        "runs": [
+          {
+            "text": "CAN WATERMARKED LLMS BE IDENTIFIED BY USERS VIA CRAFTED PROMPTS?",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+          {
+            "text": "Aiwei Liu\u00b9, Sheng Guan\u00b9, Yiming Liu\u00b9, Leyi Pan\u00b9, Yifei Zhang\u00b9, Liancheng Fang\u00b9, Lijie Wen\u00b9, Philip S. Yu\u2074, Xuming Hu\u00b9"
+          },
+          {
+            "text": "\n\u00b9Tsinghua University, \u00b2Beijing University of Posts and Telecommunications, \u00b3The Chinese University of Hongkong, \u2074University of Illinois at Chicago, \u2075Hongkong University of Science and Technology (Guangzhou)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Abstract & Motivation",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "LLM watermarking mitigates misuse and copyright concerns."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Existing research prioritizes detectability and robustness."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Service imperceptibility is critical but unexplored."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "We investigate if users can identify watermarked LLMs via prompts."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Water-Probe Methodology",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Unified method for watermarked LLMs"
+          }
+        ]
+      }
+    ],
+    "textbox2": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Prompts & Analysis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Experimental Results",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "High accuracy."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Robust."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "All schemes."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Distortion-free."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Multi-model."
+          }
+        ]
+      }
+    ],
+    "textbox2": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "v2 all schemes; v1 N-gram."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "v1 1k samples; v2 10k."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Effective across temps."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Aar easily detectable."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Z-score increases."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Water-Bag Strategy",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Key"
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Inv"
+          }
+        ]
+      }
+    ],
+    "textbox2": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Water-Probe-v1 fails to effectively identify Water-Bag and Exp-Edit."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Water-Probe-v2 shows Water-Bag is harder to identify than Exp-Edit."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Conclusion & Contributions",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+          {
+            "text": "Pioneered identification of watermarked LLMs via Water-Probe."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+          {
+            "text": "Achieved high detection accuracy across models and settings."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+          {
+            "text": "Introduced Water-Bag to enhance imperceptibility."
+          }
+        ]
+      }
+    ]
+  }
+]

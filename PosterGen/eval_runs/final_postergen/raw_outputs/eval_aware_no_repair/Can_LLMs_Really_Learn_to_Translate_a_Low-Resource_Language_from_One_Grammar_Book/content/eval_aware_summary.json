@@ -1,0 +1,132 @@
+{
+  "metric_scores": {
+    "overall_score": 0.6098,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.725,
+      "layout_health": 0.0199,
+      "readability": 0.663,
+      "aesthetic_proxy": 0.5007
+    },
+    "layout": {
+      "layout_health": 0.0199,
+      "overflow_count": 2,
+      "overlap_count": 0,
+      "overflow_elements": [
+        {
+          "id": "introduction",
+          "type": "section_container",
+          "right": 17.667,
+          "bottom": 36.254
+        },
+        {
+          "id": "introduction_text",
+          "type": "text",
+          "right": 17.367,
+          "bottom": 36.254
+        }
+      ],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 1.045,
+        "middle": 0.97,
+        "right": 0.0
+      },
+      "column_balance_gap": 1.045,
+      "target_utilization_error": 0.3716
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 8,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.725,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.5007,
+      "readability_proxy": 0.663,
+      "text_area_ratio": 0.456,
+      "visual_area_ratio": 0.0721,
+      "whitespace_ratio": 0.4719,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "overflow",
+        "severity": "high",
+        "message": "One or more elements overflow poster bounds."
+      },
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  },
+  "optimizer_rounds": 2,
+  "repair_count": 0,
+  "repair_proposal_count": 0,
+  "repair_actions": [],
+  "layout_safe_repair_report": {},
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.3,
+      "strengths": [
+        "Methodology section clearly positioned in middle column with key visual.",
+        "Problem statement identifiable in Introduction/Abstract."
+      ],
+      "failures": [
+        "Right column is completely empty (0% utilization), breaking visual balance.",
+        "Left column overflow (Introduction) creates visual clutter and cutoff risk.",
+        "No immediate visual anchor for results draws eye away from key contribution."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.5,
+      "strengths": [
+        "Problem-Method flow is logically ordered from Left to Middle.",
+        "Traceability of bullets to source evidence is high (1.0 fidelity)."
+      ],
+      "failures": [
+        "Result story is missing; Reader coverage shows 0% 'result' role.",
+        "Experimental Setup ends the narrative without showing outcomes.",
+        "Text density (8 long bullets) slows down story recovery."
+      ]
+    },
+    "deep_read": {
+      "score": 0.4,
+      "strengths": [
+        "Content fidelity is perfect; no invented claims detected.",
+        "Typography hierarchy scores well (0.87)."
+      ],
+      "failures": [
+        "Visual evidence is unbalanced; no supporting visuals in Right column.",
+        "Introduction section overflows poster bounds, risking readability.",
+        "Key finding (parallel examples vs grammar) lacks dedicated visual support."
+      ]
+    }
+  }
+}

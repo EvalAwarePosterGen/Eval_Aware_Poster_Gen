@@ -1,0 +1,123 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.9,
+      "strengths": [
+        "Key visual (Figure 1) is centrally located in the middle column as required",
+        "Section titles clearly indicate Problem, Method, and Results flow",
+        "High importance question score (1.0) ensures core contribution is visible"
+      ],
+      "failures": [
+        "Middle column utilization (0.64) is significantly lower than sides, creating visual whitespace distraction",
+        "Large theory figure on left may compete for attention with central key visual"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.9,
+      "strengths": [
+        "Logical narrative flow from Safety Challenge to Conformal Pipeline to Validation",
+        "Bullet points are traceable to source evidence with high fidelity",
+        "Readability proxy (0.95) indicates text is easy to parse quickly"
+      ],
+      "failures": [
+        "Conformal Theory section has high content density which may slow down story recovery",
+        "Column balance gap (0.23) disrupts visual rhythm during scanning"
+      ]
+    },
+    "deep_read": {
+      "score": 0.85,
+      "strengths": [
+        "Visual evidence (Figures 2 & 3) directly supports adjacent text claims",
+        "Content fidelity is perfect (1.0) with no invented claims",
+        "Result evidence is visible in the right column as preferred"
+      ],
+      "failures": [
+        "Aesthetic proxy (0.73) is the lowest subscore due to visual weight imbalance",
+        "Middle column underutilization makes the core method section feel less substantial than theory"
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.9,
+    "content_fidelity": 0.95,
+    "visual_hierarchy": 0.85,
+    "readability": 0.95
+  },
+  "repair_suggestions": [
+    {
+      "action": "emphasize_section",
+      "section_id": "uncertainty_propagation",
+      "target_column": "middle",
+      "priority": 1,
+      "rationale": "Middle column utilization (0.64) is much lower than left (0.87); expanding visual weight of math content fills whitespace without adding new claims"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "conformal_theory",
+      "target_column": "left",
+      "priority": 2,
+      "rationale": "High content density in foundation section slows narrative; compressing text balances visual weight against core method"
+    },
+    {
+      "action": "reduce_visual",
+      "section_id": "conformal_theory",
+      "target_column": "left",
+      "priority": 3,
+      "rationale": "Figure 2 (47% height) is large for supporting theory; reducing size ensures Figure"
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.8894,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.8546,
+      "readability": 0.9564,
+      "aesthetic_proxy": 0.7294
+    },
+    "layout": {
+      "layout_health": 0.8546,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.8712,
+        "middle": 0.6368,
+        "right": 0.8248
+      },
+      "column_balance_gap": 0.2344,
+      "target_utilization_error": 0.1224
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 0,
+      "total_bullet_count": 18,
+      "sections_with_evidence": 6
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.7294,
+      "readability_proxy": 0.9564,
+      "text_area_ratio": 0.371,
+      "visual_area_ratio": 0.2122,
+      "whitespace_ratio": 0.4168,
+      "visual_balance": 1.0,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 0.9202
+    },
+    "issues": []
+  }
+}

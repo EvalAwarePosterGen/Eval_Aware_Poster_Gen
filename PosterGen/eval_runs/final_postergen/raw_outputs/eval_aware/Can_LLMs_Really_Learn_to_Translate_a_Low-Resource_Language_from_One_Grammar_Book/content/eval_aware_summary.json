@@ -1,0 +1,191 @@
+{
+  "metric_scores": {
+    "overall_score": 0.7726,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.725,
+      "layout_health": 0.82,
+      "readability": 0.6814,
+      "aesthetic_proxy": 0.5007
+    },
+    "layout": {
+      "layout_health": 0.82,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.7051,
+        "middle": 0.528,
+        "right": 0.7475
+      },
+      "column_balance_gap": 0.2195,
+      "target_utilization_error": 0.2398
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 8,
+      "total_bullet_count": 16,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.725,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.5007,
+      "readability_proxy": 0.6814,
+      "text_area_ratio": 0.4564,
+      "visual_area_ratio": 0.0721,
+      "whitespace_ratio": 0.4716,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  },
+  "optimizer_rounds": 2,
+  "repair_count": 2,
+  "repair_proposal_count": 3,
+  "repair_actions": [
+    {
+      "action": "add_takeaway",
+      "section_id": "results_analysis",
+      "rationale": "Results section references Tables 2, 3, 4 but has no visual assets - visual_area_ratio 0.0721 is too low for evidence-based claims",
+      "layout_health": 0.82,
+      "overflow_count": 0
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "results_analysis",
+      "rationale": "Reader coverage shows missing results role - design_role incorrectly set to 'method' instead of 'results'",
+      "layout_health": 0.82,
+      "overflow_count": 0
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 3,
+    "accepted": [
+      {
+        "action": "add_takeaway",
+        "section_id": "results_analysis",
+        "rationale": "Results section references Tables 2, 3, 4 but has no visual assets - visual_area_ratio 0.0721 is too low for evidence-based claims",
+        "layout_health": 0.82,
+        "overflow_count": 0
+      },
+      {
+        "action": "emphasize_section",
+        "section_id": "results_analysis",
+        "rationale": "Reader coverage shows missing results role - design_role incorrectly set to 'method' instead of 'results'",
+        "layout_health": 0.82,
+        "overflow_count": 0
+      }
+    ],
+    "rejected": [
+      {
+        "action": "move_section",
+        "section_id": "experimental_setup",
+        "reason": "layout_hard_gate_failed",
+        "candidate": {
+          "overall_score": 0.6247,
+          "layout_health": 0.0808,
+          "overflow_count": 2,
+          "column_utilization": {
+            "left": 1.0654,
+            "middle": 0.528,
+            "right": 0.3872
+          }
+        }
+      }
+    ],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.772,
+      "layout_health": 0.8312,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.7051,
+        "middle": 0.528,
+        "right": 0.6847
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.7726,
+      "layout_health": 0.82,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.7051,
+        "middle": 0.528,
+        "right": 0.7475
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.65,
+      "strengths": [
+        "Methodology section in middle column contains key visual (figure_1) as required",
+        "Problem statement visible in Abstract/Introduction left column",
+        "Clear section titles enable quick scanning"
+      ],
+      "failures": [
+        "Results section lacks visual anchor - reader cannot quickly identify main findings",
+        "Only 1 visual asset across 5 sections creates weak visual hierarchy",
+        "Left column overloaded with text (Abstract + Introduction) without visual breaks"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.72,
+      "strengths": [
+        "Problem-method story traceable through left-to-middle column flow",
+        "Bullet traceability score of 1.0 ensures content fidelity",
+        "Methodology clearly explains the ablation approach"
+      ],
+      "failures": [
+        "PaperQuiz coverage proxy at 0.725 indicates weak story recovery",
+        "Results claims reference Tables 2, 3, 4 but no table visuals present",
+        "8 long bullets out of 15 total impede quick comprehension",
+        "Reader coverage shows only 2 of 3 design roles covered (missing results role)"
+      ]
+    },
+    "deep_read": {
+      "score": 0.68,
+      "strengths": [
+        "Source fidelity proxy at 1.0 - all claims traceable to paper",
+        "Typography hierarchy score of 0.8754 supports readable structure",
+        "No overflow or overlap issues (layout_health: 0.8312)"
+      ],
+      "failures": [
+        "Visual area ratio only 0.0721 - insufficient evidence for results claims",
+        "Results & Analysis section has design_role 'method' instead of 'results'",
+        "Column balance gap of 0.1771 shows uneven distribution",
+        "Readability proxy at 0.663 indicates text density concerns"
+      ]
+    }
+  }
+}

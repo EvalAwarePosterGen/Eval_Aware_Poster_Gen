@@ -1,0 +1,36 @@
+[
+  {
+    "action": "reduce_visual",
+    "section_id": "problem_challenges",
+    "priority": 2,
+    "rationale": "Figure 2 occupies 47% height but plays supporting role; reduction balances column density",
+    "layout_safe_status": "pending",
+    "visual_updates": [
+      {
+        "visual_id": "figure_2",
+        "old_scale": 1.0,
+        "new_scale": 0.85
+      }
+    ]
+  },
+  {
+    "action": "move_section",
+    "section_id": "related_work",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+    "layout_safe_status": "pending",
+    "from": "left",
+    "to": "right",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "core_framework",
+    "priority": 3,
+    "rationale": "Ensure highest importance section remains focal point amidst layout adjustments",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 1.0
+  }
+]

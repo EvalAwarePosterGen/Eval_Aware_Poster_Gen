@@ -1,0 +1,16 @@
+[
+  {
+    "action": "emphasize_section",
+    "section_id": "coverage_validation",
+    "rationale": "Right column utilization at 78% below 85-95% target; strengthening results section visibility improves balance",
+    "layout_health": 0.9339,
+    "overflow_count": 0
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "error_bound_analysis",
+    "rationale": "Adding visual takeaway near Figure 3 improves visual-text proximity score (currently 0.25)",
+    "layout_health": 0.9842,
+    "overflow_count": 0
+  }
+]

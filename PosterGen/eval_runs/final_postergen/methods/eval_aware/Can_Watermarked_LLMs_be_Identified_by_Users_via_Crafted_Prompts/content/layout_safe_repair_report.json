@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "emphasize_section",
+      "section_id": "waterprobe_core",
+      "rationale": "Key visual visibility flagged false - increase Figure 1 size or add visual callout box to anchor poster",
+      "layout_health": 0.7809,
+      "overflow_count": 0
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "waterprobe_core",
+      "rationale": "PaperQuiz coverage weak (0.6625) - add 1-sentence takeaway box summarizing Water-Probe's unique contribution",
+      "layout_health": 0.7931,
+      "overflow_count": 0
+    },
+    {
+      "action": "move_section",
+      "section_id": "comparative_analysis",
+      "rationale": "Column balance gap is high; move a low-risk section from right to middle.",
+      "layout_health": 0.7877,
+      "overflow_count": 0,
+      "from": "right",
+      "to": "middle"
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.8209,
+    "layout_health": 0.7809,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.6052,
+      "middle": 0.6049,
+      "right": 0.9382
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.8185,
+    "layout_health": 0.7877,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.6052,
+      "middle": 0.9462,
+      "right": 0.7005
+    }
+  }
+}

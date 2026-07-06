@@ -1,0 +1,53 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "emphasize_section",
+      "section_id": "experiments_single_degradation",
+      "rationale": "Right column utilization is only 28% and lacks visuals; adding result charts will balance layout and support claims.",
+      "layout_health": 0.644,
+      "overflow_count": 0
+    },
+    {
+      "action": "compress_section",
+      "section_id": "abstract",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.6393,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.6369,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.7359,
+    "layout_health": 0.644,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7664,
+      "middle": 0.8961,
+      "right": 0.2836
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.7345,
+    "layout_health": 0.6369,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7051,
+      "middle": 0.8961,
+      "right": 0.2836
+    }
+  }
+}

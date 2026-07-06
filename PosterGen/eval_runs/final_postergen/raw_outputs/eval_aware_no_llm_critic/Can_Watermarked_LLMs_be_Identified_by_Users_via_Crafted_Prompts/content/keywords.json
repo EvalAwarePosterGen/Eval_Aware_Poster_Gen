@@ -1,0 +1,70 @@
+{
+  "section_keywords": {
+    "introduction": {
+      "bold_contrast": [
+        "Water-Probe"
+      ],
+      "bold": [
+        "LLMs",
+        "watermarking"
+      ],
+      "italic": [
+        "imperceptibility"
+      ]
+    },
+    "water_bag_strategy": {
+      "bold_contrast": [
+        "Water-Bag"
+      ],
+      "bold": [
+        "N-gram",
+        "keys"
+      ],
+      "italic": [
+        "Uniform"
+      ]
+    },
+    "water_probe_methodology": {
+      "bold_contrast": [
+        "Water-Probe"
+      ],
+      "bold": [
+        "prompts",
+        "KL"
+      ],
+      "italic": [
+        "similar"
+      ]
+    },
+    "preliminaries": {
+      "bold_contrast": [],
+      "bold": [
+        "Large Language Model",
+        "Watermark Rule"
+      ],
+      "italic": [
+        "probability"
+      ]
+    },
+    "experimental_results": {
+      "bold_contrast": [
+        "Water-Probe-v1"
+      ],
+      "bold": [
+        "Qwen2.5-1.5B",
+        "Llama3.2-3B",
+        "KGW"
+      ],
+      "italic": [
+        "diverse"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 11,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

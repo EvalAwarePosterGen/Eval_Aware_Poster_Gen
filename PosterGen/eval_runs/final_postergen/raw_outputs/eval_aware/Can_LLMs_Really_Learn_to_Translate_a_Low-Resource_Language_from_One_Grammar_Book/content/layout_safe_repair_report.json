@@ -1,0 +1,58 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "add_takeaway",
+      "section_id": "results_analysis",
+      "rationale": "Results section references Tables 2, 3, 4 but has no visual assets - visual_area_ratio 0.0721 is too low for evidence-based claims",
+      "layout_health": 0.82,
+      "overflow_count": 0
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "results_analysis",
+      "rationale": "Reader coverage shows missing results role - design_role incorrectly set to 'method' instead of 'results'",
+      "layout_health": 0.82,
+      "overflow_count": 0
+    }
+  ],
+  "rejected": [
+    {
+      "action": "move_section",
+      "section_id": "experimental_setup",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.6247,
+        "layout_health": 0.0808,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 1.0654,
+          "middle": 0.528,
+          "right": 0.3872
+        }
+      }
+    }
+  ],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.772,
+    "layout_health": 0.8312,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7051,
+      "middle": 0.528,
+      "right": 0.6847
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.7726,
+    "layout_health": 0.82,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7051,
+      "middle": 0.528,
+      "right": 0.7475
+    }
+  }
+}

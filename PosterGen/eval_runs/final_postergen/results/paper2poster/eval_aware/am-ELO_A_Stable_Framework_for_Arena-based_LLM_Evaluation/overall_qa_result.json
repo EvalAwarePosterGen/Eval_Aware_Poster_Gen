@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.42,
+    "avg_understanding_accuracy": 0.46,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.42,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Section 'The ELO Instability Problem', bullet point 'Critical Issue'"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Section 'The ELO Instability Problem', text 'ranking inconsistency due to data order sensitivity'"
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "Section 'Method Architecture', box 'Annotator Ability Theta'"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "Section 'The ELO Instability Problem', text 'Undermines credibility of model comparisons'"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Section 'Our Stable Arena Framework', text 'order-independent scoring'"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Section 'Method Architecture', box 'Annotator Ability Theta'"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Section Header 'Our Stable Arena Framework' and text 'Stable Arena Framework Pipeline'"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Section 'Our Stable Arena Framework', text 'Log-likelihood function is concave with at most one extreme point'"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Section 'Our Stable Arena Framework', text 'Replaces iterative updates with Maximum Likelihood Estimation'"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Section 'Method Architecture', text 'Filter annotators with fewer than delta annotation records'"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Section 'Experimental Results', graph y-axis label 'Consistency' and text 'ELO score consistency'"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Section 'Our Stable Arena Framework', graph y-axis label 'ELO Score (Norm)'"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Section 'Experimental Results', text 'reduces ELO score inconsistency to 30%'"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Section 'The ELO Instability Problem', graph y-axis 'ELO Score'"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "B",
+                    "reference": "Section 'Our Stable Arena Framework', bar chart x-axis labels 'koala-13b', 'vicuna-7b'"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "Section 'Consistency & Robustness', text 'identifies anomalous annotators (theta_k < 0)'"
+                },
+                "Question 37": {
+                    "answer": "D",
+                    "reference": "Section 'Experimental Results', graph 'Loss', black line (am-ELO) is lowest"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Section 'Consistency & Robustness', text 'am-ELO maintains stable annotator ability estimates'"
+                },
+                "Question 39": {
+                    "answer": "C",
+                    "reference": "Section 'Experimental Results', graph 'Consistency', red dashed line at 0.4"
+                },
+                "Question 40": {
+                    "answer": "B",
+                    "reference": "Section 'Experimental Results', graph 'Loss', black line (am-ELO) drops fastest"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Section Header 'Our Stable Arena Framework'"
+                },
+                "Question 42": {
+                    "answer": "C",
+                    "reference": "Section 'The ELO Instability Problem' ('Undermines credibility') and 'Consistency & Robustness'"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Section 'Consistency & Robustness', text 'identifies anomalous annotators (theta_k < 0)' implies theta_k > 0 is normal"
+                },
+                "Question 50": {
+                    "answer": "A",
+                    "reference": "Section 'Consistency & Robustness', text 'identifies anomalous annotators (theta_k < 0)'"
+                }
+            },
+            "understanding_accuracy": 0.46,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Arena Evaluation Background section and model names like gpt-13b"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Arena Evaluation Background section"
+                },
+                "Question 3": {
+                    "answer": "A",
+                    "reference": "Arena Evaluation Background section (pairwise comparisons)"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Inferred from Arena Evaluation, Method Architecture (Annotators), and ELO sections"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "The ELO Instability Problem section"
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "The ELO Instability Problem section (data order sensitivity)"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Method Architecture (Annotator Ability) and Consistency & Robustness sections"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "The ELO Instability Problem section (Undermines credibility)"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Arena Evaluation Background section (Limitation bullet)"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Our Stable Arena Framework section"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Our Stable Arena Framework section (Maximum Likelihood Estimation)"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Method Architecture diagram (Annotator Ability Theta)"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Our Stable Arena Framework section (Eliminates data ordering sensitivity)"
+                },
+                "Question 15": {
+                    "answer": "B",
+                    "reference": "Our Stable Arena Framework section (Theorem 4.1)"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "Our Stable Arena Framework section"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Method Architecture and Consistency & Robustness sections"
+                },
+                "Question 18": {
+                    "answer": "B",
+                    "reference": "Our Stable Arena Framework section (Theorem 4.1)"
+                },
+                "Question 19": {
+                    "answer": "D",
+                    "reference": "Our Stable Arena Framework section title"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "Method Architecture (am-ELO modifies ELO flow)"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Our Stable Arena Framework section"
+                },
+                "Question 22": {
+                    "answer": "D",
+                    "reference": "Method Architecture section (Stable Arena Framework Pipeline)"
+                },
+                "Question 23": {
+                    "answer": "B",
+                    "reference": "Consistency & Robustness section (theta k)"
+                },
+                "Question 24": {
+                    "answer": "D",
+                    "reference": "Method Architecture section (Stable Arena Framework Pipeline)"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Consistency & Robustness section (theta k < 0 implies anomaly)"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Experimental Results section (Key Finding)"
+                },
+                "Question 27": {
+                    "answer": "A",
+                    "reference": "Experimental Results Loss chart (am-ELO is lower)"
+                },
+                "Question 28": {
+                    "answer": "D",
+                    "reference": "Consistency & Robustness charts (Consistency near 1.0)"
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Experimental Results charts (Loss/Consistency vs Epoch)"
+                },
+                "Question 30": {
+                    "answer": "D",
+                    "reference": "Experimental Results Loss chart"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "The ELO Instability Problem chart x-axis"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "The ELO Instability Problem chart and text (ranking inconsistency)"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Consistency & Robustness section (theta k < 0)"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Our Stable Arena Framework section"
+                },
+                "Question 37": {
+                    "answer": "D",
+                    "reference": "The ELO Instability Problem section (Undermines credibility)"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "B",
+                    "reference": "Method Architecture (Annotator Ability)"
+                },
+                "Question 40": {
+                    "answer": "B",
+                    "reference": "Experimental Results section (Key Finding)"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Method Architecture (Annotator Ability)"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Experimental Results section (Key Finding)"
+                },
+                "Question 47": {
+                    "answer": "C",
+                    "reference": "Consistency & Robustness section (Outlier Detection)"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "Our Stable Arena Framework section"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "The ELO Instability Problem and Our Stable Arena Framework sections"
+                }
+            }
+        }
+    }
+}

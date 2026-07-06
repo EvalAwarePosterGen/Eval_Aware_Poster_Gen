@@ -1,0 +1,69 @@
+{
+  "section_keywords": {
+    "problem_statement": {
+      "bold_contrast": [],
+      "bold": [
+        "Critical Flaw",
+        "ELO ratings",
+        "inconsistent rankings"
+      ],
+      "italic": []
+    },
+    "background_context": {
+      "bold_contrast": [],
+      "bold": [
+        "Chatbot Arena",
+        "Battle Scenarios"
+      ],
+      "italic": []
+    },
+    "core_methodology": {
+      "bold_contrast": [
+        "m-ELO"
+      ],
+      "bold": [
+        "Maximum Likelihood Estimation",
+        "Log-likelihood"
+      ],
+      "italic": []
+    },
+    "method_workflow": {
+      "bold_contrast": [
+        "am-ELO"
+      ],
+      "bold": [
+        "Gradient descent",
+        "log-likelihood"
+      ],
+      "italic": []
+    },
+    "experimental_results": {
+      "bold_contrast": [
+        "am-ELO"
+      ],
+      "bold": [
+        "MSE=0.1208",
+        "AUC=0.7581",
+        "Prediction Accuracy"
+      ],
+      "italic": []
+    },
+    "stability_analysis": {
+      "bold_contrast": [],
+      "bold": [
+        "70% improvement",
+        "Anomaly Detection"
+      ],
+      "italic": [
+        "\u03b5"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 3,
+    "total_bold": 13,
+    "total_italic": 1,
+    "sections_processed": 6,
+    "formatting_strategy": "Method names (m-ELO, am-ELO) prioritized for contrast color as core contributions; quantitative metrics bolded for results emphasis; minimal italic for technical notation"
+  }
+}

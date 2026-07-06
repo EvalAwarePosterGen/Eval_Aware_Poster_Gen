@@ -1,0 +1,34 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.8062,
+    "top_candidates": [
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "main_results",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "validation_analysis",
+              "target_column": "left"
+            }
+          ]
+        },
+        "score": 0.7937,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.8856,
+          "readability": 0.9564,
+          "aesthetic_proxy": 0.6122
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": -0.0125
+  }
+]

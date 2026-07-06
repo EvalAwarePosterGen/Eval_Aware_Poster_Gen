@@ -1,0 +1,87 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Vision Transformer (ViT) has started to outpace conventional CNN in computer vision tasks. However, privacy-preserving distributed learning with ViT presents challenges: Federated Learning (FL) becomes ill-suited due to ViT's large model.",
+          "- Key Problems:",
+          "- ViT lacks pooling and convolutional layers, making smashed data similar to raw data"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "methodology_dp_cutmixsl_framework",
+        "section_title": "Methodology: DP-CutMixSL Framework",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Major differences between ViT and CNN:",
+          "1. ViT has less feature distortion for hidden representation (smashed data) due to absence of pooling layer",
+          "2. ViT captures global spatial information via self-attention, while CNN focuses on local spatial information"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "differential_privacy_analysis",
+        "section_title": "Differential Privacy Analysis",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- R\u00e9nyi Differential Privacy (RDP) Analysis:",
+          "- Let D = {(s1,y1),.,(sn,yn)} be n clients' pairs of smashed data si \u2208 R^(N\u00d7P\u00b2\u00d7C) and labels y \u2208 R^L (one-hot encoding).",
+          "- Assumptions:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "numerical_evaluation",
+        "section_title": "Numerical Evaluation",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Experimental Setup:",
+          "- Datasets: CIFAR-10 and Fashion-MNIST",
+          "- Models: ViT-tiny, PiT-tiny (transformer with pooling), VGG-16 (CNN)"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "key_results",
+        "section_title": "Key Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Summarizes key results for poster readers",
+          "- Highlights evidence and design choices from the paper"
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

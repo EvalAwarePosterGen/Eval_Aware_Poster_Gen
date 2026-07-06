@@ -1,0 +1,475 @@
+{
+    "poster_width": 1200,
+    "poster_height": 900,
+    "poster_width_inches": 48.0,
+    "poster_height_inches": 36.0,
+    "panels": [
+        {
+            "panel_id": 0,
+            "section_name": "Poster Title & Author",
+            "tp": 0.12176716745558071,
+            "text_len": 1775,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.06052188505613566,
+            "rp": 2.5263785887553
+        },
+        {
+            "panel_id": 1,
+            "section_name": "Introduction & Contributions",
+            "tp": 0.2305687041229334,
+            "text_len": 3361,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.09462744112110717,
+            "rp": 2.2440955584042315
+        },
+        {
+            "panel_id": 2,
+            "section_name": "Proposed Methodology",
+            "tp": 0.2243945942237772,
+            "text_len": 3271,
+            "gp": 0.3876191902167723,
+            "figure_size": 1211572,
+            "figure_aspect": 4.865731462925852,
+            "sp": 0.217254200835487,
+            "rp": 1.245531622995581
+        },
+        {
+            "panel_id": 3,
+            "section_name": "Experimental Results",
+            "tp": 0.1947588667078274,
+            "text_len": 2839,
+            "gp": 0.4430350426595719,
+            "figure_size": 1384784,
+            "figure_aspect": 4.292253521126761,
+            "sp": 0.2257724000411314,
+            "rp": 1.1773713593366835
+        },
+        {
+            "panel_id": 4,
+            "section_name": "Applications & Conclusion",
+            "tp": 0.22851066748988133,
+            "text_len": 3331,
+            "gp": 0.16934576712365582,
+            "figure_size": 529320,
+            "figure_aspect": 2.734090909090909,
+            "sp": 0.14840188736812113,
+            "rp": 1.8061772205445648
+        }
+    ],
+    "panel_arrangement": [
+        {
+            "panel_name": "Poster Title & Author",
+            "panel_id": 0,
+            "x": 0,
+            "y": 0,
+            "width": 1200,
+            "height": 90.0
+        },
+        {
+            "panel_name": "Introduction & Contributions",
+            "panel_id": 1,
+            "x": 0,
+            "y": 90.0,
+            "width": 545.5210782798088,
+            "height": 245.7606251757654
+        },
+        {
+            "panel_name": "Proposed Methodology",
+            "panel_id": 2,
+            "x": 0,
+            "y": 335.7606251757654,
+            "width": 545.5210782798088,
+            "height": 564.2393748242346
+        },
+        {
+            "panel_name": "Experimental Results",
+            "panel_id": 3,
+            "x": 545.5210782798088,
+            "y": 90.0,
+            "width": 654.4789217201912,
+            "height": 488.74455083359715
+        },
+        {
+            "panel_name": "Applications & Conclusion",
+            "panel_id": 4,
+            "x": 545.5210782798088,
+            "y": 578.7445508335971,
+            "width": 654.4789217201912,
+            "height": 321.25544916640285
+        }
+    ],
+    "figure_arrangement": [
+        {
+            "panel_id": 2,
+            "x": 56.95210782798085,
+            "y": 573.5275913256711,
+            "width": 431.61686262384706,
+            "height": 88.70544252442326,
+            "figure_id": 0,
+            "figure_name": "p<Proposed Methodology>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-3.png"
+        },
+        {
+            "panel_id": 3,
+            "x": 613.3689704518279,
+            "y": 273.9397852548513,
+            "width": 518.783137376153,
+            "height": 120.86498032389454,
+            "figure_id": 0,
+            "figure_name": "p<Experimental Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-1.png"
+        },
+        {
+            "panel_id": 4,
+            "x": 614.1794218577345,
+            "y": 644.7956406668777,
+            "width": 517.1622345643399,
+            "height": 189.1532694998417,
+            "figure_id": 0,
+            "figure_name": "p<Applications & Conclusion>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-8.png"
+        }
+    ],
+    "text_arrangement": [
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 3.0,
+            "width": 1194.0,
+            "height": 37.333333333333336,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 40.333333333333336,
+            "width": 1194.0,
+            "height": 46.666666666666664,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 93.0,
+            "width": 539.5210782798088,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Introduction & Contributions>_t0",
+            "num_chars": 180
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 125.0,
+            "width": 539.5210782798088,
+            "height": 207.7606251757654,
+            "textbox_id": 1,
+            "textbox_name": "p<Introduction & Contributions>_t1",
+            "num_chars": 540
+        },
+        {
+            "panel_id": 2,
+            "x": 3.0,
+            "y": 338.7606251757654,
+            "width": 539.5210782798088,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Proposed Methodology>_t0",
+            "num_chars": 180
+        },
+        {
+            "panel_id": 2,
+            "x": 3.0,
+            "y": 370.7606251757654,
+            "width": 539.5210782798088,
+            "height": 202.76696614990567,
+            "textbox_id": 1,
+            "textbox_name": "p<Proposed Methodology>_t1",
+            "num_chars": 540
+        },
+        {
+            "panel_id": 2,
+            "x": 3.0,
+            "y": 662.2330338500943,
+            "width": 539.5210782798088,
+            "height": 234.76696614990567,
+            "textbox_id": 2,
+            "textbox_name": "p<Proposed Methodology>_t2",
+            "num_chars": 720
+        },
+        {
+            "panel_id": 3,
+            "x": 548.5210782798088,
+            "y": 93.0,
+            "width": 648.4789217201912,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Experimental Results>_t0",
+            "num_chars": 220
+        },
+        {
+            "panel_id": 3,
+            "x": 548.5210782798088,
+            "y": 125.0,
+            "width": 648.4789217201912,
+            "height": 148.9397852548513,
+            "textbox_id": 1,
+            "textbox_name": "p<Experimental Results>_t1",
+            "num_chars": 440
+        },
+        {
+            "panel_id": 3,
+            "x": 548.5210782798088,
+            "y": 394.80476557874584,
+            "width": 648.4789217201912,
+            "height": 180.9397852548513,
+            "textbox_id": 2,
+            "textbox_name": "p<Experimental Results>_t2",
+            "num_chars": 660
+        },
+        {
+            "panel_id": 4,
+            "x": 548.5210782798088,
+            "y": 581.7445508335971,
+            "width": 648.4789217201912,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Applications & Conclusion>_t0",
+            "num_chars": 220
+        },
+        {
+            "panel_id": 4,
+            "x": 548.5210782798088,
+            "y": 613.7445508335971,
+            "width": 648.4789217201912,
+            "height": 31.05108983328057,
+            "textbox_id": 1,
+            "textbox_name": "p<Applications & Conclusion>_t1",
+            "num_chars": 220
+        },
+        {
+            "panel_id": 4,
+            "x": 548.5210782798088,
+            "y": 833.9489101667194,
+            "width": 648.4789217201912,
+            "height": 63.05108983328057,
+            "textbox_id": 2,
+            "textbox_name": "p<Applications & Conclusion>_t2",
+            "num_chars": 220
+        }
+    ],
+    "panel_arrangement_inches": [
+        {
+            "panel_name": "Poster Title & Author",
+            "panel_id": 0,
+            "x": 0.0,
+            "y": 0.0,
+            "width": 48.0,
+            "height": 3.6
+        },
+        {
+            "panel_name": "Introduction & Contributions",
+            "panel_id": 1,
+            "x": 0.0,
+            "y": 3.6,
+            "width": 21.82084313119235,
+            "height": 9.830425007030616
+        },
+        {
+            "panel_name": "Proposed Methodology",
+            "panel_id": 2,
+            "x": 0.0,
+            "y": 13.430425007030617,
+            "width": 21.82084313119235,
+            "height": 22.569574992969383
+        },
+        {
+            "panel_name": "Experimental Results",
+            "panel_id": 3,
+            "x": 21.82084313119235,
+            "y": 3.6,
+            "width": 26.17915686880765,
+            "height": 19.549782033343885
+        },
+        {
+            "panel_name": "Applications & Conclusion",
+            "panel_id": 4,
+            "x": 21.82084313119235,
+            "y": 23.149782033343886,
+            "width": 26.17915686880765,
+            "height": 12.850217966656114
+        }
+    ],
+    "figure_arrangement_inches": [
+        {
+            "panel_id": 2,
+            "x": 2.2780843131192343,
+            "y": 22.941103653026843,
+            "width": 17.26467450495388,
+            "height": 3.5482177009769305,
+            "figure_id": 0,
+            "figure_name": "p<Proposed Methodology>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-3.png"
+        },
+        {
+            "panel_id": 3,
+            "x": 24.534758818073115,
+            "y": 10.957591410194052,
+            "width": 20.75132549504612,
+            "height": 4.834599212955782,
+            "figure_id": 0,
+            "figure_name": "p<Experimental Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-1.png"
+        },
+        {
+            "panel_id": 4,
+            "x": 24.56717687430938,
+            "y": 25.79182562667511,
+            "width": 20.686489382573594,
+            "height": 7.566130779993668,
+            "figure_id": 0,
+            "figure_name": "p<Applications & Conclusion>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-8.png"
+        }
+    ],
+    "text_arrangement_inches": [
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 0.12,
+            "width": 47.76,
+            "height": 1.4933333333333334,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 1.6133333333333335,
+            "width": 47.76,
+            "height": 1.8666666666666665,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title & Author>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 3.72,
+            "width": 21.58084313119235,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Introduction & Contributions>_t0",
+            "num_chars": 180
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 5.0,
+            "width": 21.58084313119235,
+            "height": 8.310425007030616,
+            "textbox_id": 1,
+            "textbox_name": "p<Introduction & Contributions>_t1",
+            "num_chars": 540
+        },
+        {
+            "panel_id": 2,
+            "x": 0.12,
+            "y": 13.550425007030617,
+            "width": 21.58084313119235,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Proposed Methodology>_t0",
+            "num_chars": 180
+        },
+        {
+            "panel_id": 2,
+            "x": 0.12,
+            "y": 14.830425007030618,
+            "width": 21.58084313119235,
+            "height": 8.110678645996227,
+            "textbox_id": 1,
+            "textbox_name": "p<Proposed Methodology>_t1",
+            "num_chars": 540
+        },
+        {
+            "panel_id": 2,
+            "x": 0.12,
+            "y": 26.489321354003774,
+            "width": 21.58084313119235,
+            "height": 9.390678645996227,
+            "textbox_id": 2,
+            "textbox_name": "p<Proposed Methodology>_t2",
+            "num_chars": 720
+        },
+        {
+            "panel_id": 3,
+            "x": 21.940843131192352,
+            "y": 3.72,
+            "width": 25.93915686880765,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Experimental Results>_t0",
+            "num_chars": 220
+        },
+        {
+            "panel_id": 3,
+            "x": 21.940843131192352,
+            "y": 5.0,
+            "width": 25.93915686880765,
+            "height": 5.957591410194052,
+            "textbox_id": 1,
+            "textbox_name": "p<Experimental Results>_t1",
+            "num_chars": 440
+        },
+        {
+            "panel_id": 3,
+            "x": 21.940843131192352,
+            "y": 15.792190623149834,
+            "width": 25.93915686880765,
+            "height": 7.237591410194052,
+            "textbox_id": 2,
+            "textbox_name": "p<Experimental Results>_t2",
+            "num_chars": 660
+        },
+        {
+            "panel_id": 4,
+            "x": 21.940843131192352,
+            "y": 23.269782033343887,
+            "width": 25.93915686880765,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Applications & Conclusion>_t0",
+            "num_chars": 220
+        },
+        {
+            "panel_id": 4,
+            "x": 21.940843131192352,
+            "y": 24.549782033343885,
+            "width": 25.93915686880765,
+            "height": 1.2420435933312228,
+            "textbox_id": 1,
+            "textbox_name": "p<Applications & Conclusion>_t1",
+            "num_chars": 220
+        },
+        {
+            "panel_id": 4,
+            "x": 21.940843131192352,
+            "y": 33.35795640666878,
+            "width": 25.93915686880765,
+            "height": 2.522043593331223,
+            "textbox_id": 2,
+            "textbox_name": "p<Applications & Conclusion>_t2",
+            "num_chars": 220
+        }
+    ]
+}

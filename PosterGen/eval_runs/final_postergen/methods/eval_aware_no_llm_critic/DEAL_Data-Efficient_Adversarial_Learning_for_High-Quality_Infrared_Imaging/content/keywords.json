@@ -1,0 +1,54 @@
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": [
+        "DEAL"
+      ],
+      "bold": [
+        "Infrared imaging",
+        "stripe noise",
+        "low resolution",
+        "50 images"
+      ],
+      "italic": [
+        "thermal-specific"
+      ]
+    },
+    "method": {
+      "bold_contrast": [
+        "Dynamic Adversarial Solution",
+        "Spiking-Guided Separation Module"
+      ],
+      "bold": [
+        "DAS",
+        "STM",
+        "SSM",
+        "Hierarchical mini-max optimization"
+      ],
+      "italic": [
+        "SNN",
+        "adversarial"
+      ]
+    },
+    "results": {
+      "bold_contrast": [
+        "Super-Resolution"
+      ],
+      "bold": [
+        "7 competitors",
+        "9 SOTA methods",
+        "8%",
+        "TNO",
+        "RoadScene"
+      ],
+      "italic": []
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 11,
+    "total_italic": 3,
+    "sections_processed": 6,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color, quantitative results in bold, and specialized terminology in italic"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem identification (left) \u2192 Detection methodology (middle) \u2192 Experimental validation (right)",
+      "space_utilization_approach": "Balanced 2-2-2 section distribution with 5 strategic visuals across columns",
+      "column_balance_rationale": "Left builds context with 1 visual, middle anchors with key method visual, right validates with 2 result visuals"
+    },
+    "sections": [
+      {
+        "section_id": "problem_statement",
+        "section_title": "Hidden Watermark Risk",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Gap:** Users cannot detect watermarked LLMs through crafted prompts",
+          "- \u25e6 Providers may conceal watermark existence to maintain service adoption",
+          "- \u25e6 Creates transparency risks for end users"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates watermark key distribution patterns that enable detection",
+            "placement_rationale": "Left column top establishes the problem foundation with visual evidence of key distribution issues"
+          }
+        ],
+        "spatial_rationale": "Opens left column with problem motivation, visual supports the distributional difference concept"
+      },
+      {
+        "section_id": "watermark_background",
+        "section_title": "Watermark Categories",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "- N-Gram Based:** KGW, Aar, DiPmark use previous n tokens to determine watermark key",
+          "- Fixed-Key-List:** Exp-Edit, ITS-Edit use position-based key selection with random starting index"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes left column with essential background, minimal text to balance visual-heavy top section"
+      },
+      {
+        "section_id": "water_probe_method",
+        "section_title": "Water-Probe Detection",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Three-Step Pipeline:",
+          "1) Construct highly correlated prompts with similar output distributions",
+          "2) Sample repeatedly using simulated fixed watermark keys"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Core workflow diagram showing the complete Water-Probe detection pipeline",
+            "placement_rationale": "MANDATORY key_visual placement - anchors middle column as the primary methodological contribution"
+          }
+        ],
+        "spatial_rationale": "Critical methodology section with importance_level=1, contains mandatory key_visual in middle column top"
+      },
+      {
+        "section_id": "water_bag_strategy",
+        "section_title": "Water-Bag Enhancement",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Core Innovation:** Combines multiple master keys with inversions for random selection",
+          "- \u25e6 Each generation randomly selects from K \u222a K\u0304 (master keys and inversions)",
+          "- \u25e6 Inverted keys ensure average effect equals original logits"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_5",
+            "visual_purpose": "Shows Water-Bag key distribution making detection more difficult",
+            "placement_rationale": "Supports imperceptibility enhancement strategy in middle column bottom"
+          }
+        ],
+        "spatial_rationale": "Completes middle column with secondary contribution, visual demonstrates Water-Bag effectiveness"
+      },
+      {
+        "section_id": "detection_results",
+        "section_title": "Detection Performance",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Water-Probe-v2:** Detects all watermark types (average similarity 0.250-0.813)",
+          "- \u25e6 Non-watermarked LLMs: low similarity (0.026-0.029) ensuring minimal false positives",
+          "- \u25e6 Tested across 8 LLM architectures from 1.5B to 13B parameters"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Shows z-score variation across temperatures and sampling numbers",
+            "placement_rationale": "Primary results visual in right column top demonstrates detection robustness"
+          }
+        ],
+        "spatial_rationale": "Opens right column with main experimental validation, strongest performance evidence"
+      },
+      {
+        "section_id": "imperceptibility_results",
+        "section_title": "Imperceptibility Validation",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Water-Probe-v1:** Fails against Water-Bag and Exp-Edit (validates enhanced concealment)",
+          "- Water-Probe-v2:** Detection difficulty increases with larger Water-Bag sizes",
+          "- Closed-Source:** GPT-4o, GPT-3.5-turbo, Gemini show no watermark evidence (negative z-scores)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_4",
+            "visual_purpose": "Compares Water-Bag vs Exp-Edit detection resistance",
+            "placement_rationale": "Secondary results visual in right column bottom validates imperceptibility claims"
+          }
+        ],
+        "spatial_rationale": "Completes right column with imperceptibility validation, exactly 2 visuals per right column constraint"
+      }
+    ]
+  }
+}

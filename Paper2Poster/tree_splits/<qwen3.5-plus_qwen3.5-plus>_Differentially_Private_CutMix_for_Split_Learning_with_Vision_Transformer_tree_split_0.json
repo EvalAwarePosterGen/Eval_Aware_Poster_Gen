@@ -1,0 +1,542 @@
+{
+    "poster_width": 1200,
+    "poster_height": 900,
+    "poster_width_inches": 48.0,
+    "poster_height_inches": 36.0,
+    "panels": [
+        {
+            "panel_id": 0,
+            "section_name": "Poster Title",
+            "tp": 0.029503105590062112,
+            "text_len": 437,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.03160026105042749,
+            "rp": 2.765755529317501
+        },
+        {
+            "panel_id": 1,
+            "section_name": "Introduction Motivation",
+            "tp": 0.2510126924115582,
+            "text_len": 3718,
+            "gp": 0.11231184559373168,
+            "figure_size": 208845,
+            "figure_aspect": 1.0087912087912088,
+            "sp": 0.1371275472338756,
+            "rp": 1.8970809590821307
+        },
+        {
+            "panel_id": 2,
+            "section_name": "Proposed Method",
+            "tp": 0.19997299486902512,
+            "text_len": 2962,
+            "gp": 0.726591413867094,
+            "figure_size": 1351104,
+            "figure_aspect": 2.9133627019089574,
+            "sp": 0.31852820627099615,
+            "rp": 0.42164246083458945
+        },
+        {
+            "panel_id": 3,
+            "section_name": "Privacy Analysis",
+            "tp": 0.1519038617337294,
+            "text_len": 2250,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.06996870674449808,
+            "rp": 2.448189643578828
+        },
+        {
+            "panel_id": 4,
+            "section_name": "Experimental Results",
+            "tp": 0.30198487712665406,
+            "text_len": 4473,
+            "gp": 0.1610967405391743,
+            "figure_size": 299561,
+            "figure_aspect": 1.3974082073434124,
+            "sp": 0.1687826964235437,
+            "rp": 1.6371417092023464
+        },
+        {
+            "panel_id": 5,
+            "section_name": "Conclusion",
+            "tp": 0.0656224682689711,
+            "text_len": 972,
+            "gp": 0,
+            "figure_size": 0,
+            "figure_aspect": 1,
+            "sp": 0.04292244441850679,
+            "rp": 2.6720446915512626
+        }
+    ],
+    "panel_arrangement": [
+        {
+            "panel_name": "Poster Title",
+            "panel_id": 0,
+            "x": 0,
+            "y": 0,
+            "width": 1200,
+            "height": 90.0
+        },
+        {
+            "panel_name": "Introduction Motivation",
+            "panel_id": 1,
+            "x": 0,
+            "y": 90.0,
+            "width": 223.17435301264683,
+            "height": 810.0
+        },
+        {
+            "panel_name": "Proposed Method",
+            "panel_id": 2,
+            "x": 223.17435301264683,
+            "y": 90.0,
+            "width": 518.4029597610075,
+            "height": 810.0
+        },
+        {
+            "panel_name": "Privacy Analysis",
+            "panel_id": 3,
+            "x": 741.5773127736544,
+            "y": 90.0,
+            "width": 458.4226872263456,
+            "height": 201.20665425152507
+        },
+        {
+            "panel_name": "Experimental Results",
+            "panel_id": 4,
+            "x": 741.5773127736544,
+            "y": 291.20665425152504,
+            "width": 458.4226872263456,
+            "height": 485.3627174637253
+        },
+        {
+            "panel_name": "Conclusion",
+            "panel_id": 5,
+            "x": 741.5773127736544,
+            "y": 776.5693717152503,
+            "width": 458.4226872263456,
+            "height": 123.43062828474967
+        }
+    ],
+    "figure_arrangement": [
+        {
+            "panel_id": 1,
+            "x": 24.717435301264672,
+            "y": 408.88729357668467,
+            "width": 173.7394824101175,
+            "height": 172.22541284663063,
+            "figure_id": 0,
+            "figure_name": "p<Introduction Motivation>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-6.png"
+        },
+        {
+            "panel_id": 2,
+            "x": 277.41464898874756,
+            "y": 424.64790008120036,
+            "width": 409.92236780880603,
+            "height": 140.70419983759925,
+            "figure_id": 0,
+            "figure_name": "p<Proposed Method>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-1.png"
+        },
+        {
+            "panel_id": 4,
+            "x": 789.819581496289,
+            "y": 404.3846409983503,
+            "width": 361.9381497810765,
+            "height": 259.00674397007487,
+            "figure_id": 0,
+            "figure_name": "p<Experimental Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-5.png"
+        }
+    ],
+    "text_arrangement": [
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 3.0,
+            "width": 1194.0,
+            "height": 37.333333333333336,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 3.0,
+            "y": 40.333333333333336,
+            "width": 1194.0,
+            "height": 46.666666666666664,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 93.0,
+            "width": 217.17435301264683,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Introduction Motivation>_t0",
+            "num_chars": 70
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 125.0,
+            "width": 217.17435301264683,
+            "height": 283.88729357668467,
+            "textbox_id": 1,
+            "textbox_name": "p<Introduction Motivation>_t1",
+            "num_chars": 350
+        },
+        {
+            "panel_id": 1,
+            "x": 3.0,
+            "y": 581.1127064233153,
+            "width": 217.17435301264683,
+            "height": 315.88729357668467,
+            "textbox_id": 2,
+            "textbox_name": "p<Introduction Motivation>_t2",
+            "num_chars": 350
+        },
+        {
+            "panel_id": 2,
+            "x": 226.17435301264683,
+            "y": 93.0,
+            "width": 512.4029597610075,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Proposed Method>_t0",
+            "num_chars": 170
+        },
+        {
+            "panel_id": 2,
+            "x": 226.17435301264683,
+            "y": 125.0,
+            "width": 512.4029597610075,
+            "height": 299.64790008120036,
+            "textbox_id": 1,
+            "textbox_name": "p<Proposed Method>_t1",
+            "num_chars": 850
+        },
+        {
+            "panel_id": 2,
+            "x": 226.17435301264683,
+            "y": 565.3520999187996,
+            "width": 512.4029597610075,
+            "height": 331.6479000812004,
+            "textbox_id": 2,
+            "textbox_name": "p<Proposed Method>_t2",
+            "num_chars": 1020
+        },
+        {
+            "panel_id": 3,
+            "x": 744.5773127736544,
+            "y": 93.0,
+            "width": 452.4226872263456,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Privacy Analysis>_t0",
+            "num_chars": 150
+        },
+        {
+            "panel_id": 3,
+            "x": 744.5773127736544,
+            "y": 125.0,
+            "width": 452.4226872263456,
+            "height": 163.20665425152507,
+            "textbox_id": 1,
+            "textbox_name": "p<Privacy Analysis>_t1",
+            "num_chars": 450
+        },
+        {
+            "panel_id": 4,
+            "x": 744.5773127736544,
+            "y": 294.20665425152504,
+            "width": 452.4226872263456,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Experimental Results>_t0",
+            "num_chars": 150
+        },
+        {
+            "panel_id": 4,
+            "x": 744.5773127736544,
+            "y": 326.20665425152504,
+            "width": 452.4226872263456,
+            "height": 78.17798674682524,
+            "textbox_id": 1,
+            "textbox_name": "p<Experimental Results>_t1",
+            "num_chars": 150
+        },
+        {
+            "panel_id": 4,
+            "x": 744.5773127736544,
+            "y": 663.3913849684252,
+            "width": 452.4226872263456,
+            "height": 110.17798674682513,
+            "textbox_id": 2,
+            "textbox_name": "p<Experimental Results>_t2",
+            "num_chars": 300
+        },
+        {
+            "panel_id": 5,
+            "x": 744.5773127736544,
+            "y": 779.5693717152503,
+            "width": 452.4226872263456,
+            "height": 32.0,
+            "textbox_id": 0,
+            "textbox_name": "p<Conclusion>_t0",
+            "num_chars": 150
+        },
+        {
+            "panel_id": 5,
+            "x": 744.5773127736544,
+            "y": 811.5693717152503,
+            "width": 452.4226872263456,
+            "height": 85.43062828474967,
+            "textbox_id": 1,
+            "textbox_name": "p<Conclusion>_t1",
+            "num_chars": 150
+        }
+    ],
+    "panel_arrangement_inches": [
+        {
+            "panel_name": "Poster Title",
+            "panel_id": 0,
+            "x": 0.0,
+            "y": 0.0,
+            "width": 48.0,
+            "height": 3.6
+        },
+        {
+            "panel_name": "Introduction Motivation",
+            "panel_id": 1,
+            "x": 0.0,
+            "y": 3.6,
+            "width": 8.926974120505873,
+            "height": 32.4
+        },
+        {
+            "panel_name": "Proposed Method",
+            "panel_id": 2,
+            "x": 8.926974120505873,
+            "y": 3.6,
+            "width": 20.7361183904403,
+            "height": 32.4
+        },
+        {
+            "panel_name": "Privacy Analysis",
+            "panel_id": 3,
+            "x": 29.663092510946175,
+            "y": 3.6,
+            "width": 18.336907489053825,
+            "height": 8.048266170061003
+        },
+        {
+            "panel_name": "Experimental Results",
+            "panel_id": 4,
+            "x": 29.663092510946175,
+            "y": 11.648266170061001,
+            "width": 18.336907489053825,
+            "height": 19.41450869854901
+        },
+        {
+            "panel_name": "Conclusion",
+            "panel_id": 5,
+            "x": 29.663092510946175,
+            "y": 31.062774868610013,
+            "width": 18.336907489053825,
+            "height": 4.937225131389987
+        }
+    ],
+    "figure_arrangement_inches": [
+        {
+            "panel_id": 1,
+            "x": 0.9886974120505869,
+            "y": 16.355491743067386,
+            "width": 6.9495792964047,
+            "height": 6.889016513865226,
+            "figure_id": 0,
+            "figure_name": "p<Introduction Motivation>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-6.png"
+        },
+        {
+            "panel_id": 2,
+            "x": 11.096585959549902,
+            "y": 16.985916003248015,
+            "width": 16.396894712352243,
+            "height": 5.62816799350397,
+            "figure_id": 0,
+            "figure_name": "p<Proposed Method>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-1.png"
+        },
+        {
+            "panel_id": 4,
+            "x": 31.592783259851558,
+            "y": 16.17538563993401,
+            "width": 14.477525991243061,
+            "height": 10.360269758802994,
+            "figure_id": 0,
+            "figure_name": "p<Experimental Results>_f0",
+            "figure_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-5.png"
+        }
+    ],
+    "text_arrangement_inches": [
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 0.12,
+            "width": 47.76,
+            "height": 1.4933333333333334,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title>_t0",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 0,
+            "x": 0.12,
+            "y": 1.6133333333333335,
+            "width": 47.76,
+            "height": 1.8666666666666665,
+            "textbox_id": 0,
+            "textbox_name": "p<Poster Title>_t1",
+            "num_chars": 410
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 3.72,
+            "width": 8.686974120505873,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Introduction Motivation>_t0",
+            "num_chars": 70
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 5.0,
+            "width": 8.686974120505873,
+            "height": 11.355491743067386,
+            "textbox_id": 1,
+            "textbox_name": "p<Introduction Motivation>_t1",
+            "num_chars": 350
+        },
+        {
+            "panel_id": 1,
+            "x": 0.12,
+            "y": 23.244508256932612,
+            "width": 8.686974120505873,
+            "height": 12.635491743067387,
+            "textbox_id": 2,
+            "textbox_name": "p<Introduction Motivation>_t2",
+            "num_chars": 350
+        },
+        {
+            "panel_id": 2,
+            "x": 9.046974120505872,
+            "y": 3.72,
+            "width": 20.4961183904403,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Proposed Method>_t0",
+            "num_chars": 170
+        },
+        {
+            "panel_id": 2,
+            "x": 9.046974120505872,
+            "y": 5.0,
+            "width": 20.4961183904403,
+            "height": 11.985916003248015,
+            "textbox_id": 1,
+            "textbox_name": "p<Proposed Method>_t1",
+            "num_chars": 850
+        },
+        {
+            "panel_id": 2,
+            "x": 9.046974120505872,
+            "y": 22.614083996751983,
+            "width": 20.4961183904403,
+            "height": 13.265916003248016,
+            "textbox_id": 2,
+            "textbox_name": "p<Proposed Method>_t2",
+            "num_chars": 1020
+        },
+        {
+            "panel_id": 3,
+            "x": 29.783092510946176,
+            "y": 3.72,
+            "width": 18.096907489053823,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Privacy Analysis>_t0",
+            "num_chars": 150
+        },
+        {
+            "panel_id": 3,
+            "x": 29.783092510946176,
+            "y": 5.0,
+            "width": 18.096907489053823,
+            "height": 6.528266170061003,
+            "textbox_id": 1,
+            "textbox_name": "p<Privacy Analysis>_t1",
+            "num_chars": 450
+        },
+        {
+            "panel_id": 4,
+            "x": 29.783092510946176,
+            "y": 11.768266170061002,
+            "width": 18.096907489053823,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Experimental Results>_t0",
+            "num_chars": 150
+        },
+        {
+            "panel_id": 4,
+            "x": 29.783092510946176,
+            "y": 13.048266170061002,
+            "width": 18.096907489053823,
+            "height": 3.12711946987301,
+            "textbox_id": 1,
+            "textbox_name": "p<Experimental Results>_t1",
+            "num_chars": 150
+        },
+        {
+            "panel_id": 4,
+            "x": 29.783092510946176,
+            "y": 26.535655398737006,
+            "width": 18.096907489053823,
+            "height": 4.407119469873005,
+            "textbox_id": 2,
+            "textbox_name": "p<Experimental Results>_t2",
+            "num_chars": 300
+        },
+        {
+            "panel_id": 5,
+            "x": 29.783092510946176,
+            "y": 31.182774868610014,
+            "width": 18.096907489053823,
+            "height": 1.28,
+            "textbox_id": 0,
+            "textbox_name": "p<Conclusion>_t0",
+            "num_chars": 150
+        },
+        {
+            "panel_id": 5,
+            "x": 29.783092510946176,
+            "y": 32.46277486861001,
+            "width": 18.096907489053823,
+            "height": 3.417225131389987,
+            "textbox_id": 1,
+            "textbox_name": "p<Conclusion>_t1",
+            "num_chars": 150
+        }
+    ]
+}

@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.62,
+    "avg_understanding_accuracy": 0.72,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.62,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 1,
+                    "accuracy": 0.5
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Title at the top-left of the poster"
+                },
+                "Question 2": {
+                    "answer": "B",
+                    "reference": "Author list under the title (M.A. Rahman)"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Purdue University logo at the top-right"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Abstract section, 'Gap' bullet point"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Introduction section, 'Scale-equivariance' bullet"
+                },
+                "Question 8": {
+                    "answer": "C",
+                    "reference": "Title and Abstract 'Solution' bullet"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Introduction section, 'Our Approach' bullet"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Abstract 'Solution' bullet and Title"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Experiments section details"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Approach section, 'Classifier' bullet and Experiments 'Metrics'"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Experiments section, 'Datasets' bullet"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Title and Approach section, 'Spatially Local Fourier Layer'"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Introduction section, 'Our Approach' bullet"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Approach section bullets (Fourier Layer, Non-linearity, Pooling)"
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "Approach section, 'Design Principle' and 'Claim 1'"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Approach section, 'Spatially Local Fourier Layer' bullet"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Experiments section, 'Metrics' bullet"
+                },
+                "Question 27": {
+                    "answer": "A",
+                    "reference": "Experiments section, 'Metrics' bullet"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Experiments section, 'Metrics' bullet (implied by 'Rate')"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Experiments section, 'MNIST-scale (Ideal)' bullet"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Experiments section, 'MNIST-scale (Ideal)' bullet"
+                },
+                "Question 32": {
+                    "answer": "C",
+                    "reference": "Experiments section, 'MNIST-scale (Ideal)' bullet"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Experiments section, 'Non-ideal Downsampling' bullet"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "C",
+                    "reference": "Experiments section, 'Baselines' bullet"
+                },
+                "Question 39": {
+                    "answer": "A",
+                    "reference": "Experiments section, 'Data Efficiency' bullet"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Experiments section, 'Ablation' bullet"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Abstract 'Results' and Experiments 'Key Finding'"
+                },
+                "Question 43": {
+                    "answer": "D",
+                    "reference": "Approach section, 'Classifier' bullet"
+                },
+                "Question 44": {
+                    "answer": "C",
+                    "reference": "Abstract 'Results' bullet"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "Approach section, 'Time Complexity' bullet"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "Preliminaries section, 'Scale-equivariance' bullet"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            },
+            "understanding_accuracy": 0.72,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Abstract and Introduction mention 'image resolution', 'segmentation', 'CNN', 'image classification'."
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Abstract ('tasks like segmentation'), Introduction ('semantic segmentation tasks')."
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Introduction ('Scale-equivariance: Object masks should scale accordingly')."
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Abstract ('Gap: Recent scale-equivariant networks don't consider anti-aliasing'), Experiments ('Key Finding: All baselines show non-zero equivariance error')."
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Abstract ('Gap: ...don't consider anti-aliasing'), Introduction ('Critical Gap: ...without anti-aliasing consideration')."
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Introduction ('Critical Gap: Prior works use continuous domain down-scaling')."
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Experiments ('Key Finding: All baselines show non-zero equivariance error')."
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Title ('Truly Scale-Equivariant Deep Nets'), Abstract ('Solution: ...novel Fourier layer architecture')."
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Abstract ('Results: Achieves zero equivariance-error'), Experiments ('Key Finding: ...absolute zero error')."
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "Approach ('Classifier: Scale-consistent classifier'), Experiments ('Metrics: ...Scale-Consistency Rate')."
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Abstract ('Solution: We formulate downscaling in discrete domain'), Introduction ('Our Approach: ...in discrete domain')."
+                },
+                "Question 15": {
+                    "answer": "D",
+                    "reference": "Title ('...with Fourier Layers'), Abstract ('...Fourier layer architecture')."
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Abstract ('Solution: We formulate downscaling in discrete domain'), Introduction ('Our Approach: Formulate down-scaling... in discrete domain')."
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Abstract ('...with anti-aliasing'), Introduction ('...with anti-aliasing filter')."
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Abstract ('...novel Fourier layer architecture'), Approach ('Spatially Local Fourier Layer', 'Scale-Equivariant Non-linearity', 'Scale-Equivariant Pooling')."
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "Title ('...with Fourier Layers'), Approach ('Spatially Local Fourier Layer')."
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "Approach ('Classifier: Scale-consistent classifier outputs prediction per scale')."
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Approach (Lists 'Spatially Local Fourier Layer', 'Scale-Equivariant Non-linearity', 'Scale-Equivariant Pooling')."
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Approach ('Design Principle: Output frequency terms can only depend on lower input frequencies')."
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "Approach ('Spatially Local Fourier Layer: ...directly parameterizing K^l to enforce spatial localization')."
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Approach ('Consistency Loss: Encourages high-resolution predictions to outperform low-resolution predictions')."
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Abstract ('Results: Achieves zero equivariance-error'), Experiments ('Key Finding: ...absolute zero error')."
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Abstract ('...with competitive classification accuracy'), Experiments (Accuracy comparisons)."
+                },
+                "Question 28": {
+                    "answer": "C",
+                    "reference": "Experiments ('Data Efficiency: With limited training samples (1k-5k), our model outperforms baselines')."
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Experiments (MNIST-scale: 97.16% vs 55.85% consistency; STL10-scale: 67.70% vs 28.12% consistency)."
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Experiments ('Non-ideal Downsampling: ...0.05 equivariance-error. Still lower error than baselines')."
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "B",
+                    "reference": "Introduction ('Scale-equivariance: Object masks should scale accordingly in semantic segmentation tasks')."
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "Preliminaries ('Anti-aliasing: Ideal filter H[k] = 1 if |k| <= N/2R, else 0')."
+                },
+                "Question 38": {
+                    "answer": "A",
+                    "reference": "Experiments ('Data Efficiency: ...our model outperforms baselines')."
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "A",
+                    "reference": "Approach ('Time Complexity: ...more efficient than group convolutions')."
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Abstract ('Models must adapt to image resolution changes for tasks like segmentation')."
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Abstract ('Results: Achieves zero equivariance-error'), Experiments ('Key Finding: ...absolute zero error')."
+                },
+                "Question 47": {
+                    "answer": "A",
+                    "reference": "Abstract ('Solution: We formulate downscaling in discrete domain')."
+                },
+                "Question 48": {
+                    "answer": "D",
+                    "reference": "Title ('...with Fourier Layers'), Approach ('Spatially Local Fourier Layer')."
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "Approach ('Classifier: Scale-consistent classifier'), Experiments ('Metrics: ...Scale-Consistency Rate')."
+                },
+                "Question 50": {
+                    "answer": "A",
+                    "reference": "Abstract ('...with competitive classification accuracy'), Experiments (Accuracy results)."
+                }
+            }
+        }
+    }
+}

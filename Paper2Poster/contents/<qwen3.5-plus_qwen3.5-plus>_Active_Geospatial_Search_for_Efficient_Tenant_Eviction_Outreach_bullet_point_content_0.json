@@ -1,0 +1,415 @@
+[
+  {
+    "title": [
+      {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 85,
+        "runs": [
+          {
+            "text": "Active Geospatial Search for Efficient Tenant Eviction Outreach",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+          {
+            "text": "Anindya Sarkar\u00b9, Alex DiChristofano\u00b2, Sanmay Das\u00b3, Patrick J. Fowler\u00b9, Nathan Jacobs\u00b2, Yevgeniy Vorobeychik\u00b3"
+          }
+        ]
+      },
+      {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+          {
+            "text": "\u00b9Washington University in St. Louis, \u00b2George Mason University, \u00b3Brown School at Washington University in St. Louis"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Motivation & Problem",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Rising evictions disproportionately impact marginalized communities."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Canvassing provides resources like legal aid to prevent eviction."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Limited resources require efficient allocation to at-risk households."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Challenge: Balance exploration (predictions) vs. exploitation (targeting)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Proposed Methodology",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Novel Active Geospatial Search (AGS) framework introduced."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Agent operates with limited budget to query locations for target properties."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Modeled as a budget-constrained Markov Decision Process (MDP)."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "State includes features, past outcomes, and remaining budget; actions select unqueried parcels."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Objective is to maximize identified target properties within the limited budget."
+          }
+        ]
+      }
+    ],
+    "textbox2": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Hierarchical AGS (HAGS) proposed to address scalability issues."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Decomposes area into regions, then parcels for two-level decision making."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "High-level policy selects regions; low-level policy selects parcels within regions."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Leverages geospatial locality and symmetry to reduce learning complexity."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Incorporates shared region-level prediction modules and search policies."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Experiments & Results",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Evaluated AGS & HAGS using eviction filings in St. Louis region."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Metric: Average targets found within a given budget."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Costs: Uniform query costs and distance-based costs."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Features: Tabular (court filings, owner info) + Satellite images."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Dataset: 26,700 residential, non-vacant parcels with \u22652 rental units."
+          }
+        ]
+      }
+    ],
+    "textbox2": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "HAGS outperforms all baselines (Random, Greedy, Conventional active search)."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Uniform cost improvement: 3% to 17% over best baseline."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Distance-based cost improvement: 42% to 70% over best baseline."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Hierarchical architecture crucial for efficacy at scale vs flat AGS."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Multi-modal (visual + tabular) integration enhances performance over single modes."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": [
+      {
+        "alignment": "left",
+        "bullet": false,
+        "level": 0,
+        "font_size": 80,
+        "runs": [
+          {
+            "text": "Conclusion & Impact",
+            "bold": true
+          }
+        ]
+      }
+    ],
+    "textbox1": [
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "AGS framework outperforms baselines by 5%\u201350%."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Improves outreach effectiveness and tenant aid connection."
+          }
+        ]
+      },
+      {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+          {
+            "text": "Novel deep reinforcement learning pipeline for housing stability."
+          }
+        ]
+      }
+    ]
+  }
+]

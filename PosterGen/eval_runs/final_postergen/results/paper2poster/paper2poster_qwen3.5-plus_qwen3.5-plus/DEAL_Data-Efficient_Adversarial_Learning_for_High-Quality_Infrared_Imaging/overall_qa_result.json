@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.5,
+    "avg_understanding_accuracy": 0.82,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.5,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title of the poster"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Author affiliations section under the title"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "A",
+                    "reference": "Introduction & Contributions section (mentions 'extreme conditions')"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Introduction & Contributions / Proposed Methodology sections (mentions 'reduces data requirements', '50 training images')"
+                },
+                "Question 6": {
+                    "answer": "B",
+                    "reference": "Inferred from 'Data-Efficient' title and '50 training images' text"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Inferred from 'unified adversarial paradigm' contribution"
+                },
+                "Question 8": {
+                    "answer": "C",
+                    "reference": "Introduction & Contributions section ('Simultaneous degradation handling')"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology section ('Adversarial learning enhances robustness')"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Experimental Results section ('superior texture preservation')"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Introduction & Contributions section ('Simultaneous degradation handling')"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Introduction & Contributions section ('using only 50 training images')"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Fig (a) legend ('TNO', 'RoadScene')"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Proposed Methodology section ('Hierarchical mini-max optimization')"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Proposed Methodology section / Diagram (b) ('Dual Interaction Network')"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Diagram (b) and (c) labels ('STM', 'Spiking-guided Separation')"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Fig (b) caption ('DAS') and Contributions ('dynamic generation')"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Experimental Results section ('highest MI, SD, and SCD indicating high fidelity and contrast')"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Table in Applications & Conclusion section (Row 'Ours', Column 'mAP' is 0.660)"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology section ('Simulates stripe streaks, low-resolution, and low contrast issues')"
+                },
+                "Question 41": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology section ('Dual interaction network')"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Experimental Results section ('Outperformed', 'validate advancements')"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Diagram (c) title ('Spiking-guided Separation')"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Diagram (b) label 'STM' and text context 'scale transform'"
+                },
+                "Question 47": {
+                    "answer": "C",
+                    "reference": "Fig (b) caption ('DAS') and Title ('Adversarial Learning')"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Title ('Infrared Imaging') and Applications ('Object detection')"
+                }
+            },
+            "understanding_accuracy": 0.82,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Experimental Results (fusion measurements) and Applications & Conclusion (detection table)"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Title (Infrared Imaging) and Introduction (thermal degradation)"
+                },
+                "Question 3": {
+                    "answer": "A",
+                    "reference": "Applications & Conclusion table (detection) and Experimental Results (fusion measurements)"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Title (Infrared Imaging) and Introduction (thermal degradation)"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Title (DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging)"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Introduction & Contributions (complex degradation in extreme conditions)"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Title (Data-Efficient) and Introduction (complex degradation)"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Title (Data-Efficient) and Introduction (using only 50 training images)"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "Proposed Methodology (uniformly processes degradation types)"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Introduction & Contributions (unified adversarial paradigm for thermal degradation enhancement)"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "Proposed Methodology (Hierarchical mini-max optimization governs degradation and enhancement)"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Experimental Results (superior texture preservation)"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Introduction & Contributions (dynamic generation) and Proposed Methodology (alternates generation and enhancement)"
+                },
+                "Question 15": {
+                    "answer": "B",
+                    "reference": "Introduction & Contributions (unified adversarial paradigm for thermal degradation enhancement)"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Introduction & Contributions (Simultaneous degradation handling)"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Introduction & Contributions (dynamic generation) and Title (Data-Efficient)"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology (Adversarial learning enhances robustness)"
+                },
+                "Question 19": {
+                    "answer": "B",
+                    "reference": "Proposed Methodology diagram (Spiking-guided Separation)"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Introduction & Contributions (Extensive experiments validate advancements)"
+                },
+                "Question 21": {
+                    "answer": "D",
+                    "reference": "Proposed Methodology (alternates generation and enhancement updates)"
+                },
+                "Question 22": {
+                    "answer": "D",
+                    "reference": "Proposed Methodology (Adversarial learning, mini-max optimization)"
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology (Adversarial learning)"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Proposed Methodology (Simulates stripe streaks, low-resolution, and low contrast issues)"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology diagram (STM, SSM, Spiking-guided Separation)"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Experimental Results (Demonstrated superior texture preservation and contrast enhancement)"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Introduction & Contributions (using only 50 training images)"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Experimental Results (Outperformed nine state-of-the-art methods, Achieved highest MI...)"
+                },
+                "Question 29": {
+                    "answer": "A",
+                    "reference": "Experimental Results (Achieved highest MI, SD, and SCD)"
+                },
+                "Question 30": {
+                    "answer": "D",
+                    "reference": "Applications & Conclusion table (mAP: Ours 0.660 vs S+K+I 0.612)"
+                },
+                "Question 31": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology (low contrast) and Experimental Results (Visual Comparison)"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "Experimental Results (superior texture preservation)"
+                },
+                "Question 33": {
+                    "answer": "B",
+                    "reference": "Experimental Results (Demonstrated superior texture preservation implies others fail)"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "Applications & Conclusion table (People, Car)"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Title (Data-Efficient) and Introduction (using only 50 training images)"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Inferred from Title (Data-Efficient) and Q19 context (nimble parameters)"
+                },
+                "Question 38": {
+                    "answer": "B",
+                    "reference": "Title (High-Quality Infrared Imaging) and Introduction (extreme conditions)"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Experimental Results (contrast enhancement, Visual Comparison)"
+                },
+                "Question 40": {
+                    "answer": "B",
+                    "reference": "Applications & Conclusion table (Object detection results)"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Introduction & Contributions (complex degradation in extreme conditions)"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "Introduction & Contributions (dynamic generation, complex degradation)"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "Experimental Results (due to ground truth challenges)"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "B",
+                    "reference": "Title (Data-Efficient) and Introduction (complex degradation)"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "Title (DEAL: Data-Efficient Adversarial Learning...)"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Proposed Methodology (Simulates stripe streaks, low-resolution, and low contrast issues)"
+                },
+                "Question 48": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology (Dual interaction network)"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Introduction & Contributions (validate advancements) and Experimental Results (Outperformed)"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Proposed Methodology (Hierarchical mini-max optimization governs degradation and enhancement)"
+                }
+            }
+        }
+    }
+}

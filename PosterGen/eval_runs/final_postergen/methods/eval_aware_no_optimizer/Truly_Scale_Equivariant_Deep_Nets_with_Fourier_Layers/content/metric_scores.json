@@ -1,0 +1,111 @@
+{
+  "overall_score": 0.5706,
+  "subscores": {
+    "content_fidelity": 1.0,
+    "paperquiz_coverage": 0.525,
+    "layout_health": 0.0,
+    "readability": 0.773,
+    "aesthetic_proxy": 0.4892
+  },
+  "layout": {
+    "layout_health": 0.0,
+    "overflow_count": 6,
+    "overlap_count": 0,
+    "overflow_elements": [
+      {
+        "id": "abstract",
+        "type": "section_container",
+        "right": 17.667,
+        "bottom": 40.69
+      },
+      {
+        "id": "abstract_text",
+        "type": "text",
+        "right": 17.367,
+        "bottom": 40.69
+      },
+      {
+        "id": "left_background",
+        "type": "section_container",
+        "right": 17.667,
+        "bottom": 47.887
+      },
+      {
+        "id": "title_accent_block",
+        "type": "title_accent_block",
+        "right": 1.849,
+        "bottom": 42.717
+      },
+      {
+        "id": "section_title",
+        "type": "section_title",
+        "right": 18.256,
+        "bottom": 42.579
+      },
+      {
+        "id": "left_background_text",
+        "type": "text",
+        "right": 17.367,
+        "bottom": 47.887
+      }
+    ],
+    "overlap_pairs": [],
+    "column_utilization": {
+      "left": 1.4622,
+      "middle": 0.2019,
+      "right": 0.0
+    },
+    "column_balance_gap": 1.4622,
+    "target_utilization_error": 0.7201
+  },
+  "content": {
+    "source_fidelity_proxy": 1.0,
+    "bullet_traceability": 1.0,
+    "long_bullet_count": 5,
+    "total_bullet_count": 15,
+    "sections_with_evidence": 5
+  },
+  "reader": {
+    "paperquiz_coverage_proxy": 0.525,
+    "role_coverage": 0.5,
+    "covered_roles": [
+      "method",
+      "problem"
+    ],
+    "high_importance_question_score": 1.0,
+    "key_visual_visible": false
+  },
+  "design": {
+    "aesthetic_proxy": 0.4892,
+    "readability_proxy": 0.773,
+    "text_area_ratio": 0.3807,
+    "visual_area_ratio": 0.0734,
+    "whitespace_ratio": 0.5459,
+    "visual_balance": 0.3333,
+    "visual_text_proximity": 0.25,
+    "typography_hierarchy": 0.8754,
+    "contrast_score": 0.8781
+  },
+  "issues": [
+    {
+      "type": "overflow",
+      "severity": "high",
+      "message": "One or more elements overflow poster bounds."
+    },
+    {
+      "type": "text_density",
+      "severity": "medium",
+      "message": "Some bullets exceed the target word budget."
+    },
+    {
+      "type": "reader_coverage",
+      "severity": "medium",
+      "message": "Reader simulation predicts weak PaperQuiz coverage."
+    },
+    {
+      "type": "visual_balance",
+      "severity": "medium",
+      "message": "At least one column lacks visual evidence."
+    }
+  ]
+}

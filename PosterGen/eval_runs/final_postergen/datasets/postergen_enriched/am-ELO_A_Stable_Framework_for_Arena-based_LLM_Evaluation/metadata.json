@@ -1,0 +1,21 @@
+{
+  "paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation",
+  "title": "am-ELO A Stable Framework for Arena-based LLM Evaluation",
+  "dataset": "postergen_enriched",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/paper.pdf",
+  "logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/logo.png",
+  "aff_logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/aff.png",
+  "reference_poster_path": null,
+  "qa_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/o3_qa.json",
+  "checklist_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/checklist.yaml",
+  "poster_pdf_path": null,
+  "meta_path": null,
+  "qa_source": "generated_from_paper",
+  "reference_poster_source": null,
+  "reference_poster_is_official": false,
+  "checklist_source": "llm_generated_diagnostic",
+  "paper2poster_eval_available": true,
+  "gt_dependent_eval_available": false,
+  "p2p_eval_available": false,
+  "diagnostic_checklist": true
+}

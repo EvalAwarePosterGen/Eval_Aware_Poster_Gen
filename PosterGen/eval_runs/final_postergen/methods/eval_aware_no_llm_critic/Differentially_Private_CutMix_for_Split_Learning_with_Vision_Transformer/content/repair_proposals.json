@@ -1,0 +1,12 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "differential_privacy_analysis",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from middle to right.",
+    "layout_safe_status": "pending",
+    "from": "middle",
+    "to": "right",
+    "requires_layout_validation": true
+  }
+]

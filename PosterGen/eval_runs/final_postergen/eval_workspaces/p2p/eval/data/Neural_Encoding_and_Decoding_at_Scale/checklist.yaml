@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "Clearly states the limitation of unidirectional models and introduces NEDS for bidirectional neural-behavioral modeling.",
+      "max_score": 5
+    },
+    {
+      "description": "Visually explains the multi-task-masking strategy including neural, behavioral, within-modality, and cross-modal schemes.",
+      "max_score": 5
+    },
+    {
+      "description": "Depicts the multimodal transformer architecture showing tokenization, shared encoder, and modality-specific decoders.",
+      "max_score": 5
+    },
+    {
+      "description": "Specifies the use of the IBL repeated site dataset including scale (83 animals) and recording type (Neuropixels).",
+      "max_score": 5
+    },
+    {
+      "description": "Displays encoding performance metrics (e.g., co-bps) comparing NEDS against baselines like POYO+ and NDT2.",
+      "max_score": 5
+    },
+    {
+      "description": "Displays decoding performance metrics (e.g., accuracy, R2) comparing NEDS against baselines on held-out animals.",
+      "max_score": 5
+    },
+    {
+      "description": "Visualizes the emergent property where latent embeddings predict brain regions without explicit training.",
+      "max_score": 5
+    },
+    {
+      "description": "Organizes content into standard scientific poster sections with a clear logical flow from problem to conclusion.",
+      "max_score": 5
+    },
+    {
+      "description": "Ensures all figures and plots are legible with labeled axes, units, and descriptive captions.",
+      "max_score": 5
+    },
+    {
+      "description": "Summarizes the main contribution as a step towards a foundation model of the brain enabling seamless translation between modalities.",
+      "max_score": 5
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+{
+    "avg_detail_accuracy": 0.62,
+    "avg_understanding_accuracy": 0.3469387755102041,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.62,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Top-left title text"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Top-left under title"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "Top-right NVIDIA logo"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Why Safety Guarantees Matter section, Critical Gap bullet"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Why Safety Guarantees Matter section, Challenge 1"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Why Safety Guarantees Matter section, Challenge 2"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Existing Approaches Fall Short section, first bullet"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Title and Our Conformal Framework section"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "Our Conformal Framework section, Stage 1 description"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Our Conformal Framework diagram and text"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "RANSAG and Error Bounds section"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Coverage and Accuracy Results section"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Coverage and Accuracy Results section"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "Coverage and Accuracy Results section"
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Our Conformal Framework section, Stage 1"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "RANSAG and Error Bounds section and Existing Approaches Fall Short"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Our Conformal Framework section"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Our Conformal Framework section (circular/elliptical sets)"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Coverage and Accuracy Results section"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "RANSAG and Error Bounds section"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Worst-case Error Bound Quality section"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "A",
+                    "reference": "Our Conformal Framework section (ICP Coverage Guarantee)"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "RANSAG and Error Bounds section"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Coverage and Accuracy Results section"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Coverage and Accuracy Results section"
+                },
+                "Question 31": {
+                    "answer": "C",
+                    "reference": "Worst-case Error Bound Quality section"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Our Conformal Framework diagram label (a)"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Our Conformal Framework diagram label (b)"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "Our Conformal Framework section (Peak nonconformity)"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Coverage and Accuracy Results section"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "D",
+                    "reference": "Title and RANSAG and Error Bounds section"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Our Conformal Framework section (two designs listed)"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Worst-case Error Bound Quality section"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "RANSAG and Error Bounds section (SDP relaxation)"
+                },
+                "Question 48": {
+                    "answer": "D",
+                    "reference": "Our Conformal Framework diagram label (c)"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "RANSAG and Error Bounds section (averaging)"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Our Conformal Framework section (ICP Coverage Guarantee)"
+                }
+            },
+            "understanding_accuracy": 0.3469387755102041,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Title and 'Why Safety Guarantees Matter' section"
+                },
+                "Question 2": {
+                    "answer": "B",
+                    "reference": "'Why Safety Guarantees Matter' section mentions 'safety-critical applications' and NVIDIA logo implies autonomous driving"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "'Why Safety Guarantees Matter' section, Challenge 1"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "'Why Safety Guarantees Matter' section, Challenge 2"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Title and 'Critical Gap' section"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "'Our Conformal Framework' section, Stage 1 and ICP Coverage Guarantee"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "'Our Conformal Framework' section, Stage 1"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "'RANSAG and Error Bounds' section"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "'Our Conformal Framework' section, Stage 1"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Title and 'Our Conformal Framework' diagram"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "'RANSAG and Error Bounds' section, Guarantee"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "'Coverage and Accuracy Results' section header and Runtime comparison"
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "'Our Conformal Framework' section diagram"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "'Our Conformal Framework' diagram label (d)"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "'Why Safety Guarantees Matter' section, Critical Gap"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "'RANSAG and Error Bounds' section"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "'Our Conformal Framework' section, Peak/Covariance nonconformity"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "'Worst-case Error Bound Quality' section, Bound Tightness"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "'Coverage and Accuracy Results' section, Empirical Coverage"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "'RANSAG and Error Bounds' section, Two outcomes"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "'Our Conformal Framework' section, ICP Coverage Guarantee"
+                },
+                "Question 22": {
+                    "answer": "A",
+                    "reference": "'Why Safety Guarantees Matter' section, Challenge 2"
+                },
+                "Question 23": {
+                    "answer": "D",
+                    "reference": "Title and 'RANSAG and Error Bounds' section"
+                },
+                "Question 24": {
+                    "answer": "B",
+                    "reference": "'Our Conformal Framework' and 'RANSAG and Error Bounds' sections"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "'Our Conformal Framework' section, Stage 1"
+                },
+                "Question 26": {
+                    "answer": "D",
+                    "reference": "'Our Conformal Framework' section, ICP Coverage Guarantee"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "'Our Conformal Framework' diagram label (e)"
+                },
+                "Question 28": {
+                    "answer": "A",
+                    "reference": "'Why Safety Guarantees Matter' section (Safety-critical implies Control)"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "'Worst-case Error Bound Quality' section"
+                },
+                "Question 30": {
+                    "answer": "B",
+                    "reference": "'RANSAG and Error Bounds' section, Runtime comparison"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Title"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "'Existing Approaches Fall Short' section"
+                },
+                "Question 33": {
+                    "answer": "D",
+                    "reference": "'Our Conformal Framework' section, Stage 1"
+                },
+                "Question 34": {
+                    "answer": "D",
+                    "reference": "'RANSAG and Error Bounds' section, Worst-case Bounds"
+                },
+                "Question 35": {
+                    "answer": "C",
+                    "reference": "'RANSAG and Error Bounds' section description"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "'Coverage and Accuracy Results' section, LM-O dataset"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "'Our Conformal Framework' diagram label (a)"
+                },
+                "Question 38": {
+                    "answer": "C",
+                    "reference": "'Why Safety Guarantees Matter' section, Critical Gap"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "'Worst-case Error Bound Quality' section, Bound Tightness"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "'Our Conformal Framework' section (Nonconformity functions)"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "'Why Safety Guarantees Matter' and 'Existing Approaches Fall Short' sections"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "'Why Safety Guarantees Matter' section, Challenge 1"
+                },
+                "Question 43": {
+                    "answer": "C",
+                    "reference": "'Our Conformal Framework' section, Stage 1"
+                },
+                "Question 44": {
+                    "answer": "C",
+                    "reference": "'RANSAG and Error Bounds' section (SDP relaxation implies nonconvex)"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "'RANSAG and Error Bounds' section (Context of RANSAC/PnP)"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "'Worst-case Error Bound Quality' section, Bound Tightness"
+                },
+                "Question 47": {
+                    "answer": "B",
+                    "reference": "'Coverage and Accuracy Results' section, Scatter plot legends"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Title"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            }
+        }
+    }
+}

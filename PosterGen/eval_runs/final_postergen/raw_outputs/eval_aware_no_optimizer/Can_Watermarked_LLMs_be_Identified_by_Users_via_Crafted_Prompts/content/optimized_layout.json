@@ -1,0 +1,474 @@
+[
+  {
+    "column_id": 0,
+    "sections": [
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Large Language Models (LLMs) have achieved remarkable progress in various tasks, but their extensive use raises concerns about copyright protection and misuse. Text watermarking techniques",
+          "- Current research on LLM watermarking has focused on improving detectability, minimizing impact on generated text quality, and enhancing robustness against text modifications. However, no work",
+          "- This is crucial because LLM service providers may not want to disclose watermark presence, as it could reduce user willingness to use the service and"
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Introduction establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Large Language Models (LLMs) have achieved remarkable progress in various tasks, but their extensive use raises concerns about copyright protection and misuse. Text watermarking techniques have become an important method to mitigate these issues by adding detectable features to LLM outputs. Current research on LLM",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Water-Bag Enhancement Strategy",
+            "section_type": "method",
+            "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using the same key. Water-Bag Strategy (Definition 7): Extends N-gram based watermarking by using a set of master keys K =",
+            "match_score": 0.264
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Water-Probe Methodology",
+            "section_type": "method",
+            "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+            "match_score": 0.234
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Large Language Models (LLMs) have achieved remarkable progress in various tasks, but their extensive use raises concerns about copyright protection and misuse. Text watermarking techniques have become an important method to mitigate these.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Large Language Models (LLMs) have achieved remarkable progress in various tasks, but their extensive use raises concerns about copyright protection and misuse. Text watermarking techniques have become an important method to mitigate these issues by adding detectable features to LLM outputs. Current research on LLM",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Current research on LLM watermarking has focused on improving detectability, minimizing impact on generated text quality, and enhancing robustness against text modifications. However, no work has considered the imperceptibility of.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Large Language Models (LLMs) have achieved remarkable progress in various tasks, but their extensive use raises concerns about copyright protection and misuse. Text watermarking techniques have become an important method to mitigate these issues by adding detectable features to LLM outputs. Current research on LLM",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- This is crucial because LLM service providers may not want to disclose watermark presence, as it could reduce user willingness to use the service and make watermarks more vulnerable to attacks. As more LLM services consider implementing.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Water-Probe Methodology",
+              "section_type": "method",
+              "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+              "match_score": 0.234
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0,
+        "repair_note": "compressed_by_layout_safe_balancer"
+      },
+      {
+        "section_id": "preliminaries_and_problem_definition",
+        "section_title": "Preliminaries and Problem Definition",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Definition 1 (Large Language Model): An LLM M is a function that, given an input x and partial output sequence y1:i\u22121, produces a probability distribution",
+          "- Definition 2 (Watermark Rule): A watermark rule is a function F that adjusts the current LLM's predicted probability distribution based on a watermark key k.",
+          "- Watermarking Algorithm Categories:"
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Preliminaries and Problem Definition establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Preliminaries and Problem Definition",
+            "section_type": "foundation",
+            "evidence_text": "Definition 1 (Large Language Model): An LLM M is a function that, given an input x and partial output sequence y1:i\u22121, produces a probability distribution PM(yi|x, y1:i\u22121) over possible next tokens yi. Definition 2 (Watermark Rule): A watermark rule is a function F that adjusts",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Water-Probe Methodology",
+            "section_type": "method",
+            "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+            "match_score": 0.387
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Large Language Models (LLMs) have achieved remarkable progress in various tasks, but their extensive use raises concerns about copyright protection and misuse. Text watermarking techniques have become an important method to mitigate these issues by adding detectable features to LLM outputs. Current research on LLM",
+            "match_score": 0.29
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Definition 1 (Large Language Model): An LLM M is a function that, given an input x and partial output sequence y1:i\u22121, produces a probability distribution PM(yi|x, y1:i\u22121) over possible next tokens yi.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Preliminaries and Problem Definition",
+              "section_type": "foundation",
+              "evidence_text": "Definition 1 (Large Language Model): An LLM M is a function that, given an input x and partial output sequence y1:i\u22121, produces a probability distribution PM(yi|x, y1:i\u22121) over possible next tokens yi. Definition 2 (Watermark Rule): A watermark rule is a function F that adjusts",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Definition 2 (Watermark Rule): A watermark rule is a function F that adjusts the current LLM's predicted probability distribution based on a watermark key k. Formally: P^F_M(yi|x, y1:i\u22121, k) = F(PM(yi|x, y1:i\u22121), k)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Preliminaries and Problem Definition",
+              "section_type": "foundation",
+              "evidence_text": "Definition 1 (Large Language Model): An LLM M is a function that, given an input x and partial output sequence y1:i\u22121, produces a probability distribution PM(yi|x, y1:i\u22121) over possible next tokens yi. Definition 2 (Watermark Rule): A watermark rule is a function F that adjusts",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Watermarking Algorithm Categories:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Water-Probe Methodology",
+              "section_type": "method",
+              "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+              "match_score": 0.387
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1,
+        "repair_note": "compressed_by_layout_safe_balancer"
+      }
+    ]
+  },
+  {
+    "column_id": 1,
+    "sections": [
+      {
+        "section_id": "water_bag_enhancement_strategy",
+        "section_title": "Water-Bag Enhancement Strategy",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using the same key.",
+          "- Water-Bag Strategy (Definition 7):",
+          "- Extends N-gram based watermarking by using a set of master keys K = {K1, K2, ., Kn} and their inversions K\u0304 = {K\u03041, K\u03042, ., K\u0304n}. For each generation, a master key or its inversion is randomly selected:"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Water-Bag Enhancement Strategy explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Water-Bag Enhancement Strategy",
+            "section_type": "method",
+            "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using the same key. Water-Bag Strategy (Definition 7): Extends N-gram based watermarking by using a set of master keys K =",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Water-Probe Methodology",
+            "section_type": "method",
+            "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+            "match_score": 0.406
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Discussion and Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "Summary of Contributions: 1. Pioneered study of identifying watermarked LLMs from user perspective 2. Theoretically demonstrated basis for identifying watermarked LLMs through distributional differences 3. Designed Water-Probe algorithm applicable to all N-Gram and Fixed-Key-List based watermarking algorithms 4. Independent of sampling temperature, effective across various",
+            "match_score": 0.344
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using the same key.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Water-Bag Enhancement Strategy",
+              "section_type": "method",
+              "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using the same key. Water-Bag Strategy (Definition 7): Extends N-gram based watermarking by using a set of master keys K =",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Water-Bag Strategy (Definition 7):",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Water-Bag Enhancement Strategy",
+              "section_type": "method",
+              "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using the same key. Water-Bag Strategy (Definition 7): Extends N-gram based watermarking by using a set of master keys K =",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Extends N-gram based watermarking by using a set of master keys K = {K1, K2, ., Kn} and their inversions K\u0304 = {K\u03041, K\u03042, ., K\u0304n}. For each generation, a master key or its inversion is randomly selected:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Water-Bag Enhancement Strategy",
+              "section_type": "method",
+              "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using the same key. Water-Bag Strategy (Definition 7): Extends N-gram based watermarking by using a set of master keys K =",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 4
+      },
+      {
+        "section_id": "water_probe_methodology",
+        "section_title": "Water-Probe Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation.",
+          "- Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling distribution differences across different prompts under pairs.",
+          "- Pipeline (3 Steps):"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Water-Probe Methodology explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Water-Probe Methodology",
+            "section_type": "method",
+            "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+            "match_score": 1.1
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Large Language Models (LLMs) have achieved remarkable progress in various tasks, but their extensive use raises concerns about copyright protection and misuse. Text watermarking techniques have become an important method to mitigate these issues by adding detectable features to LLM outputs. Current research on LLM",
+            "match_score": 0.614
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Water-Bag Enhancement Strategy",
+            "section_type": "method",
+            "evidence_text": "To enhance imperceptibility of watermarked LLMs, we propose the Water-Bag strategy. The core principle is to make it challenging to construct repeated sampling scenarios using the same key. Water-Bag Strategy (Definition 7): Extends N-gram based watermarking by using a set of master keys K =",
+            "match_score": 0.441
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Water-Probe Methodology",
+              "section_type": "method",
+              "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+              "match_score": 1.1
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling distribution differences across different prompts under pairs.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Water-Probe Methodology",
+              "section_type": "method",
+              "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+              "match_score": 1.1
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Pipeline (3 Steps):",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Water-Probe Methodology",
+              "section_type": "method",
+              "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+              "match_score": 1.1
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 2
+      }
+    ]
+  },
+  {
+    "column_id": 2,
+    "sections": [
+      {
+        "section_id": "experimental_results",
+        "section_title": "Experimental Results",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Tested Watermarking Algorithms:",
+          "- N-Gram based: KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-Reweight",
+          "- Fixed-Key-List based: EXP-Edit, ITS-Edit"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Experimental Results explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.53,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Experimental Results",
+            "section_type": "evaluation",
+            "evidence_text": "Tested Watermarking Algorithms: - N-Gram based: KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-Reweight - Fixed-Key-List based: EXP-Edit, ITS-Edit Tested LLMs: Qwen2.5 (1.5B, 3B, 7B), OPT-2.7B, Llama-3.2-3B, Llama2-7B/13B, Mixtral-7B, Llama-3.1-8B Key Findings from Table 1: - Water-Probe-v1: High effectiveness for N-gram based watermarking (average similarity 0.37-0.85), not",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Preliminaries and Problem Definition",
+            "section_type": "foundation",
+            "evidence_text": "Definition 1 (Large Language Model): An LLM M is a function that, given an input x and partial output sequence y1:i\u22121, produces a probability distribution PM(yi|x, y1:i\u22121) over possible next tokens yi. Definition 2 (Watermark Rule): A watermark rule is a function F that adjusts",
+            "match_score": 0.6
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Water-Probe Methodology",
+            "section_type": "method",
+            "evidence_text": "Water-Probe is the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during text generation. Core Insight: All current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. The algorithm compares consistency of sampling",
+            "match_score": 0.267
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Tested Watermarking Algorithms:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Results",
+              "section_type": "evaluation",
+              "evidence_text": "Tested Watermarking Algorithms: - N-Gram based: KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-Reweight - Fixed-Key-List based: EXP-Edit, ITS-Edit Tested LLMs: Qwen2.5 (1.5B, 3B, 7B), OPT-2.7B, Llama-3.2-3B, Llama2-7B/13B, Mixtral-7B, Llama-3.1-8B Key Findings from Table 1: - Water-Probe-v1: High effectiveness for N-gram based watermarking (average similarity 0.37-0.85), not",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- N-Gram based: KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-Reweight",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Results",
+              "section_type": "evaluation",
+              "evidence_text": "Tested Watermarking Algorithms: - N-Gram based: KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-Reweight - Fixed-Key-List based: EXP-Edit, ITS-Edit Tested LLMs: Qwen2.5 (1.5B, 3B, 7B), OPT-2.7B, Llama-3.2-3B, Llama2-7B/13B, Mixtral-7B, Llama-3.1-8B Key Findings from Table 1: - Water-Probe-v1: High effectiveness for N-gram based watermarking (average similarity 0.37-0.85), not",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Fixed-Key-List based: EXP-Edit, ITS-Edit",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Experimental Results",
+              "section_type": "evaluation",
+              "evidence_text": "Tested Watermarking Algorithms: - N-Gram based: KGW, Aar, KGW-Min, KGW-Skip, DiPmark, \u03b3-Reweight - Fixed-Key-List based: EXP-Edit, ITS-Edit Tested LLMs: Qwen2.5 (1.5B, 3B, 7B), OPT-2.7B, Llama-3.2-3B, Llama2-7B/13B, Mixtral-7B, Llama-3.1-8B Key Findings from Table 1: - Water-Probe-v1: High effectiveness for N-gram based watermarking (average similarity 0.37-0.85), not",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3
+      }
+    ]
+  }
+]

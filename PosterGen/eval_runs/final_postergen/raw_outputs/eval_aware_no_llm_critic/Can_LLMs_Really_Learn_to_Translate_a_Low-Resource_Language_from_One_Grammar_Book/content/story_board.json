@@ -1,0 +1,82 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books.",
+          "- Machine Translation from One Book (Tanzer et al., 2024) suggests that prompting long-context LLMs with one grammar book enables English\u2013Kalamang translation, an XLR language unseen by LLMs.",
+          "- We investigate the source of this translation ability, finding almost all improvements stem from the book's parallel examples rather than its grammatical explanations."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks, such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar..",
+          "- Machine Translation from One Book (Tanzer et al., 2024) claims LLMs can learn to translate between Kalamang (kgv)\u2014a newly-documented language unseen in LLM training data\u2014and English via in-context learning with only a grammar book. We note.",
+          "- In this paper, we question the claimed utility of grammatical explanations for XLR MT with LLMs, then ask where and what kind of grammatical knowledge helps. We show that:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Grammar for low-resource machine translation: Translation of low and extremely-low resource languages (here meaning <100k and 10k parallel examples respectively) with LLMs is currently of significant interest. Methods include fine-tuning.",
+          "- Machine Translation from One Book (MTOB) introduces a translation test set for the newly documented XLR language Kalamang, plus a grammar book and additional parallel sentences. MTOB suggests long-context LLMs can exploit linguistic.",
+          "- Linguistics in NLP: Incorporating linguistic information into NLP models is a long-standing goal with mixed results. Past work sees gains from adding syntactic knowledge into translation models using constituency parses, grammar supertags."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "methodology",
+        "section_title": "Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Grammar Books for Translation: Our methods are guided by open questions over the use of grammar books for XLR translation. First, we manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive.",
+          "- Neural Machine Translation Approaches: To compare the LLM-based approach with a standard MT approach for learning to translate a language as yet unseen by the model, we run experiments fine-tuning NLLB-1.3B on the parallel data sourced.",
+          "- Typological Feature Prompting: In asking what kind of grammatical knowledge can aid LLMs in XLR tasks, we introduce a text-based method for incorporating typological information into prompts. We extract categorical typological feature."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "experimental_setup",
+        "section_title": "Experimental Setup",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Data: We use the preprocessed Kalamang (kgv) grammar book, with additional processing of irregularities introduced in LaTeX conversion. We similarly preprocess a grammar text in Nepali (npi) and Paraguayan Guarani (gug). We prompt with the.",
+          "- Table 1 shows dataset statistics: kgv BOOKpara has 4489 lines and 17858 tokens, BOOKnon-para has 2282 lines and 81268 tokens. For npi, BOOKpara has 759 lines and 5333 tokens, BOOKnon-para has 2896 lines and 23233 tokens. For gug, BOOKpara.",
+          "- Models: We use the API-only Gemini-1.5-Flash-001 due to its context window of 1M tokens, significantly larger than other models, which can handle the entire grammar book. We also use the smaller, open-weight Llama-3.1-8B base and."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

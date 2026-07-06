@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "The poster displays the exact paper title 'DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging' and author affiliations prominently at the top.",
+      "max_score": 5
+    },
+    {
+      "description": "The introduction section clearly identifies the dual challenges of infrared image degradation and high-quality data scarcity.",
+      "max_score": 5
+    },
+    {
+      "description": "A diagram or flowchart illustrates the Dynamic Adversarial Solution (DAS) showing the mini-max optimization between degradation generation and enhancement.",
+      "max_score": 5
+    },
+    {
+      "description": "The Dual-Interaction Network architecture is depicted, explicitly labeling the Scale Transform Module (STM) and Spiking-guided Separation Module (SSM).",
+      "max_score": 5
+    },
+    {
+      "description": "The claim of data efficiency is highlighted, specifically mentioning training on only fifty (50) clear images.",
+      "max_score": 5
+    },
+    {
+      "description": "Numerical comparison tables are included showing performance metrics (e.g., MI, VIF, SD) against state-of-the-art methods for tasks like stripe noise removal or super-resolution.",
+      "max_score": 5
+    },
+    {
+      "description": "Visual comparison figures display original degraded infrared images alongside enhanced results and competitor outputs to demonstrate quality improvement.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster explicitly lists the specific degradation types addressed: stripe noise, low resolution, and low contrast.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster layout follows a logical scientific flow (e.g., Problem, Method, Experiments, Conclusion) with clear section headers.",
+      "max_score": 5
+    },
+    {
+      "description": "Infrared images and heatmaps are rendered with sufficient contrast and resolution to allow visual assessment of texture and detail preservation.",
+      "max_score": 5
+    }
+  ]
+}

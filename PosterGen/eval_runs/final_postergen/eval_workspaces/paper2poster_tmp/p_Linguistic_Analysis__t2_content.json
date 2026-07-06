@@ -1,0 +1,86 @@
+[
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Typological prompt leads in Kalamang IGT morpheme accuracy metrics.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Outperforms supervised systems in XLR IGT prediction tasks.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Regression shows performance modeled by test set vocabulary coverage.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    },
+    {
+        "alignment": "left",
+        "bullet": true,
+        "level": 0,
+        "font_size": 60,
+        "runs": [
+            {
+                "text": "Grammar explanations provide no significant advantage over parallel sentences.",
+                "color": [
+                    47,
+                    85,
+                    151
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            }
+        ]
+    }
+]

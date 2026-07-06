@@ -1,0 +1,119 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.6526,
+    "top_candidates": [
+      {
+        "name": "trim_dense_text",
+        "action": {
+          "type": "compress_sections",
+          "section_ids": [
+            "introduction",
+            "preliminaries",
+            "water_bag_strategy"
+          ]
+        },
+        "score": 0.6636,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.6553,
+          "readability": 0.663,
+          "aesthetic_proxy": 0.3458
+        }
+      },
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "preliminaries",
+          "from": "left",
+          "to": "right"
+        },
+        "score": 0.6526,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.6553,
+          "readability": 0.5897,
+          "aesthetic_proxy": 0.3458
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "preliminaries",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "experimental_results",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.6526,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.6553,
+          "readability": 0.5897,
+          "aesthetic_proxy": 0.3458
+        }
+      }
+    ],
+    "selected": "trim_dense_text",
+    "improvement": 0.011
+  },
+  {
+    "round": 2,
+    "current_score": 0.6636,
+    "top_candidates": [
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "preliminaries",
+          "from": "left",
+          "to": "right"
+        },
+        "score": 0.6636,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.6553,
+          "readability": 0.663,
+          "aesthetic_proxy": 0.3458
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "preliminaries",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "experimental_results",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.6636,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.6553,
+          "readability": 0.663,
+          "aesthetic_proxy": 0.3458
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": 0.0
+  }
+]

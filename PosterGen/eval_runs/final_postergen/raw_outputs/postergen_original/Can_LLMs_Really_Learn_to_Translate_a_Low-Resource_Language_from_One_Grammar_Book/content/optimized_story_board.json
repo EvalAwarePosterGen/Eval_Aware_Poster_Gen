@@ -1,0 +1,100 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **XLR Language Challenge:** Extremely low-resource languages lack substantial corpora for training NLP models, motivating use of dictionaries and grammar books.",
+          "\u2022 **Prior Work:** Machine Translation from One Book suggests prompting long-context LLMs with grammar books enables English\u2013Kalamang translation.",
+          "\u2022 **Key Finding:** Almost all improvements stem from parallel examples rather than grammatical explanations.",
+          "\u2022 **Recommendation:** Data collection for XLR translation should focus on parallel data over linguistic description."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Problem Context:** Over 50% of languages have dictionaries and grammars but lack parallel corpora for NLP tasks.",
+          "\u2022 **Research Question:** We question the claimed utility of grammatical explanations for XLR MT with LLMs.",
+          "\u2022 **Three Main Findings:** Parallel data essential, fine-tuning competitive with LLMs, typology helps linguistic tasks.",
+          "\u2022 **Kalamang Test Case:** 3000+ parallel sentences and 500-page grammar book serves as evaluation benchmark."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "methodology",
+        "section_title": "Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Grammar Book Filtering:** Manually separate parallel examples from grammatical explanations to disentangle translation signal.",
+          "\u2022 **NMT Baseline:** Fine-tune NLLB-1.3B on parallel data to compare against LLM in-context learning approaches.",
+          "\u2022 **Typological Prompting:** Extract categorical features from Grambank using rule-based templates for linguistic tasks.",
+          "\u2022 **Evaluation Metrics:** Use CHRF++ for translation (accounts for word order) and morpheme accuracy for IGT prediction."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "experimental_setup",
+        "section_title": "Experimental Setup",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "low",
+        "text_content": [
+          "\u2022 **Models:** Gemini-1.5-Flash (1M context) handles full grammar books; Llama-3.1-8B (128k) for subsets.",
+          "\u2022 **Data Subsets:** BOOKall (entire grammar), BOOKpara (parallel only), BOOKnon-para (explanations only).",
+          "\u2022 **Test Sets:** 100 examples for Kalamang, 1012 FLORES examples for Nepali and Guarani evaluation."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "results_analysis",
+        "section_title": "Results & Analysis",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "\u2022 **Parallel vs Explanations:** BOOKpara outperforms BOOKnon-para by 7-8 CHRF++ points; explanations add no significant advantage.",
+          "\u2022 **Nepali & Guarani:** Results generalize to seen low-resource languages; BOOKpara matches or exceeds BOOKall performance.",
+          "\u2022 **Fine-tuning Performance:** NLLB achieves competitive results within 0.2 CHRF++ of Gemini with grammar book access.",
+          "\u2022 **Typological Prompting:** TYP + BOOKpara achieves best grammaticality judgment (up to 3% improvement over BOOKpara).",
+          "\u2022 **IGT Prediction:** TYP + BOOKpara leads morpheme accuracy, beating supervised baselines by 1-5%.",
+          "\u2022 **Statistical Analysis:** Translation performance modelled by vocabulary coverage; grammar books 5x less token-efficient.",
+          "\u2022 **Key Conclusion:** No evidence LLMs effectively exploit grammatical explanations for XLR translation tasks."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {
+      "optimization_approach": "conservative_within_column",
+      "left_column_action": "minimal_expansion",
+      "middle_column_action": "aggressive_reduction",
+      "right_column_action": "significant_expansion"
+    }
+  }
+}

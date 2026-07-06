@@ -1,0 +1,173 @@
+{
+  "metric_scores": {
+    "overall_score": 0.8655,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.725,
+      "layout_health": 0.8985,
+      "readability": 0.9564,
+      "aesthetic_proxy": 0.7409
+    },
+    "layout": {
+      "layout_health": 0.8985,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.917,
+        "middle": 0.8485,
+        "right": 1.0281
+      },
+      "column_balance_gap": 0.1795,
+      "target_utilization_error": 0.0655
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 0,
+      "total_bullet_count": 19,
+      "sections_with_evidence": 6
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.725,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.7409,
+      "readability_proxy": 0.9564,
+      "text_area_ratio": 0.3808,
+      "visual_area_ratio": 0.3146,
+      "whitespace_ratio": 0.3046,
+      "visual_balance": 1.0,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      }
+    ]
+  },
+  "optimizer_rounds": 1,
+  "repair_count": 2,
+  "repair_proposal_count": 3,
+  "repair_actions": [
+    {
+      "action": "move_section",
+      "section_id": "core_components",
+      "rationale": "Column balance gap is high; move a low-risk section from middle to left.",
+      "layout_health": 0.875,
+      "overflow_count": 0,
+      "from": "middle",
+      "to": "left"
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "detection_gaps",
+      "rationale": "Left column lacks visual evidence (0.2223 utilization); add small infographic or icon set to balance visual weight and improve engagement",
+      "layout_health": 0.8985,
+      "overflow_count": 0
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 3,
+    "accepted": [
+      {
+        "action": "move_section",
+        "section_id": "core_components",
+        "rationale": "Column balance gap is high; move a low-risk section from middle to left.",
+        "layout_health": 0.875,
+        "overflow_count": 0,
+        "from": "middle",
+        "to": "left"
+      },
+      {
+        "action": "add_takeaway",
+        "section_id": "detection_gaps",
+        "rationale": "Left column lacks visual evidence (0.2223 utilization); add small infographic or icon set to balance visual weight and improve engagement",
+        "layout_health": 0.8985,
+        "overflow_count": 0
+      }
+    ],
+    "rejected": [
+      {
+        "action": "move_section",
+        "section_id": "core_components",
+        "reason": "proposal_not_applicable"
+      }
+    ],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.6751,
+      "layout_health": 0.0,
+      "overflow_count": 3,
+      "column_utilization": {
+        "left": 0.2223,
+        "middle": 1.4396,
+        "right": 1.0281
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.8655,
+      "layout_health": 0.8985,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.917,
+        "middle": 0.8485,
+        "right": 1.0281
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.65,
+      "strengths": [
+        "Figure_1 in middle column provides clear visual anchor for method",
+        "Key metrics (96.10% accuracy, $12.5B loss) are prominent in bullets",
+        "Three-column structure follows conventional poster layout"
+      ],
+      "failures": [
+        "threat_landscape section in middle column confuses problem identification (should be left)",
+        "Left column lacks visual anchor, reducing immediate problem comprehension",
+        "Reader eye path disrupted by problem content appearing in wrong column"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.7,
+      "strengths": [
+        "Problem-method-result narrative exists across columns",
+        "Detection gaps logically lead to PhishAgent architecture",
+        "Results column clearly shows performance improvements over baselines"
+      ],
+      "failures": [
+        "Middle column overflow (143.96% utilization) creates visual clutter",
+        "Left column underutilized (22.23%) wastes space for problem context",
+        "Column balance gap (1.2173) disrupts reading flow between sections"
+      ]
+    },
+    "deep_read": {
+      "score": 0.65,
+      "strengths": [
+        "Bullet traceability score is 1.0 (all claims sourced from paper)",
+        "Figure_2 supports technical depth on retrieval mechanism",
+        "Robustness metrics connect to method components (IBE, Online KB)"
+      ],
+      "failures": [
+        "core_components section overflows poster bounds (3 overflow elements)",
+        "Left column has no visual evidence despite containing foundation content",
+        "Method content concentrated in middle column creates density imbalance"
+      ]
+    }
+  }
+}

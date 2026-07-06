@@ -1,0 +1,84 @@
+{
+  "section_keywords": {
+    "problem_gap": {
+      "bold_contrast": [],
+      "bold": [
+        "encoding",
+        "decoding",
+        "neural activity"
+      ],
+      "italic": [
+        "OR"
+      ]
+    },
+    "ned_overview": {
+      "bold_contrast": [
+        "NEDS",
+        "multi-task-masking"
+      ],
+      "bold": [
+        "Multimodal transformer",
+        "E[X|Y]",
+        "E[Y|X]"
+      ],
+      "italic": [
+        "simultaneously"
+      ]
+    },
+    "ned_method_core": {
+      "bold_contrast": [
+        "Multi-Task Masking"
+      ],
+      "bold": [
+        "Four Masking Schemes",
+        "Unified Framework",
+        "cross-modal"
+      ],
+      "italic": [
+        "both"
+      ]
+    },
+    "training_details": {
+      "bold_contrast": [],
+      "bold": [
+        "IBL repeated site dataset",
+        "73 animals",
+        "20ms temporal binning"
+      ],
+      "italic": [
+        "held-out"
+      ]
+    },
+    "performance_results": {
+      "bold_contrast": [
+        "Multi-session NEDS"
+      ],
+      "bold": [
+        "24%",
+        "4-11%",
+        "NDT2"
+      ],
+      "italic": [
+        "Outperforms"
+      ]
+    },
+    "emergent_properties": {
+      "bold_contrast": [],
+      "bold": [
+        "83% accuracy",
+        "R\u00b2 = 0.72",
+        "Brain Region Classification"
+      ],
+      "italic": [
+        "without"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 17,
+    "total_italic": 6,
+    "sections_processed": 6,
+    "formatting_strategy": "Semantic-based highlighting with method names (NEDS, Multi-Task Masking) prioritized for contrast color, quantitative results in bold, and emphasis words in italic"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "dual_network",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from middle to left.",
+    "layout_safe_status": "pending",
+    "from": "middle",
+    "to": "left",
+    "requires_layout_validation": true
+  }
+]

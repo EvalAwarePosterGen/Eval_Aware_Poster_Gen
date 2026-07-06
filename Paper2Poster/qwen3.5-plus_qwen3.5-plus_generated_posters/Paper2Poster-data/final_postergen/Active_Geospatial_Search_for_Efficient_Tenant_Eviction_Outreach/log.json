@@ -1,0 +1,9 @@
+{
+    "input_tokens_t": 25792,
+    "output_tokens_t": 24252,
+    "input_tokens_v": 32284,
+    "output_tokens_v": 45376,
+    "time_taken": 1293.2868287563324,
+    "institution_logo": "logo_store/institutes/university_of_minnesota.png",
+    "conference_logo": null
+}

@@ -1,0 +1,26 @@
+[
+    {
+        "alignment": "center",
+        "bullet": false,
+        "level": 0,
+        "font_size": 48,
+        "runs": [
+            {
+                "text": "Seth Aycock\u00b9, David Stap\u00b9, Di Wu\u00b9, Christof Monz\u00b9, Khalil Sima'an\u00b9",
+                "color": [
+                    0,
+                    0,
+                    0
+                ],
+                "fill_color": [
+                    255,
+                    255,
+                    255
+                ]
+            },
+            {
+                "text": "\n\u00b9Institute for Logic, Language and Computation, Language Technology Lab University of Amsterdam"
+            }
+        ]
+    }
+]

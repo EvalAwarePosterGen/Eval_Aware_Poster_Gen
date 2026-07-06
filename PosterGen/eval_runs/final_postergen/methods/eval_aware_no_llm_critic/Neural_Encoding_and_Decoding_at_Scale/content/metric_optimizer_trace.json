@@ -1,0 +1,51 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.8867,
+    "top_candidates": [
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "emergent_properties",
+          "from": "right",
+          "to": "middle"
+        },
+        "score": 0.8867,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.815,
+          "readability": 0.9564,
+          "aesthetic_proxy": 0.7638
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "ned_overview",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "training_details",
+              "target_column": "right"
+            }
+          ]
+        },
+        "score": 0.8741,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.815,
+          "readability": 0.9564,
+          "aesthetic_proxy": 0.6804
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": 0.0
+  }
+]

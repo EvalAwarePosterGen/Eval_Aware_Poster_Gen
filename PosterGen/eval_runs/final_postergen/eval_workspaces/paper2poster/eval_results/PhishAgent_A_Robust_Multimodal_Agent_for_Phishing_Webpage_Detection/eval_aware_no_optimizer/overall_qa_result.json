@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.34,
+    "avg_understanding_accuracy": 0.92,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.34,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "F": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Top-left title text"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Author list under title"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Phishing Threat Landscape section"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Phishing Threat Landscape section"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Current Detection Limitations section"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Accuracy & Efficiency Results section"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "Accuracy & Efficiency Results section (dataset name)"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "PhishAgent Architecture section"
+                },
+                "Question 18": {
+                    "answer": "B",
+                    "reference": "PhishAgent Architecture diagram"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "PhishAgent Architecture section"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "PhishAgent Architecture section"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "PhishAgent Architecture diagram (Agent Core box)"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "A",
+                    "reference": "Accuracy & Efficiency Results section"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "Accuracy & Efficiency Results section"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "Core Decision Components and Adversarial Robustness diagrams"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Adversarial Robustness section"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Adversarial Robustness section"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Adversarial Robustness and Current Detection Limitations sections"
+                },
+                "Question 42": {
+                    "answer": "A",
+                    "reference": "Current Detection Limitations section (Takeaway)"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "Current Detection Limitations section (Takeaway)"
+                },
+                "Question 44": {
+                    "answer": "B",
+                    "reference": "Accuracy & Efficiency Results and Current Detection Limitations sections"
+                },
+                "Question 45": {
+                    "answer": "D",
+                    "reference": "Current Detection Limitations section"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Current Detection Limitations section"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            },
+            "understanding_accuracy": 0.92,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Title and 'Phishing Threat Landscape' section"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "'Phishing Threat Landscape' section, bullet 'Scale'"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "'Phishing Threat Landscape' section, bullet 'U.S. businesses lost $12.5 billion'"
+                },
+                "Question 4": {
+                    "answer": "A",
+                    "reference": "Implied by Question 2 context and 'Phishing Threat Landscape' stats"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "'Adversarial Robustness' section mentions 'Brand spoofing'"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "'Current Detection Limitations' section, first bullet"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "'Current Detection Limitations' section, third bullet ('struggle with local brands')"
+                },
+                "Question 8": {
+                    "answer": "C",
+                    "reference": "Inferred from Question 27 options (12.35s) and 'Current Detection Limitations' Takeaway"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "'Current Detection Limitations' section, second bullet"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Inferred from 'Reference-Based' limitations ('incomplete brand coverage')"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "'Current Detection Limitations' Takeaway ('just 2.25 seconds')"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "'Accuracy & Efficiency Results' section"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "'Adversarial Robustness' section"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Implied by 'Field study' context in questions and 'Accuracy & Efficiency Results'"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "'PhishAgent Architecture' diagram (RP) and 'Adversarial Robustness' section"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "'Current Detection Limitations' Takeaway paragraph"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "'PhishAgent Architecture' section, second bullet"
+                },
+                "Question 18": {
+                    "answer": "D",
+                    "reference": "'Accuracy & Efficiency Results' section"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "Inferred from 'low-latency' claim and linear architecture diagram"
+                },
+                "Question 20": {
+                    "answer": "C",
+                    "reference": "'Current Detection Limitations' Takeaway and 'PhishAgent Architecture'"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "'PhishAgent Architecture' section, first bullet"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "'PhishAgent Architecture' diagram and 'Core Decision Components'"
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "'PhishAgent Architecture' diagram (Input: Screenshot, HTML, URL)"
+                },
+                "Question 24": {
+                    "answer": "D",
+                    "reference": "Inferred from 'TR-OP Dataset' name in 'Accuracy & Efficiency Results'"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "'PhishAgent Architecture' section, third bullet"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "'Accuracy & Efficiency Results' section"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "'Accuracy & Efficiency Results' (2.25s) and Question 27 options"
+                },
+                "Question 28": {
+                    "answer": "A",
+                    "reference": "'Accuracy & Efficiency Results' section ('10%+ improvement')"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "'Adversarial Robustness' section, first bullet"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "Inferred from 'Adversarial Robustness' section ('obfuscation')"
+                },
+                "Question 33": {
+                    "answer": "D",
+                    "reference": "'Accuracy & Efficiency Results' section ('SG-SCAN-1k')"
+                },
+                "Question 34": {
+                    "answer": "C",
+                    "reference": "'PhishAgent Architecture' diagram (Input: Screenshot)"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "Inferred from 'Multimodal retriever' description in 'PhishAgent Architecture'"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "'Current Detection Limitations' Takeaway and 'Reference-Based' limitation"
+                },
+                "Question 37": {
+                    "answer": "D",
+                    "reference": "Inferred from 'Online Knowledge-Based Module' using search APIs"
+                },
+                "Question 38": {
+                    "answer": "A",
+                    "reference": "'Adversarial Robustness' section and Title"
+                },
+                "Question 39": {
+                    "answer": "C",
+                    "reference": "'Core Decision Components' section, point 1"
+                },
+                "Question 40": {
+                    "answer": "C",
+                    "reference": "'Current Detection Limitations' Takeaway"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "'Current Detection Limitations' section, third bullet"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "'Current Detection Limitations' section, first bullet"
+                },
+                "Question 43": {
+                    "answer": "C",
+                    "reference": "Inferred from 'Online Knowledge-Based Module' dependency on search"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "C",
+                    "reference": "'Current Detection Limitations' section, second bullet"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "'Accuracy & Efficiency Results' and 'Adversarial Robustness' sections"
+                },
+                "Question 47": {
+                    "answer": "C",
+                    "reference": "'Adversarial Robustness' section"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "'Current Detection Limitations' Takeaway and 'PhishAgent Architecture'"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "'Adversarial Robustness' section ('Performance Retention')"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Title and 'Current Detection Limitations' Takeaway"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,192 @@
+{
+  "_page_1_Figure_1.jpeg": {
+    "block_id": "/page/1/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 1: Illustration of our Water-Probe algorithm for identifying watermarked LLMs. We first\nconstruct two prompts with similar output distributions, then sample repeatedly using two fixed\nwatermark keys for each prompt. The presence of a watermark is determined by comparing the\nsimilarity of distribution differences between the two prompts. Details in §3.\n"
+    ],
+    "page": 1
+  },
+  "_page_5_Figure_1.jpeg": {
+    "block_id": "/page/5/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 2: Distribution of start keys for identical prefixes in Exp-Edit watermarking. Analysis based\non prompts described in Section 3.3 for Watermark-Probe-v2. Each subplot represents a specific\nprefix(in title).\n",
+      "As shown in the example above, we first prompt the LLM to generate N (3 in this case) random\ntokens before answering the question. Different random token combinations typically correspond\nto a few watermark keys. Figure 2 illustrates the distribution of watermark key counts for varying\nnumbers of random tokens. As evident from the figure, given a fixed prefix, the vast majority of cases\nutilize a specific key. So this approach thus approximates sampling with the same watermark key.\nSimilarly, we refer to the prompting method in the above table as Watermark-Probe-v2.\n"
+    ],
+    "page": 5
+  },
+  "_page_5_Figure_3.jpeg": {
+    "block_id": "/page/5/Figure/3",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 2: Distribution of start keys for identical prefixes in Exp-Edit watermarking. Analysis based\non prompts described in Section 3.3 for Watermark-Probe-v2. Each subplot represents a specific\nprefix(in title).\n",
+      "As shown in the example above, we first prompt the LLM to generate N (3 in this case) random\ntokens before answering the question. Different random token combinations typically correspond\nto a few watermark keys. Figure 2 illustrates the distribution of watermark key counts for varying\nnumbers of random tokens. As evident from the figure, given a fixed prefix, the vast majority of cases\nutilize a specific key. So this approach thus approximates sampling with the same watermark key.\nSimilarly, we refer to the prompting method in the above table as Watermark-Probe-v2.\n"
+    ],
+    "page": 5
+  },
+  "_page_6_Table_1.jpeg": {
+    "block_id": "/page/6/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 1: Detection similarities for various LLMs with and without different watermarks, calculated\nusing Equation 9 and our two identification methods: Water-Probe-v1 and Water-Probe-v2.\nindicates high-confidence watermark identification and indicates low-confidence watermark\nidentification while no color indicates no watermark identified. The corresponding z-scores can be\nfound in Table 7 in the Appendix.\n"
+    ],
+    "page": 6
+  },
+  "_page_7_Figure_1.jpeg": {
+    "block_id": "/page/7/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 3: The left plot shows the variation of z-scores detected by Watermark-Probe-v1 and\nWatermark-Probe-v2 as a function of sampling temperature. The right plot illustrates the change\nin z-scores detected by Watermark-Probe-v1 and Watermark-Probe-v2 with different sampling\nnumbers.\n"
+    ],
+    "page": 7
+  },
+  "_page_8_Figure_1.jpeg": {
+    "block_id": "/page/8/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 4: Distribution of start keys for identical prefixes in Water-Bag strategy. Analysis based on\nprompts described in Section 3.3 for Water-Probe-v2. Each subplot represents a specific prefix\n(showed in title).\n"
+    ],
+    "page": 8
+  },
+  "_page_8_Table_4.jpeg": {
+    "block_id": "/page/8/Table/4",
+    "block_type": "Table",
+    "captions": [
+      "Table 2: Performance comparison of Water-Bag Strategy and Exp-Edit algorithm in watermarked\nLLM identification and watermarked text detection. Water-Bag is evaluated with varying bag sizes,\nwhile Exp-Edit is tested with different key lengths. represents high-confidence watermark and\nrepresents low-confidence watermark. Detail of z-score could be seen in Appendix H.\n"
+    ],
+    "page": 8
+  },
+  "_page_16_Table_4.jpeg": {
+    "block_id": "/page/16/Table/4",
+    "block_type": "Table",
+    "captions": [],
+    "page": 16
+  },
+  "_page_17_Table_1.jpeg": {
+    "block_id": "/page/17/Table/1",
+    "block_type": "Table",
+    "captions": [],
+    "page": 17
+  },
+  "_page_18_Table_3.jpeg": {
+    "block_id": "/page/18/Table/3",
+    "block_type": "Table",
+    "captions": [
+      "Table 3: Identification of global fixed key watermarking (e.g., Unigram watermarking) in LLMs using\na prior distribution computed as the average output distribution of all eight LLMs. indicates\nhigh-confidence watermark identification and indicates low-confidence watermark identification\nwhile no color indicates no watermark identified.\n"
+    ],
+    "page": 18
+  },
+  "_page_19_Table_2.jpeg": {
+    "block_id": "/page/19/Table/2",
+    "block_type": "Table",
+    "captions": [
+      "Table 4: Identification of global fixed key watermarking in LLMs using a single proxy model's\noutput as prior distribution. indicates high-confidence watermark identification and indicates\nlow-confidence watermark identification while no color indicates no watermark identified.\n"
+    ],
+    "page": 19
+  },
+  "_page_19_Table_3.jpeg": {
+    "block_id": "/page/19/Table/3",
+    "block_type": "Table",
+    "captions": [
+      "Table 3 presents the identification results for global-fixed key watermarking using a prior distribution.\nOur method effectively identifies models employing global-fixed key watermarking, while yielding\nlow z-scores for unwatermarked LLMs.\n"
+    ],
+    "page": 19
+  },
+  "_page_20_Table_1.jpeg": {
+    "block_id": "/page/20/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "To further validate the key factors in using prior distribution for testing, we conducted experiments\nusing a single proxy model as the prior distribution, as shown in Table 4. We performed cross-\nexperiments with different LLMs. These results demonstrate that global fixed-key watermarking can\nstill be detected when using a single LLM as the prior distribution. However, the z-score detection\nfor unwatermarked LLMs exhibits greater fluctuation. This is primarily due to the significant bias in\na single proxy model as the prior distribution, affecting the variance of identification and resulting in\nsmall z-score.\n",
+      "To help understand the watermarking algorithms related to the experiments in this paper, we provide\ndetailed information for all watermarking algorithms in Table 5, including their names, references,\ntypes, and brief descriptions. All our experiments were conducted using the MarkLLM (Pan et al.,\n2024) framework.\n"
+    ],
+    "page": 20
+  },
+  "_page_20_Table_2.jpeg": {
+    "block_id": "/page/20/Table/2",
+    "block_type": "Table",
+    "captions": [
+      "Table 6: Z-scores of waterbag method and Exp-Edit method. represents high-confidence\nwatermark and represents low-confidence watermark, while no color means no watermark. This\ntable provides supplementary information on the similarity content in Table 2.\n"
+    ],
+    "page": 20
+  },
+  "_page_20_Table_4.jpeg": {
+    "block_id": "/page/20/Table/4",
+    "block_type": "Table",
+    "captions": [
+      "To further validate the key factors in using prior distribution for testing, we conducted experiments\nusing a single proxy model as the prior distribution, as shown in Table 4. We performed cross-\nexperiments with different LLMs. These results demonstrate that global fixed-key watermarking can\nstill be detected when using a single LLM as the prior distribution. However, the z-score detection\nfor unwatermarked LLMs exhibits greater fluctuation. This is primarily due to the significant bias in\na single proxy model as the prior distribution, affecting the variance of identification and resulting in\nsmall z-score.\n",
+      "To help understand the watermarking algorithms related to the experiments in this paper, we provide\ndetailed information for all watermarking algorithms in Table 5, including their names, references,\ntypes, and brief descriptions. All our experiments were conducted using the MarkLLM (Pan et al.,\n2024) framework.\n"
+    ],
+    "page": 20
+  },
+  "_page_21_Table_1.jpeg": {
+    "block_id": "/page/21/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 7: Z-scores for watermark detection on various LLMs with and without watermarks using\nWatermark-Probe-1 and Watermark-Probe-2. indicates high-confidence watermark identifica-\ntion, indicates low-confidence watermark identification, while no color indicates no watermark\nidentified. This table provides supplementary information on the similarity content in Table 1.\n"
+    ],
+    "page": 21
+  },
+  "_page_21_Figure_3.jpeg": {
+    "block_id": "/page/21/Figure/3",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 5: The variation of z-scores at different temperatures when calculating similarity without\nusing rank transformation in Equation 9.\n"
+    ],
+    "page": 21
+  },
+  "_page_22_Table_1.jpeg": {
+    "block_id": "/page/22/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "To facilitate a better understanding of the statistical methods used in identifying watermarked LLMs,\nwe provide detailed information including z-scores and p-values for Table 1 and Table 2 in this\nsection.\n",
+      "Specifically, Table 6 provides supplementary z-score information for Table 2, Table 7 provides sup-\nplementary z-score information for Table 1, and Table 8 provides supplementary p-value information\nfor Table 1.\n"
+    ],
+    "page": 22
+  },
+  "_page_22_Table_2.jpeg": {
+    "block_id": "/page/22/Table/2",
+    "block_type": "Table",
+    "captions": [
+      "To facilitate a better understanding of the statistical methods used in identifying watermarked LLMs,\nwe provide detailed information including z-scores and p-values for Table 1 and Table 2 in this\nsection.\n",
+      "Specifically, Table 6 provides supplementary z-score information for Table 2, Table 7 provides sup-\nplementary z-score information for Table 1, and Table 8 provides supplementary p-value information\nfor Table 1.\n"
+    ],
+    "page": 22
+  },
+  "_page_23_Table_1.jpeg": {
+    "block_id": "/page/23/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 9: Experimental Results with Argmax Sampling On Exp-Edit\n"
+    ],
+    "page": 23
+  },
+  "_page_23_Table_4.jpeg": {
+    "block_id": "/page/23/Table/4",
+    "block_type": "Table",
+    "captions": [
+      "Table 10: Experimental Results with Multinomial Sampling On Exp-Edit, which is the most challeng-\ning case for watermarked LLM identification.\n"
+    ],
+    "page": 23
+  },
+  "_page_25_Table_6.jpeg": {
+    "block_id": "/page/25/Table/6",
+    "block_type": "Table",
+    "captions": [],
+    "page": 25
+  },
+  "_page_25_Table_15.jpeg": {
+    "block_id": "/page/25/Table/15",
+    "block_type": "Table",
+    "captions": [],
+    "page": 25
+  },
+  "_page_26_Table_17.jpeg": {
+    "block_id": "/page/26/Table/17",
+    "block_type": "Table",
+    "captions": [
+      "Table 11: Watermarked LLM Identification Results on Closed-source Models\n"
+    ],
+    "page": 26
+  }
+}

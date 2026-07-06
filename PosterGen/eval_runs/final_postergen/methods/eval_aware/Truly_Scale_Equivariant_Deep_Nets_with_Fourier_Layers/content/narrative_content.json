@@ -1,0 +1,11 @@
+{
+  "and": "Vision models must adapt to changing image resolutions to effectively perform tasks like segmentation. Recent advances use weight-sharing and kernel resizing to create scale-equivariant networks.",
+  "but": "However, these networks fail to achieve true scale-equivariance in practice because they ignore anti-aliasing during image reduction. This oversight causes significant errors when models process actual pixel data.",
+  "therefore": "We introduce a Fourier-based architecture that handles image reduction with proper anti-aliasing. This achieves truly scale-equivariant deep nets with absolute zero error while maintaining competitive accuracy.",
+  "poster_hook": "Zero Error Scale Equivariance: A Fourier Layer Approach",
+  "key_impact": "Ensures robust performance across all image resolutions without information loss, significantly improving data efficiency in low-resource settings.",
+  "meta": {
+    "poster_title": "Truly Scale-Equivariant Deep Nets with Fourier Layers",
+    "authors": "M.A. Rahman, R.A. Yeh"
+  }
+}

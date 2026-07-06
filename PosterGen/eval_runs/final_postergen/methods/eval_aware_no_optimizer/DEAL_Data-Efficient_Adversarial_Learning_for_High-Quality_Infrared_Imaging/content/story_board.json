@@ -1,0 +1,88 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors. The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate.",
+          "- This paper introduces DEAL (Data-Efficient Adversarial Learning), which integrates thermal degradation simulation into the training process via mini-max optimization by modeling degraded factors as adversarial attacks on thermal images..",
+          "- Additionally, a dual-interaction network combines spiking neural networks with scale transformation to capture degraded features with sharp spike signal intensities. This architecture ensures compact model parameters while preserving."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Infrared imaging plays a significant role in visual perception tasks including multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to capture temperature information, infrared imagery.",
+          "- However, infrared modality is characterized by complex degradation factors in real-world dynamic and extreme imaging conditions. These corruptions are detrimental to visual observation and downstream semantic perception tasks.",
+          "- Two major obstacles hinder infrared enhancement research:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "proposed_method_problem",
+        "section_title": "Proposed Method - Problem",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- In real-world thermal imaging, multiple degradations may occur simultaneously. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial.",
+          "- Adversarial formulation uses hierarchical mini-max optimization:",
+          "- min_\u03c9 L(N_E(x\u0302;\u03c9), y)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "proposed_method_dual",
+        "section_title": "Proposed Method - Dual",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- The dual interaction network comprises paired operations: scale transform and spiking-guided separation.",
+          "- Scale Transform Module (STM): Leverages up-sampling and down-sampling with convolution operations to scale features with dense connections, enhancing spatial structure and removing noise/artifacts at feature level.",
+          "- Spiking-guided Separation Module (SSM): Observes that pixel intensity of degradation (e.g., infrared stripe noise) is typically higher than other regions. In Spiking Neural Networks (SNNs), information is encoded as discrete spikes (binary."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "experiments_single_degradation",
+        "section_title": "Experiments - Single Degradation",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Experimental settings: PyTorch framework on single V100 GPU. Degradation model optimized with SGD, enhancement model with Adam. Learning rates \u03b3e=1e-4, \u03b3g=2e-4. Trained on 50 images from M3FD for 840 epochs.",
+          "- Stripe Noise Restoration: Compared with seven methods (MaskedDN, GF, SEID, WDNN, WFAF, UTV, LRSID). Results show:",
+          "- Highest MI indicating effective restoration of inherent infrared characteristics"
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

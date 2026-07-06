@@ -1,0 +1,11 @@
+{
+  "dataset": "postergen_enriched",
+  "method": "gt_reference",
+  "paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation",
+  "source_output": null,
+  "poster_png": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation/poster.png",
+  "poster_pptx": null,
+  "poster_json": null,
+  "content_dir": null,
+  "normalized_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation"
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "introduction",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+    "layout_safe_status": "pending",
+    "from": "left",
+    "to": "right",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "methods",
+    "priority": 2,
+    "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 1.0
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "experiments",
+    "priority": 5,
+    "rationale": "",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** We introduce NEDS, a multimodal model enabling simultaneous neural encoding and decoding at scale. Pretrained on 83 animals, NEDS achieves state-of-the-art performance and reveals",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "We introduce NEDS, a multimodal model enabling simultaneous neural encoding and decoding at scale. Pretrained on 83 animals, NEDS achieves state-of-the-art performance and reveals emergent brain region properties without explicit training.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  }
+]

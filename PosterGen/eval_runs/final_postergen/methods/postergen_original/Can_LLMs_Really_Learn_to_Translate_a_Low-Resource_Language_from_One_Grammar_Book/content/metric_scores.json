@@ -1,0 +1,66 @@
+{
+  "overall_score": 0.4793,
+  "subscores": {
+    "content_fidelity": 0.0,
+    "paperquiz_coverage": 0.4125,
+    "layout_health": 0.7939,
+    "readability": 0.9484,
+    "aesthetic_proxy": 0.5007
+  },
+  "layout": {
+    "layout_health": 0.7939,
+    "overflow_count": 0,
+    "overlap_count": 0,
+    "overflow_elements": [],
+    "overlap_pairs": [],
+    "column_utilization": {
+      "left": 0.7285,
+      "middle": 0.8489,
+      "right": 0.5346
+    },
+    "column_balance_gap": 0.3143,
+    "target_utilization_error": 0.196
+  },
+  "content": {
+    "source_fidelity_proxy": 0.0,
+    "bullet_traceability": 0.0,
+    "long_bullet_count": 0,
+    "total_bullet_count": 22,
+    "sections_with_evidence": 0
+  },
+  "reader": {
+    "paperquiz_coverage_proxy": 0.4125,
+    "role_coverage": 0.75,
+    "covered_roles": [
+      "left",
+      "method",
+      "problem",
+      "result"
+    ],
+    "high_importance_question_score": 0.0,
+    "key_visual_visible": false
+  },
+  "design": {
+    "aesthetic_proxy": 0.5007,
+    "readability_proxy": 0.9484,
+    "text_area_ratio": 0.4867,
+    "visual_area_ratio": 0.0721,
+    "whitespace_ratio": 0.4413,
+    "visual_balance": 0.3333,
+    "visual_text_proximity": 0.25,
+    "typography_hierarchy": 0.8754,
+    "contrast_score": 1.0
+  },
+  "issues": [
+    {
+      "type": "reader_coverage",
+      "severity": "medium",
+      "message": "Reader simulation predicts weak PaperQuiz coverage."
+    },
+    {
+      "type": "visual_balance",
+      "severity": "medium",
+      "message": "At least one column lacks visual evidence."
+    }
+  ]
+}

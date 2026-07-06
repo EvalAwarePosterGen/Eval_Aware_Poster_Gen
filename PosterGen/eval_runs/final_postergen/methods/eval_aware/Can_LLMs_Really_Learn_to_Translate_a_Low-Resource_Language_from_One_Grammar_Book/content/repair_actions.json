@@ -1,0 +1,7 @@
+[
+  {
+    "action": "compress_section_for_layout_rescue",
+    "section_id": "introduction",
+    "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+  }
+]

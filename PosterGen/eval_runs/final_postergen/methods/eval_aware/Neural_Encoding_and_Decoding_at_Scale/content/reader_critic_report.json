@@ -1,0 +1,173 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.6,
+      "strengths": [
+        "Key visual (Figure 3) is centrally located in the middle column",
+        "Abstract clearly states the research gap regarding encoding/decoding"
+      ],
+      "failures": [
+        "Left column text density obscures the problem statement during quick scan",
+        "Introduction section overflow disrupts visual boundaries",
+        "No visual anchor in the right column to signal results"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.5,
+      "strengths": [
+        "Logical flow from problem (Left) to method (Middle) to experiments (Right)",
+        "High traceability between bullets and source evidence"
+      ],
+      "failures": [
+        "Result column (Experiments) lacks visual evidence to support claims",
+        "8 out of 15 bullets exceed word budget, slowing down comprehension",
+        "Figure 3 describes results but is placed in Methods section"
+      ]
+    },
+    "deep_read": {
+      "score": 0.4,
+      "strengths": [
+        "Content fidelity is high with direct evidence matching",
+        "Typography hierarchy is strong (0.8754)"
+      ],
+      "failures": [
+        "Introduction section physically overflows poster bounds (Layout Health 0.0162)",
+        "Visual balance is poor (0.3333) with right column underutilized (0.304)",
+        "Result evidence (Figure 3) is misplaced in the method column"
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.65,
+    "content_fidelity": 0.95,
+    "visual_hierarchy": 0.45,
+    "readability": 0.55
+  },
+  "repair_suggestions": [
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "target_column": "left",
+      "priority": 1,
+      "rationale": "Section overflows poster bounds (Layout Health 0.0162); reduce bullet word count to fit within 25 words."
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "experiments",
+      "target_column": "right"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "related_work",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "abstract",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    },
+    {
+      "action": "move_section",
+      "section_id": "introduction",
+      "target_column": "right",
+      "priority": 2,
+      "rationale": "Column balance gap is high; move a low-risk section from left to right."
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "methods",
+      "target_column": "middle",
+      "priority": 2,
+      "rationale": "Reader simulation predicts weak problem-method-result recovery."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.6111,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.725,
+      "layout_health": 0.0162,
+      "readability": 0.663,
+      "aesthetic_proxy": 0.5145
+    },
+    "layout": {
+      "layout_health": 0.0162,
+      "overflow_count": 2,
+      "overlap_count": 0,
+      "overflow_elements": [
+        {
+          "id": "introduction",
+          "type": "section_container",
+          "right": 17.667,
+          "bottom": 37.962
+        },
+        {
+          "id": "introduction_text",
+          "type": "text",
+          "right": 17.367,
+          "bottom": 37.962
+        }
+      ],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 1.1063,
+        "middle": 0.5552,
+        "right": 0.304
+      },
+      "column_balance_gap": 0.8023,
+      "target_utilization_error": 0.3824
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 8,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.725,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.5145,
+      "readability_proxy": 0.663,
+      "text_area_ratio": 0.4419,
+      "visual_area_ratio": 0.0998,
+      "whitespace_ratio": 0.4583,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "overflow",
+        "severity": "high",
+        "message": "One or more elements overflow poster bounds."
+      },
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  }
+}

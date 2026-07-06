@@ -1,0 +1,18 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "preliminaries",
+    "rationale": "Moving math support to middle balances columns (gap 0.7205) and aligns with Approach.",
+    "layout_health": 0.6672,
+    "overflow_count": 0,
+    "from": "left",
+    "to": "middle"
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "experiments",
+    "rationale": "Right column utilization is 0.20; emphasizing results improves visual balance and evidence visibility.",
+    "layout_health": 0.6672,
+    "overflow_count": 0
+  }
+]

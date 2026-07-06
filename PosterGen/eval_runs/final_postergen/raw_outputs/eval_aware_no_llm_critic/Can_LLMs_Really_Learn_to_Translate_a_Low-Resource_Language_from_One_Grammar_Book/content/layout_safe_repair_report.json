@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "proposal_count": 2,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "introduction",
+      "rationale": "Column balance gap is high; move a low-risk section from left to middle.",
+      "layout_health": 0.7119,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "middle"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "abstract",
+      "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+      "layout_health": 0.7119,
+      "overflow_count": 0
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.5288,
+    "layout_health": 0.0109,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 1.0858,
+      "middle": 0.3244,
+      "right": 0.3244
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.669,
+    "layout_health": 0.7119,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7255,
+      "middle": 0.6847,
+      "right": 0.3244
+    }
+  }
+}

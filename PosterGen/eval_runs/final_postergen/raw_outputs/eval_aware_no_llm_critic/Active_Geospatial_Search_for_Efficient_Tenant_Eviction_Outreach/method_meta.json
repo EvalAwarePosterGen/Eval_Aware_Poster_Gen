@@ -1,0 +1,27 @@
+{
+  "method": "eval_aware_no_llm_critic",
+  "dataset": "postergen_enriched",
+  "paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/paper.pdf",
+  "poster_name": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach",
+  "output_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_llm_critic/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach",
+  "poster_png": null,
+  "poster_pptx": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_llm_critic/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach.pptx",
+  "content_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_llm_critic/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/content",
+  "poster_width": 54.0,
+  "poster_height": 36.0,
+  "use_eval_aware": true,
+  "text_model": "Alibaba/qwen3.5-plus",
+  "vision_model": "Alibaba/qwen3.5-plus",
+  "runtime_seconds": 892.16,
+  "total_api_calls": 9,
+  "total_tokens": 68891,
+  "eval_aware_options": {
+    "disable_metric_optimizer": false,
+    "disable_repair": false,
+    "use_old_repair": false,
+    "disable_llm_reader_critic": true,
+    "disable_reader_critic": false
+  },
+  "post_render_vlm_enabled": false
+}

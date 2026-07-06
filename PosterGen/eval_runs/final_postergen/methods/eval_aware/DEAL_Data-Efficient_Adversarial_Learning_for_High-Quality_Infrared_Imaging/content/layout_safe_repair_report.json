@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "proposal_count": 1,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "dual_interaction_network",
+      "rationale": "Column balance gap is high; move a low-risk section from middle to right.",
+      "layout_health": 0.8535,
+      "overflow_count": 0,
+      "from": "middle",
+      "to": "right"
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.7857,
+    "layout_health": 0.6378,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7051,
+      "middle": 0.9166,
+      "right": 0.304
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.8288,
+    "layout_health": 0.8535,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7051,
+      "middle": 0.5767,
+      "right": 0.6439
+    }
+  }
+}

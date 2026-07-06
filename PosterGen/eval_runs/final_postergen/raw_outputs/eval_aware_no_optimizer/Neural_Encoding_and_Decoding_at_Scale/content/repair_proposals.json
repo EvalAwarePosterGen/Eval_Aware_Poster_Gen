@@ -1,0 +1,40 @@
+[
+  {
+    "action": "compress_section",
+    "section_id": "abstract",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Recent work has demonstrated that large-scale, multi-animal models are powerful tools for characterizing the relationship between neural activity and behavior. Current large-scale approaches focus exclusively",
+      "- To bridge this gap, we introduce a multimodal, multi-task model that enables simultaneous Neural Encoding and Decoding at Scale (NEDS). Central to our approach is",
+      "- In comparison to other large-scale models, NEDS achieves state-of-the-art performance for both encoding and decoding when pretrained on multi-animal data and then fine-tuned on new"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Systems neuroscience has experienced a revolution in data acquisition, from brain-wide recordings using Neuropixels probes to automated tracking of behavior from video data. While these",
+      "- Recent efforts have focused on developing large-scale models trained across multiple sessions and animals. These works demonstrate that with increasing scale of neural data comes",
+      "- To address this need, we propose a method for simultaneous Neural Encoding and Decoding at Scale (NEDS). Our approach leverages recent advances in self-supervised learning"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "move_section",
+    "section_id": "introduction",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+    "layout_safe_status": "pending",
+    "from": "left",
+    "to": "right",
+    "requires_layout_validation": true
+  }
+]

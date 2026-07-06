@@ -1,0 +1,37 @@
+[
+  {
+    "action": "emphasize_section",
+    "section_id": "waterprobe_core",
+    "priority": 1,
+    "rationale": "Key visual visibility flagged false - increase Figure 1 size or add visual callout box to anchor poster",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 1.0
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "waterprobe_core",
+    "priority": 2,
+    "rationale": "PaperQuiz coverage weak (0.6625) - add 1-sentence takeaway box summarizing Water-Probe's unique contribution",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** We introduce Water-Probe, a unified tool that identifies watermarked models using crafted prompts with high accuracy. Our findings expose weak concealment in current systems",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "We introduce Water-Probe, a unified tool that identifies watermarked models using crafted prompts with high accuracy. Our findings expose weak concealment in current systems and propose Water-Bag to improve security.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  },
+  {
+    "action": "move_section",
+    "section_id": "comparative_analysis",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from right to middle.",
+    "layout_safe_status": "pending",
+    "from": "right",
+    "to": "middle",
+    "requires_layout_validation": true
+  }
+]

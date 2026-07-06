@@ -1,0 +1,147 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem identification (left) \u2192 Water-Probe methodology (middle) \u2192 Experimental validation & Water-Bag enhancement (right)",
+      "space_utilization_approach": "Distribute 5 visuals strategically: 1 left (problem context), 2 middle (method core), 2 right (results validation). Balance text density to match visual heights.",
+      "column_balance_rationale": "Left column establishes motivation with moderate text. Middle column focuses on Water-Probe with key visual anchor. Right column showcases results with two critical figures, converting supplementary data to text summaries."
+    },
+    "sections": [
+      {
+        "section_id": "problem_motivation",
+        "section_title": "The Hidden Watermark Problem",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Gap:** No method exists for users to detect if AI services are watermarked through normal interaction",
+          "- \u25e6 Providers may hide watermark presence to avoid user distrust or targeted attacks",
+          "- \u2022 **Our Investigation:** First work to study imperceptibility of watermarked LLMs themselves"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates watermark key distribution patterns that Water-Probe exploits",
+            "placement_rationale": "Supports problem context by showing underlying watermark mechanics that create detectable biases"
+          }
+        ],
+        "spatial_rationale": "Left column top establishes the research gap and motivation before diving into methodology"
+      },
+      {
+        "section_id": "watermark_background",
+        "section_title": "Watermark Types & Detection",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "- Two Main Categories:",
+          "1) N-Gram Based: Key determined by previous n tokens (KGW, Aar, DiPmark)",
+          "2) Fixed-Key-List Based: Sequential key selection from fixed list (Exp-Edit, ITS-Edit)"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Left column middle provides necessary background context without overwhelming visual space"
+      },
+      {
+        "section_id": "waterprobe_core",
+        "section_title": "Water-Probe Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Three-Step Pipeline:** Construct correlated prompts \u2192 Sample with fixed keys \u2192 Analyze consistency",
+          "- \u25e6 Uses z-test for hypothesis testing (z>10 = high confidence of watermark)",
+          "- \u25e6 Rank transformation ensures stability across sampling temperatures"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Core workflow diagram showing Water-Probe's three-step detection process",
+            "placement_rationale": "MANDATORY key visual placement - anchors the entire poster around the main contribution"
+          }
+        ],
+        "spatial_rationale": "Middle column top with importance_level=1 contains the key_visual as required - this is the poster's core contribution"
+      },
+      {
+        "section_id": "sampling_strategy",
+        "section_title": "Sampling & Consistency Analysis",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Key Insight:** Watermark keys expose consistent bias when repeatedly sampled",
+          "- Detection Formula:",
+          "- \u2022 Calculate average similarity S\u0304 across prompt pairs under different key combinations"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Middle column middle expands on technical details without additional visuals to prevent overflow"
+      },
+      {
+        "section_id": "detection_results",
+        "section_title": "Detection Performance Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Tested Scale:** 9 LLMs (Qwen, OPT, Llama, Mixtral) with 8 watermarking algorithms",
+          "- \u25e6 Water-Probe-v2 detects ALL watermark types effectively",
+          "- \u25e6 Low false positive rate for non-watermarked models (~0.03)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Shows z-score variation across temperature and sampling numbers",
+            "placement_rationale": "Primary results visualization demonstrating detection robustness across conditions"
+          }
+        ],
+        "spatial_rationale": "Right column top presents main experimental validation with critical performance figure"
+      },
+      {
+        "section_id": "waterbag_enhancement",
+        "section_title": "Water-Bag Enhancement Strategy",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Novel Defense:** Combines multiple master keys with inversion mechanism",
+          "- Key Findings:",
+          "- \u2022 Water-Probe-v1 fails to identify Water-Bag and Exp-Edit algorithms"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_4",
+            "visual_purpose": "Illustrates Water-Bag's key distribution that resists Water-Probe detection",
+            "placement_rationale": "Second critical visual showing the proposed defense mechanism's effectiveness"
+          }
+        ],
+        "spatial_rationale": "Right column middle completes results narrative with Water-Bag defense validation"
+      },
+      {
+        "section_id": "comparative_analysis",
+        "section_title": "Comparison With Prior Work",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "results",
+        "expected_content_density": "low",
+        "text_content": [
+          "- Advantages Over Gloaguen et al. (2024):",
+          "- \u2022 Unified detection for ALL watermarking-during-generation algorithms",
+          "- \u2022 Provides unified theoretical foundation for detectability"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Right column bottom provides comparative context without visual to balance column height"
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.6,
+      "strengths": [
+        "Key visual (Figure 3) is placed in the middle column top, acting as a visual anchor.",
+        "Problem statement (ELO instability) is clearly defined in the Abstract and Introduction."
+      ],
+      "failures": [
+        "Right column is completely empty (0% utilization), breaking the expected left-to-right visual flow.",
+        "Left column is overcrowded (96% utilization) with redundant text (Abstract, Background, Introduction overlap), hindering quick scanning."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.5,
+      "strengths": [
+        "Methodology (m-ELO) is logically placed in the middle column following the problem statement.",
+        "High content fidelity ensures the technical claims match the source paper."
+      ],
+      "failures": [
+        "Result evidence (Figure 3) is misplaced in the 'Preliminary' section rather than a dedicated Results section.",
+        "No clear 'Results' or 'Conclusion' section in the right column prevents recovery of the full problem-method-result story.",
+        "Bullet points exceed word budgets, slowing down reading speed."
+      ]
+    },
+    "deep_read": {
+      "score": 0.7,
+      "strengths": [
+        "Mathematical formulations (log-likelihood) are traceable to source evidence.",
+        "Text compression has been applied (optimizer_note), maintaining readability proxy at 0.81."
+      ],
+      "failures": [
+        "Visual balance score is low (0.33) due to lack of visuals in the right column.",
+        "Long bullet counts (4) indicate remaining text density issues that may fatigue readers during deep engagement."
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.7,
+    "content_fidelity": 1.0,
+    "visual_hierarchy": 0.4,
+    "readability": 0.7
+  },
+  "repair_suggestions": [
+    {
+      "action": "compress_section",
+      "section_id": "abstract",
+      "target_column": "left",
+      "priority": 1,
+      "rationale": "Left column utilization is 96% vs 0% right; Abstract and Introduction content overlaps significantly and needs reduction to balance layout."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "target_column": "left",
+      "priority": 2,
+      "rationale": "Merging or compressing Introduction with Abstract will free up vertical space to allow content flow to the right column."
+    },
+    {
+      "action": "move_section",
+      "section_id": "preliminary_elo_rating_system",
+      "target_column": "right",
+      "priority": 1,
+      "rationale": "Figure 3 contains result evidence but is placed in Preliminary; moving result visuals to the right column aligns with standard poster reading patterns and fixes visual balance."
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "methodology_m_elo_and_am_elo",
+      "target_column": "right",
+      "priority": 3,
+      "rationale": "PaperQuiz coverage is 0.725; adding a clear result takeaway in the right column will complete the problem-method-result story."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "background_and_related_work",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.7341,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.725,
+      "layout_health": 0.5229,
+      "readability": 0.8097,
+      "aesthetic_proxy": 0.5124
+    },
+    "layout": {
+      "layout_health": 0.5229,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.9633,
+        "middle": 0.7739,
+        "right": 0.0
+      },
+      "column_balance_gap": 0.9633,
+      "target_utilization_error": 0.3631
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 4,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.725,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.5124,
+      "readability_proxy": 0.8097,
+      "text_area_ratio": 0.3854,
+      "visual_area_ratio": 0.0954,
+      "whitespace_ratio": 0.5191,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  }
+}

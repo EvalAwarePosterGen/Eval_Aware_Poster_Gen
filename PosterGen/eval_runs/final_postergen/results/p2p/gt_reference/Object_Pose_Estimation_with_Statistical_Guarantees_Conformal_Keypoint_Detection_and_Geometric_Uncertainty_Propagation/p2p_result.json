@@ -1,0 +1,111 @@
+{
+  "model": "gt_reference",
+  "file_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster accurately displays the complete paper title 'Object Pose Estimation with Statistical Guarantees: Conformal Keypoint Detection and Geometric Uncertainty Propagation' and the full author names 'Heng Yang and Marco Pavone' exactly as they appear in the official ground truth poster. There are no errors, omissions, or typos in the text related to authorship and title.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. All visual elements, including the method flowchart, 3D visualizations, experimental bar charts, scatter plots, and the results table, demonstrate high visual clarity and are easily legible. There are no instances of unintended image duplication within the layout; each graphic is distinct and appropriately placed. The overall image quality is sharp and professional, fully meeting the criteria for presentation standards.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster is identical to the official ground truth poster. The layout exhibits excellent balance in white space distribution. Despite the high density of technical content (mathematical formulas, diagrams, charts, and tables), the design avoids visual overcrowding through consistent padding around elements and clear separation between the main sections (Motivation, Method, Experiments). Margins are appropriate, and the spacing between text blocks and figures ensures readability without leaving excessive empty areas. The whitespace effectively guides the viewer's eye through the logical flow of the research.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster is identical to the official ground truth poster. It utilizes a standard landscape aspect ratio typical for academic conference posters (such as CVPR), which is highly appropriate for the display environment. The dimensions allow for a balanced three-column layout that effectively organizes the dense technical content, including text, mathematical formulas, and visualizations, without crowding. There are no extreme length or width proportions, ensuring readability and professional presentation.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster is visually identical to the provided ground truth official poster. It perfectly maintains the cohesive branding of NVIDIA (green logo) and CVPR 2020 (blue logo/header). The color scheme throughout the diagrams (blue arrows, boxes) and plots (orange/blue bars) is consistent and professional. The typography is clean, legible, and adheres strictly to academic standards suitable for a conference presentation. There are no deviations in design elements, layout, or visual style, resulting in perfect visual consistency.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster is identical to the official ground truth poster. It demonstrates an optimal visual-to-text ratio by utilizing a significant portion of the layout for visual aids, including a central methodological flowchart, 3D geometric visualizations, bar charts for experimental results, and scatter plots for error bounds. These visuals effectively convey the complex research content, reducing the need for dense textual explanations. The text is used strategically for titles, mathematical formulations, and concise bullet points that support the visuals. This balance ensures the research is communicated clearly and engagingly, meeting the criterion for high image content where contextually appropriate.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster is identical to the official ground truth poster. As a result, the placement of all visual elements perfectly aligns with the adjacent text content. The method flowchart is logically placed under the 'Method' section, specific visualizations (like the heatmap for Step 1 and the 3D model for Step 2) are positioned immediately next to their corresponding technical descriptions, and experimental data (charts and tables) are grouped under the 'Experiments' section. This arrangement ensures strong thematic connections and logical flow, fully enhancing comprehension as required by the criteria.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster is an exact visual replica of the official poster provided as ground truth. All sections (Motivation, Method, Experiments), including titles, text content, mathematical formulas (e.g., PURSE set definition, nonconformity score), data visualizations (bar charts, scatter plots, heatmap), and the results table, are identical. There are no discrepancies in terminology, data representation, or findings. Therefore, it fully meets the Content Fidelity criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster is an exact replica of the official ground truth poster. It features a clear title, logical sectioning (Motivation, Method, Experiments), and detailed textual explanations accompanying figures and formulas. The 'Method' section breaks down the process into steps with mathematical definitions, and the 'Experiments' section provides context for the data and results. Consequently, a viewer can fully understand the research contribution, methodology, and results without needing verbal explanation from the presenter.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster is identical to the official ground truth poster. The information flow is highly logical and intuitive, adhering to standard academic poster conventions. It begins with the Title and Authors, followed by 'I. Motivation' to set the context, then moves to 'II. Method' which is visually guided by arrows and split into 'Step 1' and 'Step 2' for clarity. Finally, it presents 'III. Experiments' and results tables. This sequence (Motivation -> Method -> Results) effectively guides the viewer through the research narrative without confusion.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "The poster title explicitly includes key terms such as 'Object Pose', 'Statistical Guarantees', and 'Conformal'.": {
+      "reason": "The generated poster's title is identical to the official poster's title. It explicitly includes all the required key terms specified in the evaluation criteria: 'Object Pose', 'Statistical Guarantees', and 'Conformal'. Therefore, it fully meets the requirement.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The RANSAG algorithm is explicitly named and described as the method for computing the average pose.": {
+      "reason": "The generated poster is identical to the official ground truth poster. In the section 'Step 2: Geometric Uncertainty Propagation', under the subheading 'Sample & Average', the text explicitly states 'RANdom Sample AveraGing (RANSAG)'. This satisfies the criterion that the RANSAG algorithm is explicitly named and described (via the 'Sample & Average' header) as the method used in that step of the process.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The Pose Uncertainty Set (PURSE) is defined and visually represented (e.g., via 3D bounds or manifold plots).": {
+      "reason": "The generated poster is identical to the official ground truth poster. It clearly defines the 'Pose Uncertainty SET (PURSE)' with a mathematical formula in the 'Step 2: Geometric Uncertainty Propagation' section. Additionally, it provides visual representations of this set through 3D plots (a colored manifold surface and a blue uncertainty bound shape) located in the 'Method' section, directly satisfying the requirement for both definition and visual representation.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Experimental results include a plot or table validating that PURSE coverage probability matches the user-specified confidence level.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It explicitly includes Section III 'Experiments on LineMOD Occluded', which features bar charts displaying 'Empirical coverage (%)' for specified confidence levels (90% and 60%). These plots validate that the PURSE method's coverage probability matches the user-specified confidence levels. Additionally, a table at the bottom right provides numerical coverage data, further confirming the statistical guarantees. Thus, the criterion is fully met.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The poster layout logically separates sections into Motivation, Methodology (Conformal/Propagation), and Experimental Validation.": {
+      "reason": "The generated poster is identical to the ground truth image provided. It perfectly meets the evaluation criteria by clearly separating the content into three distinct sections labeled with Roman numerals: 'I. Motivation' (top left), 'II. Method' (center, subdivided into Conformal Keypoint Detection and Geometric Uncertainty Propagation), and 'III. Experiments on LineMOD Occluded' (right side). The layout follows a logical left-to-right flow, ensuring that the Motivation, Methodology, and Experimental Validation are visually distinct and easy to follow.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Quantitative results compare the average pose accuracy against representative baseline methods (e.g., PVNet or sparse keypoint methods).": {
+      "reason": "The generated poster is identical to the official ground truth poster. It includes a table in the bottom-right corner titled 'Performance guarantees without sacrificing performance'. This table explicitly lists quantitative results comparing 'Average Error' (pose accuracy) for the proposed method ('Ours') against representative baseline methods such as 'PVNet' and 'Sparse' (sparse keypoint methods). Therefore, the poster fully meets the evaluation criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Worst-case error bounds are illustrated, showing the difference between average pose and groundtruth (e.g., using colored duck models).": {
+      "reason": "The generated poster is identical to the official ground truth poster. It successfully includes the 'II. Method' section which features a colored 3D duck model. Alongside the duck, there is a visualization (a blue shape) representing the 'Constraint Propagation' and 'Pose Uncertainty SET', which visually corresponds to the worst-case error bounds described in the motivation text ('worst-case error bound from the groundtruth pose'). Therefore, the criterion requiring the illustration of worst-case error bounds using colored duck models is fully met.",
+      "score": 5,
+      "max_score": 5
+    },
+    "A pipeline diagram visually demonstrates the transformation from input heatmaps to circular or elliptical keypoint prediction sets.": {
+      "reason": "The generated poster is identical to the official ground truth poster. In the 'II. Method' section, there is a clear pipeline diagram. This diagram visually depicts the workflow starting from input images, passing through 'Inductive Conformal Prediction' to generate heatmaps (visualized as colored blobs), and then through 'Constraint Propagation' to produce 3D ellipsoids and 2D ellipses (circular or elliptical keypoint prediction sets). Additionally, 'Step 1' and 'Step 2' sections below the main pipeline provide detailed visualizations of the heatmap-to-circle transformation and the geometric propagation to ellipsoids. Therefore, the criterion is fully satisfied.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual elements clearly distinguish between probabilistic uncertainty sets and deterministic point estimates.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It successfully meets the criterion by visually distinguishing between probabilistic uncertainty sets and deterministic point estimates. Specifically, in Section II (Method), Step 2 ('Geometric Uncertainty Propagation'), the poster visualizes the 'Pose Uncertainty SET (PURSE)' as a 3D volumetric mesh (yellow/green surface) that encompasses the specific pose estimate (represented by the blue line/object inside). This visual metaphor clearly separates the concept of a set of possible poses (uncertainty) from a single pose estimate. Additionally, the text explicitly defines the 'Pose Uncertainty SET' and contrasts it with the keypoint detection process, reinforcing the distinction.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Key mathematical equations (e.g., nonconformity functions or coverage guarantees) are displayed legibly with defined variables.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It successfully displays key mathematical equations legibly in the 'Method' section, specifically under 'Step 1: Conformal Keypoint Detection' and 'Step 2: Geometric Uncertainty Propagation'. Equations such as the nonconformity score definition, the quantile condition, the perspective projection model, and the Pose Uncertainty SET (PURSE) formulation are clearly visible. The variables used in these equations (e.g., r, q, phi, y_k, R, t, s) are either defined in the adjacent text or are standard notation explained within the context of the steps (e.g., 'Evaluate nonconformity score', 'Compute 1 - alpha quantile'). Thus, the criterion is fully satisfied.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "common_score": 1.0,
+  "specific_score": 1.0,
+  "duration_seconds": 73.417
+}

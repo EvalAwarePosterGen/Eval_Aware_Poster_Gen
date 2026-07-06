@@ -1,0 +1,11 @@
+{
+  "and": "Infrared imaging is vital for adverse conditions, yet it suffers from complex noise and hardware limitations. Existing methods rely on large datasets and visible-light models that fail to capture unique thermal characteristics.",
+  "but": "However, high-quality thermal data is scarce, and current methods struggle to handle dynamic degradations without extensive training. This scarcity limits model robustness and efficiency in real-world scenarios.",
+  "therefore": "We introduce DEAL, a data-efficient adversarial framework that dynamically simulates degradations to strengthen enhancement. Our method achieves superior quality and detection accuracy using only 50 training images, outperforming state-of-the-art techniques.",
+  "poster_hook": "See Clearly with Less Data: Revolutionizing Thermal Imaging via Adversarial Learning.",
+  "key_impact": "Enables robust thermal perception for safety-critical applications like autonomous driving and surveillance without the burden of massive datasets.",
+  "meta": {
+    "poster_title": "DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging",
+    "authors": "Z. Liu, Z. Wang, J. Liu, F. Meng, L. Ma, R. Liu"
+  }
+}

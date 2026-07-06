@@ -1,0 +1,16 @@
+{
+  "1": {
+    "caption": "Figure 1: An overview of our phishing detector, PhishAgent.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection/assets/figure-1.png",
+    "width": 650,
+    "height": 230,
+    "aspect": 2.8260869565217392
+  },
+  "2": {
+    "caption": "Figure 2: Our multimodal retriever; Left: Example of how\na webpage w and a brand b are encoded and how the re-\ntrieval score s is computed; Top right: Example of how\nthe top k brands are retrieved for the webpage w during\ninference; Bottom right: Example of our training process\nwhere contrastive learning is used to distinguish from N\nrandomly sampled negative brands (colored in blue ) the\npositive brand (colored in orange ) for the webpage w.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection/assets/figure-2.png",
+    "width": 694,
+    "height": 388,
+    "aspect": 1.788659793814433
+  }
+}

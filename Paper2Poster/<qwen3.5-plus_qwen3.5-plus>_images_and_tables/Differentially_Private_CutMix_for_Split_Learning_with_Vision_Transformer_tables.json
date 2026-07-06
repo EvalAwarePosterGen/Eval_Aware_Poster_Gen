@@ -1,0 +1,18 @@
+{
+    "1": {
+        "caption": "Table 1: Top-1 accuracy of SL-based techniques w.r.t various model types and datasets.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-table-1.png",
+        "width": 1583,
+        "height": 470,
+        "figure_size": 744010,
+        "figure_aspect": 3.3680851063829786
+    },
+    "4": {
+        "caption": "Table 2: Privacy leakage measured by the reconstruction loss (MSE).",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-table-4.png",
+        "width": 1574,
+        "height": 397,
+        "figure_size": 624878,
+        "figure_aspect": 3.9647355163727958
+    }
+}

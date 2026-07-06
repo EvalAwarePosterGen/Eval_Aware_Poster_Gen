@@ -1,0 +1,72 @@
+{
+  "section_keywords": {
+    "ELO Instability Problem": {
+      "bold_contrast": [],
+      "bold": [
+        "ELO ratings",
+        "LLM evaluation",
+        "inconsistent scores"
+      ],
+      "italic": [
+        "order-sensitive"
+      ]
+    },
+    "Arena Evaluation Context": {
+      "bold_contrast": [],
+      "bold": [
+        "Bradley-Terry model",
+        "ELO system",
+        "Chatbot Arena"
+      ],
+      "italic": [
+        "head-to-head"
+      ]
+    },
+    "Stable Arena Framework": {
+      "bold_contrast": [
+        "Maximum Likelihood Estimation"
+      ],
+      "bold": [
+        "order-independent",
+        "static evaluation",
+        "concave log-likelihood"
+      ],
+      "italic": [
+        "unique"
+      ]
+    },
+    "m-ELO and am-ELO Methods": {
+      "bold_contrast": [
+        "m-ELO",
+        "am-ELO"
+      ],
+      "bold": [
+        "gradient descent",
+        "unique solution"
+      ],
+      "italic": [
+        "full"
+      ]
+    },
+    "Abstract": {
+      "bold_contrast": [
+        "stable arena framework"
+      ],
+      "bold": [
+        "Arena-based evaluation",
+        "ELO rating system",
+        "LLMs"
+      ],
+      "italic": [
+        "novel"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 14,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

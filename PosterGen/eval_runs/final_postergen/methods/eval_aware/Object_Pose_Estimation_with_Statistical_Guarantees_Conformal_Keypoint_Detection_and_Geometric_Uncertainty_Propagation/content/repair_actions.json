@@ -1,0 +1,35 @@
+[
+  {
+    "action": "reduce_visual",
+    "section_id": "problem_challenges",
+    "rationale": "Figure 2 occupies 47% height but plays supporting role; reduction balances column density",
+    "layout_health": 0.3247,
+    "overflow_count": 2,
+    "visual_updates": [
+      {
+        "visual_id": "figure_2",
+        "old_scale": 1.0,
+        "new_scale": 0.85
+      }
+    ]
+  },
+  {
+    "action": "move_section",
+    "section_id": "related_work",
+    "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+    "layout_health": 0.3582,
+    "overflow_count": 2,
+    "from": "left",
+    "to": "right"
+  },
+  {
+    "action": "compress_section_for_layout_rescue",
+    "section_id": "related_work",
+    "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+  },
+  {
+    "action": "compress_section_for_layout_rescue",
+    "section_id": "error_bound_analysis",
+    "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+  }
+]

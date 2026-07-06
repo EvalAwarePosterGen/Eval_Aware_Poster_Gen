@@ -1,0 +1,87 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Recently, vision transformer (ViT) has started to outpace conventional CNN in computer vision tasks. Considering privacy-preserving distributed learning with ViT, federated learning (FL) communicates models, which becomes ill-suited due to.",
+          "- We propose DP-CutMixSL, a differentially private (DP) SL framework by developing DP patch-level randomized CutMix (DP-CutMix), a novel privacy-preserving inter-client interpolation scheme that replaces randomly selected patches in smashed."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Motivation: Privacy-Preserving Distributed ML for ViT. Edge devices such as phones, cameras, and e-health wearables generate sheer amounts of fresh data. To exploit these user data for machine learning without violating data privacy.",
+          "- However, ViT has been aggressively taking over CNN, questioning FL effectiveness. ViT is often larger than CNN, imposing excessive energy and communication burdens on devices. Alternatively, split learning (SL) can cope with large models.",
+          "- Notwithstanding, ViT commonly lacks pooling and convolutional layers, making smashed data similar to their raw data. This may entail huge costs and privacy leakage as opposed to SL with CNN."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "dp_cutmixsl_methodology",
+        "section_title": "DP-CutMixSL Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- The major difference between ViT and CNN: i) ViT has less feature distortion for input data of hidden representation due to absence of pooling layer, ii) ViT captures global spatial information via self-attention whereas CNN focuses on.",
+          "- Point i) implies regularization of hidden representation in ViT is as efficient as in input data, but mutual information about input data is high, leading to privacy leakage. Point ii) means ViT has more robustness to large-scale noise.",
+          "- Integrating above yields patch-level randomized CutMix of hidden representations (patch CutMix). Let i and C be subscript for client and set of clients. A mixer generates random sequences Mi with mixing ratio \u03bbi \u2208 [0,1] following Dirichlet."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "differential_privacy_analysis",
+        "section_title": "Differential Privacy Analysis",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Let D = {(s1,y1),.,(sn,yn)} be set of n clients' pairs of smashed data si \u2208 R^(N\u00d7P\u00b2\u00d7C) and corresponding label y \u2208 R^L (one-hot encoding), where P denotes patch size. Each element of smashed data and ground-truth label is upper bounded: si.",
+          "- \u03bbi is mixing ratio of i-th client, Ns and Ny are white Gaussian noise with dimensions Ds and Dy: Ns ~ N(0,\u03c3\u00b2s IDs) and Ny ~ N(0,\u03c3\u00b2y IDy).",
+          "- Theorem 1: For given order \u03b1, RDP privacy budgets \u03b5o(\u03b1), \u03b5Mix(\u03b1), and \u03b5CutMix(\u03b1) of DP-SL, DP-MixSL and DP-CutMixSL satisfy:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "numerical_evaluation",
+        "section_title": "Numerical Evaluation",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We measure accuracy, RDP bound (\u03b5), and scalability of DP-CutMixSL compared to SplitFed, DP-SL, DP-MixSL, etc. CIFAR-10 and Fashion-MNIST datasets utilized under three model types: ViT-tiny, PiT-tiny, and VGG-16. PiT is transformer.",
+          "- Parameters for RDP calculation: patch size N=64, Ds=20, Dy=10, \u0394=0.2, \u03bbi=1/n (uniform), RDP parameter \u03b1=2.",
+          "- Table 1 shows top-1 accuracy for several SL methods in noiseless environment. Except one case (SL w. Mixup with CIFAR-10 and VGG-16), CutMixSL outperforms other state-of-the-art SL algorithms in top-1 accuracy. This is rooted in ViT vs CNN."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

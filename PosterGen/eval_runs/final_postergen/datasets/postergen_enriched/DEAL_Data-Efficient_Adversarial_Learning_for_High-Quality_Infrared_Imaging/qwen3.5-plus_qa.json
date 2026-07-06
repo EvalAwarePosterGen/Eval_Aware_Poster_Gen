@@ -1,0 +1,1118 @@
+{
+    "detail": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the acronym of the proposed method presented in the title?",
+                "options": [
+                    "A. IDEAL",
+                    "B. DEAL",
+                    "C. SEALS",
+                    "D. REAL"
+                ]
+            },
+            "Question 2": {
+                "question": "Which university is associated with the authors' affiliations?",
+                "options": [
+                    "A. Tsinghua University",
+                    "B. Shanghai Jiao Tong University",
+                    "C. Peking University",
+                    "D. Dalian University of Technology"
+                ]
+            },
+            "Question 3": {
+                "question": "What is the email address of the corresponding author?",
+                "options": [
+                    "A. rsliu@dlut.edu.cn",
+                    "B. contact@dlut.edu.cn",
+                    "C. liuzhu@mail.dlut.edu.cn",
+                    "D. wzijun6@gmail.com"
+                ]
+            },
+            "Question 4": {
+                "question": "Thermal imaging is often compromised by dynamic, complex degradations caused by what?",
+                "options": [
+                    "A. Hardware limitations and unpredictable environmental factors",
+                    "B. Low battery power and overheating",
+                    "C. Software bugs and user errors",
+                    "D. Network latency and bandwidth issues"
+                ]
+            },
+            "Question 5": {
+                "question": "What makes it difficult to recover details using existing methods?",
+                "options": [
+                    "A. The lack of computational power",
+                    "B. The simplicity of degradation factors",
+                    "C. The scarcity of highquality infrared data",
+                    "D. The abundance of visible light data"
+                ]
+            },
+            "Question 6": {
+                "question": "What is the first major obstacle hindering the advancement of infrared enhancement research?",
+                "options": [
+                    "A. High cost of infrared sensors",
+                    "B. Scarcity of high-quality thermal data",
+                    "C. Limited application scenarios",
+                    "D. Lack of effective mechanisms tailored for thermal degradation"
+                ]
+            },
+            "Question 7": {
+                "question": "What is the second major obstacle hindering the advancement of infrared enhancement research?",
+                "options": [
+                    "A. Lack of effective mechanisms tailored for thermal degradation",
+                    "B. Excessive power consumption",
+                    "C. Incompatibility with visible light cameras",
+                    "D. Scarcity of high-quality thermal data"
+                ]
+            },
+            "Question 8": {
+                "question": "What is the objective regarding complex degraded scenes?",
+                "options": [
+                    "A. To ignore complex degraded scenes",
+                    "B. To avoid complex degraded scenes",
+                    "C. To offer a comprehensive solution for complex degraded scenes",
+                    "D. To simplify complex degraded scenes"
+                ]
+            },
+            "Question 9": {
+                "question": "What does the adversarial degradation aim to do?",
+                "options": [
+                    "A. Challenge the enhancement network",
+                    "B. Simplify the enhancement network",
+                    "C. Support the enhancement network",
+                    "D. Replace the enhancement network"
+                ]
+            },
+            "Question 10": {
+                "question": "What does the enhancement process focus on?",
+                "options": [
+                    "A. Generating new degradation factors",
+                    "B. Reducing the file size",
+                    "C. Increasing the image resolution only",
+                    "D. Restoring the textural details"
+                ]
+            },
+            "Question 11": {
+                "question": "What does the unified paradigm attempt to address?",
+                "options": [
+                    "A. Various degradations simultaneously",
+                    "B. Only low resolution",
+                    "C. Only stripe noise",
+                    "D. Only low contrast"
+                ]
+            },
+            "Question 12": {
+                "question": "How many clear images were used for training?",
+                "options": [
+                    "A. Ten clear images",
+                    "B. One hundred clear images",
+                    "C. Fifty clear images",
+                    "D. Five hundred clear images"
+                ]
+            },
+            "Question 13": {
+                "question": "Which dataset was used for training the model?",
+                "options": [
+                    "A. TNO",
+                    "B. ImageNet",
+                    "C. M3FD",
+                    "D. RoadScene"
+                ]
+            },
+            "Question 14": {
+                "question": "Which benchmarks were used for composited degradation comparisons?",
+                "options": [
+                    "A. CIFAR and MNIST",
+                    "B. TNO and RoadScene",
+                    "C. KITTI and Cityscapes",
+                    "D. COCO and VOC"
+                ]
+            },
+            "Question 15": {
+                "question": "Which dataset was used for the numerical results of object detection?",
+                "options": [
+                    "A. VOC dataset",
+                    "B. TNO dataset",
+                    "C. M3FD dataset",
+                    "D. RoadScene dataset"
+                ]
+            },
+            "Question 16": {
+                "question": "What type of optimization is defined for the adversarial formulation?",
+                "options": [
+                    "A. Max-max optimization",
+                    "B. Linear optimization",
+                    "C. Mini-max optimization",
+                    "D. Mini-min optimization"
+                ]
+            },
+            "Question 17": {
+                "question": "What network combines the benefits of spiking neural networks with scale transformation?",
+                "options": [
+                    "A. Triple-interaction network",
+                    "B. Single-interaction network",
+                    "C. Dual-interaction network",
+                    "D. Multi-interaction network"
+                ]
+            },
+            "Question 18": {
+                "question": "What are the two modules composing the dual interaction network?",
+                "options": [
+                    "A. Scale Transfer Module (STM) and Spiking-guided Selection Module (SSM)",
+                    "B. Spatial Transform Module (STM) and Spiking-guided Separation Module (SSM)",
+                    "C. Scale Transform Module (STM) and Spiking-guided Separation Module (SSM)",
+                    "D. Scale Transform Module (STM) and Signal Processing Module (SPM)"
+                ]
+            },
+            "Question 19": {
+                "question": "Which algorithm summarizes the dynamic adversarial solution?",
+                "options": [
+                    "A. Algorithm 1 Dynamic Adversarial Solution (DAS)",
+                    "B. Algorithm 1 Dynamic Adaptive Solution (DAS)",
+                    "C. Algorithm 3 Dynamic Adversarial System (DAS)",
+                    "D. Algorithm 2 Static Adversarial Solution (SAS)"
+                ]
+            },
+            "Question 20": {
+                "question": "What was the learning rate gamma_e set to?",
+                "options": [
+                    "A. 2e-4",
+                    "B. 2e-3",
+                    "C. 1e-4",
+                    "D. 1e-3"
+                ]
+            },
+            "Question 21": {
+                "question": "What was the learning rate gamma_g set to?",
+                "options": [
+                    "A. 2e-3",
+                    "B. 2e-4",
+                    "C. 1e-4",
+                    "D. 1e-3"
+                ]
+            },
+            "Question 22": {
+                "question": "How many epochs was the model trained for?",
+                "options": [
+                    "A. 1000 epochs",
+                    "B. 500 epochs",
+                    "C. 480 epochs",
+                    "D. 840 epochs"
+                ]
+            },
+            "Question 23": {
+                "question": "What value was alpha set to in the loss function?",
+                "options": [
+                    "A. 1.1",
+                    "B. 1.0",
+                    "C. 0.5",
+                    "D. 0.75"
+                ]
+            },
+            "Question 24": {
+                "question": "Which metric is listed first in Table 1 for numerical comparisons of enhancement on stripe noise?",
+                "options": [
+                    "A. MI",
+                    "B. EN",
+                    "C. VIF",
+                    "D. SD"
+                ]
+            },
+            "Question 25": {
+                "question": "What metric replaced SCD to enhance the measurement of textural details in the super-resolution task?",
+                "options": [
+                    "A. SSIM",
+                    "B. PSNR",
+                    "C. Entropy (EN)",
+                    "D. MSE"
+                ]
+            },
+            "Question 26": {
+                "question": "What components compose the total loss function L?",
+                "options": [
+                    "A. Structural similarity L SSIM and perceptual loss L perceptual",
+                    "B. Pixel intensities L pixel and mean squared error L MSE",
+                    "C. Adversarial loss L adv and cycle loss L cycle",
+                    "D. Pixel intensities L pixel and structural similarity L SSIM"
+                ]
+            },
+            "Question 27": {
+                "question": "Which metrics indicate the high contrast effects of the proposed method?",
+                "options": [
+                    "A. Q AB / F and MI",
+                    "B. SD and SCD",
+                    "C. EN and PSNR",
+                    "D. MI and VIF"
+                ]
+            },
+            "Question 28": {
+                "question": "What is the MI value for Ours under Moderate levels in Table 1?",
+                "options": [
+                    "A. 3.1504",
+                    "B. 3.0901",
+                    "C. 3.2738",
+                    "D. 3.3972"
+                ]
+            },
+            "Question 29": {
+                "question": "What is the MI value for Ours in the first row of Table 2?",
+                "options": [
+                    "A. 2.9683",
+                    "B. 3.0536",
+                    "C. 2.9892",
+                    "D. 2.9397"
+                ]
+            },
+            "Question 30": {
+                "question": "What is the MI value for Ours on the TNO dataset in Table 3?",
+                "options": [
+                    "A. 2.3950",
+                    "B. 2.2107",
+                    "C. 2.1992",
+                    "D. 2.0724"
+                ]
+            },
+            "Question 31": {
+                "question": "What is the mAP value for Ours in Table 8?",
+                "options": [
+                    "A. 0.610",
+                    "B. 0.660",
+                    "C. 0.612",
+                    "D. 0.607"
+                ]
+            },
+            "Question 32": {
+                "question": "What three challenging scenes are showcased in Fig. 3?",
+                "options": [
+                    "A. High contrast, bright details, and smooth textures",
+                    "B. Dense textures, low constrast, and weak details",
+                    "C. Low resolution, high noise, and color distortion",
+                    "D. Motion blur, occlusion, and lighting changes"
+                ]
+            },
+            "Question 33": {
+                "question": "How many challenging scenes are depicted in the qualitative comparison in Fig. 4?",
+                "options": [
+                    "A. Four challenging scenes",
+                    "B. Two challenging scenes",
+                    "C. Five challenging scenes",
+                    "D. Three challenging scenes"
+                ]
+            },
+            "Question 34": {
+                "question": "What scenario does Fig. 5 illustrate the superiority of the method in?",
+                "options": [
+                    "A. Stripe noise restoration",
+                    "B. Image super-resolution",
+                    "C. Low-contrast enhancement",
+                    "D. Object detection"
+                ]
+            },
+            "Question 35": {
+                "question": "What does Fig. 7 visualize features with and without?",
+                "options": [
+                    "A. GAN",
+                    "B. DAS",
+                    "C. STM",
+                    "D. SSM"
+                ]
+            },
+            "Question 36": {
+                "question": "What diverse factor is evaluated in Table 5 regarding stripe denoising performance?",
+                "options": [
+                    "A. Data usage",
+                    "B. Batch size",
+                    "C. Learning rate",
+                    "D. Epoch count"
+                ]
+            },
+            "Question 37": {
+                "question": "What does Table 6 demonstrate the effectiveness of?",
+                "options": [
+                    "A. Triple operations",
+                    "B. Paired operations",
+                    "C. Random operations",
+                    "D. Single operations"
+                ]
+            },
+            "Question 38": {
+                "question": "What alternative strategies are compared in Table 7?",
+                "options": [
+                    "A. Averaging the mix of degradations and training with all degradations",
+                    "B. Training on GPU and training on CPU",
+                    "C. Using visible light data and using infrared data",
+                    "D. Using Adam optimizer and using SGD optimizer"
+                ]
+            },
+            "Question 39": {
+                "question": "How many paired operations are used in total by the proposed method?",
+                "options": [
+                    "A. Only three paired operations in total",
+                    "B. Only two paired operations in total",
+                    "C. Only one paired operation in total",
+                    "D. Only four paired operations in total"
+                ]
+            },
+            "Question 40": {
+                "question": "What does the degradation generation module effectively learn to do?",
+                "options": [
+                    "A. Simulate thermal-specific corruption",
+                    "B. Ignore thermal-specific corruption",
+                    "C. Remove thermal-specific corruption",
+                    "D. Enhance thermal-specific corruption"
+                ]
+            },
+            "Question 41": {
+                "question": "What architecture was proposed integrating scale transform and spiking network?",
+                "options": [
+                    "A. Dual interaction architecture",
+                    "B. Single interaction architecture",
+                    "C. Triple interaction architecture",
+                    "D. Multi interaction architecture"
+                ]
+            },
+            "Question 42": {
+                "question": "What do extensive experiments illustrate regarding the proposed schemes?",
+                "options": [
+                    "A. Complexity of our schemes",
+                    "B. Superiority of our schemes",
+                    "C. Inferiority of our schemes",
+                    "D. Simplicity of our schemes"
+                ]
+            },
+            "Question 43": {
+                "question": "Where are details of the degradation generation provided?",
+                "options": [
+                    "A. Main text",
+                    "B. Supplementary material",
+                    "C. References",
+                    "D. Acknowledgements"
+                ]
+            },
+            "Question 44": {
+                "question": "What do existing augmentation techniques typically rely on according to the discussion?",
+                "options": [
+                    "A. Manual, user-defined operations",
+                    "B. Random, noise-based operations",
+                    "C. Static, predefined operations",
+                    "D. Dynamic, adaptive operations"
+                ]
+            },
+            "Question 45": {
+                "question": "What does the abbreviation SSM stand for?",
+                "options": [
+                    "A. Spiking-guided Separation Module",
+                    "B. Signal Processing Module",
+                    "C. Spatial Smoothing Module",
+                    "D. Scale Separation Module"
+                ]
+            },
+            "Question 46": {
+                "question": "What does the abbreviation STM stand for?",
+                "options": [
+                    "A. Signal Transfer Module",
+                    "B. Spatial Transform Module",
+                    "C. Scale Transform Module",
+                    "D. Scale Transfer Module"
+                ]
+            },
+            "Question 47": {
+                "question": "What does the abbreviation DAS stand for?",
+                "options": [
+                    "A. Dynamic Adversarial System",
+                    "B. Dynamic Adaptive Solution",
+                    "C. Dynamic Adversarial Solution",
+                    "D. Data Adversarial Solution"
+                ]
+            },
+            "Question 48": {
+                "question": "What is the SD value for Ours under ReCo fusion in Table 4?",
+                "options": [
+                    "A. 9.0136",
+                    "B. 10.7724",
+                    "C. 9.3036",
+                    "D. 9.7832"
+                ]
+            },
+            "Question 49": {
+                "question": "Which optimizer was used for the degradation model?",
+                "options": [
+                    "A. Adam",
+                    "B. SGD",
+                    "C. Adagrad",
+                    "D. RMSprop"
+                ]
+            },
+            "Question 50": {
+                "question": "Infrared imaging plays a significant role in various what?",
+                "options": [
+                    "A. Network security tasks",
+                    "B. Audio processing tasks",
+                    "C. Text analysis tasks",
+                    "D. Visual perception tasks"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "B. DEAL",
+            "Question 2": "D. Dalian University of Technology",
+            "Question 3": "A. rsliu@dlut.edu.cn",
+            "Question 4": "A. Hardware limitations and unpredictable environmental factors",
+            "Question 5": "C. The scarcity of highquality infrared data",
+            "Question 6": "B. Scarcity of high-quality thermal data",
+            "Question 7": "A. Lack of effective mechanisms tailored for thermal degradation",
+            "Question 8": "C. To offer a comprehensive solution for complex degraded scenes",
+            "Question 9": "A. Challenge the enhancement network",
+            "Question 10": "D. Restoring the textural details",
+            "Question 11": "A. Various degradations simultaneously",
+            "Question 12": "C. Fifty clear images",
+            "Question 13": "C. M3FD",
+            "Question 14": "B. TNO and RoadScene",
+            "Question 15": "C. M3FD dataset",
+            "Question 16": "C. Mini-max optimization",
+            "Question 17": "C. Dual-interaction network",
+            "Question 18": "C. Scale Transform Module (STM) and Spiking-guided Separation Module (SSM)",
+            "Question 19": "A. Algorithm 1 Dynamic Adversarial Solution (DAS)",
+            "Question 20": "C. 1e-4",
+            "Question 21": "B. 2e-4",
+            "Question 22": "D. 840 epochs",
+            "Question 23": "D. 0.75",
+            "Question 24": "A. MI",
+            "Question 25": "C. Entropy (EN)",
+            "Question 26": "D. Pixel intensities L pixel and structural similarity L SSIM",
+            "Question 27": "B. SD and SCD",
+            "Question 28": "D. 3.3972",
+            "Question 29": "B. 3.0536",
+            "Question 30": "A. 2.3950",
+            "Question 31": "B. 0.660",
+            "Question 32": "B. Dense textures, low constrast, and weak details",
+            "Question 33": "A. Four challenging scenes",
+            "Question 34": "C. Low-contrast enhancement",
+            "Question 35": "D. SSM",
+            "Question 36": "A. Data usage",
+            "Question 37": "B. Paired operations",
+            "Question 38": "A. Averaging the mix of degradations and training with all degradations",
+            "Question 39": "B. Only two paired operations in total",
+            "Question 40": "A. Simulate thermal-specific corruption",
+            "Question 41": "A. Dual interaction architecture",
+            "Question 42": "B. Superiority of our schemes",
+            "Question 43": "B. Supplementary material",
+            "Question 44": "C. Static, predefined operations",
+            "Question 45": "A. Spiking-guided Separation Module",
+            "Question 46": "C. Scale Transform Module",
+            "Question 47": "C. Dynamic Adversarial Solution",
+            "Question 48": "B. 10.7724",
+            "Question 49": "B. SGD",
+            "Question 50": "D. Visual perception tasks"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "B",
+            "Question 5": "B",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "C",
+            "Question 9": "C",
+            "Question 10": "C",
+            "Question 11": "C",
+            "Question 12": "D",
+            "Question 13": "D",
+            "Question 14": "D",
+            "Question 15": "D",
+            "Question 16": "E",
+            "Question 17": "E",
+            "Question 18": "E",
+            "Question 19": "E",
+            "Question 20": "F",
+            "Question 21": "F",
+            "Question 22": "F",
+            "Question 23": "F",
+            "Question 24": "G",
+            "Question 25": "G",
+            "Question 26": "G",
+            "Question 27": "G",
+            "Question 28": "H",
+            "Question 29": "H",
+            "Question 30": "H",
+            "Question 31": "H",
+            "Question 32": "I",
+            "Question 33": "I",
+            "Question 34": "I",
+            "Question 35": "I",
+            "Question 36": "J",
+            "Question 37": "J",
+            "Question 38": "J",
+            "Question 39": "J",
+            "Question 40": "K",
+            "Question 41": "K",
+            "Question 42": "K",
+            "Question 43": "L",
+            "Question 44": "L",
+            "Question 45": "M",
+            "Question 46": "M",
+            "Question 47": "M",
+            "Question 48": "H",
+            "Question 49": "E",
+            "Question 50": "B"
+        }
+    },
+    "understanding": {
+        "questions": {
+            "Question 1": {
+                "question": "What role does infrared imaging play in various visual perception tasks?",
+                "options": [
+                    "A. It serves as a robust technique for capturing thermal radiation.",
+                    "B. It is primarily used for audio signal processing.",
+                    "C. It functions as a significant role in tasks like image fusion and detection.",
+                    "D. It is mainly utilized for text recognition systems."
+                ]
+            },
+            "Question 2": {
+                "question": "What technique is infrared imaging robust and insensitive for capturing?",
+                "options": [
+                    "A. Magnetic field fluctuations.",
+                    "B. Acoustic wave patterns.",
+                    "C. Visible light spectrum variations.",
+                    "D. Thermal radiation with salient features."
+                ]
+            },
+            "Question 3": {
+                "question": "What are typical visual perception tasks mentioned for infrared imaging?",
+                "options": [
+                    "A. Multi-modality image fusion and semantic segmentation.",
+                    "B. Quantum computing and cryptographic hashing.",
+                    "C. Database management and cloud storage.",
+                    "D. Natural language processing and speech synthesis."
+                ]
+            },
+            "Question 4": {
+                "question": "What characteristic makes infrared imagery reliable in adverse conditions?",
+                "options": [
+                    "A. Its ability to capture high-frequency audio signals.",
+                    "B. Its ability to effectively capture and convey temperature information.",
+                    "C. Its dependence on visible light sources.",
+                    "D. Its reliance on static environmental factors."
+                ]
+            },
+            "Question 5": {
+                "question": "What field does the DEAL method primarily belong to?",
+                "options": [
+                    "A. Natural language understanding.",
+                    "B. High-quality infrared imaging and enhancement.",
+                    "C. Autonomous driving navigation systems.",
+                    "D. Biometric fingerprint scanning."
+                ]
+            },
+            "Question 6": {
+                "question": "What often compromises thermal imaging quality?",
+                "options": [
+                    "A. Excessive availability of high-quality training data.",
+                    "B. Overwhelming computational power limitations.",
+                    "C. Dynamic, complex degradations caused by hardware and environment.",
+                    "D. Static and predictable environmental factors."
+                ]
+            },
+            "Question 7": {
+                "question": "What makes it difficult to recover details using existing methods?",
+                "options": [
+                    "A. The scarcity of high-quality infrared data and complex degradations.",
+                    "B. The simplicity of dynamic degradations.",
+                    "C. The abundance of clear thermal data.",
+                    "D. The lack of interest in visual perception tasks."
+                ]
+            },
+            "Question 8": {
+                "question": "What is one major obstacle hindering infrared enhancement research?",
+                "options": [
+                    "A. The overabundance of visible light data.",
+                    "B. The lack of interest in semantic segmentation.",
+                    "C. The simplicity of thermal radiation characteristics.",
+                    "D. The scarcity of high-quality thermal data."
+                ]
+            },
+            "Question 9": {
+                "question": "Why are existing methods often not optimized for infrared imaging?",
+                "options": [
+                    "A. They mostly depend on models designed for visible imaging.",
+                    "B. They rely too heavily on synthetic data generation.",
+                    "C. They focus exclusively on color image restoration.",
+                    "D. They are designed specifically for audio processing."
+                ]
+            },
+            "Question 10": {
+                "question": "What challenge arises from dynamic changes in thermal radiation?",
+                "options": [
+                    "A. Eliminating the need for any training data.",
+                    "B. Increasing the resolution of visible light cameras.",
+                    "C. Selecting appropriate models to address various degradation factors.",
+                    "D. Reducing the cost of hardware manufacturing."
+                ]
+            },
+            "Question 11": {
+                "question": "What is the primary objective of the proposed method?",
+                "options": [
+                    "A. To replace all existing visible light imaging techniques.",
+                    "B. To offer a comprehensive solution for complex degraded scenes.",
+                    "C. To reduce the cost of infrared sensors.",
+                    "D. To increase the size of the training dataset."
+                ]
+            },
+            "Question 12": {
+                "question": "What does the adversarial degradation aim to challenge?",
+                "options": [
+                    "A. The hardware limitations of the camera.",
+                    "B. The enhancement network by applying gradient ascent.",
+                    "C. The storage capacity of the dataset.",
+                    "D. The visible light spectrum availability."
+                ]
+            },
+            "Question 13": {
+                "question": "What does the enhancement process focus on restoring?",
+                "options": [
+                    "A. The audio signals associated with the image.",
+                    "B. The textural details of degradation factors.",
+                    "C. The color balance of visible light images.",
+                    "D. The metadata of the image files."
+                ]
+            },
+            "Question 14": {
+                "question": "What is the goal of the dynamic adversarial training strategy?",
+                "options": [
+                    "A. To reduce the number of network parameters to zero.",
+                    "B. To enable progressive degradation generation and infrared image enhancement.",
+                    "C. To eliminate the need for any optimization procedures.",
+                    "D. To focus solely on visible light image fusion."
+                ]
+            },
+            "Question 15": {
+                "question": "What does the proposed unified paradigm attempt to establish?",
+                "options": [
+                    "A. A framework for visible light only processing.",
+                    "B. A unified paradigm for various thermal degradation.",
+                    "C. A method for audio signal enhancement.",
+                    "D. A system for reducing hardware costs."
+                ]
+            },
+            "Question 16": {
+                "question": "What is one of the four-fold contributions listed?",
+                "options": [
+                    "A. Creating a dataset of one million infrared images.",
+                    "B. Reducing the cost of computational resources.",
+                    "C. Addressing various degradations simultaneously in infrared images.",
+                    "D. Developing a new hardware sensor for infrared imaging."
+                ]
+            },
+            "Question 17": {
+                "question": "What makes the proposed method more applicable to data limitations?",
+                "options": [
+                    "A. Using only visible light data.",
+                    "B. Increasing the model size significantly.",
+                    "C. Introducing dynamic generation.",
+                    "D. Removing the need for any training."
+                ]
+            },
+            "Question 18": {
+                "question": "What does the dynamic adversarial solution effectively strengthen?",
+                "options": [
+                    "A. The performance of the enhancement network.",
+                    "B. The visible light spectrum range.",
+                    "C. The hardware durability of the camera.",
+                    "D. The storage capacity of the server."
+                ]
+            },
+            "Question 19": {
+                "question": "What potential does the dual interaction network explore?",
+                "options": [
+                    "A. The potential of visible light fusion only.",
+                    "B. The potential of spiking characteristics with nimble parameters.",
+                    "C. The potential of audio signal processing.",
+                    "D. The potential of reducing image resolution."
+                ]
+            },
+            "Question 20": {
+                "question": "What substantiates the significant advancements of the proposed method?",
+                "options": [
+                    "A. Theoretical proofs without experiments.",
+                    "B. Extensive experiments on degraded scenarios and perception tasks.",
+                    "C. Hardware manufacturing specifications.",
+                    "D. User surveys on image quality."
+                ]
+            },
+            "Question 21": {
+                "question": "How is the learning process formulated in the proposed method?",
+                "options": [
+                    "A. As a reinforcement learning game.",
+                    "B. As a supervised classification task only.",
+                    "C. As a unsupervised clustering problem.",
+                    "D. As an adversarial framework separating degradation generation and enhancement."
+                ]
+            },
+            "Question 22": {
+                "question": "What optimization paradigm is adhered to for degradation generation?",
+                "options": [
+                    "A. Linear regression optimization.",
+                    "B. Genetic algorithm optimization.",
+                    "C. K-means clustering optimization.",
+                    "D. The adversarial learning paradigm."
+                ]
+            },
+            "Question 23": {
+                "question": "What does the degradation generation network incorporate to generate weights?",
+                "options": [
+                    "A. A classifier to simulate the degradation process.",
+                    "B. A visible light classifier.",
+                    "C. A random noise generator.",
+                    "D. A hardware sensor calibration tool."
+                ]
+            },
+            "Question 24": {
+                "question": "What are the three major degradations considered in thermal imaging?",
+                "options": [
+                    "A. Audio interference, vibration, and heat.",
+                    "B. Water damage, dust, and scratches.",
+                    "C. Stripe streaks, low-resolution, and low contrast.",
+                    "D. Color noise, blur, and compression artifacts."
+                ]
+            },
+            "Question 25": {
+                "question": "What modules compose the dual interaction network?",
+                "options": [
+                    "A. Scale Transform Module and Spiking-guided Separation Module.",
+                    "B. Visible Light Fusion Module and Color Correction Module.",
+                    "C. Hardware Calibration Module and Sensor Control Module.",
+                    "D. Audio Processing Module and Text Recognition Module."
+                ]
+            },
+            "Question 26": {
+                "question": "What does extensive experiments demonstrate about the method's visual quality?",
+                "options": [
+                    "A. It achieves inferior visual quality under degradation.",
+                    "B. It achieves variable visual quality depending on hardware.",
+                    "C. It achieves superior visual quality under diverse degradation.",
+                    "D. It achieves similar visual quality to random noise."
+                ]
+            },
+            "Question 27": {
+                "question": "How many clear images were used for training to show efficiency?",
+                "options": [
+                    "A. Five hundred images.",
+                    "B. Only fifty images.",
+                    "C. Ten thousand images.",
+                    "D. One thousand images."
+                ]
+            },
+            "Question 28": {
+                "question": "What does the method outperform existing techniques in?",
+                "options": [
+                    "A. Visible light color accuracy.",
+                    "B. Efficiency and accuracy.",
+                    "C. Audio signal clarity.",
+                    "D. Hardware manufacturing speed."
+                ]
+            },
+            "Question 29": {
+                "question": "What do the numerical comparisons on stripe noise show?",
+                "options": [
+                    "A. The method has the highest MI and visual-appealing results.",
+                    "B. The method is slower than all competitors.",
+                    "C. The method fails to remove any stripe noise.",
+                    "D. The method increases the amount of noise significantly."
+                ]
+            },
+            "Question 30": {
+                "question": "What does the method achieve in object detection accuracy compared to the second-best?",
+                "options": [
+                    "A. No change in accuracy compared to competitors.",
+                    "B. A decrease of almost 8% in accuracy.",
+                    "C. A significant improvement of 50% in accuracy.",
+                    "D. A significant improvement of almost 8% in accuracy."
+                ]
+            },
+            "Question 31": {
+                "question": "What challenging scenes are showcased in visual comparisons for stripe noise?",
+                "options": [
+                    "A. Dense textures, low contrast, and weak details.",
+                    "B. Underwater scenes and aerial views.",
+                    "C. Bright sunlight and clear skies.",
+                    "D. Abstract art and digital paintings."
+                ]
+            },
+            "Question 32": {
+                "question": "What specific structures are preserved well in super-resolution comparisons?",
+                "options": [
+                    "A. Text documents and spreadsheets.",
+                    "B. Color gradients and shadows.",
+                    "C. Audio waveforms and sound patterns.",
+                    "D. High-frequency textural details and dense structures."
+                ]
+            },
+            "Question 33": {
+                "question": "What happens to existing methods in low-contrast scenarios according to visual comparisons?",
+                "options": [
+                    "A. They perfectly restore all details without error.",
+                    "B. They introduce blurred texture details or interfere with information.",
+                    "C. They increase the resolution automatically.",
+                    "D. They convert the image to black and white."
+                ]
+            },
+            "Question 34": {
+                "question": "What does the feature visualization demonstrate regarding SSM?",
+                "options": [
+                    "A. A noticeable improvement in identifying specific degradation factors.",
+                    "B. It reduces the number of features significantly.",
+                    "C. It removes all features from the image.",
+                    "D. It converts features into audio signals."
+                ]
+            },
+            "Question 35": {
+                "question": "What objects are effectively highlighted in depth estimation scenarios?",
+                "options": [
+                    "A. Salient objects like pedestrians and cars.",
+                    "B. Text labels and watermarks.",
+                    "C. Distant clouds and sky patterns.",
+                    "D. Audio sources and speakers."
+                ]
+            },
+            "Question 36": {
+                "question": "What does the approach enable regarding training data?",
+                "options": [
+                    "A. Training with unlimited data sources.",
+                    "B. Training without any data.",
+                    "C. Training with limited data.",
+                    "D. Training with only visible light data."
+                ]
+            },
+            "Question 37": {
+                "question": "What does the architecture ensure regarding model parameters?",
+                "options": [
+                    "A. Fixed model parameters without learning.",
+                    "B. Randomized model parameters.",
+                    "C. Compact model parameters.",
+                    "D. Extremely large model parameters."
+                ]
+            },
+            "Question 38": {
+                "question": "What is the significance of the method for real-world thermal imaging?",
+                "options": [
+                    "A. It eliminates the need for any image processing.",
+                    "B. It represents a promising improvement in real-world thermal imaging.",
+                    "C. It focuses only on laboratory settings.",
+                    "D. It reduces the need for thermal cameras."
+                ]
+            },
+            "Question 39": {
+                "question": "How does the method benefit human observation?",
+                "options": [
+                    "A. By removing all visual information.",
+                    "B. By converting images to text descriptions.",
+                    "C. By making images harder to interpret.",
+                    "D. By providing visually appealing observations consistent with human visual system."
+                ]
+            },
+            "Question 40": {
+                "question": "What does the compatibility with object detection tasks demonstrate?",
+                "options": [
+                    "A. The method requires separate hardware for detection.",
+                    "B. The method is useful for perception tasks such as detection.",
+                    "C. The method is only useful for visualization.",
+                    "D. The method is incompatible with downstream tasks."
+                ]
+            },
+            "Question 41": {
+                "question": "What challenge is associated with selecting appropriate models for degradation factors?",
+                "options": [
+                    "A. It is easy because all models are identical.",
+                    "B. It is solved by using visible light models.",
+                    "C. It is unnecessary because degradations are static.",
+                    "D. It is challenging due to dynamic changes and hardware limitations."
+                ]
+            },
+            "Question 42": {
+                "question": "What do existing augmentation techniques lack according to the discussion?",
+                "options": [
+                    "A. They lack rotation capabilities.",
+                    "B. They lack static operations.",
+                    "C. They lack predefined operations.",
+                    "D. They lack adaptability to dynamic and complex degradations."
+                ]
+            },
+            "Question 43": {
+                "question": "What is challenging to establish for objective measurement in single corruption?",
+                "options": [
+                    "A. The color of the images.",
+                    "B. Appropriate ground truths and reference-based metrics.",
+                    "C. The number of pixels in the image.",
+                    "D. The size of the image files."
+                ]
+            },
+            "Question 44": {
+                "question": "What details are provided in the supplementary material?",
+                "options": [
+                    "A. Details of the degradation generation.",
+                    "B. Details of the hardware manufacturing.",
+                    "C. Details of the visible light spectrum.",
+                    "D. Details of the author's personal life."
+                ]
+            },
+            "Question 45": {
+                "question": "What hindrance is caused by inherent hardware limitations?",
+                "options": [
+                    "A. It causes lower energy consumption.",
+                    "B. It causes scarcity of high-quality thermal data.",
+                    "C. It causes faster processing speeds.",
+                    "D. It causes an abundance of high-quality data."
+                ]
+            },
+            "Question 46": {
+                "question": "What does the paper propose to address dynamic complex corruptions?",
+                "options": [
+                    "A. A hardware replacement strategy.",
+                    "B. A data-efficient adversarial learning scheme.",
+                    "C. A manual image editing tool.",
+                    "D. A visible light only enhancement method."
+                ]
+            },
+            "Question 47": {
+                "question": "What does the degradation generation module effectively learn to simulate?",
+                "options": [
+                    "A. Visible light patterns.",
+                    "B. Audio noise patterns.",
+                    "C. Text recognition errors.",
+                    "D. Thermal-specific corruption."
+                ]
+            },
+            "Question 48": {
+                "question": "What architecture was proposed for thermal-specific features?",
+                "options": [
+                    "A. A dual interaction architecture.",
+                    "B. A visible light fusion network.",
+                    "C. A audio processing architecture.",
+                    "D. A single-layer perceptron."
+                ]
+            },
+            "Question 49": {
+                "question": "What did extensive experiments illustrate about the schemes?",
+                "options": [
+                    "A. The superiority of the proposed schemes.",
+                    "B. The schemes require millions of images.",
+                    "C. The schemes are only theoretical.",
+                    "D. The schemes are ineffective for thermal imaging."
+                ]
+            },
+            "Question 50": {
+                "question": "What is the core strategy introduced for the training process?",
+                "options": [
+                    "A. Manual data augmentation.",
+                    "B. Thermal degradation simulation integrated via mini-max optimization.",
+                    "C. Visible light transfer learning.",
+                    "D. Static degradation simulation."
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "C. It functions as a significant role in tasks like image fusion and detection.",
+            "Question 2": "D. Thermal radiation with salient features.",
+            "Question 3": "A. Multi-modality image fusion and semantic segmentation.",
+            "Question 4": "B. Its ability to effectively capture and convey temperature information.",
+            "Question 5": "B. High-quality infrared imaging and enhancement.",
+            "Question 6": "C. Dynamic, complex degradations caused by hardware and environment.",
+            "Question 7": "A. The scarcity of high-quality infrared data and complex degradations.",
+            "Question 8": "D. The scarcity of high-quality thermal data.",
+            "Question 9": "A. They mostly depend on models designed for visible imaging.",
+            "Question 10": "C. Selecting appropriate models to address various degradation factors.",
+            "Question 11": "B. To offer a comprehensive solution for complex degraded scenes.",
+            "Question 12": "B. The enhancement network by applying gradient ascent.",
+            "Question 13": "B. The textural details of degradation factors.",
+            "Question 14": "B. To enable progressive degradation generation and infrared image enhancement.",
+            "Question 15": "B. A unified paradigm for various thermal degradation.",
+            "Question 16": "C. Addressing various degradations simultaneously in infrared images.",
+            "Question 17": "C. Introducing dynamic generation.",
+            "Question 18": "A. The performance of the enhancement network.",
+            "Question 19": "B. The potential of spiking characteristics with nimble parameters.",
+            "Question 20": "B. Extensive experiments on degraded scenarios and perception tasks.",
+            "Question 21": "B. As a supervised classification task only.",
+            "Question 22": "D. The adversarial learning paradigm.",
+            "Question 23": "A. A classifier to simulate the degradation process.",
+            "Question 24": "B. Water damage, dust, and scratches.",
+            "Question 25": "A. Scale Transform Module and Spiking-guided Separation Module.",
+            "Question 26": "C. It achieves superior visual quality under diverse degradation.",
+            "Question 27": "B. Only fifty images.",
+            "Question 28": "B. Efficiency and accuracy.",
+            "Question 29": "A. The method has the highest MI and visual-appealing results.",
+            "Question 30": "D. A significant improvement of almost 8% in accuracy.",
+            "Question 31": "C. Bright sunlight and clear skies.",
+            "Question 32": "D. High-frequency textural details and dense structures.",
+            "Question 33": "B. They introduce blurred texture details or interfere with information.",
+            "Question 34": "A. A noticeable improvement in identifying specific degradation factors.",
+            "Question 35": "A. Salient objects like pedestrians and cars.",
+            "Question 36": "C. Training with limited data.",
+            "Question 37": "C. Compact model parameters.",
+            "Question 38": "B. It represents a promising improvement in real-world thermal imaging.",
+            "Question 39": "D. By providing visually appealing observations consistent with human visual system.",
+            "Question 40": "A. The method requires separate hardware for detection.",
+            "Question 41": "D. It is challenging due to dynamic changes and hardware limitations.",
+            "Question 42": "D. They lack adaptability to dynamic and complex degradations.",
+            "Question 43": "D. The size of the image files.",
+            "Question 44": "C. Details of the visible light spectrum.",
+            "Question 45": "B. It causes scarcity of high-quality thermal data.",
+            "Question 46": "D. A visible light only enhancement method.",
+            "Question 47": "D. Thermal-specific corruption.",
+            "Question 48": "A. A dual interaction architecture.",
+            "Question 49": "A. The superiority of the proposed schemes.",
+            "Question 50": "B. Thermal degradation simulation integrated via mini-max optimization."
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "A",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "B",
+            "Question 10": "B",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "C",
+            "Question 14": "C",
+            "Question 15": "C",
+            "Question 16": "D",
+            "Question 17": "D",
+            "Question 18": "D",
+            "Question 19": "D",
+            "Question 20": "D",
+            "Question 21": "E",
+            "Question 22": "E",
+            "Question 23": "E",
+            "Question 24": "E",
+            "Question 25": "E",
+            "Question 26": "F",
+            "Question 27": "F",
+            "Question 28": "F",
+            "Question 29": "F",
+            "Question 30": "F",
+            "Question 31": "G",
+            "Question 32": "G",
+            "Question 33": "G",
+            "Question 34": "G",
+            "Question 35": "G",
+            "Question 36": "H",
+            "Question 37": "H",
+            "Question 38": "H",
+            "Question 39": "H",
+            "Question 40": "H",
+            "Question 41": "I",
+            "Question 42": "I",
+            "Question 43": "I",
+            "Question 44": "I",
+            "Question 45": "I",
+            "Question 46": "J",
+            "Question 47": "J",
+            "Question 48": "J",
+            "Question 49": "J",
+            "Question 50": "J"
+        }
+    }
+}

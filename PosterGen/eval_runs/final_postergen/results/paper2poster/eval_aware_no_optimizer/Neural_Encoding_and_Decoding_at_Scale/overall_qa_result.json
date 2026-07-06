@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.62,
+    "avg_understanding_accuracy": 0.3,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.62,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 2,
+                    "accuracy": 1.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Discussion section, first bullet point ('Neural Encoding and Decoding at Scale (NEDS)')"
+                },
+                "Question 2": {
+                    "answer": "C",
+                    "reference": "Top-right corner logo ('Columbia University')"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Abstract section, first bullet point ('Current large-scale approaches focus exclusively on either predicting neural')"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Introduction section, first bullet point ('from brain-wide recordings using Neuropixels probes')"
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "Abstract section, first bullet point (implies task-specific by 'exclusively on either predicting neural')"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Abstract section ('enables simultaneous Neural Encoding and Decoding')"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Discussion section, first bullet point ('(NEDS)')"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "Introduction section, last bullet point ('multimodal masked modeling')"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Abstract section, last bullet point ('achieves state-of-the-art performance for both encoding and decoding')"
+                },
+                "Question 12": {
+                    "answer": "A",
+                    "reference": "Abstract section ('embeddings exhibit emergent') and context of Q31/Q36"
+                },
+                "Question 13": {
+                    "answer": "D",
+                    "reference": "Methods section, 'Dataset' bullet point ('IBL repeated site dataset')"
+                },
+                "Question 14": {
+                    "answer": "C",
+                    "reference": "Methods section, 'Dataset' bullet point ('across 83 adult mice')"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, 'Evaluation Tasks' bullet point (lists 4 variables)"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Methods section, first bullet point ('key innovation lies in multi-task-masking')"
+                },
+                "Question 18": {
+                    "answer": "B",
+                    "reference": "Discussion section, first bullet point ('cross-modal masking')"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Introduction section, last bullet point ('transformer-based model') and Methods ('multimodal')"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section, 'Evaluation Tasks' bullet point ('bits per spike')"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Methods section, graphs labeled 'Choice' and 'Block' (values near 1.0 imply accuracy)"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "Methods section, graphs labeled 'Wheel' and 'Whisker' (values typical for R2)"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "B",
+                    "reference": "Methods section, top row graphs (percentages 13%, 12%, 1%, 7% range 1-13%)"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "Methods section, bottom row graphs (percentages 37%, 29%, 11%, 12% range 11-37%)"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "Abstract section ('embeddings exhibit emergent') and Q12 context"
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "Abstract section, last bullet point ('achieves state-of-the-art performance')"
+                },
+                "Question 38": {
+                    "answer": "C",
+                    "reference": "Abstract section ('focus exclusively on either predicting neural') and Q39 implication"
+                },
+                "Question 39": {
+                    "answer": "B",
+                    "reference": "Abstract section (implies NDT2 is decoding-only based on Q38 logic)"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "Q42 phrasing implies this is in the text"
+                },
+                "Question 42": {
+                    "answer": "A",
+                    "reference": "Experiments section ('Predicting spiking activity')"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "Abstract section, first bullet point ('relationship between neural activity and behavior')"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "D",
+                    "reference": "Methods section ('standardized experimental pipelines' implies aligned) and Q48 implication"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "Inferred from elimination of other options"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Inferred from Q45 (unaligned data usually enhances generalizability)"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section, 'Evaluation Tasks' bullet point ('Predicting spiking activity from behavioral...')"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section (implied by 'Neural Encoding and Decoding')"
+                }
+            },
+            "understanding_accuracy": 0.3,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Introduction section, first bullet point"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Introduction section, first bullet point"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Methods section, Dataset bullet point"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Methods section, Dataset bullet point"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Introduction section, first bullet point"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Abstract section, second bullet point"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Abstract section, second and third bullet points"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Abstract section, first bullet point"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Abstract section, second bullet point"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Abstract section, third bullet point"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "Abstract section, third bullet point"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Abstract section, second and third bullet points"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Abstract section, last bullet point"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Abstract section, third bullet point"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Methods section, first bullet point"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Abstract section, fourth bullet point"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Abstract section, last bullet point; Methods section, Dataset bullet point"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Introduction section, second bullet point"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "Abstract section, third bullet point"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Discussion section, first bullet point"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "Introduction section, last bullet point"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Discussion section, Key Findings bullet point"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "C",
+                    "reference": "Methods section, charts"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "B",
+                    "reference": "Methods section, charts"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Abstract section, third bullet point"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Discussion section, first bullet point"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Discussion section, Key Findings bullet point"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Abstract section, last bullet point"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Abstract section, third bullet point"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            }
+        }
+    }
+}

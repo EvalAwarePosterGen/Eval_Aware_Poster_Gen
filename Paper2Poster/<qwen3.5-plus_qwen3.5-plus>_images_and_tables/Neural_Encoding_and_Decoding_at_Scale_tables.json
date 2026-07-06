@@ -1,0 +1,98 @@
+{
+    "1": {
+        "caption": "Table 1. Ranking the importance of task variables for driving neural activity. We use multi-session NEDS to rank the importance of each variable for neural encoding. We measure encoding performance in bits per spike (bps), where higher values indicate better performance. We show the average and standard error of the encoding performance for each task variable across the 10 animals.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-1.png",
+        "width": 1176,
+        "height": 150,
+        "figure_size": 176400,
+        "figure_aspect": 7.84
+    },
+    "2": {
+        "caption": "Table 2. Ablation study of within-modality and cross-modal masking. We evaluate the impact of the cross-modal and within-modality masking schemes on the performance of NEDS in both single-session experiments. The metrics are computed on the held-out test sessions.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-2.png",
+        "width": 1950,
+        "height": 336,
+        "figure_size": 655200,
+        "figure_aspect": 5.803571428571429
+    },
+    "3": {
+        "caption": "Table 3. The range of possible NEDS model and optimizer hyperparameters from which Ray Tune randomly samples combinations.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-3.png",
+        "width": 1160,
+        "height": 431,
+        "figure_size": 499960,
+        "figure_aspect": 2.691415313225058
+    },
+    "4": {
+        "caption": "Table 4. Hyperparameters used for training 74-session multimodal NEDS.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-4.png",
+        "width": 719,
+        "height": 667,
+        "figure_size": 479573,
+        "figure_aspect": 1.077961019490255
+    },
+    "5": {
+        "caption": "Table 5. The range of possible NDT2 model and optimizer hyperparameters from which Weights and biases randomly samples combinations.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-5.png",
+        "width": 1042,
+        "height": 371,
+        "figure_size": 386582,
+        "figure_aspect": 2.8086253369272236
+    },
+    "6": {
+        "caption": "Table 6. Hyperparameters used for pretraining 74-session NDT2.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-6.png",
+        "width": 980,
+        "height": 789,
+        "figure_size": 773220,
+        "figure_aspect": 1.2420785804816223
+    },
+    "7": {
+        "caption": "Table 7. Hyperparameters used for training the 73 session POYO model",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-7.png",
+        "width": 712,
+        "height": 729,
+        "figure_size": 519048,
+        "figure_aspect": 0.9766803840877915
+    },
+    "8": {
+        "caption": "Table 8. The range of possible RRR model and optimizer hyperparameters from which Ray Tune randomly samples combinations.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-8.png",
+        "width": 1172,
+        "height": 372,
+        "figure_size": 435984,
+        "figure_aspect": 3.150537634408602
+    },
+    "9": {
+        "caption": "Neural Encoding and Decoding at Scale",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-9.png",
+        "width": 1708,
+        "height": 303,
+        "figure_size": 517524,
+        "figure_aspect": 5.636963696369637
+    },
+    "10": {
+        "caption": "Table 10. Benchmark of NEDS and other multi-session models. We evaluate all decoding models on choice and block (accuracy), and wheel speed and whisker motion energy (single-trial R 2 ). Each baseline is pretrained on 74 sessions of IBL data and fine-tuned on 10 unseen, held-out sessions. We show the average and standard error for all methods across the 10 sessions.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-10.png",
+        "width": 1462,
+        "height": 359,
+        "figure_size": 524858,
+        "figure_aspect": 4.072423398328691
+    },
+    "11": {
+        "caption": "Table 11. Ablation of modality and temporal embeddings in NEDS . We ablate the embeddings for single-session NEDS and test the performance on the IBL repeated site dataset. Reported values are means \u00b1 standard deviations across 10 test sessions.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-11.png",
+        "width": 2420,
+        "height": 415,
+        "figure_size": 1004300,
+        "figure_aspect": 5.831325301204819
+    },
+    "12": {
+        "caption": "Table 12. Benchmark of NEDS on the MC-RTT dataset. We evaluate single-session NEDS and a baseline MLP on finger velocity decoding (single-trial R 2 ). Multimodal NEDS outperforms both the unimodal variant and MLP.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Neural_Encoding_and_Decoding_at_Scale/Neural_Encoding_and_Decoding_at_Scale-table-12.png",
+        "width": 1272,
+        "height": 298,
+        "figure_size": 379056,
+        "figure_aspect": 4.268456375838926
+    }
+}

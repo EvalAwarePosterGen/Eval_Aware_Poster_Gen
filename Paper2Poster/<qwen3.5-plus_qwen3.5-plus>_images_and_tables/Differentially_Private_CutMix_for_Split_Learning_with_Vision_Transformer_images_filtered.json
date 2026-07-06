@@ -1,0 +1,50 @@
+{
+    "1": {
+        "caption": "Figure 1: A schematic illustration of DP-CutMixSL operations.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-1.png",
+        "width": 1984,
+        "height": 681,
+        "figure_size": 1351104,
+        "figure_aspect": 2.9133627019089574,
+        "min_width": 39,
+        "min_height": 13,
+        "max_width": 49,
+        "max_height": 17
+    },
+    "2": {
+        "caption": "Figure 2: Examples of data obtained by performing various interpolation schemes on (a) raw image and (b) smashed data.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-2.png",
+        "width": 1882,
+        "height": 497,
+        "figure_size": 935354,
+        "figure_aspect": 3.7867203219315897,
+        "min_width": 37,
+        "min_height": 9,
+        "max_width": 47,
+        "max_height": 12
+    },
+    "5": {
+        "caption": "Figure 3: Accuracy and glyph[epsilon1] under the CIFAR-10 dataset: (a) accuracy and glyph[epsilon1] of DP-SL, DP-MixSL, and DP-CutMixSL w.r.t noise variance; (b) accuracy and glyph[epsilon1] of DP-MixSL and DP-CutMixSL w.r.t the mixing group size; (c) accuracy of various SL-based techniques according to number of clients.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-5.png",
+        "width": 647,
+        "height": 463,
+        "figure_size": 299561,
+        "figure_aspect": 1.3974082073434124,
+        "min_width": 12,
+        "min_height": 9,
+        "max_width": 16,
+        "max_height": 11
+    },
+    "6": {
+        "caption": "Figure 4: Comparison between raw image and smashed data of ViT and CNN.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-6.png",
+        "width": 459,
+        "height": 455,
+        "figure_size": 208845,
+        "figure_aspect": 1.0087912087912088,
+        "min_width": 9,
+        "min_height": 9,
+        "max_width": 11,
+        "max_height": 11
+    }
+}

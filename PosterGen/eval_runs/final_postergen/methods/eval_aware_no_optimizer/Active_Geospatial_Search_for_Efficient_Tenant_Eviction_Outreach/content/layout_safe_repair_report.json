@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "related_work",
+      "rationale": "Left column utilization 1.5482 exceeds target; right column at 0.0 - relocate Related Work to balance columns and free middle for method visuals",
+      "layout_health": 0.0559,
+      "overflow_count": 2,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "rationale": "12 of 15 bullets exceed word budget; Introduction has 3 long bullets causing overflow (bottom: 38.531)",
+      "layout_health": 0.1012,
+      "overflow_count": 2,
+      "before_bullets": 3,
+      "after_bullets": 3
+    }
+  ],
+  "rejected": [
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.6148,
+        "layout_health": 0.1012,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 1.045,
+          "middle": 0.6135,
+          "right": 0.3857
+        }
+      }
+    }
+  ],
+  "rescue_actions": [
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "problem_formulation",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    }
+  ],
+  "pre_repair": {
+    "overall_score": 0.5836,
+    "layout_health": 0.0,
+    "overflow_count": 6,
+    "column_utilization": {
+      "left": 1.5482,
+      "middle": 0.6135,
+      "right": 0.0
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.7486,
+    "layout_health": 0.7011,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.8392,
+      "middle": 0.6135,
+      "right": 0.3857
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the scale-equivariance problem and theoretical gap. Middle column details the Fourier-based solution and architectural innovations. Right column validates performance with zero equivariance error and consistency metrics.",
+      "space_utilization_approach": "Balanced distribution of 4 key visuals across columns (1-1-2) to anchor text blocks. Text density adjusted to ensure all columns reach ~85% of 27.9\" height without overflow.",
+      "column_balance_rationale": "Left focuses on motivation (Fig 1), Middle on core theory (Fig 2 as Key Visual), Right on empirical proof (Fig 3 + Table 1). This follows standard human reading patterns (Problem \u2192 Solution \u2192 Proof)."
+    },
+    "sections": [
+      {
+        "section_id": "left_motivation",
+        "section_title": "Scale-Equivariance Challenge",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Problem:** Existing CNNs lack true scale-equivariance due to missing anti-aliasing",
+          "- \u25e6 Continuous domain formulation ignores discrete downsampling artifacts",
+          "- \u25e6 Leads to non-negligible equivariance error in practice"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Illustrates regular CNN failure vs. proposed model success",
+            "placement_rationale": "Anchors the problem statement visually at the start of the reading flow"
+          }
+        ],
+        "spatial_rationale": "Top-left position captures immediate attention; defines the research gap before methodology."
+      },
+      {
+        "section_id": "left_background",
+        "section_title": "Theoretical Foundations",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Nyquist Theorem:** Anti-alias filter required for discrete domain downscaling",
+          "- \u25e6 Prevents high-frequency content aliasing into lower frequencies",
+          "- \u2022 **Scale-Consistency:** High-resolution input should outperform low-resolution"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Supports the motivation with necessary theoretical context; fills remaining left column space."
+      },
+      {
+        "section_id": "middle_core_method",
+        "section_title": "Fourier-Based Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Core Innovation:** Spatially local Fourier layers constrain kernel freedom",
+          "- \u25e6 Ensures output frequency terms depend only on lower input frequencies",
+          "- \u25e6 Satisfies Claim 1 for true scale-equivariance"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant.",
+          "- To address this shortcoming, we directly formulate downscaling in the discrete domain with consideration of anti-aliasing. We then propose a novel architecture based on Fourier layers to achieve truly scale-equivariant deep nets, i.e..",
+          "- Key Contributions:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then.",
+          "- Recently, there has been a line of work on developing scale-equivariant convolutions networks to more effectively learn multi-resolution features. At a high level, these works achieve scale-equivariant convolution layers through.",
+          "- Despite these successes, we point out that the aforementioned works are not truly scale-equivariant in practice. Specifically, these works are derived using a continuous domain down-scaling operation, i.e., there is no need to consider."
+        ],
+        "visual_assets": []
+      }
+    ]
+  }
+}

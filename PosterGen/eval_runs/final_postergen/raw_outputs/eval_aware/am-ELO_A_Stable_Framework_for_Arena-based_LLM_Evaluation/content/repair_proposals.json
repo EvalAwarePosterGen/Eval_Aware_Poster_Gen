@@ -1,0 +1,12 @@
+[
+  {
+    "action": "emphasize_section",
+    "section_id": "core_methodology",
+    "priority": 2,
+    "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 1.0
+  }
+]

@@ -1,0 +1,487 @@
+[
+  {
+    "column_id": 0,
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Tenant evictions threaten housing stability and are a major concern for many cities.",
+          "- An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction.",
+          "- We propose a novel active geospatial search (AGS) modeling framework for this problem."
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Abstract establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness in many large urban areas. While the response to the COVID-19 pandemic in the United States was to impose moratoria",
+            "match_score": 0.559
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Our work is part of a larger body of literature focusing on geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains. This includes developing solutions for collaborative recycling, the sequential redistribution of food donations, the routing of disaster relief, predicting micronutrient deficiency,",
+            "match_score": 0.382
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Tenant evictions threaten housing stability and are a major concern for many cities.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- We propose a novel active geospatial search (AGS) modeling framework for this problem.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness in many large urban areas. While the response to the COVID-19.",
+          "- While one way to mitigate the risks and consequences of evictions is through policy, a complementary approach canvasses households at risk of eviction to provide resources to help tenants avoid it. For example, providing information about.",
+          "- Canvassing tenants at risk of eviction, however, is labor intensive. Canvassers working individually or in teams struggle to reach the vast number of low-income housing units behind on rent. It is, consequently, crucial to make efficient."
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Introduction establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness in many large urban areas. While the response to the COVID-19 pandemic in the United States was to impose moratoria",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+            "match_score": 0.27
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Problem Formulation",
+            "section_type": "foundation",
+            "evidence_text": "In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model this as an active geospatial search (AGS)",
+            "match_score": 0.206
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness in many large urban areas. While the response to the COVID-19.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness in many large urban areas. While the response to the COVID-19 pandemic in the United States was to impose moratoria",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- While one way to mitigate the risks and consequences of evictions is through policy, a complementary approach canvasses households at risk of eviction to provide resources to help tenants avoid it. For example, providing information about.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model this as an active geospatial search (AGS)",
+              "match_score": 0.206
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Canvassing tenants at risk of eviction, however, is labor intensive. Canvassers working individually or in teams struggle to reach the vast number of low-income housing units behind on rent. It is, consequently, crucial to make efficient.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+              "match_score": 0.27
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1
+      },
+      {
+        "section_id": "problem_formulation",
+        "section_title": "Problem Formulation",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model.",
+          "- Formally, a geospatial search task consists of a set of K parcels (e.g., rental buildings) embedded as points in a geographic region. Each parcel i is associated with a feature vector xi as well as a geospatial location li \u2208 R^2..",
+          "- A central feature of AGS is that at the beginning of the search, we have label information for a subset of parcels obtained, for example, using a recent history of evictions. For the rest, our task amounts to both learning (exploration)."
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Problem Formulation establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Problem Formulation",
+            "section_type": "foundation",
+            "evidence_text": "In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model this as an active geospatial search (AGS)",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness in many large urban areas. While the response to the COVID-19 pandemic in the United States was to impose moratoria",
+            "match_score": 0.418
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+            "match_score": 0.273
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model this as an active geospatial search (AGS)",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Formally, a geospatial search task consists of a set of K parcels (e.g., rental buildings) embedded as points in a geographic region. Each parcel i is associated with a feature vector xi as well as a geospatial location li \u2208 R^2..",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model this as an active geospatial search (AGS)",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- A central feature of AGS is that at the beginning of the search, we have label information for a subset of parcels obtained, for example, using a recent history of evictions. For the rest, our task amounts to both learning (exploration).",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model this as an active geospatial search (AGS)",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3
+      }
+    ]
+  },
+  {
+    "column_id": 1,
+    "sections": [
+      {
+        "section_id": "proposed_approach",
+        "section_title": "Proposed Approach",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We model AGS as a budget-constrained Markov decision process (MDP). In this MDP, the input state at time t includes: 1) aggregated feature vectors of the K parcels, 2) the outcomes of past search queries, and 3) the remaining budget. The.",
+          "- Small-Area Search: For relatively small geographical areas, we propose a RL approach using the REINFORCE algorithm to directly learn a search policy \u03c8\u03b8(x, o, B). The search policy is comprised of two key components: 1) the prediction.",
+          "- Large-Area Search (HAGS): To address scalability for large geographical regions with tens of thousands of parcels, we propose Hierarchical AGS (HAGS). The geospatial area is divided into N regions, each containing at most K parcels. This."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section",
+            "is_key_visual": true
+          }
+        ],
+        "design_role": "method",
+        "reader_question": "How does Proposed Approach explain the core technical idea?",
+        "visual_role": "key_visual",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Proposed Approach",
+            "section_type": "method",
+            "evidence_text": "We model AGS as a budget-constrained Markov decision process (MDP). In this MDP, the input state at time t includes: 1) aggregated feature vectors of the K parcels, 2) the outcomes of past search queries, and 3) the remaining budget. The actions are choices over",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness in many large urban areas. While the response to the COVID-19 pandemic in the United States was to impose moratoria",
+            "match_score": 0.333
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+            "match_score": 0.296
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 2: HAGS policy network architecture.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- We model AGS as a budget-constrained Markov decision process (MDP). In this MDP, the input state at time t includes: 1) aggregated feature vectors of the K parcels, 2) the outcomes of past search queries, and 3) the remaining budget. The.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Proposed Approach",
+              "section_type": "method",
+              "evidence_text": "We model AGS as a budget-constrained Markov decision process (MDP). In this MDP, the input state at time t includes: 1) aggregated feature vectors of the K parcels, 2) the outcomes of past search queries, and 3) the remaining budget. The actions are choices over",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Small-Area Search: For relatively small geographical areas, we propose a RL approach using the REINFORCE algorithm to directly learn a search policy \u03c8\u03b8(x, o, B). The search policy is comprised of two key components: 1) the prediction.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+              "match_score": 0.296
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Large-Area Search (HAGS): To address scalability for large geographical regions with tens of thousands of parcels, we propose Hierarchical AGS (HAGS). The geospatial area is divided into N regions, each containing at most K parcels. This.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. An open question concerns whether data-driven methods enhance outreach programs that target at-risk tenants to mitigate their risk of eviction. We propose a novel active geospatial search (AGS) modeling framework for this",
+              "match_score": 0.296
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 4
+      }
+    ]
+  },
+  {
+    "column_id": 2,
+    "sections": [
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Our work is part of a larger body of literature focusing on geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains. This includes developing solutions for collaborative recycling, the.",
+          "- Active Search: AGS builds on conventional active search, first proposed by Garnett et al. Previous work in active search has focused on developing nonmyopic algorithms, minimizing the cost to find a given number of examples of the target.",
+          "- Geospatial Applications of Visual Data: Geospatial information linked with images has proved useful for the dynamic modeling of traffic and the enhancement of near/remote sensing. The use of imagery as a source of property information is."
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Related Work explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Our work is part of a larger body of literature focusing on geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains. This includes developing solutions for collaborative recycling, the sequential redistribution of food donations, the routing of disaster relief, predicting micronutrient deficiency,",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Problem Formulation",
+            "section_type": "foundation",
+            "evidence_text": "In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model this as an active geospatial search (AGS)",
+            "match_score": 0.281
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness in many large urban areas. While the response to the COVID-19 pandemic in the United States was to impose moratoria",
+            "match_score": 0.246
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Our work is part of a larger body of literature focusing on geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains. This includes developing solutions for collaborative recycling, the.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Our work is part of a larger body of literature focusing on geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains. This includes developing solutions for collaborative recycling, the sequential redistribution of food donations, the routing of disaster relief, predicting micronutrient deficiency,",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Active Search: AGS builds on conventional active search, first proposed by Garnett et al. Previous work in active search has focused on developing nonmyopic algorithms, minimizing the cost to find a given number of examples of the target.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "In this work, we consider the problem of discovering properties with tenants at risk of an upcoming eviction filing, with the goal of reducing this risk, for example, by providing information about financial and legal resources. We model this as an active geospatial search (AGS)",
+              "match_score": 0.281
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Geospatial Applications of Visual Data: Geospatial information linked with images has proved useful for the dynamic modeling of traffic and the enhancement of near/remote sensing. The use of imagery as a source of property information is.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Our work is part of a larger body of literature focusing on geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains. This includes developing solutions for collaborative recycling, the sequential redistribution of food donations, the routing of disaster relief, predicting micronutrient deficiency,",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 2,
+        "repair_note": "moved_by_layout_safe_balancer_to_right"
+      }
+    ]
+  }
+]

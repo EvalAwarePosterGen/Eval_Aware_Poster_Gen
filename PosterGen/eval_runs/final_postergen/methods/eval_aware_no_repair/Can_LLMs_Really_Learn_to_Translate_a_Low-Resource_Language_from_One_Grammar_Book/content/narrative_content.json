@@ -1,0 +1,11 @@
+{
+  "and": "Over half the world's languages lack digital data but have grammar books, leading to claims that LLMs can learn translation from them.",
+  "but": "However, our analysis reveals LLMs ignore grammatical explanations, relying solely on parallel examples hidden within the text.",
+  "therefore": "Therefore, we recommend prioritizing parallel data for translation and structured typological prompts for linguistic tasks. Additionally, small fine-tuned models match costly long-context LLMs.",
+  "poster_hook": "Do LLMs Really Learn Grammar from Books? The Surprising Answer for Low-Resource Translation.",
+  "key_impact": "Guides efficient data collection strategies to save resources and better support endangered language documentation.",
+  "meta": {
+    "poster_title": "Can LLMs Really Learn to Translate a Low-Resource Language from One Grammar Book?",
+    "authors": "S. Aycock, D. Stap, D. Wu, C. Monz, K. Sima'an"
+  }
+}

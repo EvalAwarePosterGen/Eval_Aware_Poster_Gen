@@ -1,0 +1,88 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Extremely low-resource (XLR) languages lack substantial corpora for training NLP models, motivating the use of all available resources such as dictionaries and grammar books.",
+          "- Machine Translation from One Book (Tanzer et al., 2024) suggests that prompting long-context LLMs with one grammar book enables English\u2013Kalamang translation\u2014an XLR language unseen by LLMs.",
+          "- We investigate the source of this translation ability, finding almost all improvements stem from the book's parallel examples rather than its grammatical explanations."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Most of the world's languages are extremely low-resource (XLR), severely lacking in suitable corpora for NLP tasks such as parallel data for machine translation (MT). However, over 50% of languages have both a dictionary and a grammar..",
+          "- Machine Translation from One Book (Tanzer et al., 2024) claims LLMs can learn to translate between Kalamang (kgv)\u2014a newly-documented language unseen in LLM training data\u2014and English via in-context learning with only a grammar book..",
+          "- In this paper, we question the claimed utility of grammatical explanations for XLR MT with LLMs, then ask where and what kind of grammatical knowledge helps. We show that:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "methodology",
+        "section_title": "Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Our methods are guided by open questions over the use of grammar books for XLR translation.",
+          "- Grammar Books for Translation:** We manually filter grammar books into parallel examples and word pairs, and explanatory descriptive text, to disentangle the signal from translations and grammatical explanations. This novel ablation is.",
+          "- Neural Machine Translation Approaches:** To compare the LLM-based approach with standard MT, we run experiments fine-tuning NLLB-1.3B on parallel data sourced from the grammar book. We expect similar results with the same resources using a."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "experimental_setup",
+        "section_title": "Experimental Setup",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Data:** We use preprocessed Kalamang grammar book with additional processing for irregularities. We similarly preprocess grammar texts in Nepali and Paraguayan Guarani. We prompt with entire grammar (BOOKall), and extract parallel glossed.",
+          "- Models:** We use API-only Gemini-1.5-Flash-001 with 1M token context window, significantly larger than other models, handling entire grammar book. We also use Llama-3.1-8B base and instruction-tuned models with 128k tokens (insufficient.",
+          "- Evaluation:** We evaluate translation automatically with CHRF++, favouring it over CHRF since it accounts for word order and character n-gram overlap. We report scores for trimmed responses after first newline to distinguish translation."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "results_analysis",
+        "section_title": "Results & Analysis",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Grammar versus Parallel Sentences for Translation:** Table 2 shows kgv results where most performance improvements stem from parallel sentences, with quality plummeting when parallel data is removed. With Gemini into eng, BOOKpara.",
+          "- Nepali and Guarani Results:** Table 3 shows similarly strong trends for npi and gug. BOOKpara settings largely match or outperform BOOKall for both models and languages. Both BOOKall and BOOKnon-para have detrimental effect of up to 7.",
+          "- Fine-tuning versus In-Context Learning:** Table 4 shows NLLB achieves competitive or improved performance compared to prompting Gemini with same parallel data. Adding 400 example parallel training set sees large gains of 4-8 points.."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

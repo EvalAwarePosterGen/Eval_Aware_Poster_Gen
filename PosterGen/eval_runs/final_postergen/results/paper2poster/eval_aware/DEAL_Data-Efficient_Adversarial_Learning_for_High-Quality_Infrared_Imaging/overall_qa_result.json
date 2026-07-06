@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.4,
+    "avg_understanding_accuracy": 0.68,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.4,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title of the poster"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Top-right logo"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "A",
+                    "reference": "Abstract section, first bullet point"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Abstract section, second bullet point"
+                },
+                "Question 6": {
+                    "answer": "B",
+                    "reference": "Abstract section, second bullet point"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Abstract section, second bullet point"
+                },
+                "Question 8": {
+                    "answer": "C",
+                    "reference": "Introduction section"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Abstract section / Problem Formulation section"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Dual Interaction Network section"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Introduction section"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Abstract section / Problem Formulation section"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Dual Interaction Network section"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Dual Interaction Network section"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "Abstract section"
+                },
+                "Question 41": {
+                    "answer": "A",
+                    "reference": "Dual Interaction Network section"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Abstract section"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Dual Interaction Network section"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Dual Interaction Network section"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Experiments - Single Degradation section"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Introduction section"
+                }
+            },
+            "understanding_accuracy": 0.68,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Introduction section, first bullet point"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Introduction section ('Due to its robustness and insensitivity to visible light...')"
+                },
+                "Question 3": {
+                    "answer": "A",
+                    "reference": "Introduction section ('such as multi-modality image fusion, small target detection, and semantic segmentation')"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Introduction section ('Due to its robustness and insensitivity to visible light')"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Title of the poster"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Abstract section ('compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors')"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Abstract section ('The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations')"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Abstract section ('The scarcity of high-quality infrared data')"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "Abstract and Introduction sections ('dynamic, complex degradations')"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Introduction section ('unified paradigm for various thermal degradation')"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "Problem Formulation section (Diagram showing 'Gradient Ascent' for Degradation Generation)"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Problem Formulation section ('Dynamically generating various thermal-specific degradations')"
+                },
+                "Question 15": {
+                    "answer": "B",
+                    "reference": "Introduction section ('unified paradigm for various thermal degradation')"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Introduction section ('unified paradigm for various thermal degradation')"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Problem Formulation section ('Dynamically generating... alleviate the amount of training data')"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Problem Formulation section ('enhance the robustness of enhancement')"
+                },
+                "Question 19": {
+                    "answer": "B",
+                    "reference": "Dual Interaction Network section ('Spiking-Guided Separation Module')"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Experiments section and Introduction ('visual perception tasks')"
+                },
+                "Question 21": {
+                    "answer": "D",
+                    "reference": "Introduction and Problem Formulation sections ('adversarial framework')"
+                },
+                "Question 22": {
+                    "answer": "D",
+                    "reference": "Problem Formulation section ('adhere to the adversarial learning paradigm')"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Dual Interaction Network section ('Scale Transform Module (STM)' and 'Spiking-Guided Separation Module (SSM)')"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Experiments - Single Degradation section ('Effectively restore inherent characteristics')"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Title ('Data-Efficient') and Experiments section ('highest MI')"
+                },
+                "Question 29": {
+                    "answer": "A",
+                    "reference": "Experiments - Single Degradation section ('highest MI')"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "A",
+                    "reference": "Dual Interaction Network section ('observe that the pixel intensity of degradation')"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Abstract and Problem Formulation sections ('alleviate the amount of training data')"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "B",
+                    "reference": "Abstract and Introduction sections ('real-world thermal imaging')"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Introduction ('detrimental to visual human') and Experiments ('visual-appealing')"
+                },
+                "Question 40": {
+                    "answer": "B",
+                    "reference": "Introduction section ('small target detection')"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Abstract section ('dynamic, complex degradations caused by hardware limitations')"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "Abstract section ('dynamic, complex degradations')"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "B",
+                    "reference": "Abstract section ('hardware limitations' and 'scarcity of high-quality infrared data')"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "Title and Abstract sections ('Data-Efficient Adversarial Learning')"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Problem Formulation section ('thermal-specific degradations')"
+                },
+                "Question 48": {
+                    "answer": "A",
+                    "reference": "Dual Interaction Network section ('dual interaction network')"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Experiments - Single Degradation section ('Three remarkable advantages')"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Abstract section ('thermal degradation simulation integrated into the training process via a mini-max optimization')"
+                }
+            }
+        }
+    }
+}

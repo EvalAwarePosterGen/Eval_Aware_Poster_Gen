@@ -1,0 +1,78 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "typological feature prompt"
+      ],
+      "bold": [
+        "XLR",
+        "grammar books",
+        "grammaticality judgment"
+      ],
+      "italic": [
+        "Kalamang"
+      ]
+    },
+    "related_work": {
+      "bold_contrast": [
+        "dictionary prompting"
+      ],
+      "bold": [
+        "long-context LLMs",
+        "MTOB",
+        "fine-tuning"
+      ],
+      "italic": [
+        "constituency parses"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "in-context learning"
+      ],
+      "bold": [
+        "XLR",
+        "parallel data",
+        "grammar book"
+      ],
+      "italic": [
+        "Kalamang"
+      ]
+    },
+    "methodology": {
+      "bold_contrast": [
+        "Typological Feature Prompting"
+      ],
+      "bold": [
+        "NLLB-1.3B",
+        "Grambank",
+        "parallel examples"
+      ],
+      "italic": [
+        "kgv",
+        "ablation"
+      ]
+    },
+    "experimental_setup": {
+      "bold_contrast": [
+        "CHRF++"
+      ],
+      "bold": [
+        "Gemini-1.5-Flash-001",
+        "1M token",
+        "128k tokens"
+      ],
+      "italic": [
+        "Nepali",
+        "Guarani"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 5,
+    "total_bold": 15,
+    "total_italic": 7,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color, technical specifications in bold, and language names in italic"
+  }
+}

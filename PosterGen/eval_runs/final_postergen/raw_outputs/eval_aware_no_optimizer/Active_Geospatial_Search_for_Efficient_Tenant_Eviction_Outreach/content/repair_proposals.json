@@ -1,0 +1,40 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "related_work",
+    "priority": 1,
+    "rationale": "Left column utilization 1.5482 exceeds target; right column at 0.0 - relocate Related Work to balance columns and free middle for method visuals",
+    "layout_safe_status": "pending",
+    "from": "left",
+    "to": "right",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "12 of 15 bullets exceed word budget; Introduction has 3 long bullets causing overflow (bottom: 38.531)",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness",
+      "- While one way to mitigate the risks and consequences of evictions is through policy, a complementary approach canvasses households at risk of eviction to provide",
+      "- Canvassing tenants at risk of eviction, however, is labor intensive. Canvassers working individually or in teams struggle to reach the vast number of low-income housing"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the already significant crisis of affordable housing and homelessness",
+      "- While one way to mitigate the risks and consequences of evictions is through policy, a complementary approach canvasses households at risk of eviction to provide",
+      "- Canvassing tenants at risk of eviction, however, is labor intensive. Canvassers working individually or in teams struggle to reach the vast number of low-income housing"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  }
+]

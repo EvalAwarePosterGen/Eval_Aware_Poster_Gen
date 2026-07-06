@@ -1,0 +1,37 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "preliminaries",
+    "priority": 2,
+    "rationale": "Moving math support to middle balances columns (gap 0.7205) and aligns with Approach.",
+    "layout_safe_status": "pending",
+    "from": "left",
+    "to": "middle",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "experiments",
+    "priority": 3,
+    "rationale": "Right column utilization is 0.20; emphasizing results improves visual balance and evidence visibility.",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 0.85
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "approach",
+    "priority": 4,
+    "rationale": "Visual balance is",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** We introduce a Fourier-based architecture that handles image reduction with proper anti-aliasing. This achieves truly scale-equivariant deep nets with absolute zero error while maintaining",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "We introduce a Fourier-based architecture that handles image reduction with proper anti-aliasing. This achieves truly scale-equivariant deep nets with absolute zero error while maintaining competitive accuracy.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem motivation (left) \u2192 Core adversarial method (middle) \u2192 Comprehensive validation (right)",
+      "space_utilization_approach": "Balanced visual distribution with 5 strategic visuals across 3 columns, converting oversized figure_9 (73%) to text summary",
+      "column_balance_rationale": "Left: 1 visual for context (13%), Middle: 2 visuals for method (26%+44%=70%), Right: 2 visuals for results (23%+20%=43%) - ensures all columns reach 85-95% utilization without overflow"
+    },
+    "sections": [
+      {
+        "section_id": "intro_motivation",
+        "section_title": "Infrared Imaging Challenge",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Problem:** Infrared imaging suffers from complex degradations (stripe noise, low contrast, low resolution)",
+          "- \u25e6 Hardware limitations and environmental factors cause thermal-specific corruptions",
+          "- \u25e6 Degrades human observation and downstream semantic perception tasks"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Shows comprehensive evaluation benchmarks and training data efficiency",
+            "placement_rationale": "Left column top establishes problem context with visual evidence of evaluation scope"
+          }
+        ],
+        "spatial_rationale": "Foundation content in left column follows human reading patterns, establishes motivation before technical details"
+      },
+      {
+        "section_id": "data_efficiency",
+        "section_title": "Data-Efficient Solution",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "- Key Innovation:** DEAL trains on only 50 images using adversarial degradation generation",
+          "- Advantage:** Eliminates need for massive thermal datasets while maintaining robustness"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Supporting foundation content completes left column, bridges problem to method without visual overload"
+      },
+      {
+        "section_id": "adversarial_framework",
+        "section_title": "Adversarial Learning Framework",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Dynamic Adversarial Solution (DAS):** Hierarchical mini-max optimization separates degradation generation from enhancement",
+          "- \u25e6 Lower-level: Generates thermal-specific degradations (stripe, low-res, low-contrast) to challenge network",
+          "- \u25e6 Upper-level: Optimizes enhancement network for robust restoration across diverse corruptions"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Core architecture schematic showing DAS workflow and dual interaction network components",
+            "placement_rationale": "MANDATORY: Key visual anchors middle column top, presents complete method overview at highest priority location"
+          }
+        ],
+        "spatial_rationale": "Core methodology with key_visual receives importance_level=1 in middle column top - follows critical poster design pattern for maximum visibility"
+      },
+      {
+        "section_id": "dual_network",
+        "section_title": "Dual Interaction Network",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Scale Transform Module (STM):** Up/down-sampling with dense connections for feature-level contextual refinement",
+          "- \u2022 **Spiking-Guided Separation Module (SSM):** Leverages SNN principles to isolate high-intensity degradation features",
+          "- \u25e6 LIF neurons convert spatial features to spike sequences"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_7",
+            "visual_purpose": "Feature visualization demonstrating SSM effectiveness in identifying degradation factors",
+            "placement_rationale": "Supports network architecture explanation with visual evidence of component effectiveness"
+          }
+        ],
+        "spatial_rationale": "Technical details complete middle column, figure_7 (44%) pairs well with figure_2 (26%) for 70% total column utilization"
+      },
+      {
+        "section_id": "single_degradation_results",
+        "section_title": "Single Degradation Performance",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Stripe Noise Restoration:** Outperforms 7 competitors (MaskedDN, GF, SEID, etc.) across all metrics",
+          "- \u25e6 Highest MI (data fidelity), VIF, QAB/F (visual perception), SD, SCD (contrast)",
+          "- \u2022 **Super-Resolution:** Superior performance at \u00d72 and \u00d74 scales vs. 9 SOTA methods"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Visual comparisons of stripe noise removal demonstrating superior restoration quality",
+            "placement_rationale": "Right column top showcases primary result category with clear visual evidence"
+          }
+        ],
+        "spatial_rationale": "Primary experimental results in right column top follows standard poster layout for results presentation"
+      },
+      {
+        "section_id": "composited_ablation",
+        "section_title": "Composited Degradation & Applications",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Composited Degradation:** Superior performance on TNO and RoadScene benchmarks with optimal MI, EN, SD, QAB/F values",
+          "- \u2022 **Data Efficiency:** Excellent metrics with only 20-50 training images (VIF, QAB/F remain high)",
+          "- \u2022 **Downstream Tasks:** 8% object detection accuracy improvement, enhanced depth estimation for distant objects"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_4",
+            "visual_purpose": "Super-resolution comparisons showing textural detail preservation at multiple scales",
+            "placement_rationale": "Complements figure_3 with second result category, completes right column with 43% total utilization"
+          }
+        ],
+        "spatial_rationale": "Additional validations and applications complete right column, figure_9 excluded (73% height) and converted to text summary"
+      }
+    ]
+  }
+}

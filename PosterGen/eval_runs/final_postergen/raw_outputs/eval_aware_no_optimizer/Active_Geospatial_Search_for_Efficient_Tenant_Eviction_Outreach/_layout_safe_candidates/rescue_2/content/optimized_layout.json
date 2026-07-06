@@ -1,0 +1,486 @@
+[
+  {
+    "column_id": 0,
+    "sections": [
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Tenant evictions threaten housing stability and are a major concern for many cities. Eviction rates in the",
+          "- While one way to mitigate eviction risks is through policy, a complementary approach canvasses households at risk"
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Introduction establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. Eviction rates in the US are rising, with an average of 3.6 million eviction cases filed annually. Eviction concerns are especially acute due to the inequitable impact on marginalized communities. Female, Black,",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Problem Formulation",
+            "section_type": "foundation",
+            "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+            "match_score": 0.227
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Our work is part of literature focusing on geospatial applications of optimization and AI in nonprofit and humanitarian domains, including collaborative recycling, food donation redistribution, disaster relief routing, micronutrient deficiency prediction, and anti-poaching measures. However, none can be directly applied to AGS for eviction risk",
+            "match_score": 0.212
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Tenant evictions threaten housing stability and are a major concern for many cities. Eviction rates in the US are rising, with an average of 3.6 million eviction cases filed annually. Eviction concerns are especially acute due to the.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. Eviction rates in the US are rising, with an average of 3.6 million eviction cases filed annually. Eviction concerns are especially acute due to the inequitable impact on marginalized communities. Female, Black,",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- While one way to mitigate eviction risks is through policy, a complementary approach canvasses households at risk to provide resources. However, canvassing is labor intensive, and we do not know a priori the risk of eviction for any given.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+              "match_score": 0.227
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- We introduce a novel Active Geospatial Search (AGS) framework. In AGS, an agent has a limited budget C to query locations embedded in a geographical area. Each query returns whether the location has a target property (impending eviction).",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+              "match_score": 0.227
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0,
+        "repair_note": "compressed_for_layout_rescue"
+      },
+      {
+        "section_id": "problem_formulation",
+        "section_title": "Problem Formulation",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and.",
+          "- Formally, a geospatial search task consists of K parcels embedded as points in geographic region. Each parcel i has feature vector xi and geospatial location li \u2208 R\u00b2. Attributes include visual data (satellite imagery) and tabular data.",
+          "- At search beginning, we have label information for subset of parcels from recent eviction history. We generate sequence of location queries {qt}, where each qt queries label yi at location i. Cost c(i,j) associated with querying parcel j."
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Problem Formulation establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Problem Formulation",
+            "section_type": "foundation",
+            "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Our work is part of literature focusing on geospatial applications of optimization and AI in nonprofit and humanitarian domains, including collaborative recycling, food donation redistribution, disaster relief routing, micronutrient deficiency prediction, and anti-poaching measures. However, none can be directly applied to AGS for eviction risk",
+            "match_score": 0.31
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. Eviction rates in the US are rising, with an average of 3.6 million eviction cases filed annually. Eviction concerns are especially acute due to the inequitable impact on marginalized communities. Female, Black,",
+            "match_score": 0.293
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Formally, a geospatial search task consists of K parcels embedded as points in geographic region. Each parcel i has feature vector xi and geospatial location li \u2208 R\u00b2. Attributes include visual data (satellite imagery) and tabular data.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- At search beginning, we have label information for subset of parcels from recent eviction history. We generate sequence of location queries {qt}, where each qt queries label yi at location i. Cost c(i,j) associated with querying parcel j.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 2
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Our work is part of literature focusing on geospatial applications of optimization and AI in nonprofit and",
+          "- Active Search: AGS builds on conventional active search, first proposed by Garnett et al. Previous work focused"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Related Work explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.53,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Our work is part of literature focusing on geospatial applications of optimization and AI in nonprofit and humanitarian domains, including collaborative recycling, food donation redistribution, disaster relief routing, micronutrient deficiency prediction, and anti-poaching measures. However, none can be directly applied to AGS for eviction risk",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Problem Formulation",
+            "section_type": "foundation",
+            "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+            "match_score": 0.22
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Experiments and Results",
+            "section_type": "evaluation",
+            "evidence_text": "Evaluation metric: Average Number of Targets (ANT) found within given budget. Two query cost settings: (i) uniform costs c(i,j)=1, (ii) distance-based costs proportional to Manhattan distance. Data from 26,700 properties across St. Louis City and County (July 2021-September 2022 for training, October-December 2022 for testing).",
+            "match_score": 0.186
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Our work is part of literature focusing on geospatial applications of optimization and AI in nonprofit and humanitarian domains, including collaborative recycling, food donation redistribution, disaster relief routing, micronutrient.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Our work is part of literature focusing on geospatial applications of optimization and AI in nonprofit and humanitarian domains, including collaborative recycling, food donation redistribution, disaster relief routing, micronutrient deficiency prediction, and anti-poaching measures. However, none can be directly applied to AGS for eviction risk",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Active Search: AGS builds on conventional active search, first proposed by Garnett et al. Previous work focused on developing nonmyopic algorithms and minimizing cost to find target class examples. Visual Active Search (VAS) was recently.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+              "match_score": 0.22
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Geospatial Applications of Visual Data: Geospatial information linked with images has proved useful for traffic modeling and remote sensing enhancement. Imagery as property information source is motivated by work using Flickr images for.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Our work is part of literature focusing on geospatial applications of optimization and AI in nonprofit and humanitarian domains, including collaborative recycling, food donation redistribution, disaster relief routing, micronutrient deficiency prediction, and anti-poaching measures. However, none can be directly applied to AGS for eviction risk",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1,
+        "repair_note": "compressed_for_layout_rescue"
+      }
+    ]
+  },
+  {
+    "column_id": 1,
+    "sections": [
+      {
+        "section_id": "proposed_approach",
+        "section_title": "Proposed Approach",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We model AGS as budget-constrained Markov Decision Process (MDP). Input state at time t includes: 1) aggregated feature vectors of K parcels, 2) outcomes of past search queries, 3) remaining budget Bt \u2264 C. Actions are choices over which.",
+          "- Small-Area Search: For small geographical areas with limited parcels K, we use REINFORCE algorithm to learn search policy \u03c8\u03b8(x,o,B). Policy comprises two components: 1) prediction module f\u03d5(x,o) outputting eviction probabilities, 2) search.",
+          "- Loss function: L_AGS = (L_RL + \u03bbL_BCE), balancing RL and supervised loss. Prediction module updated using binary cross-entropy after each query outcome."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section",
+            "is_key_visual": true
+          }
+        ],
+        "design_role": "method",
+        "reader_question": "How does Proposed Approach explain the core technical idea?",
+        "visual_role": "key_visual",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Proposed Approach",
+            "section_type": "method",
+            "evidence_text": "We model AGS as budget-constrained Markov Decision Process (MDP). Input state at time t includes: 1) aggregated feature vectors of K parcels, 2) outcomes of past search queries, 3) remaining budget Bt \u2264 C. Actions are choices over which parcels to query next, restricted to",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. Eviction rates in the US are rising, with an average of 3.6 million eviction cases filed annually. Eviction concerns are especially acute due to the inequitable impact on marginalized communities. Female, Black,",
+            "match_score": 0.22
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Problem Formulation",
+            "section_type": "foundation",
+            "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+            "match_score": 0.203
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 2: HAGS policy network architecture.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- We model AGS as budget-constrained Markov Decision Process (MDP). Input state at time t includes: 1) aggregated feature vectors of K parcels, 2) outcomes of past search queries, 3) remaining budget Bt \u2264 C. Actions are choices over which.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Proposed Approach",
+              "section_type": "method",
+              "evidence_text": "We model AGS as budget-constrained Markov Decision Process (MDP). Input state at time t includes: 1) aggregated feature vectors of K parcels, 2) outcomes of past search queries, 3) remaining budget Bt \u2264 C. Actions are choices over which parcels to query next, restricted to",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Small-Area Search: For small geographical areas with limited parcels K, we use REINFORCE algorithm to learn search policy \u03c8\u03b8(x,o,B). Policy comprises two components: 1) prediction module f\u03d5(x,o) outputting eviction probabilities, 2) search.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+              "match_score": 0.203
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Loss function: L_AGS = (L_RL + \u03bbL_BCE), balancing RL and supervised loss. Prediction module updated using binary cross-entropy after each query outcome.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Proposed Approach",
+              "section_type": "method",
+              "evidence_text": "We model AGS as budget-constrained Markov Decision Process (MDP). Input state at time t includes: 1) aggregated feature vectors of K parcels, 2) outcomes of past search queries, 3) remaining budget Bt \u2264 C. Actions are choices over which parcels to query next, restricted to",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 3
+      }
+    ]
+  },
+  {
+    "column_id": 2,
+    "sections": [
+      {
+        "section_id": "experiments_and_results",
+        "section_title": "Experiments and Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Evaluation metric: Average Number of Targets (ANT) found within given budget. Two query cost settings: (i) uniform costs c(i,j)=1, (ii) distance-based costs proportional to Manhattan distance. Data from 26,700 properties across St. Louis.",
+          "- Features from two sources: tabular data (eviction filings, owner info, property attributes, neighborhood features from ACS) and satellite imagery (NAIP, 60cm resolution, 214\u00d7214 patches). Multi-modal representation learning combines both.",
+          "- Baselines: Random, Greedy, Greedy by Unit Count, Greedy Adaptive, Conventional Active Search, and small-area AGS."
+        ],
+        "visual_assets": [],
+        "design_role": "result",
+        "reader_question": "What evidence in Experiments and Results proves the method works?",
+        "visual_role": "none",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Experiments and Results",
+            "section_type": "evaluation",
+            "evidence_text": "Evaluation metric: Average Number of Targets (ANT) found within given budget. Two query cost settings: (i) uniform costs c(i,j)=1, (ii) distance-based costs proportional to Manhattan distance. Data from 26,700 properties across St. Louis City and County (July 2021-September 2022 for training, October-December 2022 for testing).",
+            "match_score": 1.1
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Problem Formulation",
+            "section_type": "foundation",
+            "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+            "match_score": 0.276
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Tenant evictions threaten housing stability and are a major concern for many cities. Eviction rates in the US are rising, with an average of 3.6 million eviction cases filed annually. Eviction concerns are especially acute due to the inequitable impact on marginalized communities. Female, Black,",
+            "match_score": 0.241
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Evaluation metric: Average Number of Targets (ANT) found within given budget. Two query cost settings: (i) uniform costs c(i,j)=1, (ii) distance-based costs proportional to Manhattan distance. Data from 26,700 properties across St. Louis.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments and Results",
+              "section_type": "evaluation",
+              "evidence_text": "Evaluation metric: Average Number of Targets (ANT) found within given budget. Two query cost settings: (i) uniform costs c(i,j)=1, (ii) distance-based costs proportional to Manhattan distance. Data from 26,700 properties across St. Louis City and County (July 2021-September 2022 for training, October-December 2022 for testing).",
+              "match_score": 1.1
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Features from two sources: tabular data (eviction filings, owner info, property attributes, neighborhood features from ACS) and satellite imagery (NAIP, 60cm resolution, 214\u00d7214 patches). Multi-modal representation learning combines both.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments and Results",
+              "section_type": "evaluation",
+              "evidence_text": "Evaluation metric: Average Number of Targets (ANT) found within given budget. Two query cost settings: (i) uniform costs c(i,j)=1, (ii) distance-based costs proportional to Manhattan distance. Data from 26,700 properties across St. Louis City and County (July 2021-September 2022 for training, October-December 2022 for testing).",
+              "match_score": 1.1
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Baselines: Random, Greedy, Greedy by Unit Count, Greedy Adaptive, Conventional Active Search, and small-area AGS.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "foundation",
+              "evidence_text": "We consider discovering properties with tenants at risk of upcoming eviction filing, modeled as Active Geospatial Search (AGS). AGS involves sequential exploration and discovery to identify locations with target property given time and resource limits. Formally, a geospatial search task consists of K parcels embedded",
+              "match_score": 0.276
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4
+      }
+    ]
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the safety-critical need and three fundamental challenges in pose estimation. Middle column presents the two-stage framework with conformal prediction and uncertainty propagation. Right column validates statistical guarantees through empirical coverage and error bound analysis.",
+      "space_utilization_approach": "Three figures distributed across columns (figure_2 left, figure_1 middle, figure_3 right) with 8 sections balancing text density. Large figure_2 (47%) in left column paired with concise text. Medium figure_1 (15%) in middle allows detailed method explanation. Figure_3 (33%) in right supports results with moderate text.",
+      "column_balance_rationale": "Left column uses 47% height visual with 3 sections for problem context. Middle column uses smallest visual (15%) to accommodate 3 detailed method sections. Right column uses 33% visual with 2 sections for focused results presentation. All columns target 85-95% utilization."
+    },
+    "sections": [
+      {
+        "section_id": "research_motivation",
+        "section_title": "Research Motivation",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Safety-Critical Applications:** Object pose estimation enables autonomous driving, robotic manipulation, and space robotics",
+          "- \u25e6 Requires provably correct algorithms with performance guarantees",
+          "- \u25e6 Current methods operate as black boxes without uncertainty quantification"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Opens left column with high-level motivation to establish why statistical guarantees matter for safety-critical vision systems"
+      },
+      {
+        "section_id": "problem_challenges",
+        "section_title": "Three Key Challenges",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- C1: Keypoint Reliability** - Neural networks output arbitrarily wrong keypoints (outliers) without warning",
+          "- C2: Nonconvex Optimization** - RANSAC heuristics cannot guarantee global optimality and fail silently",
+          "- C3: Uncertainty Quantification** - No formal worst-case error bounds between estimation and groundtruth"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates ICP coverage validity showing Beta distribution concentration around 1-\u03b5 as calibration set size increases",
+            "placement_rationale": "Supports theoretical foundation for conformal prediction validity before introducing method details in middle column"
+          }
+        ],
+        "spatial_rationale": "Defines the three fundamental challenges (C1-C3) that existing two-stage methods fail to address, setting up the need for our solution"
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work Gap",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Two Paradigms:** Single-stage (direct regression) vs two-stage (keypoint detection + PnP optimization)",
+          "- \u25e6 Both perform well on benchmarks but lack provable uncertainty quantification",
+          "- \u2022 **Conformal Prediction:** Distribution-free uncertainty quantification without model assumptions"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes left column with context on existing approaches and identifies the gap our method fills in conformal prediction for high-dimensional pose estimation"
+      },
+      {
+        "section_id": "core_framework",
+        "section_title": "Core Framework",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Two-Stage Pipeline:** (1) Conformal keypoint detection creates prediction sets with guaranteed coverage",
+          "- \u25e6 Converts heatmap predictions into circular/elliptical sets covering groundtruth with 90% probability",
+          "- \u2022 **Uncertainty Propagation:** (2) Geometric propagation forms Pose UnceRtainty SEt (PURSE)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Shows complete pipeline from input image through conformalized keypoints to PURSE to average pose with error bounds",
+            "placement_rationale": "MANDATORY key_visual placement - anchors entire poster by showing the complete method workflow at top of middle column"
+          }
+        ],
+        "spatial_rationale": "CRITICAL: Contains key_visual (figure_1) as required. Top position in middle column ensures immediate visibility of core contribution. Highest importance level (1) assigned to this single section only."
+      },
+      {
+        "section_id": "conformal_detection",
+        "section_title": "Conformal Keypoint Detection",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- Inductive Conformal Prediction (ICP):** Provides set predictions with guaranteed probabilistic coverage",
+          "- \u25e6 Coverage guarantee: 1-\u03b5 \u2264 P[true label \u2208 prediction set] \u2264 1-\u03b5+1/(n+1)",
+          "- \u25e6 Requires only exchangeability assumption (weaker than i.i.d.)"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Details the first stage of the framework with technical specifics on ICP application to high-dimensional keypoint detection"
+      },
+      {
+        "section_id": "uncertainty_propagation",
+        "section_title": "Uncertainty Propagation",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **PURSE Formulation:** Nonconvex set defined by K quadratic and linear inequalities from keypoint constraints",
+          "- \u25e6 Groundtruth pose belongs to PURSE with 1-\u03b5 probability (same as keypoints)",
+          "- \u2022 **RANSAG Algorithm:** Samples from PURSE using P3P minimal solver, performs rotation/translation averaging"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes middle column with second stage details including PURSE formulation, sampling algorithm, and semidefinite relaxation for error bounds"
+      },
+      {
+        "section_id": "empirical_coverage",
+        "section_title": "Empirical Coverage Validation",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **LineMOD Occlusion Dataset:** Validated PURSE coverage at \u03b5=0.1 (90%) and \u03b5=0.4 (60%)",
+          "- \u25e6 Blue circles: PURSE covers groundtruth (never crosses diagonal y=x)",
+          "- \u25e6 Red squares: PURSE does not cover (expected \u03b5 fraction of cases)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Shows empirical coverage (left) and worst-case error bounds for rotation (middle) and translation (right) with diagonal correctness check",
+            "placement_rationale": "Primary results visual demonstrating both coverage validity and error bound correctness in single comprehensive figure"
+          }
+        ],
+        "spatial_rationale": "Opens right column with primary validation results showing the method achieves promised statistical guarantees on benchmark dataset"
+      },
+      {
+        "section_id": "error_bound_analysis",
+        "section_title": "Error Bound Analysis",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Worst-Case Bounds:** Maximum rotation and translation errors between average pose and groundtruth",
+          "- \u25e6 Computed via semidefinite relaxation of nonconvex PURSE distance maximization",
+          "- \u25e6 Points below diagonal y=x indicate correct bounds (bound \u2265 actual error)"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes right column with detailed analysis of error bound tightness and comparative accuracy performance without requiring additional visuals"
+      }
+    ]
+  }
+}

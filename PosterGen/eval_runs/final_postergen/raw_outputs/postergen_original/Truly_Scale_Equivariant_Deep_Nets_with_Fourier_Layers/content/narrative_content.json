@@ -1,0 +1,11 @@
+{
+  "and": "Computer vision models must recognize objects regardless of image resolution to ensure reliable performance. Recent networks attempt this scale-equivariance through weight-sharing and kernel resizing techniques.",
+  "but": "However, these approaches suffer from hidden errors because they ignore anti-aliasing during down-scaling, breaking scale consistency in practice.",
+  "therefore": "We introduce a Fourier-based architecture that formulates down-scaling directly in the discrete domain. This achieves absolute zero equivariance-error while maintaining competitive classification accuracy.",
+  "poster_hook": "Finally Achieving True Scale Equivariance with Zero Error",
+  "key_impact": "Enables robust vision systems that perform consistently across any image resolution while requiring less training data.",
+  "meta": {
+    "poster_title": "Truly Scale-Equivariant Deep Nets with Fourier Layers",
+    "authors": "M.A. Rahman, R.A. Yeh"
+  }
+}

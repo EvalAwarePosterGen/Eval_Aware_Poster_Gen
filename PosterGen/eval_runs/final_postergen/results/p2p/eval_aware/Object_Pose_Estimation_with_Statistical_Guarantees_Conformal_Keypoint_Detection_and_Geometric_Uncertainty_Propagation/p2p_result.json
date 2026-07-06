@@ -1,0 +1,111 @@
+{
+  "model": "eval_aware",
+  "file_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation",
+  "common": {
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "The poster title explicitly includes key terms such as 'Object Pose', 'Statistical Guarantees', and 'Conformal'.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The RANSAG algorithm is explicitly named and described as the method for computing the average pose.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "A pipeline diagram visually demonstrates the transformation from input heatmaps to circular or elliptical keypoint prediction sets.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The Pose Uncertainty Set (PURSE) is defined and visually represented (e.g., via 3D bounds or manifold plots).": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Experimental results include a plot or table validating that PURSE coverage probability matches the user-specified confidence level.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster layout logically separates sections into Motivation, Methodology (Conformal/Propagation), and Experimental Validation.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Worst-case error bounds are illustrated, showing the difference between average pose and groundtruth (e.g., using colored duck models).": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Quantitative results compare the average pose accuracy against representative baseline methods (e.g., PVNet or sparse keypoint methods).": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Visual elements clearly distinguish between probabilistic uncertainty sets and deterministic point estimates.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Key mathematical equations (e.g., nonconformity functions or coverage guarantees) are displayed legibly with defined variables.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.0,
+  "specific_score": 0.0,
+  "duration_seconds": 29.382
+}

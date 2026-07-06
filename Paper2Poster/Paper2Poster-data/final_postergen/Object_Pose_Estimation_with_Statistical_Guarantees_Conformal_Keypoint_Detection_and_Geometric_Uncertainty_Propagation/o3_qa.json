@@ -1,0 +1,1102 @@
+{
+    "detail": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the full title of the paper?",
+                "options": [
+                    "A. Object Pose Estimation with Statistical Guarantees: Conformal Keypoint Detection and Geometric Uncertainty Propagation",
+                    "B. Object Pose Estimation with Neural Guarantees: Conformal Keypoint Detection and Geometric Uncertainty Propagation",
+                    "C. Object Pose Estimation with Deep Learning Guarantees: Conformal Keypoint Detection and Geometric Uncertainty Propagation",
+                    "D. Object Pose Estimation with Geometric Guarantees: Conformal Keypoint Detection and Statistical Uncertainty Propagation"
+                ]
+            },
+            "Question 2": {
+                "question": "Who are the authors of this paper?",
+                "options": [
+                    "A. Heng Yang and Marco Pavone",
+                    "B. Marco Pavone and Kostas Daniilidis",
+                    "C. Heng Yang and Luca Carlone",
+                    "D. Heng Yang and Kostas Daniilidis"
+                ]
+            },
+            "Question 3": {
+                "question": "What is the affiliation of the authors?",
+                "options": [
+                    "A. MIT CSAIL",
+                    "B. Stanford University",
+                    "C. NVIDIA Research",
+                    "D. Google Research"
+                ]
+            },
+            "Question 4": {
+                "question": "What do safety-critical applications call for?",
+                "options": [
+                    "A. faster computer vision algorithms",
+                    "B. simpler computer vision algorithms",
+                    "C. cheaper computer vision algorithms",
+                    "D. provably correct computer vision algorithms"
+                ]
+            },
+            "Question 5": {
+                "question": "What is difficult to ensure regarding detected keypoints in Challenge (C1)?",
+                "options": [
+                    "A. ensure the detected keypoints are far from the groundtruth keypoints",
+                    "B. ensure the detected keypoints are identical to the groundtruth keypoints",
+                    "C. ensure the detected keypoints are close to the groundtruth keypoints",
+                    "D. ensure the detected keypoints are unrelated to the groundtruth keypoints"
+                ]
+            },
+            "Question 6": {
+                "question": "What does robust estimation in the second stage lead to in Challenge (C2)?",
+                "options": [
+                    "A. convex optimizations",
+                    "B. quadratic optimizations",
+                    "C. linear optimizations",
+                    "D. nonconvex optimizations"
+                ]
+            },
+            "Question 7": {
+                "question": "What is missing in existing algorithms regarding Challenge (C3)?",
+                "options": [
+                    "A. provably correct data augmentation",
+                    "B. provably correct image preprocessing",
+                    "C. provably correct uncertainty quantification",
+                    "D. provably correct model training"
+                ]
+            },
+            "Question 8": {
+                "question": "What does the proposed framework provide?",
+                "options": [
+                    "A. empirical guarantees",
+                    "B. heuristic guarantees",
+                    "C. approximate guarantees",
+                    "D. statistical guarantees"
+                ]
+            },
+            "Question 9": {
+                "question": "What does conformal keypoint detection convert heatmaps into?",
+                "options": [
+                    "A. triangular or polygonal prediction sets",
+                    "B. rectangular or square prediction sets",
+                    "C. circular or elliptical prediction sets",
+                    "D. linear or curved prediction sets"
+                ]
+            },
+            "Question 10": {
+                "question": "What does geometric uncertainty propagation lead to?",
+                "options": [
+                    "A. Pose Uncertainty Matrix ( PUM )",
+                    "B. Pose UnceRtainty SEt ( PURSE )",
+                    "C. Pose Uncertainty Vector ( PUV )",
+                    "D. Pose Uncertainty Graph ( PUG )"
+                ]
+            },
+            "Question 11": {
+                "question": "What does RANSAG compute?",
+                "options": [
+                    "A. an average pose",
+                    "B. a minimum pose",
+                    "C. a median pose",
+                    "D. a maximum pose"
+                ]
+            },
+            "Question 12": {
+                "question": "Which dataset is used to test the framework?",
+                "options": [
+                    "A. LineMOD Standard ( LMS ) dataset",
+                    "B. LineMOD Basic ( LMB ) dataset",
+                    "C. LineMOD Full ( LMF ) dataset",
+                    "D. LineMOD Occlusion ( LMO ) dataset"
+                ]
+            },
+            "Question 13": {
+                "question": "How many test images does the LM-O dataset contain?",
+                "options": [
+                    "A. 1500 test images",
+                    "B. 1214 test images",
+                    "C. 1000 test images",
+                    "D. 2000 test images"
+                ]
+            },
+            "Question 14": {
+                "question": "How many images were chosen for the calibration set?",
+                "options": [
+                    "A. 300 images",
+                    "B. 200 images",
+                    "C. 400 images",
+                    "D. 100 images"
+                ]
+            },
+            "Question 15": {
+                "question": "Why does the data collection method satisfy the exchangeability condition?",
+                "options": [
+                    "A. randomly divided the upper hemisphere and took at most one image per piece",
+                    "B. uniformly divided the upper hemisphere and took multiple images per piece",
+                    "C. uniformly divided the upper hemisphere and took at most one image per piece",
+                    "D. uniformly divided the lower hemisphere and took multiple images per piece"
+                ]
+            },
+            "Question 16": {
+                "question": "What does the first stage of the two-stage pipeline do?",
+                "options": [
+                    "A. applies semidefinite relaxation to compute worst-case error bounds",
+                    "B. detects (semantic) keypoints of the objects on the image",
+                    "C. computes the object pose by solving an optimization",
+                    "D. propagates the uncertainty in the keypoints to the object pose"
+                ]
+            },
+            "Question 17": {
+                "question": "What does the second stage of the two-stage pipeline do?",
+                "options": [
+                    "A. computes the object pose by solving an optimization known as Perspectiven -Points ( PnP )",
+                    "B. applies the statistical machinery of inductive conformal prediction",
+                    "C. converts heuristic keypoint detections into circular or elliptical prediction sets",
+                    "D. detects (semantic) keypoints of the objects on the image"
+                ]
+            },
+            "Question 18": {
+                "question": "What are the two designs of the nonconformity function provided?",
+                "options": [
+                    "A. Peak and Covariance",
+                    "B. Mean and Covariance",
+                    "C. Peak and Valley",
+                    "D. Peak and Variance"
+                ]
+            },
+            "Question 19": {
+                "question": "What form do the constraints on the keypoints take in the PURSE?",
+                "options": [
+                    "A. K quadratic inequalities",
+                    "B. K cubic inequalities",
+                    "C. K linear inequalities",
+                    "D. K exponential inequalities"
+                ]
+            },
+            "Question 20": {
+                "question": "What minimal solver does RANSAG leverage?",
+                "options": [
+                    "A. P5P",
+                    "B. PnP",
+                    "C. P4P",
+                    "D. P3P"
+                ]
+            },
+            "Question 21": {
+                "question": "What error rate values are tested in the experiments?",
+                "options": [
+                    "A. 0 . 1 and 0 . 4",
+                    "B. 0 . 2 and 0 . 5",
+                    "C. 0 . 2 and 0 . 4",
+                    "D. 0 . 1 and 0 . 5"
+                ]
+            },
+            "Question 22": {
+                "question": "What is the maximum trials T set in RANSAG?",
+                "options": [
+                    "A. 1500",
+                    "B. 500",
+                    "C. 1000",
+                    "D. 2000"
+                ]
+            },
+            "Question 23": {
+                "question": "How many most likely detections are chosen for the Covariance design?",
+                "options": [
+                    "A. 100",
+                    "B. 200",
+                    "C. 150",
+                    "D. 50"
+                ]
+            },
+            "Question 24": {
+                "question": "What is the runtime of computing the bounds via SDPs?",
+                "options": [
+                    "A. around 10 seconds",
+                    "B. around 1 second",
+                    "C. around 8 seconds",
+                    "D. around 5 seconds"
+                ]
+            },
+            "Question 25": {
+                "question": "What is the threshold for a successful pose estimation in the 2D projection metric?",
+                "options": [
+                    "A. below 20 pixels",
+                    "B. below 10 pixels",
+                    "C. below 5 pixels",
+                    "D. below 15 pixels"
+                ]
+            },
+            "Question 26": {
+                "question": "What does empirical coverage measure?",
+                "options": [
+                    "A. percentage of images whose groundtruth poses lie in ( PURSE )",
+                    "B. percentage of images whose groundtruth poses lie outside ( PURSE )",
+                    "C. percentage of images whose predicted poses lie outside ( PURSE )",
+                    "D. percentage of images whose predicted poses lie in ( PURSE )"
+                ]
+            },
+            "Question 27": {
+                "question": "How are the worst-case error bounds computed?",
+                "options": [
+                    "A. via a quadratic program (QP)",
+                    "B. via a mixed-integer program (MIP)",
+                    "C. via a semidefinite program (SDP)",
+                    "D. via a linear program (LP)"
+                ]
+            },
+            "Question 28": {
+                "question": "What metric is used for the success rates in Table 1?",
+                "options": [
+                    "A. 2D projection metric",
+                    "B. Translation error metric",
+                    "C. Rotation error metric",
+                    "D. 3D projection metric"
+                ]
+            },
+            "Question 29": {
+                "question": "What is the empirical coverage when epsilon is 0 . 1?",
+                "options": [
+                    "A. around 60%",
+                    "B. around 70%",
+                    "C. around 90%",
+                    "D. around 80%"
+                ]
+            },
+            "Question 30": {
+                "question": "What is the empirical coverage when epsilon is 0 . 4?",
+                "options": [
+                    "A. around 60%",
+                    "B. around 80%",
+                    "C. around 70%",
+                    "D. around 90%"
+                ]
+            },
+            "Question 31": {
+                "question": "What is the runtime of RANSAG?",
+                "options": [
+                    "A. above one second",
+                    "B. around ten seconds",
+                    "C. below one second",
+                    "D. around five seconds"
+                ]
+            },
+            "Question 32": {
+                "question": "What is the average success rate for gt-ball with epsilon = 0 . 1?",
+                "options": [
+                    "A. 61 . 06",
+                    "B. 67 . 33",
+                    "C. 70 . 71",
+                    "D. 60 . 90"
+                ]
+            },
+            "Question 33": {
+                "question": "What does Figure 1(a) show?",
+                "options": [
+                    "A. a Pose UnceRtainty SEt ( PURSE )",
+                    "B. an average pose",
+                    "C. an input image and heatmap detections",
+                    "D. circular or elliptical prediction sets"
+                ]
+            },
+            "Question 34": {
+                "question": "What does Figure 1(b) show?",
+                "options": [
+                    "A. a Pose UnceRtainty SEt ( PURSE )",
+                    "B. circular or elliptical prediction sets",
+                    "C. an average pose",
+                    "D. an input image and heatmap detections"
+                ]
+            },
+            "Question 35": {
+                "question": "What do the blue circles in Figure 3 plot?",
+                "options": [
+                    "A. cases where the PURSE does not cover the groundtruth",
+                    "B. cases where the PURSE is convex",
+                    "C. cases where the PURSE is empty",
+                    "D. cases where the PURSE covers the groundtruth pose"
+                ]
+            },
+            "Question 36": {
+                "question": "When do the prediction sets become larger?",
+                "options": [
+                    "A. when the heatmaps are uncertain",
+                    "B. when the heatmaps are certain",
+                    "C. when the heatmaps perform well on the calibration set",
+                    "D. when the heatmaps have low covariance"
+                ]
+            },
+            "Question 37": {
+                "question": "How does the average pose accuracy compare to representative methods?",
+                "options": [
+                    "A. achieves better or similar accuracy",
+                    "B. achieves significantly better accuracy",
+                    "C. achieves worse accuracy",
+                    "D. achieves significantly worse accuracy"
+                ]
+            },
+            "Question 38": {
+                "question": "How do success rates compare when using groundtruth bounding boxes?",
+                "options": [
+                    "A. similar success rates",
+                    "B. significantly worse success rates",
+                    "C. identical success rates",
+                    "D. significantly better success rates"
+                ]
+            },
+            "Question 39": {
+                "question": "What happens to the accuracy of the average pose when epsilon increases?",
+                "options": [
+                    "A. remains constant when /epsilon1 increases",
+                    "B. increases when /epsilon1 increases",
+                    "C. decreases when /epsilon1 increases",
+                    "D. fluctuates when /epsilon1 increases"
+                ]
+            },
+            "Question 40": {
+                "question": "Where are the baseline results adapted from in Table 1?",
+                "options": [
+                    "A. [71]",
+                    "B. [79]",
+                    "C. [72]",
+                    "D. [95]"
+                ]
+            },
+            "Question 41": {
+                "question": "Where was the theory validated?",
+                "options": [
+                    "A. COCO dataset",
+                    "B. ImageNet dataset",
+                    "C. LineMOD Standard dataset",
+                    "D. LineMOD Occlusion dataset"
+                ]
+            },
+            "Question 42": {
+                "question": "What will future research investigate regarding nonconformity?",
+                "options": [
+                    "A. worse nonconformity functions",
+                    "B. complex nonconformity functions",
+                    "C. simpler nonconformity functions",
+                    "D. better nonconformity functions"
+                ]
+            },
+            "Question 43": {
+                "question": "What other applications will future research investigate?",
+                "options": [
+                    "A. other vision problems",
+                    "B. other text problems",
+                    "C. other robotics problems",
+                    "D. other audio problems"
+                ]
+            },
+            "Question 44": {
+                "question": "What does the proposed pose estimator endow an estimation with?",
+                "options": [
+                    "A. provable and uncomputable worst-case error bounds",
+                    "B. heuristic and computable worst-case error bounds",
+                    "C. provable and computable best-case error bounds",
+                    "D. provable and computable worst-case error bounds"
+                ]
+            },
+            "Question 45": {
+                "question": "What is a drawback of the approach regarding prediction sets?",
+                "options": [
+                    "A. size of the prediction sets depends on the nonconformity function",
+                    "B. size of the prediction sets depends on the hardware",
+                    "C. size of the prediction sets depends on the dataset size",
+                    "D. size of the prediction sets depends on the model architecture"
+                ]
+            },
+            "Question 46": {
+                "question": "When are the bounds loose?",
+                "options": [
+                    "A. when the keypoint prediction sets are small",
+                    "B. when the keypoint prediction sets are convex",
+                    "C. when the keypoint prediction sets are empty",
+                    "D. when the keypoint prediction sets are large"
+                ]
+            },
+            "Question 47": {
+                "question": "What type of set is the PURSE?",
+                "options": [
+                    "A. linear set",
+                    "B. bounded set",
+                    "C. convex set",
+                    "D. nonconvex set"
+                ]
+            },
+            "Question 48": {
+                "question": "What does PURSE stand for?",
+                "options": [
+                    "A. Pose Uncertainty System Evaluation",
+                    "B. Pose Uncertainty Standard Error",
+                    "C. Pose Uncertainty Statistical Estimate",
+                    "D. Pose UnceRtainty SEt"
+                ]
+            },
+            "Question 49": {
+                "question": "What does RANSAG stand for?",
+                "options": [
+                    "A. RANdom SAmple Aggregation",
+                    "B. RANdom Sample averaGing",
+                    "C. RANdom SAmple averaGing",
+                    "D. RANdom SAmple averaging"
+                ]
+            },
+            "Question 50": {
+                "question": "What does ICP stand for?",
+                "options": [
+                    "A. inductive computer prediction",
+                    "B. inductive conformal prediction",
+                    "C. inductive computer processing",
+                    "D. inductive conformal processing"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "A. Object Pose Estimation with Statistical Guarantees: Conformal Keypoint Detection and Geometric Uncertainty Propagation",
+            "Question 2": "A. Heng Yang and Marco Pavone",
+            "Question 3": "C. NVIDIA Research",
+            "Question 4": "D. provably correct computer vision algorithms",
+            "Question 5": "C. ensure the detected keypoints are close to the groundtruth keypoints",
+            "Question 6": "D. nonconvex optimizations",
+            "Question 7": "C. provably correct uncertainty quantification",
+            "Question 8": "D. statistical guarantees",
+            "Question 9": "C. circular or elliptical prediction sets",
+            "Question 10": "B. Pose UnceRtainty SEt ( PURSE )",
+            "Question 11": "A. an average pose",
+            "Question 12": "D. LineMOD Occlusion ( LMO ) dataset",
+            "Question 13": "B. 1214 test images",
+            "Question 14": "B. 200 images",
+            "Question 15": "C. uniformly divided the upper hemisphere and took at most one image per piece",
+            "Question 16": "A. applies semidefinite relaxation to compute worst-case error bounds",
+            "Question 17": "A. computes the object pose by solving an optimization known as Perspectiven -Points ( PnP )",
+            "Question 18": "A. Peak and Covariance",
+            "Question 19": "A. K quadratic inequalities",
+            "Question 20": "A. P5P",
+            "Question 21": "A. 0 . 1 and 0 . 4",
+            "Question 22": "C. 1000",
+            "Question 23": "C. 150",
+            "Question 24": "C. around 8 seconds",
+            "Question 25": "C. below 5 pixels",
+            "Question 26": "B. percentage of images whose groundtruth poses lie outside ( PURSE )",
+            "Question 27": "C. via a semidefinite program (SDP)",
+            "Question 28": "B. Translation error metric",
+            "Question 29": "C. around 90%",
+            "Question 30": "A. around 60%",
+            "Question 31": "C. below one second",
+            "Question 32": "C. 70 . 71",
+            "Question 33": "C. an input image and heatmap detections",
+            "Question 34": "B. circular or elliptical prediction sets",
+            "Question 35": "C. cases where the PURSE is empty",
+            "Question 36": "D. when the heatmaps have low covariance",
+            "Question 37": "A. achieves better or similar accuracy",
+            "Question 38": "B. significantly worse success rates",
+            "Question 39": "A. remains constant when /epsilon1 increases",
+            "Question 40": "D. [95]",
+            "Question 41": "D. LineMOD Occlusion dataset",
+            "Question 42": "D. better nonconformity functions",
+            "Question 43": "B. other text problems",
+            "Question 44": "A. provable and uncomputable worst-case error bounds",
+            "Question 45": "A. size of the prediction sets depends on the nonconformity function",
+            "Question 46": "D. when the keypoint prediction sets are large",
+            "Question 47": "D. nonconvex set",
+            "Question 48": "A. Pose Uncertainty System Evaluation",
+            "Question 49": "C. RANdom SAmple averaGing",
+            "Question 50": "A. inductive computer prediction"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "B",
+            "Question 5": "B",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "C",
+            "Question 9": "C",
+            "Question 10": "C",
+            "Question 11": "C",
+            "Question 12": "D",
+            "Question 13": "D",
+            "Question 14": "D",
+            "Question 15": "D",
+            "Question 16": "E",
+            "Question 17": "E",
+            "Question 18": "E",
+            "Question 19": "E",
+            "Question 20": "E",
+            "Question 21": "F",
+            "Question 22": "F",
+            "Question 23": "F",
+            "Question 24": "F",
+            "Question 25": "G",
+            "Question 26": "G",
+            "Question 27": "G",
+            "Question 28": "G",
+            "Question 29": "H",
+            "Question 30": "H",
+            "Question 31": "H",
+            "Question 32": "H",
+            "Question 33": "I",
+            "Question 34": "I",
+            "Question 35": "I",
+            "Question 36": "I",
+            "Question 37": "J",
+            "Question 38": "J",
+            "Question 39": "J",
+            "Question 40": "J",
+            "Question 41": "K",
+            "Question 42": "K",
+            "Question 43": "K",
+            "Question 44": "K",
+            "Question 45": "L",
+            "Question 46": "L",
+            "Question 47": "L",
+            "Question 48": "M",
+            "Question 49": "M",
+            "Question 50": "M"
+        }
+    },
+    "understanding": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the primary research domain of this study?",
+                "options": [
+                    "A. Audio signal processing and speech recognition",
+                    "B. Natural language processing and text generation",
+                    "C. Computer vision and object pose estimation",
+                    "D. Database management and information retrieval"
+                ]
+            },
+            "Question 2": {
+                "question": "Which applications are mentioned as benefiting from object pose estimation?",
+                "options": [
+                    "A. Financial trading and stock prediction",
+                    "B. Augmented reality and autonomous driving",
+                    "C. Weather forecasting and climate modeling",
+                    "D. Medical diagnosis and drug discovery"
+                ]
+            },
+            "Question 3": {
+                "question": "What is a major challenge regarding detected keypoints in existing techniques?",
+                "options": [
+                    "A. They are only applicable to 2D images",
+                    "B. They require no neural networks to generate",
+                    "C. It is difficult to ensure they are close to the groundtruth",
+                    "D. They are always perfectly accurate"
+                ]
+            },
+            "Question 4": {
+                "question": "Why is robust estimation in the second stage considered challenging?",
+                "options": [
+                    "A. It requires no outlier rejection",
+                    "B. It leads to nonconvex optimizations",
+                    "C. It guarantees global optimality easily",
+                    "D. It leads to convex optimizations"
+                ]
+            },
+            "Question 5": {
+                "question": "What is the primary goal of the proposed framework?",
+                "options": [
+                    "A. To focus solely on single-stage pipelines",
+                    "B. To propose the first pose estimator with provable worst-case error bounds",
+                    "C. To reduce the size of neural networks",
+                    "D. To eliminate the need for calibration sets"
+                ]
+            },
+            "Question 6": {
+                "question": "What probability coverage does the method aim to guarantee for groundtruth keypoints?",
+                "options": [
+                    "A. A user-specified marginal probability",
+                    "B. A fixed 50% probability",
+                    "C. No probability guarantee is offered",
+                    "D. A probability dependent on image resolution"
+                ]
+            },
+            "Question 7": {
+                "question": "What is one of the fundamental changes injected into the two-stage paradigm?",
+                "options": [
+                    "A. Use of synthetic data only",
+                    "B. Conformal keypoint detection",
+                    "C. Removal of the second stage",
+                    "D. Manual keypoint annotation"
+                ]
+            },
+            "Question 8": {
+                "question": "What novel algorithm is developed to compute an average pose?",
+                "options": [
+                    "A. PnP",
+                    "B. RANSAC",
+                    "C. SDP",
+                    "D. RANSAG"
+                ]
+            },
+            "Question 9": {
+                "question": "What is the first stage of the proposed framework?",
+                "options": [
+                    "A. Conformal keypoint detection",
+                    "B. Rotation averaging",
+                    "C. Semidefinite relaxation",
+                    "D. Geometric uncertainty propagation"
+                ]
+            },
+            "Question 10": {
+                "question": "What is the second stage of the proposed framework?",
+                "options": [
+                    "A. Heatmap generation",
+                    "B. Data collection",
+                    "C. Image classification",
+                    "D. Geometric uncertainty propagation"
+                ]
+            },
+            "Question 11": {
+                "question": "What does the PURSE cover with valid probabilities?",
+                "options": [
+                    "A. The calibration set",
+                    "B. The training set",
+                    "C. The groundtruth pose",
+                    "D. The neural network weights"
+                ]
+            },
+            "Question 12": {
+                "question": "How does the average pose accuracy compare to representative methods?",
+                "options": [
+                    "A. It is not measured",
+                    "B. It achieves better or similar accuracy",
+                    "C. It is only accurate on synthetic data",
+                    "D. It is significantly worse"
+                ]
+            },
+            "Question 13": {
+                "question": "What does Figure 1 illustrate?",
+                "options": [
+                    "A. Probabilistically correct object pose estimation",
+                    "B. Hardware setup",
+                    "C. Network architecture details",
+                    "D. Training loss curves"
+                ]
+            },
+            "Question 14": {
+                "question": "In the visual example, what does the blue duck represent?",
+                "options": [
+                    "A. The groundtruth pose",
+                    "B. The average pose",
+                    "C. The worst rotation error",
+                    "D. The best translation error"
+                ]
+            },
+            "Question 15": {
+                "question": "Why are provably correct computer vision algorithms called for?",
+                "options": [
+                    "A. To improve image resolution",
+                    "B. To simplify code implementation",
+                    "C. For safety-critical applications",
+                    "D. To reduce computational cost"
+                ]
+            },
+            "Question 16": {
+                "question": "What does the method enable regarding error bounds?",
+                "options": [
+                    "A. Computable worst-case probabilistic error bounds",
+                    "B. Informal estimates only",
+                    "C. Bounds only for rotation",
+                    "D. Bounds only for translation"
+                ]
+            },
+            "Question 17": {
+                "question": "What is a drawback of the approach regarding prediction sets?",
+                "options": [
+                    "A. They cannot be computed",
+                    "B. Their size depends on the nonconformity function",
+                    "C. They require no calibration",
+                    "D. They are always too small"
+                ]
+            },
+            "Question 18": {
+                "question": "When might the error bounds become overly conservative?",
+                "options": [
+                    "A. When the keypoint prediction sets are large",
+                    "B. When the object is static",
+                    "C. When the calibration set is large",
+                    "D. When using groundtruth boxes"
+                ]
+            },
+            "Question 19": {
+                "question": "What is concluded about the theory validation?",
+                "options": [
+                    "A. It was validated on the LineMOD Occlusion dataset",
+                    "B. It was not validated empirically",
+                    "C. It was validated only in simulation",
+                    "D. It was validated on audio data"
+                ]
+            },
+            "Question 20": {
+                "question": "What is stated about the SDP relaxations in practice?",
+                "options": [
+                    "A. They are never exact",
+                    "B. They are almost always exact",
+                    "C. They require quantum computing",
+                    "D. They are too slow to use"
+                ]
+            },
+            "Question 21": {
+                "question": "Which statistical machinery is applied to convert heuristic detections?",
+                "options": [
+                    "A. Bayesian inference",
+                    "B. Inductive conformal prediction",
+                    "C. Frequentist hypothesis testing",
+                    "D. Linear regression analysis"
+                ]
+            },
+            "Question 22": {
+                "question": "What issue arises from using fast heuristics like RANSAC?",
+                "options": [
+                    "A. They cannot guarantee global optimality",
+                    "B. They guarantee global optimality",
+                    "C. They are too slow for real-time",
+                    "D. They require no outliers"
+                ]
+            },
+            "Question 23": {
+                "question": "What does the method propose to endow an estimation with?",
+                "options": [
+                    "A. Lower memory usage",
+                    "B. Simpler neural networks",
+                    "C. Faster runtime only",
+                    "D. Provable and computable worst-case error bounds"
+                ]
+            },
+            "Question 24": {
+                "question": "What is the name of the set that guarantees coverage of the groundtruth pose?",
+                "options": [
+                    "A. RANSAC",
+                    "B. PURSE",
+                    "C. PnP",
+                    "D. ICP"
+                ]
+            },
+            "Question 25": {
+                "question": "What shape are the prediction sets for keypoints conformalized into?",
+                "options": [
+                    "A. Circular or elliptical",
+                    "B. Linear or planar",
+                    "C. Spherical or cubic",
+                    "D. Rectangular or triangular"
+                ]
+            },
+            "Question 26": {
+                "question": "What happens to the empirical coverage when the calibration set size increases?",
+                "options": [
+                    "A. It becomes completely random",
+                    "B. It becomes independent of the target",
+                    "C. It decreases significantly",
+                    "D. It becomes more concentrated around the target probability"
+                ]
+            },
+            "Question 27": {
+                "question": "What does the red duck attain in the visual example?",
+                "options": [
+                    "A. The average pose",
+                    "B. The worst rotation error",
+                    "C. The best rotation error",
+                    "D. The worst translation error"
+                ]
+            },
+            "Question 28": {
+                "question": "What field has connections to the PURSE methodology?",
+                "options": [
+                    "A. Control theory",
+                    "B. Economics",
+                    "C. Biology",
+                    "D. Linguistics"
+                ]
+            },
+            "Question 29": {
+                "question": "What is discussed regarding tightening the bounds?",
+                "options": [
+                    "A. No future work is needed",
+                    "B. Challenges and opportunities are discussed",
+                    "C. It is impossible to tighten them",
+                    "D. They are already perfectly tight"
+                ]
+            },
+            "Question 30": {
+                "question": "What is the final conclusion regarding the average pose?",
+                "options": [
+                    "A. It is only useful for 2D poses",
+                    "B. It achieves better or similar accuracy as representative methods",
+                    "C. It requires no keypoints",
+                    "D. It is worse than all baselines"
+                ]
+            },
+            "Question 31": {
+                "question": "What type of problem is estimating object poses from images?",
+                "options": [
+                    "A. A problem only relevant to 2D graphics",
+                    "B. A fundamental problem in computer vision",
+                    "C. A problem unrelated to robotics",
+                    "D. A solved problem with no challenges"
+                ]
+            },
+            "Question 32": {
+                "question": "What is a challenge regarding uncertainty quantification in existing methods?",
+                "options": [
+                    "A. It is not needed for safety",
+                    "B. It is always computable",
+                    "C. It is too accurate",
+                    "D. There is no provably correct uncertainty quantification"
+                ]
+            },
+            "Question 33": {
+                "question": "What does the framework assume is available to generate heatmap predictions?",
+                "options": [
+                    "A. A physical sensor",
+                    "B. A manual annotator",
+                    "C. A random generator",
+                    "D. A neural network"
+                ]
+            },
+            "Question 34": {
+                "question": "What technique is applied to upper bound the worst-case errors?",
+                "options": [
+                    "A. Linear programming",
+                    "B. Gradient descent",
+                    "C. Monte Carlo simulation",
+                    "D. Semidefinite relaxation"
+                ]
+            },
+            "Question 35": {
+                "question": "What does RANSAG stand for?",
+                "options": [
+                    "A. Random Sample Consensus",
+                    "B. Robust Average Network",
+                    "C. RANdom SAmple averaGing",
+                    "D. Rapid Angle Sampling"
+                ]
+            },
+            "Question 36": {
+                "question": "What dataset is used to test the framework?",
+                "options": [
+                    "A. MNIST",
+                    "B. ImageNet",
+                    "C. LineMOD Occlusion",
+                    "D. COCO"
+                ]
+            },
+            "Question 37": {
+                "question": "What does Figure 1(a) represent?",
+                "options": [
+                    "A. The error bounds",
+                    "B. The calibration set",
+                    "C. An input image",
+                    "D. The final pose"
+                ]
+            },
+            "Question 38": {
+                "question": "What is a key feature missing in existing methods for safety-critical applications?",
+                "options": [
+                    "A. High accuracy",
+                    "B. Fast runtime",
+                    "C. Provably correct uncertainty quantification",
+                    "D. Color images"
+                ]
+            },
+            "Question 39": {
+                "question": "What is a limitation of conformal prediction in general?",
+                "options": [
+                    "A. It requires no data",
+                    "B. It is always too tight",
+                    "C. It cannot be used for regression",
+                    "D. The size of prediction sets may be conservative"
+                ]
+            },
+            "Question 40": {
+                "question": "What future research direction is mentioned?",
+                "options": [
+                    "A. Investigating better nonconformity functions",
+                    "B. Stopping all robotics applications",
+                    "C. Using only synthetic data",
+                    "D. Removing the need for images"
+                ]
+            },
+            "Question 41": {
+                "question": "What paradigm is described as popular for object pose estimation?",
+                "options": [
+                    "A. Single-stage pipeline only",
+                    "B. Manual estimation",
+                    "C. Two-stage pipeline",
+                    "D. Audio-based estimation"
+                ]
+            },
+            "Question 42": {
+                "question": "What happens when keypoints are unreliable in existing methods?",
+                "options": [
+                    "A. The system automatically corrects itself",
+                    "B. No error occurs",
+                    "C. The image is discarded",
+                    "D. The optimal pose may be far from the correct pose"
+                ]
+            },
+            "Question 43": {
+                "question": "What does conformal keypoint detection convert heatmaps into?",
+                "options": [
+                    "A. Text descriptions",
+                    "B. Audio signals",
+                    "C. Prediction sets",
+                    "D. Single point predictions"
+                ]
+            },
+            "Question 44": {
+                "question": "What is the PURSE described as mathematically?",
+                "options": [
+                    "A. A linear set",
+                    "B. A convex set",
+                    "C. An abstract nonconvex set",
+                    "D. A empty set"
+                ]
+            },
+            "Question 45": {
+                "question": "What does RANSAG leverage to solve the inverse problem?",
+                "options": [
+                    "A. The minimal solver P3P",
+                    "B. A neural network classifier",
+                    "C. The maximal solver PnP",
+                    "D. A random forest"
+                ]
+            },
+            "Question 46": {
+                "question": "What is observed when the error rate is increased from 0.1 to 0.4?",
+                "options": [
+                    "A. The coverage becomes invalid",
+                    "B. The error bounds get looser",
+                    "C. The accuracy drops to zero",
+                    "D. The error bounds get tightened"
+                ]
+            },
+            "Question 47": {
+                "question": "What do the blue circles in Figure 3 represent?",
+                "options": [
+                    "A. Failed experiments",
+                    "B. Cases where PURSE does not cover groundtruth",
+                    "C. Calibration data points",
+                    "D. Cases where PURSE covers the groundtruth pose"
+                ]
+            },
+            "Question 48": {
+                "question": "What does the method provide for object pose estimation?",
+                "options": [
+                    "A. Heuristic guesses",
+                    "B. Approximate solutions only",
+                    "C. Rigorous guarantees",
+                    "D. Visualizations only"
+                ]
+            },
+            "Question 49": {
+                "question": "What assumption is justified on the test dataset?",
+                "options": []
+            }
+        },
+        "answers": {
+            "Question 1": "C. Computer vision and object pose estimation",
+            "Question 2": "B. Augmented reality and autonomous driving",
+            "Question 3": "B. They require no neural networks to generate",
+            "Question 4": "C. It guarantees global optimality easily",
+            "Question 5": "C. To reduce the size of neural networks",
+            "Question 6": "A. A user-specified marginal probability",
+            "Question 7": "C. Removal of the second stage",
+            "Question 8": "C. SDP",
+            "Question 9": "D. Geometric uncertainty propagation",
+            "Question 10": "C. Image classification",
+            "Question 11": "C. The groundtruth pose",
+            "Question 12": "C. It is only accurate on synthetic data",
+            "Question 13": "C. Network architecture details",
+            "Question 14": "A. The groundtruth pose",
+            "Question 15": "C. For safety-critical applications",
+            "Question 16": "D. Bounds only for translation",
+            "Question 17": "B. Their size depends on the nonconformity function",
+            "Question 18": "A. When the keypoint prediction sets are large",
+            "Question 19": "B. It was not validated empirically",
+            "Question 20": "C. They require quantum computing",
+            "Question 21": "B. Inductive conformal prediction",
+            "Question 22": "A. They cannot guarantee global optimality",
+            "Question 23": "B. Simpler neural networks",
+            "Question 24": "C. PnP",
+            "Question 25": "D. Rectangular or triangular",
+            "Question 26": "A. It becomes completely random",
+            "Question 27": "C. The best rotation error",
+            "Question 28": "C. Biology",
+            "Question 29": "C. It is impossible to tighten them",
+            "Question 30": "B. It achieves better or similar accuracy as representative methods",
+            "Question 31": "B. A fundamental problem in computer vision",
+            "Question 32": "A. It is not needed for safety",
+            "Question 33": "D. A neural network",
+            "Question 34": "D. Semidefinite relaxation",
+            "Question 35": "B. Robust Average Network",
+            "Question 36": "A. MNIST",
+            "Question 37": "C. An input image",
+            "Question 38": "C. Provably correct uncertainty quantification",
+            "Question 39": "B. It is always too tight",
+            "Question 40": "C. Using only synthetic data",
+            "Question 41": "C. Two-stage pipeline",
+            "Question 42": "A. The system automatically corrects itself",
+            "Question 43": "A. Text descriptions",
+            "Question 44": "D. A empty set",
+            "Question 45": "A. The minimal solver P3P",
+            "Question 46": "B. The error bounds get looser",
+            "Question 47": "A. Failed experiments",
+            "Question 48": "D. Visualizations only",
+            "Question 49": ""
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "B",
+            "Question 4": "B",
+            "Question 5": "C",
+            "Question 6": "C",
+            "Question 7": "D",
+            "Question 8": "D",
+            "Question 9": "E",
+            "Question 10": "E",
+            "Question 11": "F",
+            "Question 12": "F",
+            "Question 13": "G",
+            "Question 14": "G",
+            "Question 15": "H",
+            "Question 16": "H",
+            "Question 17": "I",
+            "Question 18": "I",
+            "Question 19": "J",
+            "Question 20": "J",
+            "Question 21": "A",
+            "Question 22": "B",
+            "Question 23": "C",
+            "Question 24": "D",
+            "Question 25": "E",
+            "Question 26": "F",
+            "Question 27": "G",
+            "Question 28": "H",
+            "Question 29": "I",
+            "Question 30": "J",
+            "Question 31": "A",
+            "Question 32": "B",
+            "Question 33": "C",
+            "Question 34": "D",
+            "Question 35": "E",
+            "Question 36": "F",
+            "Question 37": "G",
+            "Question 38": "H",
+            "Question 39": "I",
+            "Question 40": "J",
+            "Question 41": "A",
+            "Question 42": "B",
+            "Question 43": "C",
+            "Question 44": "D",
+            "Question 45": "E",
+            "Question 46": "F",
+            "Question 47": "G",
+            "Question 48": "H",
+            "Question 49": "I"
+        }
+    }
+}

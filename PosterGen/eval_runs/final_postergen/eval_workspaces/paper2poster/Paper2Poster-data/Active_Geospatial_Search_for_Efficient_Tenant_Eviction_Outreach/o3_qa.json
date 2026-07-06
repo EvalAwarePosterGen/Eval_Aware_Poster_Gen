@@ -1,0 +1,1118 @@
+{
+    "detail": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the title of the poster?",
+                "options": [
+                    "A. Active Geospatial Search for Efficient Tenant Eviction Outreach",
+                    "B. Hierarchical Reinforcement Learning for Housing Stability",
+                    "C. Efficient Canvassing Strategies for Urban Areas",
+                    "D. Tenant Eviction Prediction Using Satellite Imagery"
+                ]
+            },
+            "Question 2": {
+                "question": "Which university is associated with author Anindya Sarkar?",
+                "options": [
+                    "A. Massachusetts Institute of Technology",
+                    "B. Brown School at Washington University",
+                    "C. Washington University in St. Louis",
+                    "D. George Mason University"
+                ]
+            },
+            "Question 3": {
+                "question": "How many authors are listed on the poster?",
+                "options": [
+                    "A. 4",
+                    "B. 6",
+                    "C. 5",
+                    "D. 7"
+                ]
+            },
+            "Question 4": {
+                "question": "Which school is Patrick J. Fowler affiliated with?",
+                "options": [
+                    "A. Department of Computer Science and Engineering",
+                    "B. Department of Computer Science and Engineering",
+                    "C. Division of Computational & Data Sciences",
+                    "D. Brown School at Washington University in St. Louis"
+                ]
+            },
+            "Question 5": {
+                "question": "What major concern do tenant evictions threaten?",
+                "options": [
+                    "A. Housing stability",
+                    "B. Economic growth",
+                    "C. Educational outcomes",
+                    "D. Public transportation"
+                ]
+            },
+            "Question 6": {
+                "question": "How much funding was allocated in housing assistance through the ERA program?",
+                "options": [
+                    "A. $56 billion",
+                    "B. $36 billion",
+                    "C. $66 billion",
+                    "D. $46 billion"
+                ]
+            },
+            "Question 7": {
+                "question": "What is the average number of eviction cases filed annually in the US?",
+                "options": [
+                    "A. 2.6 million",
+                    "B. 3.0 million",
+                    "C. 3.6 million",
+                    "D. 4.6 million"
+                ]
+            },
+            "Question 8": {
+                "question": "Which groups disproportionately experience eviction?",
+                "options": [
+                    "A. Female, Black, and families with children",
+                    "B. Elderly, Asian, and veterans",
+                    "C. Male, White, and singles",
+                    "D. Young, Hispanic, and students"
+                ]
+            },
+            "Question 9": {
+                "question": "What is the goal in AGS regarding the search budget?",
+                "options": [
+                    "A. Minimize the cost per query regardless of targets",
+                    "B. Maximize the total number of regions visited",
+                    "C. Minimize the total travel time between locations",
+                    "D. Maximize the total number of locations with the target property"
+                ]
+            },
+            "Question 10": {
+                "question": "What two factors does the search policy need to balance?",
+                "options": [
+                    "A. Exploration and exploitation",
+                    "B. Cost and benefit",
+                    "C. Privacy and utility",
+                    "D. Speed and accuracy"
+                ]
+            },
+            "Question 11": {
+                "question": "How many contributions are summarized in the introduction?",
+                "options": [
+                    "A. 2",
+                    "B. 3",
+                    "C. 5",
+                    "D. 4"
+                ]
+            },
+            "Question 12": {
+                "question": "What problem motivates the novel model of geospatial exploration?",
+                "options": [
+                    "A. Wildlife conservation",
+                    "B. Disaster relief routing",
+                    "C. Mitigating eviction risk",
+                    "D. Traffic congestion"
+                ]
+            },
+            "Question 13": {
+                "question": "From where are the neighborhood features obtained?",
+                "options": [
+                    "A. National Agriculture Imagery Program",
+                    "B. Municipal court filings",
+                    "C. Google Street View",
+                    "D. American Community Survey (ACS)"
+                ]
+            },
+            "Question 14": {
+                "question": "How many properties yielded the total for analysis?",
+                "options": [
+                    "A. 30000 properties",
+                    "B. 26700 properties",
+                    "C. 16000 properties",
+                    "D. 40000 properties"
+                ]
+            },
+            "Question 15": {
+                "question": "Which program provided the satellite imagery data?",
+                "options": [
+                    "A. National Agriculture Imagery Program (NAIP)",
+                    "B. Landsat",
+                    "C. Google Earth",
+                    "D. Sentinel-2"
+                ]
+            },
+            "Question 16": {
+                "question": "What time period is used for training all AGS and baseline approaches?",
+                "options": [
+                    "A. June 1, 2022, to August 31, 2022",
+                    "B. October 1, 2022, to December 31, 2022",
+                    "C. July 1, 2021, to September 30, 2022",
+                    "D. January 1, 2021, to March 31, 2022"
+                ]
+            },
+            "Question 17": {
+                "question": "What approach is proposed for scalable AGS?",
+                "options": [
+                    "A. Hierarchical reinforcement learning (RL) approach",
+                    "B. Supervised learning classification",
+                    "C. Genetic algorithm optimization",
+                    "D. Unsupervised clustering"
+                ]
+            },
+            "Question 18": {
+                "question": "What three components make up the input state at time t in the MDP?",
+                "options": [
+                    "A. Weather data, traffic data, and time of day",
+                    "B. Satellite image, court filing, and owner history",
+                    "C. Aggregated feature vectors, outcomes of past search queries, remaining budget",
+                    "D. Owner name, property value, and rent amount"
+                ]
+            },
+            "Question 19": {
+                "question": "How many levels of decision making does HAGS induce?",
+                "options": [
+                    "A. Three levels",
+                    "B. Two levels",
+                    "C. One level",
+                    "D. Four levels"
+                ]
+            },
+            "Question 20": {
+                "question": "What loss is used to update the prediction function f_phi?",
+                "options": [
+                    "A. Binary cross-entropy loss",
+                    "B. Mean squared error loss",
+                    "C. Hinge loss",
+                    "D. Cross-entropy loss"
+                ]
+            },
+            "Question 21": {
+                "question": "What is the smallest search budget listed in Table 1?",
+                "options": [
+                    "A. 20",
+                    "B. 15",
+                    "C. 50",
+                    "D. 25"
+                ]
+            },
+            "Question 22": {
+                "question": "Into how many regions is the entire search space divided in HAGS?",
+                "options": [
+                    "A. 200 regions",
+                    "B. 100 regions",
+                    "C. 267 regions",
+                    "D. 160 regions"
+                ]
+            },
+            "Question 23": {
+                "question": "How many parcels does each region contain in HAGS?",
+                "options": [
+                    "A. 50 parcels",
+                    "B. 75 parcels",
+                    "C. 150 parcels",
+                    "D. 100 parcels"
+                ]
+            },
+            "Question 24": {
+                "question": "What was the resolution of the captured images?",
+                "options": [
+                    "A. 45 centimeters",
+                    "B. 50 centimeters",
+                    "C. 60 centimeters",
+                    "D. 30 centimeters"
+                ]
+            },
+            "Question 25": {
+                "question": "What is the evaluation metric used?",
+                "options": [
+                    "A. Precision and Recall",
+                    "B. Total search time",
+                    "C. Cost per target",
+                    "D. Average number of targets (ANT)"
+                ]
+            },
+            "Question 26": {
+                "question": "What are the two query cost settings considered?",
+                "options": [
+                    "A. Time-based and distance-based",
+                    "B. Uniform query costs and distance-based cost",
+                    "C. Fixed and variable",
+                    "D. High cost and low cost"
+                ]
+            },
+            "Question 27": {
+                "question": "What mean positive rates are considered in the evaluation?",
+                "options": [
+                    "A. 10% and 20%",
+                    "B. 2.5% and 5%",
+                    "C. 1% and 5%",
+                    "D. 5% and 10%"
+                ]
+            },
+            "Question 28": {
+                "question": "What is the immediate reward for querying a parcel i?",
+                "options": [
+                    "A. The distance to the next parcel",
+                    "B. 1 if the queried parcel has the target property and 0 otherwise",
+                    "C. The predicted probability of eviction",
+                    "D. The cost of the query"
+                ]
+            },
+            "Question 29": {
+                "question": "What is the ANT for HAGS with a search budget of 15 in Table 1?",
+                "options": [
+                    "A. 8.00",
+                    "B. 10.25",
+                    "C. 8.75",
+                    "D. 7.50"
+                ]
+            },
+            "Question 30": {
+                "question": "What is the ANT for HAGS with a search budget of 300 in Table 3?",
+                "options": [
+                    "A. 2.5",
+                    "B. 2",
+                    "C. 1.5",
+                    "D. 3"
+                ]
+            },
+            "Question 31": {
+                "question": "What is the improvement range of HAGS over baselines in uniform-cost settings?",
+                "options": [
+                    "A. 20%-30%",
+                    "B. 3%-17%",
+                    "C. 10%-20%",
+                    "D. 1%-5%"
+                ]
+            },
+            "Question 32": {
+                "question": "What is the improvement range of HAGS over baselines in distance-based settings?",
+                "options": [
+                    "A. 20%-40%",
+                    "B. 42% to 70%",
+                    "C. 30%-50%",
+                    "D. 10%-30%"
+                ]
+            },
+            "Question 33": {
+                "question": "What does Figure 1 depict?",
+                "options": [
+                    "A. HAGS policy network architecture",
+                    "B. Eviction rate heatmap",
+                    "C. Policy network architecture",
+                    "D. Data distribution map"
+                ]
+            },
+            "Question 34": {
+                "question": "What does Figure 2 depict?",
+                "options": [
+                    "A. Training loss curve",
+                    "B. Search budget allocation",
+                    "C. Policy network architecture",
+                    "D. HAGS policy network architecture"
+                ]
+            },
+            "Question 35": {
+                "question": "Which features are slightly more useful in isolation than overhead images?",
+                "options": [
+                    "A. Geospatial features",
+                    "B. Visual features",
+                    "C. Structural (tabular) features",
+                    "D. Temporal features"
+                ]
+            },
+            "Question 36": {
+                "question": "What does the combination of structural and visual features provide?",
+                "options": [
+                    "A. A marginal decrease",
+                    "B. A tangible improvement",
+                    "C. No improvement",
+                    "D. A significant overhaul"
+                ]
+            },
+            "Question 37": {
+                "question": "How many baseline methods are explicitly listed in the numbered list in the Baseline Methods section?",
+                "options": [
+                    "A. 6",
+                    "B. 7",
+                    "C. 5",
+                    "D. 8"
+                ]
+            },
+            "Question 38": {
+                "question": "What is the ANT for Random with a search budget of 300 in Table 3?",
+                "options": [
+                    "A. 0.5",
+                    "B. 0",
+                    "C. 1",
+                    "D. 0.25"
+                ]
+            },
+            "Question 39": {
+                "question": "What is the ANT for AGS-TAB with a budget of 15 at 5% positive rate in Table 5?",
+                "options": [
+                    "A. 1.84",
+                    "B. 2.24",
+                    "C. 1.972",
+                    "D. 1.008"
+                ]
+            },
+            "Question 40": {
+                "question": "How does flat AGS perform compared to HAGS?",
+                "options": [
+                    "A. Better efficacy",
+                    "B. Equal efficacy",
+                    "C. Slightly better efficacy",
+                    "D. Poor efficacy compared to HAGS"
+                ]
+            },
+            "Question 41": {
+                "question": "By at least what percentage does the approach increase discovery compared to baselines?",
+                "options": [
+                    "A. At least 15%",
+                    "B. At least 5%",
+                    "C. At least 20%",
+                    "D. At least 10%"
+                ]
+            },
+            "Question 42": {
+                "question": "In some settings, by how much does the approach increase discovery?",
+                "options": [
+                    "A. Over 30%",
+                    "B. Over 50%",
+                    "C. Over 40%",
+                    "D. Over 20%"
+                ]
+            },
+            "Question 43": {
+                "question": "Whose effectiveness and timeliness could be dramatically increased?",
+                "options": [
+                    "A. Social service agencies",
+                    "B. Legal courts",
+                    "C. Real estate agents",
+                    "D. Landlord associations"
+                ]
+            },
+            "Question 44": {
+                "question": "What two phases achieve the increased discovery?",
+                "options": [
+                    "A. Training and testing phases",
+                    "B. Data collection and analysis phases",
+                    "C. Pretraining phase combined with an exploration phase",
+                    "D. Exploration and exploitation phases"
+                ]
+            },
+            "Question 45": {
+                "question": "Why does the non-hierarchical approach fail to scale?",
+                "options": [
+                    "A. Scales poorly as we consider large geographical areas",
+                    "B. Lacks reinforcement learning components",
+                    "C. Requires too much visual data",
+                    "D. Cannot handle tabular data"
+                ]
+            },
+            "Question 46": {
+                "question": "What issue arises with predictions using past data?",
+                "options": [
+                    "A. Predictions can rapidly become stale",
+                    "B. They are not accurate enough",
+                    "C. They are too expensive",
+                    "D. They require legal approval"
+                ]
+            },
+            "Question 47": {
+                "question": "What challenge exists regarding data availability?",
+                "options": [
+                    "A. Data is not formatted correctly",
+                    "B. Data is too large to store",
+                    "C. Data is protected by privacy laws",
+                    "D. Data we can use to train is not equally available everywhere"
+                ]
+            },
+            "Question 48": {
+                "question": "What does AGS stand for?",
+                "options": [
+                    "A. Advanced Geospatial Strategy",
+                    "B. Active geospatial search",
+                    "C. Active Geographic Search",
+                    "D. Automated Geospatial System"
+                ]
+            },
+            "Question 49": {
+                "question": "What does VAS stand for?",
+                "options": [
+                    "A. Virtual Area Search",
+                    "B. Visual Assessment Strategy",
+                    "C. Variable Active System",
+                    "D. Visual active search"
+                ]
+            },
+            "Question 50": {
+                "question": "What is an example of a target property in AGS?",
+                "options": [
+                    "A. Owner-occupied status",
+                    "B. High property value",
+                    "C. An impending eviction, high eviction risk, etc",
+                    "D. Large number of units"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "A. Active Geospatial Search for Efficient Tenant Eviction Outreach",
+            "Question 2": "C. Washington University in St. Louis",
+            "Question 3": "B. 6",
+            "Question 4": "D. Brown School at Washington University in St. Louis",
+            "Question 5": "A. Housing stability",
+            "Question 6": "D. $46 billion",
+            "Question 7": "C. 3.6 million",
+            "Question 8": "A. Female, Black, and families with children",
+            "Question 9": "D. Maximize the total number of locations with the target property",
+            "Question 10": "A. Exploration and exploitation",
+            "Question 11": "D. 4",
+            "Question 12": "C. Mitigating eviction risk",
+            "Question 13": "D. American Community Survey (ACS)",
+            "Question 14": "B. 26700 properties",
+            "Question 15": "A. National Agriculture Imagery Program (NAIP)",
+            "Question 16": "C. July 1, 2021, to September 30, 2022",
+            "Question 17": "A. Hierarchical reinforcement learning (RL) approach",
+            "Question 18": "C. Aggregated feature vectors, outcomes of past search queries, remaining budget",
+            "Question 19": "B. Two levels",
+            "Question 20": "A. Binary cross-entropy loss",
+            "Question 21": "B. 15",
+            "Question 22": "D. 160 regions",
+            "Question 23": "D. 100 parcels",
+            "Question 24": "C. 60 centimeters",
+            "Question 25": "D. Average number of targets (ANT)",
+            "Question 26": "B. Uniform query costs and distance-based cost",
+            "Question 27": "D. 5% and 10%",
+            "Question 28": "B. 1 if the queried parcel has the target property and 0 otherwise",
+            "Question 29": "B. 10.25",
+            "Question 30": "B. 2",
+            "Question 31": "B. 3%-17%",
+            "Question 32": "B. 42% to 70%",
+            "Question 33": "C. Policy network architecture",
+            "Question 34": "D. HAGS policy network architecture",
+            "Question 35": "C. Structural (tabular) features",
+            "Question 36": "B. A tangible improvement",
+            "Question 37": "C. 5",
+            "Question 38": "B. 0",
+            "Question 39": "C. 1.972",
+            "Question 40": "D. Poor efficacy compared to HAGS",
+            "Question 41": "B. At least 5%",
+            "Question 42": "B. Over 50%",
+            "Question 43": "A. Social service agencies",
+            "Question 44": "C. Pretraining phase combined with an exploration phase",
+            "Question 45": "A. Scales poorly as we consider large geographical areas",
+            "Question 46": "A. Predictions can rapidly become stale",
+            "Question 47": "D. Data we can use to train is not equally available everywhere",
+            "Question 48": "B. Active geospatial search",
+            "Question 49": "D. Visual active search",
+            "Question 50": "C. An impending eviction, high eviction risk, etc"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "B",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "C",
+            "Question 10": "C",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "D",
+            "Question 14": "D",
+            "Question 15": "D",
+            "Question 16": "D",
+            "Question 17": "E",
+            "Question 18": "E",
+            "Question 19": "E",
+            "Question 20": "E",
+            "Question 21": "F",
+            "Question 22": "F",
+            "Question 23": "F",
+            "Question 24": "F",
+            "Question 25": "G",
+            "Question 26": "G",
+            "Question 27": "G",
+            "Question 28": "G",
+            "Question 29": "H",
+            "Question 30": "H",
+            "Question 31": "H",
+            "Question 32": "H",
+            "Question 33": "I",
+            "Question 34": "I",
+            "Question 35": "I",
+            "Question 36": "I",
+            "Question 37": "J",
+            "Question 38": "J",
+            "Question 39": "J",
+            "Question 40": "J",
+            "Question 41": "K",
+            "Question 42": "K",
+            "Question 43": "K",
+            "Question 44": "K",
+            "Question 45": "L",
+            "Question 46": "L",
+            "Question 47": "L",
+            "Question 48": "M",
+            "Question 49": "M",
+            "Question 50": "M"
+        }
+    },
+    "understanding": {
+        "questions": {
+            "Question 1": {
+                "question": "What major concern do tenant evictions threaten in many cities according to the abstract?",
+                "options": [
+                    "A. Traffic congestion",
+                    "B. Housing stability",
+                    "C. Energy consumption",
+                    "D. Educational outcomes"
+                ]
+            },
+            "Question 2": {
+                "question": "Which communities disproportionately experience eviction according to the introduction?",
+                "options": [
+                    "A. Female, Black, and families with children",
+                    "B. High-income homeowners",
+                    "C. Commercial property owners",
+                    "D. Elderly individuals only"
+                ]
+            },
+            "Question 3": {
+                "question": "What program allocated $46 billion for housing assistance for low-income households has now been mostly spent?",
+                "options": [
+                    "A. Low Income Home Energy Assistance Program",
+                    "B. Section 8 vouchers",
+                    "C. Emergency Rental Assistance (ERA) program",
+                    "D. National Agriculture Imagery Program"
+                ]
+            },
+            "Question 4": {
+                "question": "What is the average number of eviction cases filed annually in the US mentioned in the text?",
+                "options": [
+                    "A. 3.6 million",
+                    "B. 2.4 million",
+                    "C. 1.5 million",
+                    "D. 3.0 million"
+                ]
+            },
+            "Question 5": {
+                "question": "What impact can exposure to unstable and substandard housing have on children?",
+                "options": [
+                    "A. Reduced need for legal representation",
+                    "B. Increased likelihood of homeownership",
+                    "C. Developmental effects that can follow them for the rest of their lives",
+                    "D. Immediate improvement in academic performance"
+                ]
+            },
+            "Question 6": {
+                "question": "Why is canvassing tenants at risk of eviction considered challenging?",
+                "options": [
+                    "A. It is labor intensive",
+                    "B. It requires expensive satellite imagery",
+                    "C. It requires specialized legal training",
+                    "D. It is prohibited by federal law"
+                ]
+            },
+            "Question 7": {
+                "question": "What is a key challenge regarding eviction risk knowledge prior to canvassing?",
+                "options": [
+                    "A. Landlords provide accurate risk assessments",
+                    "B. All data is publicly available",
+                    "C. We do not know, a priori, the risk of eviction for any given household",
+                    "D. Eviction rates are static over time"
+                ]
+            },
+            "Question 8": {
+                "question": "What trade-off is necessitated by the need to use a limited canvassing budget effectively?",
+                "options": [
+                    "A. Privacy versus transparency",
+                    "B. Speed versus accuracy of filings",
+                    "C. Cost versus quality of housing",
+                    "D. Exploration and exploitation"
+                ]
+            },
+            "Question 9": {
+                "question": "Why do predictions based on past data rapidly become stale?",
+                "options": [
+                    "A. Tenants move too frequently",
+                    "B. Eviction laws change weekly",
+                    "C. Data we can use to train is not equally available everywhere",
+                    "D. Models are too complex"
+                ]
+            },
+            "Question 10": {
+                "question": "What limitation do moratoria on evictions face currently according to the introduction?",
+                "options": [
+                    "A. They have now been lifted",
+                    "B. They only apply to commercial properties",
+                    "C. They are too expensive to enforce",
+                    "D. They increase rental rates"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the primary goal of the Active Geospatial Search (AGS) framework?",
+                "options": [
+                    "A. To reduce travel costs for canvassers",
+                    "B. To replace legal representation for tenants",
+                    "C. To predict eviction rates for entire cities",
+                    "D. To maximize the total number of locations with the target property identified within the limited search budget"
+                ]
+            },
+            "Question 12": {
+                "question": "What does the search policy in AGS aim to identify sequentially?",
+                "options": [
+                    "A. Property owners with multiple units",
+                    "B. Locations for new housing developments",
+                    "C. A sequence of rental units to canvas",
+                    "D. Optimal routes for delivery trucks"
+                ]
+            },
+            "Question 13": {
+                "question": "What is the objective of the optimization problem represented in the AGS model?",
+                "options": [
+                    "A. Reduce the number of eviction filings globally",
+                    "B. Identify as many target parcels as we can within the total budget constraint",
+                    "C. Minimize the cost of satellite imagery acquisition",
+                    "D. Maximize the number of legal representatives hired"
+                ]
+            },
+            "Question 14": {
+                "question": "What specific problem does the proposed hierarchical framework HAGS tackle?",
+                "options": [
+                    "A. Small-area search problems",
+                    "B. Visual data processing problems",
+                    "C. Legal representation problems",
+                    "D. Large-area search problems"
+                ]
+            },
+            "Question 15": {
+                "question": "What is the goal of reducing eviction risk mentioned in the work?",
+                "options": [
+                    "A. Providing information about financial and legal resources",
+                    "B. Reducing court filing fees",
+                    "C. Eliminating all rental agreements",
+                    "D. Increasing property values"
+                ]
+            },
+            "Question 16": {
+                "question": "What novel modeling framework is proposed for the eviction problem?",
+                "options": [
+                    "A. Conventional Active Search",
+                    "B. Visual Active Search (VAS)",
+                    "C. Hierarchical Clustering",
+                    "D. Active geospatial search (AGS)"
+                ]
+            },
+            "Question 17": {
+                "question": "What approach is proposed to learn a search policy for AGS that scales to large urban areas?",
+                "options": [
+                    "A. Randomized control trials",
+                    "B. Hierarchical reinforcement learning approach",
+                    "C. Manual rule-based systems",
+                    "D. Simple linear regression"
+                ]
+            },
+            "Question 18": {
+                "question": "What key building block composes the prediction and search modules?",
+                "options": [
+                    "A. Purely visual data analysis",
+                    "B. Static database queries",
+                    "C. Unsupervised clustering only",
+                    "D. RL loss for search, supervised loss for prediction"
+                ]
+            },
+            "Question 19": {
+                "question": "What contribution demonstrates the value of multimodal information in this context?",
+                "options": [
+                    "A. Visual data is useless alone",
+                    "B. Combination provides a tangible improvement",
+                    "C. Tabular data is always superior",
+                    "D. Data sources should be kept separate"
+                ]
+            },
+            "Question 20": {
+                "question": "What contribution demonstrates the efficacy of HAGS using eviction data?",
+                "options": [
+                    "A. Showing it uses fewer features than baselines",
+                    "B. Showing it requires less budget than random search",
+                    "C. Showing it runs faster than conventional AS",
+                    "D. Showing that it outperforms all baselines"
+                ]
+            },
+            "Question 21": {
+                "question": "How is the AGS problem modeled at a high level?",
+                "options": [
+                    "A. Budget-constrained Markov decision process",
+                    "B. Static classification task",
+                    "C. Unsupervised clustering problem",
+                    "D. Linear programming problem"
+                ]
+            },
+            "Question 22": {
+                "question": "What two key components comprise the search policy in the small-area approach?",
+                "options": [
+                    "A. Visual and tabular modules",
+                    "B. Prediction module and search module",
+                    "C. Training and testing modules",
+                    "D. Data collection and reporting modules"
+                ]
+            },
+            "Question 23": {
+                "question": "How does HAGS divide the geospatial area of interest?",
+                "options": [
+                    "A. Into regions, then into parcels",
+                    "B. Into random clusters",
+                    "C. Into individual streets only",
+                    "D. Into city blocks only"
+                ]
+            },
+            "Question 24": {
+                "question": "What algorithm is used to directly learn a search policy in the small-area setting?",
+                "options": [
+                    "A. Q-Learning algorithm",
+                    "B. REINFORCE algorithm",
+                    "C. A* Search algorithm",
+                    "D. Genetic Algorithm"
+                ]
+            },
+            "Question 25": {
+                "question": "What loss function is used to update the prediction function during the episode?",
+                "options": [
+                    "A. Hinge loss",
+                    "B. Binary cross-entropy loss",
+                    "C. Kullback-Leibler divergence",
+                    "D. Mean squared error loss"
+                ]
+            },
+            "Question 26": {
+                "question": "How does HAGS perform compared to baselines in uniform query cost settings?",
+                "options": [
+                    "A. It performs worse than random search",
+                    "B. It only works for small budgets",
+                    "C. It outperforms all baselines",
+                    "D. It performs equally to Greedy Adaptive"
+                ]
+            },
+            "Question 27": {
+                "question": "What is the range of improvement HAGS shows over the most competitive baseline in uniform-cost settings?",
+                "options": [
+                    "A. 1%-2%",
+                    "B. 10%-20%",
+                    "C. 3%-17%",
+                    "D. 50%-60%"
+                ]
+            },
+            "Question 28": {
+                "question": "How does HAGS perform when search costs are based on relative distances?",
+                "options": [
+                    "A. Performance decreases significantly",
+                    "B. Performance remains identical to uniform cost",
+                    "C. It fails to find any targets",
+                    "D. Even greater improvement over baselines"
+                ]
+            },
+            "Question 29": {
+                "question": "What is the improvement range of HAGS over baselines in distance-based search costs?",
+                "options": [
+                    "A. Approximately 5% to 10%",
+                    "B. Approximately 42% to 70%",
+                    "C. Approximately 80% to 90%",
+                    "D. Approximately 1% to 5%"
+                ]
+            },
+            "Question 30": {
+                "question": "Which baseline exhibits poor efficacy compared to HAGS in large-area search?",
+                "options": [
+                    "A. Flat AGS designed for small-area search",
+                    "B. Conventional active search",
+                    "C. Random search",
+                    "D. Greedy by unit count"
+                ]
+            },
+            "Question 31": {
+                "question": "What two sources are used to construct features associated with parcels?",
+                "options": [
+                    "A. Utility bills and tax records",
+                    "B. Tabular data and overhead (satellite) images",
+                    "C. Social media and news reports",
+                    "D. Census data and voter registration"
+                ]
+            },
+            "Question 32": {
+                "question": "What specific city and county data was used for the analysis?",
+                "options": [
+                    "A. San Francisco City and County",
+                    "B. Chicago City and County",
+                    "C. New York City and County",
+                    "D. St. Louis City and County"
+                ]
+            },
+            "Question 33": {
+                "question": "Which data source provides the satellite imagery used in the study?",
+                "options": [
+                    "A. Landsat Program",
+                    "B. Google Earth",
+                    "C. National Agriculture Imagery Program (NAIP)",
+                    "D. Sentinel-2"
+                ]
+            },
+            "Question 34": {
+                "question": "What qualitative question does the ablation study address?",
+                "options": [
+                    "A. Which algorithm runs fastest?",
+                    "B. How many regions should be used?",
+                    "C. To what extent is visual and structured (tabular) data contribute to decision efficacy",
+                    "D. How much does the model cost to train?"
+                ]
+            },
+            "Question 35": {
+                "question": "What finding suggests the value of multimodal information?",
+                "options": [
+                    "A. Integrating visual and tabular features meaningfully enhances search performance",
+                    "B. Tabular data is always better than visual",
+                    "C. Multimodal data increases computational cost without benefit",
+                    "D. Visual data is always better than tabular"
+                ]
+            },
+            "Question 36": {
+                "question": "What potential impact do these methods have on social service agencies?",
+                "options": [
+                    "A. Reduce the need for social workers",
+                    "B. Eliminate the need for funding",
+                    "C. Automate all legal proceedings",
+                    "D. Increase both the effectiveness and timeliness of door-to-door outreach"
+                ]
+            },
+            "Question 37": {
+                "question": "What can improve tenants' ability to pay rent and avoid eviction according to the introduction?",
+                "options": [
+                    "A. Increased property taxes",
+                    "B. Subsidies that help low-income tenants with utility payments",
+                    "C. Reduced legal representation",
+                    "D. Higher interest rates on loans"
+                ]
+            },
+            "Question 38": {
+                "question": "Why is providing information about legal representation instrumental?",
+                "options": [
+                    "A. Far fewer tenants than landlords have legal representation",
+                    "B. It guarantees eviction prevention",
+                    "C. It reduces court filing fees",
+                    "D. It is required by law"
+                ]
+            },
+            "Question 39": {
+                "question": "What broader literature does this work belong to?",
+                "options": [
+                    "A. Financial trading algorithms",
+                    "B. Urban traffic management",
+                    "C. Commercial real estate valuation",
+                    "D. Geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains"
+                ]
+            },
+            "Question 40": {
+                "question": "What does the search policy adapt online to?",
+                "options": [
+                    "A. Changes in weather conditions",
+                    "B. Fluctuations in stock markets",
+                    "C. Newly discovered information about evictions",
+                    "D. Updates in satellite imagery resolution"
+                ]
+            },
+            "Question 41": {
+                "question": "What limitation does the small-area RL approach face?",
+                "options": [
+                    "A. Requires too much visual data",
+                    "B. Cannot handle binary labels",
+                    "C. Scales poorly as we consider large geographical areas",
+                    "D. Is too simple for urban areas"
+                ]
+            },
+            "Question 42": {
+                "question": "Why can solutions to Visual Active Search (VAS) not be directly applied to AGS?",
+                "options": [
+                    "A. VAS is intimately tied to a visual representation",
+                    "B. VAS requires internet access",
+                    "C. VAS is too expensive",
+                    "D. VAS does not use reinforcement learning"
+                ]
+            },
+            "Question 43": {
+                "question": "What challenge exists regarding data availability for training predictive models?",
+                "options": [
+                    "A. Data is too old to be useful",
+                    "B. Data formats are incompatible",
+                    "C. Data we can use to train is not equally available everywhere",
+                    "D. Data is protected by copyright"
+                ]
+            },
+            "Question 44": {
+                "question": "What limitation is noted regarding the flat AGS approach in large-area settings?",
+                "options": [
+                    "A. It requires too many regions",
+                    "B. It is too slow to train",
+                    "C. It cannot use tabular data",
+                    "D. It exhibits poor efficacy compared to HAGS"
+                ]
+            },
+            "Question 45": {
+                "question": "What assumption in the small-area approach is considered unrealistic in practice?",
+                "options": [
+                    "A. Travel costs are zero",
+                    "B. All parcels have the same risk",
+                    "C. Number of candidate parcels is relatively small",
+                    "D. Budget is unlimited"
+                ]
+            },
+            "Question 46": {
+                "question": "What is the main conclusion regarding the proposed framework and algorithmic approach?",
+                "options": [
+                    "A. It is only useful for small cities",
+                    "B. It is considerably more effective at sequentially identifying eviction cases",
+                    "C. It requires no budget constraint",
+                    "D. It is less effective than random search"
+                ]
+            },
+            "Question 47": {
+                "question": "What is crucial to obtaining high efficacy at scale according to the results?",
+                "options": [
+                    "A. Removing the prediction module",
+                    "B. Inductive bias introduced in the hierarchical architecture",
+                    "C. Using only visual data",
+                    "D. Increasing the search budget indefinitely"
+                ]
+            },
+            "Question 48": {
+                "question": "What does the general pattern suggest about efficient balancing between exploration and exploitation?",
+                "options": [
+                    "A. It is most notable when there is scarcity in either budget or availability of targets",
+                    "B. It should be avoided in large areas",
+                    "C. It is irrelevant for eviction data",
+                    "D. It is only important for large budgets"
+                ]
+            },
+            "Question 49": {
+                "question": "What is the take-home message regarding the AGS framework's performance?",
+                "options": [
+                    "A. Increases the number of at-risk properties discovered as compared to several strong baselines",
+                    "B. Replaces the need for human canvassers",
+                    "C. Decreases the number of eviction filings overall",
+                    "D. Works best with uniform query costs only"
+                ]
+            },
+            "Question 50": {
+                "question": "What is the ultimate goal of reducing eviction risk mentioned in the conclusion?",
+                "options": [
+                    "A. Eliminating all rental housing",
+                    "B. Reducing government spending on housing",
+                    "C. Increasing property values for owners",
+                    "D. Increasing the number of tenants who are connected with legal aid"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "B. Housing stability",
+            "Question 2": "A. Female, Black, and families with children",
+            "Question 3": "C. Emergency Rental Assistance (ERA) program",
+            "Question 4": "A. 3.6 million",
+            "Question 5": "C. Developmental effects that can follow them for the rest of their lives",
+            "Question 6": "A. It is labor intensive",
+            "Question 7": "C. We do not know, a priori, the risk of eviction for any given household",
+            "Question 8": "D. Exploration and exploitation",
+            "Question 9": "C. Data we can use to train is not equally available everywhere",
+            "Question 10": "A. They have now been lifted",
+            "Question 11": "D. To maximize the total number of locations with the target property identified within the limited search budget",
+            "Question 12": "C. A sequence of rental units to canvas",
+            "Question 13": "B. Identify as many target parcels as we can within the total budget constraint",
+            "Question 14": "D. Large-area search problems",
+            "Question 15": "A. Providing information about financial and legal resources",
+            "Question 16": "D. Active geospatial search (AGS)",
+            "Question 17": "B. Hierarchical reinforcement learning approach",
+            "Question 18": "D. RL loss for search, supervised loss for prediction",
+            "Question 19": "B. Combination provides a tangible improvement",
+            "Question 20": "D. Showing that it outperforms all baselines",
+            "Question 21": "A. Budget-constrained Markov decision process",
+            "Question 22": "B. Prediction module and search module",
+            "Question 23": "A. Into regions, then into parcels",
+            "Question 24": "B. REINFORCE algorithm",
+            "Question 25": "B. Binary cross-entropy loss",
+            "Question 26": "C. It outperforms all baselines",
+            "Question 27": "C. 3%-17%",
+            "Question 28": "D. Even greater improvement over baselines",
+            "Question 29": "B. Approximately 42% to 70%",
+            "Question 30": "D. Greedy by unit count",
+            "Question 31": "D. Census data and voter registration",
+            "Question 32": "D. St. Louis City and County",
+            "Question 33": "B. Google Earth",
+            "Question 34": "C. To what extent is visual and structured (tabular) data contribute to decision efficacy",
+            "Question 35": "A. Integrating visual and tabular features meaningfully enhances search performance",
+            "Question 36": "D. Increase both the effectiveness and timeliness of door-to-door outreach",
+            "Question 37": "B. Subsidies that help low-income tenants with utility payments",
+            "Question 38": "A. Far fewer tenants than landlords have legal representation",
+            "Question 39": "D. Geospatial applications of optimization and artificial intelligence in nonprofit and humanitarian domains",
+            "Question 40": "C. Newly discovered information about evictions",
+            "Question 41": "C. Scales poorly as we consider large geographical areas",
+            "Question 42": "A. VAS is intimately tied to a visual representation",
+            "Question 43": "D. Data is protected by copyright",
+            "Question 44": "D. It exhibits poor efficacy compared to HAGS",
+            "Question 45": "C. Number of candidate parcels is relatively small",
+            "Question 46": "B. It is considerably more effective at sequentially identifying eviction cases",
+            "Question 47": "B. Inductive bias introduced in the hierarchical architecture",
+            "Question 48": "A. It is most notable when there is scarcity in either budget or availability of targets",
+            "Question 49": "A. Increases the number of at-risk properties discovered as compared to several strong baselines",
+            "Question 50": "D. Increasing the number of tenants who are connected with legal aid"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "A",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "B",
+            "Question 10": "B",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "C",
+            "Question 14": "C",
+            "Question 15": "C",
+            "Question 16": "D",
+            "Question 17": "D",
+            "Question 18": "D",
+            "Question 19": "D",
+            "Question 20": "D",
+            "Question 21": "E",
+            "Question 22": "E",
+            "Question 23": "E",
+            "Question 24": "E",
+            "Question 25": "E",
+            "Question 26": "F",
+            "Question 27": "F",
+            "Question 28": "F",
+            "Question 29": "F",
+            "Question 30": "F",
+            "Question 31": "G",
+            "Question 32": "G",
+            "Question 33": "G",
+            "Question 34": "G",
+            "Question 35": "G",
+            "Question 36": "H",
+            "Question 37": "H",
+            "Question 38": "H",
+            "Question 39": "H",
+            "Question 40": "H",
+            "Question 41": "I",
+            "Question 42": "I",
+            "Question 43": "I",
+            "Question 44": "I",
+            "Question 45": "I",
+            "Question 46": "J",
+            "Question 47": "J",
+            "Question 48": "J",
+            "Question 49": "J",
+            "Question 50": "J"
+        }
+    }
+}

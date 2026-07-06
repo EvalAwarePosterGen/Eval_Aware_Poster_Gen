@@ -1,0 +1,529 @@
+{
+    "avg_detail_accuracy": 0.52,
+    "avg_understanding_accuracy": 0.3469387755102041,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.52,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Top-left title section"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Top-left, under the title"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "Top-right logo"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Problem & Motivation section, first bullet"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Problem & Motivation section (inferred from 'Detected keypoints may be arbitrarily wrong')"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Worst-Case Error Bounds section (inferred from 'nonconvex maximization')"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Problem & Motivation section (inferred from 'No formal uncertainty quantification')"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Title and Our Core Method section"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "Our Core Method section"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Our Core Method and Uncertainty Propagation sections"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Our Core Method diagram (step d)"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Coverage Validation section"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Coverage Validation section"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Conformal Prediction Foundation graph legend"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Our Core Method section and diagram"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Our Core Method diagram and Uncertainty Propagation section"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Our Core Method section (inferred from 'circular/elliptical')"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Uncertainty Propagation section"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Coverage Validation section"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "A",
+                    "reference": "Uncertainty Propagation and Coverage Validation sections"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "Worst-Case Error Bounds section"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Coverage Validation section"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Coverage Validation section"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Our Core Method diagram (label a)"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Our Core Method diagram (label b)"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "Error Bound Analysis section and Worst-Case Error Bounds section"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "Inferred from Our Core Method section"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Coverage Validation section"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "D",
+                    "reference": "Takeaway box and Worst-Case Error Bounds section"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Error Bound Analysis section"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Uncertainty Propagation section"
+                },
+                "Question 48": {
+                    "answer": "D",
+                    "reference": "Uncertainty Propagation section"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Conformal Prediction Foundation section"
+                }
+            },
+            "understanding_accuracy": 0.3469387755102041,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Title: 'Object Pose Estimation...' and 'Problem & Motivation' section"
+                },
+                "Question 2": {
+                    "answer": "B",
+                    "reference": "'Problem & Motivation' section mentions 'safety-critical applications'"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "'Problem & Motivation' section: 'Detected keypoints may be arbitrarily wrong'"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "'Worst-Case Error Bounds' section: 'Converts nonconvex maximization...'"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Title and 'Problem & Motivation' section: 'lacks provable guarantees... worst-case error bounds'"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "'Conformal Prediction Foundation' and 'Coverage Validation' sections (epsilon parameter)"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "'Our Core Method' section: 'Two-Stage Innovation: Conformal keypoint detection...'"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "'Our Core Method' diagram: 'RANSAG' block"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "'Our Core Method' section and diagram (left side)"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "'Our Core Method' section and diagram (right side)"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "'Uncertainty Propagation' section: 'PURSE... contains groundtruth with probability 1-epsilon'"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "'Our Core Method' diagram (likely Figure 1) illustrates the pipeline"
+                },
+                "Question 14": {
+                    "answer": "A",
+                    "reference": "'Our Core Method' diagram (e) visualizes groundtruth (blue) vs worst-case (red)"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "'Problem & Motivation' section: 'safety-critical applications'"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "'Worst-Case Error Bounds' section: 'Computes upper bounds...'"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "'Error Bound Analysis' section implies size dependency via 'Conservative when... sets are large'"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "'Error Bound Analysis' section: 'Conservative when keypoint prediction sets are large'"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "'Coverage Validation' section: 'Validated on LineMOD Occlusion dataset'"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "'Conformal Prediction Foundation' section: 'Inductive conformal prediction'"
+                },
+                "Question 22": {
+                    "answer": "A",
+                    "reference": "'Worst-Case Error Bounds' section mentions 'nonconvex maximization'"
+                },
+                "Question 23": {
+                    "answer": "D",
+                    "reference": "Title and 'Takeaway' section: 'Statistical Guarantees'"
+                },
+                "Question 24": {
+                    "answer": "B",
+                    "reference": "'Uncertainty Propagation' section: 'PURSE Definition'"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "'Our Core Method' section: 'circular/elliptical prediction sets'"
+                },
+                "Question 26": {
+                    "answer": "D",
+                    "reference": "'Conformal Prediction Foundation' graph and formula (1/(n+1) term)"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "'Our Core Method' diagram (e): 'Worst-case error bounds'"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "'Error Bound Analysis' section discusses conservativeness (challenge)"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Title and CVPR Conference Logo"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "'Problem & Motivation' section: 'No formal uncertainty quantification'"
+                },
+                "Question 33": {
+                    "answer": "D",
+                    "reference": "'Our Core Method' diagram (purple block generating heatmaps)"
+                },
+                "Question 34": {
+                    "answer": "D",
+                    "reference": "'Worst-Case Error Bounds' section: 'SDP Relaxation'"
+                },
+                "Question 35": {
+                    "answer": "C",
+                    "reference": "'Our Core Method' diagram label 'RANSAG' (inferred from context)"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "'Coverage Validation' section: 'LineMOD Occlusion dataset'"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "'Our Core Method' diagram label (a): 'Input image & heatmaps'"
+                },
+                "Question 38": {
+                    "answer": "C",
+                    "reference": "'Problem & Motivation' section: 'lacks provable guarantees'"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "'Error Bound Analysis' section: 'Conservative when keypoint prediction sets are large'"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "'Error Bound Analysis' implies need for better sets (nonconformity)"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "'Problem & Motivation' section: 'Two-stage pose estimation'"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "'Problem & Motivation' section: 'keypoints may be arbitrarily wrong'"
+                },
+                "Question 43": {
+                    "answer": "C",
+                    "reference": "'Our Core Method' section: 'Converts heatmaps into... prediction sets'"
+                },
+                "Question 44": {
+                    "answer": "C",
+                    "reference": "'Uncertainty Propagation' section: 'Nonconvex set defined by...'"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "'Our Core Method' diagram (RANSAG implies minimal solver like P3P)"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "'Error Bound Analysis' section: 'Bounds tighten as epsilon increases from 0.1 to 0.4'"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "'Error Bound Analysis' section: 'Blue circles never cross y=x diagonal (bounds always exceed actual errors)'"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Title: '...with Statistical Guarantees'"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            }
+        }
+    }
+}

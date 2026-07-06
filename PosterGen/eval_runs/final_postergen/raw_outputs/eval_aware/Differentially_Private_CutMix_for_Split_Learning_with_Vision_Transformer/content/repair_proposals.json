@@ -1,0 +1,41 @@
+[
+  {
+    "action": "add_takeaway",
+    "section_id": "key_results",
+    "priority": 1,
+    "rationale": "Current text is meta-placeholder; replace with specific claim 'Highest accuracy compared to DP-SL' from paper_section_5.",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** We introduce DP-CutMixSL, which masks and mixes intermediate data patches with noise to protect privacy. This approach boosts security and communication efficiency while achieving",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "We introduce DP-CutMixSL, which masks and mixes intermediate data patches with noise to protect privacy. This approach boosts security and communication efficiency while achieving higher accuracy than existing Split Learning methods.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  },
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Vision Transformer (ViT) has started to outpace conventional CNN in computer vision tasks. However, privacy-preserving distributed learning with ViT presents challenges: Federated Learning (FL) becomes",
+      "- Key Problems:",
+      "- ViT lacks pooling and convolutional layers, making smashed data similar to raw data"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "move_section",
+    "section_id": "differential_privacy_analysis",
+    "priority": 2,
+    "rationale": "Section header assigns Middle but budget assigns Right; moving to Right balances column utilization (Left 0.26 vs Middle 0.62).",
+    "layout_safe_status": "pending",
+    "from": "middle",
+    "to": "right",
+    "requires_layout_validation": true
+  }
+]

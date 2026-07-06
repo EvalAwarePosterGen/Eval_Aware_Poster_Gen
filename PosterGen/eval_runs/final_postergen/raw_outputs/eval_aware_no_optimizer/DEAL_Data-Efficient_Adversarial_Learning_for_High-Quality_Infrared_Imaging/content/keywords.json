@@ -1,0 +1,56 @@
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": [
+        "DEAL"
+      ],
+      "bold": [
+        "thermal imaging",
+        "spiking neural networks",
+        "Infrared imaging",
+        "degradation factors"
+      ],
+      "italic": [
+        "adversarial",
+        "simultaneously"
+      ]
+    },
+    "method": {
+      "bold_contrast": [
+        "Adversarial formulation",
+        "dual interaction network"
+      ],
+      "bold": [
+        "mini-max optimization",
+        "thermal-specific degradations",
+        "STM",
+        "SSM"
+      ],
+      "italic": [
+        "hierarchical",
+        "paired"
+      ]
+    },
+    "results": {
+      "bold_contrast": [
+        "840 epochs",
+        "M3FD"
+      ],
+      "bold": [
+        "V100 GPU",
+        "Stripe Noise Restoration",
+        "Highest MI"
+      ],
+      "italic": [
+        "single"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 10,
+    "total_italic": 5,
+    "sections_processed": 3,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

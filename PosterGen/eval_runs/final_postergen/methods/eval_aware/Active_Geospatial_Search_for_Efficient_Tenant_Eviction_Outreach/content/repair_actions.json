@@ -1,0 +1,18 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "introduction",
+    "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+    "layout_health": 0.8073,
+    "overflow_count": 0,
+    "from": "left",
+    "to": "right"
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "experiments_and_data",
+    "rationale": "Metric issue flags right column lacks visual evidence; ensure strategy's compact tables are placed here for balance",
+    "layout_health": 0.8073,
+    "overflow_count": 0
+  }
+]

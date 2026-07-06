@@ -1,0 +1,101 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the privacy-accuracy conflict in ViT split learning. Middle column details the DP-CutMixSL solution and theoretical guarantees. Right column validates performance through accuracy, robustness, and scalability metrics.",
+      "space_utilization_approach": "Distribute 4 key visuals across columns (1-1-2) to anchor content while using text blocks to fill remaining vertical space. Middle column prioritizes the key workflow diagram at the top.",
+      "column_balance_rationale": "Left column focuses on problem context (2 sections). Middle column details core innovation (2 sections). Right column provides comprehensive validation (3 sections) to balance visual density with two performance figures."
+    },
+    "sections": [
+      {
+        "section_id": "left_top_problem",
+        "section_title": "Privacy Challenge & Motivation",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **ViT Privacy Risk:** Split learning smashed data resembles raw inputs due to lack of pooling layers",
+          "- \u25e6 Enables severe reconstruction attacks on edge devices",
+          "- \u2022 **Existing Trade-off:** Current methods sacrifice accuracy for privacy or vice versa"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates vulnerability of smashed data compared to raw images across interpolation schemes",
+            "placement_rationale": "Visually defines the problem context at the start of the reading flow"
+          }
+        ],
+        "spatial_rationale": "Anchors the left column with the problem statement and visual evidence of privacy leakage risks."
+      },
+      {
+        "section_id": "left_bottom_contribution",
+        "section_title": "DP-CutMixSL Contribution",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "- \u2022 **Core Innovation:** Patch-level randomized CutMix for inter-client interpolation",
+          "- \u25e6 Injects Gaussian noise into smashed data before aggregation",
+          "- \u2022 **Key Benefit:** Amplifies differential privacy guarantees while maintaining high accuracy"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes the foundation column with a concise summary of the proposed solution before moving to methodology."
+      },
+      {
+        "section_id": "middle_top_method",
+        "section_title": "Core Methodology Overview",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Patch-Level Mixing:** Mixer generates random binary sequences controlling patch masking per client",
+          "- \u25e6 Mutually exclusive masking ensures no blank patches in aggregated data",
+          "- \u2022 **DP Mechanism:** Gaussian noise applied to Cutout smashed data prior to server upload"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Schematic illustration of the complete DP-CutMixSL operational workflow",
+            "placement_rationale": "MANDATORY KEY VISUAL: Anchors the middle column and explains the core technical contribution visually"
+          }
+        ],
+        "spatial_rationale": "Primary methodological section placed centrally at top priority with the key visual to maximize impact."
+      },
+      {
+        "section_id": "middle_bottom_privacy",
+        "section_title": "Differential Privacy Analysis",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Theoretical Guarantee:** DP-CutMix amplifies privacy upper-bounded by DP-MixSL baseline",
+          "- \u25e6 R\u00e9nyi Differential Privacy (RDP) bounds derived for all SL variants",
+          "- \u2022 **Privacy Budget:** \u03b5CutMix(\u03b1) provides tighter bound than DP-SL due to interpolation distortion"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Supports the core method with theoretical"
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Motivation: Privacy-Preserving Distributed ML for ViT. Edge devices generate vast amounts of fresh data. Federated learning (FL) keeps raw data locally while exchanging model parameters, but ViT's large model size imposes excessive energy.",
+          "- Contributions: DP-CutMixSL is a differentially private SL framework with ViT via patch-level randomized CutMix. Each device injects random Gaussian noise into smashed data, followed by punching randomly selected patches, yielding Cutout."
+        ],
+        "visual_assets": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.32,
+    "avg_understanding_accuracy": 0.4,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.32,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 1,
+                    "accuracy": 0.5
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Title at the top-left of the poster"
+                },
+                "Question 2": {
+                    "answer": "B",
+                    "reference": "Author names listed under the title (M.A. Rahman)"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Purdue University logo at the top-right"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Abstract section: 'consideration of anti-aliasing'"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Abstract: 'adapt to changes in image resolution'; Introduction: 'object in the image is scaled'"
+                },
+                "Question 8": {
+                    "answer": "C",
+                    "reference": "Approach section: 'Our goal is to design truly scale-equivariant deep nets'"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Abstract section: 'formulate downscaling in the discrete domain'"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Abstract section: 'propose a novel architecture based on Fourier'"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Experiments section: 'We conduct experiments'"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Experiments section: 'MNIST-scale and STL-10 datasets'"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Title and Approach section: 'Fourier Layers'"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Experiments section: 'using ideal downsampling'"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Approach section: 'convolution layer, non-linearities, and pooling layers'"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Approach section: 'constrain the degree of freedom'"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Experiments section: 'Classification accuracy for task performance'"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "Preliminaries section: 'F: R^N -> C^N'"
+                }
+            },
+            "understanding_accuracy": 0.4,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Abstract section, first bullet point"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Abstract section, first bullet point"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Title and Abstract section"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Introduction section, last bullet point"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Abstract section, second bullet point (implied by solution)"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Introduction section, last bullet point"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Introduction section, last bullet point"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Approach section, first bullet point"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Title ('Truly') and Approach section"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Abstract section, second bullet point"
+                },
+                "Question 15": {
+                    "answer": "D",
+                    "reference": "Title and Approach section"
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Abstract section, second bullet point"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Abstract section, second bullet point"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Approach section, first bullet point"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "Title"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Approach section, first bullet point"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "Approach section, last bullet point"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "B",
+                    "reference": "Introduction section, first bullet point"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "A",
+                    "reference": "Abstract section, second bullet point"
+                },
+                "Question 48": {
+                    "answer": "D",
+                    "reference": "Title"
+                },
+                "Question 49": {
+                    "answer": "D",
+                    "reference": "Introduction section, first bullet point"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            }
+        }
+    }
+}

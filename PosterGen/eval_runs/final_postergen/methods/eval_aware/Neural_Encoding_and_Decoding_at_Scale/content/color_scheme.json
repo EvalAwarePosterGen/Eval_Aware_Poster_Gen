@@ -1,0 +1,8 @@
+{
+  "theme": "#1A3F80",
+  "mono_light": "#e6e9ef",
+  "mono_dark": "#1e2f4d",
+  "text": "#000000",
+  "text_on_theme": "#FFFFFF",
+  "contrast": "#7f5813"
+}

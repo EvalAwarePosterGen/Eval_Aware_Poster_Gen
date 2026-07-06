@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.34,
+    "avg_understanding_accuracy": 0.54,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.34,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Title at the top of the poster"
+                },
+                "Question 2": {
+                    "answer": "B",
+                    "reference": "Author list under title: 'M.A. Rahman'"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Purdue University logo at the top right"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Key Innovation bullet: 'Formulates down-scaling directly in discrete domain with anti-aliasing'"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 8": {
+                    "answer": "C",
+                    "reference": "Title and 'Achieves absolute zero end-to-end scale-equivariance error' bullet"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Zero Equivariance Error section: 'Scale consistency rate: 0.9716'"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Zero Equivariance Error section mentions 'MNIST-scale'"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Title and 'Our Fourier Architecture' section"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Diagram labels 'Ideal Down-sampling'"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "Technical Implementation section: 'Lower frequency output must not depend on higher frequency input'"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Key Innovation bullet: 'enforce localized kernels in frequency domain'"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Zero Equivariance Error section: '0.9889 accuracy'"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Zero Equivariance Error section: '0.9889 accuracy'"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Zero Equivariance Error section: 'Zero equivariance error'"
+                },
+                "Question 32": {
+                    "answer": "C",
+                    "reference": "Zero Equivariance Error section: 'Scale consistency rate: 0.9716'"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Zero Equivariance Error section: 'Zero equivariance error'"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Section Title 'Zero Equivariance Error' and bullet 'Achieves absolute zero end-to-end scale-equivariance error'"
+                },
+                "Question 43": {
+                    "answer": "D",
+                    "reference": "Zero Equivariance Error section: 'Scale consistency rate'"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            },
+            "understanding_accuracy": 0.54,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title and images of digits/CNN mention"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Our Fourier Architecture section (Regular CNN has Red X)"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Our Fourier Architecture section (with anti-aliasing)"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Title and Our Fourier Architecture section"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Our Fourier Architecture section (absolute zero)"
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "Zero Equivariance Error section (Scale consistency rate)"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Our Fourier Architecture section (discrete domain)"
+                },
+                "Question 15": {
+                    "answer": "D",
+                    "reference": "Title and Our Fourier Architecture section"
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Our Fourier Architecture section (Formulates down-scaling directly in discrete domain)"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Our Fourier Architecture section (with anti-aliasing)"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Our Fourier Architecture section (Spatially local Fourier layers)"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "Title (Fourier Layers)"
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "Zero Equivariance Error section (mentions accuracy)"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "Our Fourier Architecture section (enforce localized kernels)"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Zero Equivariance Error section (Zero equivariance error)"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Zero Equivariance Error section (highest among baselines)"
+                },
+                "Question 28": {
+                    "answer": "C",
+                    "reference": "Robustness & Efficiency section (limited training samples)"
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Zero Equivariance Error section (Scale consistency rate vs existing methods)"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "Our Fourier Architecture diagram (Regular CNN has Red X)"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Images in Our Fourier Architecture and Zero Equivariance Error sections"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "A",
+                    "reference": "Robustness & Efficiency section (Data Efficiency)"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "B",
+                    "reference": "Our Fourier Architecture section (end-to-end scale-equivariance error)"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Zero Equivariance Error section (Zero equivariance error)"
+                },
+                "Question 47": {
+                    "answer": "A",
+                    "reference": "Our Fourier Architecture section (down-scaling directly in discrete domain)"
+                },
+                "Question 48": {
+                    "answer": "D",
+                    "reference": "Title (Fourier Layers)"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "Zero Equivariance Error section (Scale consistency rate)"
+                },
+                "Question 50": {
+                    "answer": "A",
+                    "reference": "Zero Equivariance Error section (highest among baselines)"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "proposal_count": 2,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "introduction",
+      "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+      "layout_health": 0.7683,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "multimodal_agent_architecture",
+      "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+      "layout_health": 0.7683,
+      "overflow_count": 0
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.7338,
+    "layout_health": 0.5024,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 1.0041,
+      "middle": 0.437,
+      "right": 0.2019
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.787,
+    "layout_health": 0.7683,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.6847,
+      "middle": 0.437,
+      "right": 0.5213
+    }
+  }
+}

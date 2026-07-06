@@ -1,0 +1,11 @@
+{
+  "and": "LLM watermarking protects copyright and prevents misuse by embedding hidden signals in generated text. Current techniques prioritize robustness and text quality while assuming the watermarking service itself remains hidden.",
+  "but": "However, providers may hide watermarking to avoid user backlash, leaving users unaware if their interactions are being tracked. No existing method allows users to identify watermarked LLM services through simple interaction.",
+  "therefore": "We introduce Water-Probe, the first unified method to detect watermarked LLMs using crafted prompts that reveal consistent biases. Experiments confirm high detection accuracy across all mainstream algorithms, leading to our proposed Water-Bag strategy for enhanced secrecy.",
+  "poster_hook": "Is Your AI Conversation Being Secretly Watermarked?",
+  "key_impact": "Ensures transparency in AI services and guides future watermark design to balance detection capabilities with user privacy.",
+  "meta": {
+    "poster_title": "Can Watermarked LLMs Be Identified by Users via Crafted Prompts?",
+    "authors": "A. Liu, S. Guan, Y. Liu, L. Pan, Y. Zhang, L. Fang, L. Wen, P.S. Yu, X. Hu"
+  }
+}

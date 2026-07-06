@@ -1,0 +1,11 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "introduction",
+    "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+    "layout_health": 0.8648,
+    "overflow_count": 0,
+    "from": "left",
+    "to": "right"
+  }
+]

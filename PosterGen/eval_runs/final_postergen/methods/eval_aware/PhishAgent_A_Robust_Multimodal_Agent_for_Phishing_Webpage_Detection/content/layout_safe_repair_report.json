@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "proposal_count": 2,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "related_work",
+      "rationale": "Right column utilization is 0.0%; moving Related Work balances layout (visual_balance 0.3333).",
+      "layout_health": 0.6852,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "abstract",
+      "rationale": "PaperQuiz coverage is 0.725; adding a takeaway compensates for missing Results section.",
+      "layout_health": 0.6949,
+      "overflow_count": 0
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.6127,
+    "layout_health": 0.0207,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 1.045,
+      "middle": 0.8366,
+      "right": 0.0
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.7503,
+    "layout_health": 0.6949,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7475,
+      "middle": 0.8366,
+      "right": 0.3448
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "The poster identifies the lack of anti-aliasing in prior discrete down-scaling as the core problem.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster visually or textually defines Ideal Downsampling using frequency domain filtering.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster lists the three proposed scale-equivariant modules: Fourier layer, non-linearity, and pooling.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster explains the classifier design choice of scale-consistency over scale-invariance.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster prominently displays the achievement of zero end-to-end equivariance error.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster includes a results table comparing accuracy against baselines like SESN, DISCO, or CNN.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster includes a visual comparison of feature maps across different resolutions.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster specifies the use of MNIST-scale and STL-10 datasets for evaluation.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster presents the frequency dependency condition for scale-equivariance.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster maintains a logical flow from problem formulation to method architecture to experimental results.",
+      "max_score": 5
+    }
+  ]
+}

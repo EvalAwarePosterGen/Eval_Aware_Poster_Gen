@@ -1,0 +1,126 @@
+{
+  "_page_2_Table_3.jpeg": {
+    "block_id": "/page/2/Table/3",
+    "block_type": "Table",
+    "captions": [],
+    "page": 2
+  },
+  "_page_4_Table_3.jpeg": {
+    "block_id": "/page/4/Table/3",
+    "block_type": "Table",
+    "captions": [
+      "Table 1: Dataset statistics for grammar book subsets, in lines and space-separated tokens.\n"
+    ],
+    "page": 4
+  },
+  "_page_5_Table_1.jpeg": {
+    "block_id": "/page/5/Table/1",
+    "block_type": "Table",
+    "captions": [],
+    "page": 5
+  },
+  "_page_5_Table_2.jpeg": {
+    "block_id": "/page/5/Table/2",
+    "block_type": "Table",
+    "captions": [],
+    "page": 5
+  },
+  "_page_6_Table_1.jpeg": {
+    "block_id": "/page/6/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 3: Translation results for eng⇌npi and eng⇌gug with Gemini and Llama-I. Best\nBOOKpara (white rows) scores are underlined, best overall are bolded; – indicates tests ruled out by\ncontext length. While BOOKall and BOOKnon-para decrease performance from 0-SHOT, BOOKpara has\na neutral or positive effect into and from npi respectively, with a similar trend seen for gug.\n",
+      "We observe a similarly strong trend for npi and gug, seen low-resource languages with high-quality\nFLORES test sets, in Table 3. BOOKp settings largely match or outperform BOOKall for both models\nand languages (except Llama-I in gug–eng where the model often fails to output translations on\nthe first line for BOOK settings). Few settings beat 0-SHOT and differences between Gemini settings\n(especially npi) are smaller than for kgv; perhaps the model's prior competence (and a shorter\nnpi grammar book) mean there is less to be gained. However, analysing BOOK settings in isolation\nshows that both BOOKall and BOOK¬p have a detrimental effect of up to 7 points below 0-SHOT,\nwhile BOOKp has a neutral or small positive impact in both npi and gug. Finally 5*-SHOT is again\neffective, especially for Llama-I into npi and gug, likely due to the greater vocabulary coverage\nof the example set. These results generalise our findings for kgv to seen low-resource languages: we\nfind no evidence that LLMs can effectively exploit grammatical explanations for translation.\n",
+      "Fine-tuning versus in-context learning We test a standard MT approach for adding a new language\nby fine-tuning NLLB, a small MT model, on the book's parallel data, shown in Table 4. NLLB achieves\ncompetitive or improved performance compared to prompting Gemini with the same preprocessed\nparallel data, PARAbook. We also test backtranslation (BT), a standard method to boost performance\nin MT (Sennrich et al., 2016). A single BT iteration with PARAtrain has a negative impact into kgv,\nlikely due to the poor quality of the initial model introducing excessive noise. However we see a\nboost of 3 CHRF++ into eng, we expect because of the strong English language modelling of NLLB.\nFurther, adding a small 400 example parallel training set sees large gains of 4-8 points. These results\nsuggest the MTOB benchmark can be adequately addressed as a standard XLR MT problem with\nsimple data preprocessing, a small pre-trained model, and fine-tuning on a single GPU for 1 hour.\n"
+    ],
+    "page": 6
+  },
+  "_page_7_Table_1.jpeg": {
+    "block_id": "/page/7/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 4: Translation results for eng⇌kgv with NLLB, an MT model, fine-tuned on PARAbook data;\nequivalent in-context learning results with Gemini are shown for comparison. Fine-tuned NLLB\nachieves competitive results with an LLM given the same parallel data, especially into kgv.\n",
+      "To determine whether grammar is not useful for MT or LLMs cannot exploit grammatical explanations\nmore broadly, we test two more relevant tasks: grammaticality judgment and IGT prediction. In\nFigure 1, grammaticality judgment results in kgv with Gemini show all settings perform similarly\npoorly on SWAPadj, though improving on 0-SHOT by around 7%. Generally, 10*-SHOT is worse\nthan prompts with BOOKp, likely because diverse sentences may help here more than overlapping\n"
+    ],
+    "page": 7
+  },
+  "_page_7_Figure_5.jpeg": {
+    "block_id": "/page/7/Figure/5",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 1: Grammaticality judgment accuracy in kgv; for reference in eng tests, Gemini scores\n100%, 99%, and 100% respectively. Our prompt TYP + BOOKp performs best overall suggesting\ngrammar can help LLMs for linguistic tasks.\n"
+    ],
+    "page": 7
+  },
+  "_page_8_Table_1.jpeg": {
+    "block_id": "/page/8/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 5: IGT prediction results in kgv for supervised baselines and Gemini settings. Our TYP +\nBOOKpara prompt achieves the highest morpheme accuracy and high scores on other metrics, while\nBOOKall performs poorly overall.\n",
+      "Type coverage and Token efficiency We investigate whether any added performance from gram-\nmatical explanations is statistically significant or can instead be attributed to greater test set type\ncoverage in the prompt. We distinguish between types, meaning unique words in a vocabulary, and\ntokens, i.e. individual occurrences of types in a text. We fit univariate least squares regression models\nto CHRF++ scores with test set type coverage as the independent variable, for both directions, shown\nin Figure 2. All settings fall within the 95% confidence interval of the regression lines, and the models\nare significant in both directions (p < 0.005, F-test)4\n; the Pearson correlations are also significant\n(p < 0.005). Thus maximising target vocabulary coverage (via parallel sentences) in-context is the\nmost efficient method for improving LLM-based XLR translation. These linear regressions show that\ntranslation performance can be directly modelled by test set vocabulary coverage, and that the book's\ngrammar explanations provide no significant advantage over its parallel sentences. See Appendix F\nfor full statistics on our prompts' test set type coverage.\n"
+    ],
+    "page": 8
+  },
+  "_page_9_Figure_1.jpeg": {
+    "block_id": "/page/9/Figure/1",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 2: Regression models of CHRF++ score against test type coverage for eng–kgv and kgv–\neng translation with Gemini. Prompt settings are labelled with abbreviations for clarity. The plots\nshow that translation performance can be statistically modelled by test set vocabulary coverage.\n"
+    ],
+    "page": 9
+  },
+  "_page_17_Table_4.jpeg": {
+    "block_id": "/page/17/Table/4",
+    "block_type": "Table",
+    "captions": [
+      "In Figure 3, we provide a brief extract from the Kalamang grammar book (Visser, 2022), where the\nfirst paragraph exemplifies BOOKnon-para, and examples 17 and 18 show the format of BOOKpara.\n(16) dudan-mur-un\nsibling-kin.pl-3poss\n'his/her siblings'\n",
+      "forming the base together with their host NP. They can be followed by focus\nmarker =a (§16.2) when in argument function, as in (19). Several nouns with\npostpositions can be used in predicate function too (§6.4). When infected with\nFigure 3: A brief passage from Visser (2022), showing the format of BOOKnon-para (above) and\nBOOKpara (examples 17 and 18) explaining a morphological feature of Kalamang.\n",
+      "We provide an extract of the kgv–eng typological feature summary constructed from Grambank\n(Skirgård et al., 2023b) in Table 7.\n"
+    ],
+    "page": 17
+  },
+  "_page_18_Table_1.jpeg": {
+    "block_id": "/page/18/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 6: CHRF++ and BLEU scores of Gemini zero-shot tests on the translated 100-example kgv\ntest set, plus our best kgv results.\n",
+      "Table 7: An extract of our typological feature prompt TYP constructed from Grambank data, specify-\ning features and descriptions for both source (kgv) and target (eng) languages where available.\n",
+      "To further clarify the difference between prompt settings, we provide brief excerpts in Table 8.\n"
+    ],
+    "page": 18
+  },
+  "_page_19_Table_1.jpeg": {
+    "block_id": "/page/19/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 8: Excerpts from various prompt settings for kgv–eng translation. All prompts also include\nthe text from the 0-SHOT setting.\n"
+    ],
+    "page": 19
+  },
+  "_page_20_Table_4.jpeg": {
+    "block_id": "/page/20/Table/4",
+    "block_type": "Table",
+    "captions": [
+      "Table 9: Test set OOV type counts and type coverage, plus token counts, for all prompt settings in\neng⇌kgv translation.\n"
+    ],
+    "page": 20
+  },
+  "_page_20_Table_8.jpeg": {
+    "block_id": "/page/20/Table/8",
+    "block_type": "Table",
+    "captions": [
+      "In Table 9, we show test set out-of-vocabulary (OOV) type counts (i.e. unique words) and corre-\nsponding test set type coverage in the input prompt for each setting. If the prompt includes a word\nthat is in the test set in the target language, we count that as an in-vocabulary type, and words which\ndo not appear in the prompt as OOV; our denotation of OOV is therefore unrelated to the model's\nvocabulary. We additionally include token counts (individual occurrences of types) for each prompt.\n",
+      "Table 10 shows translation results for fine-tuning the instruction-tuned Gemini on PARAbook data,\nand tested in a 0-SHOT setting. Included are results with Llama-ft and fine-tuned NLLB. Fine-\ntuning the small MT model is more effective than tuning an LLM in this particular 0-SHOT setting.\n",
+      "Table 10: Translation results for eng⇌kgv with Gemini, Llama base, and NLLB, fine-tuned on\nthe preprocessed PARAbook data. We observe tuning a translation model is more effective than tuning\nan LLM (whether pretrained or already instruction-tuned) in this setting.\n"
+    ],
+    "page": 20
+  },
+  "_page_23_Table_1.jpeg": {
+    "block_id": "/page/23/Table/1",
+    "block_type": "Table",
+    "captions": [
+      "Table 11: Examples of source, target, and predicted outputs for 0-SHOT, 5*-SHOT, BOOK{all/p/¬p}\nsettings, in kgv–eng translation with Gemini.\n"
+    ],
+    "page": 23
+  }
+}

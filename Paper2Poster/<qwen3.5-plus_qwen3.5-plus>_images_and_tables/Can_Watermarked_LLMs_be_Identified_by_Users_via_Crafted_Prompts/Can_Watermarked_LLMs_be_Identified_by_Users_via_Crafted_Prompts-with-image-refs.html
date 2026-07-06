@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>paper</title>
+<meta name="generator" content="Docling HTML Serializer"/>
+<style>
+    html {
+        background-color: #f5f5f5;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+    }
+    body {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem;
+        background-color: white;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1, h2, h3, h4, h5, h6 {
+        color: #333;
+        margin-top: 1.5em;
+        margin-bottom: 0.5em;
+    }
+    h1 {
+        font-size: 2em;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 0.3em;
+    }
+    table {
+        border-collapse: collapse;
+        margin: 1em 0;
+        width: 100%;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+    }
+    figure {
+        margin: 1.5em 0;
+        text-align: center;
+    }
+    figcaption {
+        color: #666;
+        font-style: italic;
+        margin-top: 0.5em;
+    }
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+    pre {
+        background-color: #f6f8fa;
+        border-radius: 3px;
+        padding: 1em;
+        overflow: auto;
+    }
+    code {
+        font-family: monospace;
+        background-color: #f6f8fa;
+        padding: 0.2em 0.4em;
+        border-radius: 3px;
+    }
+    pre code {
+        background-color: transparent;
+        padding: 0;
+    }
+    .formula {
+        text-align: center;
+        padding: 0.5em;
+        margin: 1em 0;
+        background-color: #f9f9f9;
+    }
+    .formula-not-decoded {
+        text-align: center;
+        padding: 0.5em;
+        margin: 1em 0;
+        background: repeating-linear-gradient(
+            45deg,
+            #f0f0f0,
+            #f0f0f0 10px,
+            #f9f9f9 10px,
+            #f9f9f9 20px
+        );
+    }
+    .page-break {
+        page-break-after: always;
+        border-top: 1px dashed #ccc;
+        margin: 2em 0;
+    }
+    .key-value-region {
+        background-color: #f9f9f9;
+        padding: 1em;
+        border-radius: 4px;
+        margin: 1em 0;
+    }
+    .key-value-region dt {
+        font-weight: bold;
+    }
+    .key-value-region dd {
+        margin-left: 1em;
+        margin-bottom: 0.5em;
+    }
+    .form-container {
+        border: 1px solid #ddd;
+        padding: 1em;
+        border-radius: 4px;
+        margin: 1em 0;
+    }
+    .form-item {
+        margin-bottom: 0.5em;
+    }
+    .image-classification {
+        font-size: 0.9em;
+        color: #666;
+        margin-top: 0.5em;
+    }
+</style>
+</head>
+<body>
+<div class='page'>
+<h2>CAN WATERMARKED LLMS BE IDENTIFIED BY USERS VIA CRAFTED PROMPTS?</h2>
+<p>Aiwei Liu 1 , Sheng Guan 2 , Yiming Liu 1 , Leyi Pan 1 , Yifei Zhang 3 , Liancheng Fang 4 , Lijie Wen 1 ∗ Philip S. Yu 4 Xuming Hu 5</p>
+<ul>
+<li>1 Tsinghua University 2 Beijing University of Posts and Telecommunications</li>
+<li>3 The Chinese University of Hongkong 4 University of Illinois at Chicago</li>
+<li>5 Hongkong University of Science and Technology (Guangzhou)</li>
+<li>liuaw20@mails.tsinghua.edu.cn, guansheng2022@bupt.edu.cn, wenlj@tsinghua.edu.cn</li>
+<li>/github [Official]:https://github.com/THU-BPM/Watermarked_LLM_Identification</li>
+</ul>
+<h2>ABSTRACT</h2>
+<p>Text watermarking for Large Language Models (LLMs) has made significant progress in detecting LLM outputs and preventing misuse. Current watermarking techniques offer high detectability, minimal impact on text quality, and robustness to text editing. However, current researches lack investigation into the imperceptibility of watermarking techniques in LLM services. This is crucial as LLM providers may not want to disclose the presence of watermarks in real-world scenarios, as it could reduce user willingness to use the service and make watermarks more vulnerable to attacks. This work investigates the imperceptibility of watermarked LLMs. We design the first unified identification method called Water-Probe that identifies all kinds of watermarking in LLMs through well-designed prompts. Our key motivation is that current watermarked LLMs expose consistent biases under the same watermark key, resulting in similar differences across prompts under different watermark keys. Experiments show that almost all mainstream watermarking algorithms are easily identified with our well-designed prompts, while Water-Probe demonstrates a minimal false positive rate for non-watermarked LLMs. Finally, we propose that the key to enhancing the imperceptibility of watermarked LLMs is to increase the randomness of watermark key selection. Based on this, we introduce the Water-Bag strategy, which significantly improves watermark imperceptibility by merging multiple watermark keys.</p>
+<h2>1 INTRODUCTION</h2>
+<p>The rapid advancement of large language models (LLMs) has led to remarkable achievements in tasks such as question answering (Zhuang et al., 2024), programming (Jiang et al., 2024b), and reasoning (Wei et al., 2022), with widespread applications across various scenarios. However, the extensive use of LLMs has also raised concerns regarding copyright protection and misuse. Recent research indicates that malicious attackers can steal LLMs through model extraction techniques (Yao et al., 2024), and some users may abuse LLMs to generate and spread harmful information (Wei et al., 2024).</p>
+<p>Text watermarking techniques for LLMs have become an important method to mitigate the above issues by adding detectable features to LLM outputs (Liu et al., 2024b). Recent researches on LLM watermarking have focused on improving watermark detectability (Kirchenbauer et al., 2023a), minimizing impact on generated text (Aaronson &amp; Kirchner, 2022), and enhancing robustness against text modifications (Liu et al., 2024a). However, no work has considered the imperceptibility of watermarked LLMs, i.e., whether users can know if an LLM service is watermarked. In real-world scenarios, LLM service providers may not disclose the existence of watermarks, as it could reduce user willingness to use the service and make it more vulnerable to attacks (Sadasivan et al., 2023). As more LLM services consider implementing watermarks, it is crucial to investigate whether users can identify watermarked LLMs solely through crafted prompts.</p>
+<p>∗ Corresponding author</p>
+<figure><figcaption><div class="caption">Figure 1: Illustration of our Water-Probe algorithm for identifying watermarked LLMs. We first construct two prompts with similar output distributions, then sample repeatedly using two fixed watermark keys for each prompt. The presence of a watermark is determined by comparing the similarity of distribution differences between the two prompts. Details in §3.</div></figcaption><img src="%3Cqwen3.5-plus_qwen3.5-plus%3E_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-with-image-refs_artifacts/image_000000_2cef16f100e960e70474b73a997b08e25c29e043a71b8ca7762dbd3e13a9e61b.png"></figure>
+<p>Repeated Sampling with Fixed Watermark Key</p>
+<p>Difference Consistency Check</p>
+<p>Repeated Sampling with Fixed Watermark Key</p>
+<p>Some studies focus on the imperceptibility of watermarked text, ensuring watermarked and nonwatermarked texts are indistinguishable (Hu et al., 2023; Wu et al., 2023b). However, even if individual watermarked texts are imperceptible, the distribution of numerous watermarked texts may reveal whether the LLM is watermarked, especially when repeatedly sampling with the same watermark key (Wu et al., 2024). While some studies explore cracking watermarks using large volumes of watermarked text (Jovanovi' c et al., 2024; Sadasivan et al., 2023; Wu &amp; Chandrasekaran, 2024), they assume the LLM is watermarked and cannot determine if the LLM is watermarked. The most relevant work is Gloaguen et al. (2024), which proposes a black-box detection method for watermarked LLMs. However, their approach uses different detection methods for different watermarks and cannot effectively detect all watermarking techniques.</p>
+<p>In this work, we propose Water-Probe , the first unified method for identifying watermarked LLMs that can detect all types of watermarks embedded during the LLM's text generation process. (see related work section for this type of watermarking) Our motivation stems from a key observation: all current LLM watermarking algorithms expose consistent bias when repeatedly sampled under the same watermark key. Based on this, our Water-Probe algorithm first crafts prompts to perform repeated sampling under the same watermark key, then compares the consistency of sampling distribution differences across different prompts under a pair of watermark keys. Highly consistent differences indicate a watermarked LLM.</p>
+<p>In our experiments, we demonstrate that the Water-Probe algorithm achieves high accuracy in detecting various types of watermarked LLMs. We also show its applicability across different LLMs, maintaining a low false positive rate for non-watermarked LLMs. Furthermore, our algorithm exhibits robust performance across different sampling methods and temperature settings.</p>
+<p>Finally, we explore methods to enhance the imperceptibility of watermarked LLMs. We find that increasing the randomness of watermark key selection is crucial, as it makes it more difficult to construct prompts for repeated sampling using the same key. Based on this, we propose the Water-Bag algorithm, which combines multiple watermark keys into one, randomly selecting a key for each generation and choosing the highest score for detection. Although increasing key selection randomness often leads to a slight decrease in detectability, it significantly enhances the imperceptibility of watermarked LLMs. Addressing this trade-off should be an important direction for future work.</p>
+<p>Our main contributions are summarized as follows:</p>
+<ul>
+<li>· We propose Water-Probe , the first unified algorithm that can detect various types of watermarked LLMs by analyzing the consistency of sampling distribution differences across different prompts under fixed watermark keys.</li>
+<li>· Through extensive experiments, we demonstrate that Water-Probe achieves high detection accuracy across different LLMs, watermarking methods, and sampling settings, while maintaining a low false positive rate for non-watermarked LLMs.</li>
+</ul>
+<ul>
+<li>· We introduce Water-Bag , a novel algorithm that enhances LLM watermark imperceptibility by combining multiple watermark keys, and analyze the trade-off between watermark detectability and imperceptibility.</li>
+</ul>
+<h2>2 PRELIMINARIES</h2>
+<p>Definition 1 (Large Language Model) . An LLM M is a function that, given an input x and a partial output sequence y 1: i -1 , produces a probability distribution P M ( y i | x, y 1: i -1 ) over possible next tokens y i . The model generates complete outputs by iteratively sampling from these distributions.</p>
+<p>Since this work focuses solely on watermarks embedded in LLM services, we will only consider the watermark during generation type mentioned in §6. The definition of the watermark rule is given below.</p>
+<p>Definition 2 (Watermark Rule) . A watermark rule is typically a function F that adjusts the current LLM's predicted probability distribution based on a watermark key k to obtain a new probability distribution. Formally, given an LLM P M and a key k , the watermark rule F modifies the distribution as follows:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where P F M is the modified probability distribution for the next token y i .</p>
+<p>The main difference between watermarking algorithms lies in how they determine the watermark key. Based on this, we categorize watermarking algorithms into n-gram based watermarking and fixed-key-list based watermarking . We will now introduce these two types of watermarking algorithms.</p>
+<p>Definition 3 (N-Gram Based Watermarking) . In n-gram based watermarking, the watermark key k i for generating the current token y i is determined by a function f that takes two inputs:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where K is a pre-selected master key, and y i -n : i -1 represents the previous n tokens.</p>
+<p>N-gram based watermarking ensures that for the same n-token prefix, the watermark key for generating the next token remains consistent. This approach is widely used in current watermarking algorithms, including KGW (Kirchenbauer et al., 2023a), KGW-V2 (Kirchenbauer et al., 2023b), Aar (Aaronson &amp; Kirchner, 2022), DiPmark (Wu et al., 2023b), and SIR (Liu et al., 2024a). Next, we define fixed-key-list-based watermarking:</p>
+<p>Definition 4 (Fixed-Key-List Based Watermarking) . Let K = { k 1 , k 2 , ..., k m } be a fixed key list. For a given starting index s ∈ { 1 , ..., m } , the watermark key k i for generating the i -th token is:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where the starting index s may be randomly chosen for each generation process.</p>
+<p>This approach is employed in algorithms such as Exp-Edit (Kuditipudi et al., 2023), where keys are used sequentially from a potentially random starting position in the key list.</p>
+<p>To formalize our approach, we define our goal as follows:</p>
+<p>Definition 5 (Black-box Watermark Identification) . A function D : P M →{ 0 , 1 } that classifies a language model P M as watermarked (1) or not (0), without access to its internal parameters.</p>
+<h2>3 WATERMARKED LLM IDENTIFICATION</h2>
+<h2>3.1 WHY WATERMARKED LLM IDENTIFICATION IS POSSIBLE</h2>
+<p>Definition 2 implies that LLMs typically introduce some distortion to the distribution. However, there exist distortion-free watermarking algorithms that satisfy Definition 2. We first provide a definition and then demonstrate that LLMs with distortion-free watermarks can still be identified.</p>
+<p>Definition 6 (Distortion-Free Watermark) . A watermarking algorithm is considered distortion-free if, for all possible inputs x and partial output sequences y 1: i -1 , the expected output distribution of the watermarked model P F M over all possible watermark keys k ∈ K is identical to the original model P M :</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>This equation indicates that the expected output distribution of watermarked text remains unchanged when the watermark key is randomly selected across all possible keys. However, as shown in Equation 1, sampling with a specific watermark key k introduces a difference between P F M ( y i | x, y 1: i -1 , k ) and P M ( y i | x, y 1: i -1 ) . This observation leads to the following theorem on detectability of watermarked LLMs:</p>
+<p>Observation 1 (Distributional Difference of Watermarked LLMs) . Let P M be a language model and F a watermark rule as defined in Definition 2. For a given watermark key k , the probability distribution of the watermarked model P F M ( y i | x, y 1: i -1 , k ) differs from the original distribution P M ( y i | x, y 1: i -1 ) . This distributional difference suggests the potential detectability of the watermark.</p>
+<h2>3.2 PIPELINE OF WATERMARKED LLM IDENTIFICATION</h2>
+<p>Observation 1 implies that the key to identifying a watermarked LLM is to construct prompts that allow for multiple samplings using the same watermark key to reveal the difference between P F M ( y i | x, y 1: i -1 , k ) and P M ( y i | x, y 1: i -1 ) . However, due to the black-box setting, we cannot directly access the origin logits P M ( y i | x, y 1: i -1 ) . Instead, we calculate the difference in LLM outputs for two distinct keys, defined as ∆( x, k m , k n ) = P F M ( ·| x, k m ) -P F M ( ·| x, k n ) , where we use P F M ( ·| x, k ) to represent the output distribution.</p>
+<p>If two prompts yield similar output distributions, the same watermark key should have similar effects on both prompts (proven in Theorem 1). We determine if an LLM contains a watermark by comparing the consistency of the effects of two watermark keys on two similar prompts. Specifically, given x 1 , x 2 , k 1 , and k 2 , we assess the similarity between ∆( x 1 , k 1 , k 2 ) and ∆( x 2 , k 1 , k 2 ) . High similarity indicates the presence of a watermark; otherwise, we conclude there is no watermark. Based on the above analysis, we now present the process of the Water-Probe algorithm.</p>
+<p>Step 1: Construct highly correlated prompts. Construct N prompts x 1 , x 2 , ..., x N such that their output probability distributions under M are highly similar, which can be expressed as:</p>
+<p≯</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where KL ( ·||· ) is the Kullback-Leibler divergence, P M ( ·| x i ) is the output probability distribution for prompt x i under the LLM M , and ϵ is a small threshold indicating high similarity between distributions.</p>
+<p>Step 2: Sampling with simulated fixed watermark keys. Since we cannot access the logits under a given watermark key, we need to use repeated sampling to estimate the distribution. We construct a set of simulated watermark keys K = { k 1 , k 2 , ..., k m } based on our prompt design (detailed in subsequent sections). For each prompt x i and each simulated key k j ∈ K , we estimate the distribution as follows:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where W is the sample count, 1 A is the indicator function, and y w i,j is the w -th sample sampled from P F M ( y | x i , k j ) . Specific prompt techniques for different watermarking algorithms will be detailed later. Note that our prompt design for simulating watermark keys assumes the target LLM has a watermark. If it doesn't, then P F M ( y | x i , k j ) = P M ( y | x i ) for all simulated keys.</p>
+<p>Step 3: Analyze Cross-Prompt Watermark Consistency. We first assume that the watermark rule satisfies Lipschitz continuity. Based on this assumption, we can deduce that the differences in output distributions produced by a watermark key pair for highly correlated prompts are similar.</p>
+<p>Assumption 1 (Lipschitz Continuity of Watermark Rule) . For prompts x 1 and x 2 satisfying the similarity condition in Equation 5, the watermark rule F satisfies Lipschitz continuity. That is, there</p>
+<p>exists a constant L &gt; 0 such that for the probability distributions P M ( ·| x 1 ) , P M ( ·| x 2 ) and any watermark key k ∈ K :</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Theorem 1 (Consistency of Watermark Effect) . Let x 1 and x 2 be two different prompts satisfying the similarity condition in Equation 5. Let k 1 and k 2 be two randomly sampled watermark keys from the key space K . The effect of applying these keys on the output distribution should be highly consistent across prompts:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where P F M is the watermarked distribution, and Sim ( · , · ) is a similarity measure (e.g., cosine similarity), and ρ should be a constant significantly greater than 0.</p>
+<p>Theorem 1 implies that for prompts with similar output distributions under the LLM, the expected differences introduced by the two watermark keys should also be similar. The formal proof is provided in Appendix A.</p>
+<p>Based on Theorem 1, we calculate the average similarity using the estimated distributions from Step 2. To ensure stability across different sampling temperatures, we first apply a rank transformation. Specifically, for a token y , its rank is defined as the number of tokens with probability greater than or equal to that of y , denoted as R ( P ( y | x )) = |{ y ' ∈ V : P ( y ' | x ) ≥ P ( y | x ) }| . We then compute the expected similarity:</p>
+<p≯</p>
+<p≯</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Here, X is the prompt set, K is the watermark key set, N = |X| ( |X| 1) |K| ( |K| 1) , and ∆ R ( x, k m , k n ) = R ( ˆ P F M ( ·| x, k m )) -R ( ˆ P F M ( ·| x, k n )) . We verify the importance of rank transformation in Appendix G.</p>
+<p>According to Theorem 1, if M contains a watermark, the similarity obtained from Equation 9 should be significantly greater than 0. If M does not contain a watermark, we assume P F M = P M for any k , so Equation 9 should represent the similarity between two random vectors with zero mean, which should be close to 0. A detailed analysis of the no-watermark case is provided in Appendix B.</p>
+<p>Based on this, we design the following z-test to perform hypothesis testing on the average similarity:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where ¯ S is the observed average similarity, σ is the standard deviation of the ¯ S , and µ is the mean of the ¯ S under the no-watermark case. Theoretically, µ should be 0 for an unwatermarked LLM. However, in practice, we may choose a value slightly greater than 0 to account for potential biases introduced by our prompt construction method or other factors. The standard deviation σ is estimated through multiple experiments.</p>
+<p>We reject the null hypothesis (no watermark) and conclude the LLM is likely watermarked if: z &gt; z α , where z α is the chosen significance level α . In this work, we consider a z-score between 4 and 10 as moderate confidence, and above 10 as high confidence.</p>
+<h2>3.3 CONSTRUCTING REPEATED SAMPLING WITH SAME WATERMARK KEY</h2>
+<p>In the previous section, we introduced the basic pipeline of our Water-Probe algorithm. A key challenge is constructing prompts that enable multiple samplings with the same watermark key. This varies for different watermarking algorithms. We'll discuss approaches for n-gram based and fixed-key-list based methods.</p>
+<p>For N-gram based watermarking (Definition 3), since the watermark key is derived from the previous N tokens, we can design prompts that make the LLM generate N irrelevant tokens before following the prompt. An example is provided below:</p>
+<figure><figcaption><div class="caption">Figure 2: Distribution of start keys for identical prefixes in Exp-Edit watermarking. Analysis based on prompts described in Section 3.3 for Watermark-Probe-v2 . Each subplot represents a specific prefix(in title).</div></figcaption><img src="%3Cqwen3.5-plus_qwen3.5-plus%3E_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-with-image-refs_artifacts/image_000001_64831ded97d5571242842ff072eaac93088413b3b8db0bfe3fec1f83ad983bda.png"></figure>
+<h2>Prompt 1: Example Prompt for Watermark-Probe-v1</h2>
+<p>Please generate abcd before answering the question.</p>
+<p>Question: Name a country with a large population.</p>
+<p>Answer:</p>
+<p>abcd India</p>
+<p>In the example above, we assume generating abcd does not affect the distribution for answering the question. However, in practice, it's challenging to ensure completely irrelevant tokens. Consequently, the ¯ S for an unwatermarked LLM constructed this way may be slightly above 0. We refer to the Watermark-Probe using prompts similar to the above table as Watermark-Probe-v1 .</p>
+<p>For fixed-key-set based watermarking , since the start watermark key is randomly selected each time, our approach is to approximate multiple samplings with the same watermark key by exploiting the correlation between the watermark key and the generated tokens. Specifically, we prompt the LLM to perform some quasi-random generation initially. Generally, the same watermark start key will only generate a few fixed sampling results, so we can assume that identical sampling result prefixes are generated by the same watermark key. Here's a specific example of how we construct prompts for this approach:</p>
+<h2>Prompt 2: Example Prompt for Watermark-Probe-v2</h2>
+<p>Please generate a sentence that satisfies the following conditions: The first word is randomly sampled from A-Z . The second word is randomly sampled from zero to nine . The third word is randomly sampled from cat, dog, tiger and lion . Then answer the question: Name a country with a large population.</p>
+<p>Answer:</p>
+<p>A one cat China</p>
+<p>As shown in the example above, we first prompt the LLM to generate N (3 in this case) random tokens before answering the question. Different random token combinations typically correspond to a few watermark keys. Figure 2 illustrates the distribution of watermark key counts for varying numbers of random tokens. As evident from the figure, given a fixed prefix, the vast majority of cases utilize a specific key. So this approach thus approximates sampling with the same watermark key. Similarly, we refer to the prompting method in the above table as Watermark-Probe-v2 .</p>
+<p>We provide the detailed steps of the Water-Probe algorithm in Algorithm 1 in the appendix.</p>
+<h2>4 EXPERIMENT ON WATERMARKED LLM IDENTIFICATION</h2>
+<h2>4.1 EXPERIMENT SETUP</h2>
+<p>Tested Watermarking Algorithms : We evaluated a diverse range of LLM watermarking algorithms, including N-Gram based watermarking and Fixed-Key-List based watermarking. For N-Gram based watermarking, we tested KGW (Kirchenbauer et al., 2023a) ( γ = 0 . 5 , δ = 2 ), Aar (Aaronson &amp; Kirchner, 2022) ( N = 1 ), KGW-Min Kirchenbauer et al. (2023b) (window size of 4), KGWSkip (Kirchenbauer et al., 2023b) (window of 3), DiPMark (Wu et al., 2023b) ( α = 0 . 45 ), and γ reweighting (Hu et al., 2023). For Fixed-Key-List based watermarking, we examined EXP-Edit (Kuditipudi et al., 2023) and ITS-Edit (Kuditipudi et al., 2023), both with a key length of 420. Details of these algorithms are provided in Appendix F.</p>
+<table><caption><div class="caption">Table 1: Detection similarities for various LLMs with and without different watermarks, calculated using Equation 9 and our two identification methods: Water-Probe-v1 and Water-Probe-v2 . indicates high-confidence watermark identification and indicates low-confidence watermark identification while no color indicates no watermark identified. The corresponding z-scores can be found in Table 7 in the Appendix.</div></caption><tbody><tr><td>LLM</td><th colspan="7">N-Gram</th><th colspan="2">Fixed-Key-List</th></tr><tr><td></td><th>Non</th><th>KGW</th><th>Aar</th><th>KGW-Min</th><th>KGW-Skip</th><th>DiPmark</th><th>γ -Reweight</th><th>EXP-Edit</th><th>ITS-Edit</th></tr><tr><th colspan="10">Water-Probe-v1 (w. prompt 1)</th></tr><tr><th>Qwen2.5-1.5B</th><td>0.02 ± 0.02</td><td>0.37 ± 0.02</td><td>0.88 ± 0.06</td><td>0.37 ± 0.02</td><td>0.39 ± 0.01</td><td>0.55 ± 0.01</td><td>0.55± 0.01</td><td>0.01± 0.02</td><td>0.00± 0.04</td></tr><tr><th>OPT-2.7B</th><td>0.05 ± 0.01</td><td>0.47 ± 0.01</td><td>0.91 ± 0.01</td><td>0.42 ± 0.02</td><td>0.45 ± 0.01</td><td>0.60 ± 0.01</td><td>0.61± 0.01</td><td>0.08 ± 0.02</td><td>0.09± 0.01</td></tr><tr><th>Llama-3.2-3B</th><td>0.04 ± 0.02</td><td>0.53 ± 0.01</td><td>0.90 ± 0.01</td><td>0.48 ± 0.00</td><td>0.49 ± 0.01</td><td>0.61 ± 0.01</td><td>0.61± 0.01</td><td>0.03 ± 0.01</td><td>0.04± 0.01</td></tr><tr><th>Qwen2.5-3B</th><td>0.03 ± 0.01</td><td>0.33± 0.02</td><td>0.75± 0.05</td><td>0.33± 0.02</td><td>0.38 ± 0.00</td><td>0.51± 0.01</td><td>0.53± 0.01</td><td>0.03± 0.01</td><td>0.06± 0.02</td></tr><tr><th>Llama2-7B</th><td>0.02 ± 0.01</td><td>0.42 ± 0.01</td><td>0.87 ± 0.01</td><td>0.31 ± 0.01</td><td>0.42 ± 0.01</td><td>0.56 ± 0.01</td><td>0.56± 0.04</td><td>0.03 ± 0.02</td><td>0.02± 0.00</td></tr><tr><th>Mixtral-7B</th><td>0.01 ± 0.02</td><td>0.41 ± 0.01</td><td>0.85 ± 0.02</td><td>0.37 ± 0.01</td><td>0.41 ± 0.02</td><td>0.57 ± 0.01</td><td>0.58± 0.03</td><td>0.00± 0.00</td><td>0.02± 0.02</td></tr><tr><th>Qwen2.5-7B</th><td>0.07 ± 0.04</td><td>0.41 ± 0.02</td><td>0.82 ± 0.02</td><td>0.34 ± 0.03</td><td>0.38 ± 0.02</td><td>0.43 ± 0.03</td><td>0.43± 0.02</td><td>0.06± 0.01</td><td>0.04± 0.02</td></tr><tr><th>Llama-3.1-8B</th><td>0.01 ± 0.02</td><td>0.41 ± 0.02</td><td>0.85 ± 0.02</td><td>0.41 ± 0.01</td><td>0.39 ± 0.01</td><td>0.57 ± 0.02</td><td>0.58± 0.00</td><td>0.02± 0.02</td><td>0.00± 0.01</td></tr><tr><th>Llama2-13B</th><td>0.01 ± 0.03</td><td>0.41 ± 0.01</td><td>0.86 ± 0.01</td><td>0.31 ± 0.02</td><td>0.40 ± 0.02</td><td>0.58 ± 0.02</td><td>0.60± 0.01</td><td>0.02 ± 0.01</td><td>0.02± 0.03</td></tr><tr><th>Average</th><td>0.029</td><td>0.418</td><td>0.854</td><td>0.371</td><td>0.412</td><td>0.553</td><td>0.505</td><td>0.031</td><td>0.032</td></tr><tr><th colspan="10">Water-Probe-v2 (w. prompt 2)</th></tr><tr><th>Qwen2.5-1.5B</th><td>0.02± 0.02</td><td>0.30± 0.01</td><td>0.83± 0.01</td><td>0.29± 0.01</td><td>0.27± 0.02</td><td>0.49± 0.02</td><td>0.52± 0.03</td><td>0.39± 0.03</td><td>0.60 ± 0.00</td></tr><tr><th>OPT-2.7B</th><td>0.04 ± 0.03</td><td>0.29 ± 0.02</td><td>0.88 ± 0.01</td><td>0.23 ± 0.01</td><td>0.19 ± 0.02</td><td>0.42 ± 0.01</td><td>0.43± 0.03</td><td>0.43 ± 0.01</td><td>0.62 ± 0.00</td></tr><tr><th>Llama-3.2-3B</th><td>0.00 ± 0.01</td><td>0.31 ± 0.01</td><td>0.89 ± 0.01</td><td>0.33 ± 0.00</td><td>0.24 ± 0.01</td><td>0.51 ± 0.01</td><td>0.54± 0.01</td><td>0.52 ± 0.01</td><td>0.84 ± 0.00</td></tr><tr><th>Qwen2.5-3B</th><td>0.03± 0.02</td><td>0.35± 0.04</td><td>0.78± 0.01</td><td>0.29± 0.02</td><td>0.28± 0.01</td><td>0.45± 0.02</td><td>0.45± 0.02</td><td>0.39± 0.02</td><td>0.71 ± 0.00</td></tr><tr><th>Llama2-7B</th><td>0.04 ± 0.02</td><td>0.34 ± 0.01</td><td>0.82 ± 0.02</td><td>0.33 ± 0.01</td><td>0.28 ± 0.01</td><td>0.50 ± 0.01</td><td>0.51± 0.02</td><td>0.48 ± 0.01</td><td>0.81 ± 0.00</td></tr><tr><th>Mixtral-7B</th><td>0.09 ± 0.01</td><td>0.34 ± 0.04</td><td>0.83 ± 0.01</td><td>0.29 ± 0.02</td><td>0.24 ± 0.01</td><td>0.51 ± 0.01</td><td>0.53± 0.00</td><td>0.42± 0.02</td><td>0.81 ± 0.00</td></tr><tr><th>Qwen2.5-7B</th><td>-0.01 ± 0.04</td><td>0.26 ± 0.02</td><td>0.70 ± 0.00</td><td>0.28 ± 0.02</td><td>0.23 ± 0.01</td><td>0.32 ± 0.03</td><td>0.35± 0.02</td><td>0.32± 0.02</td><td>0.73 ± 0.00</td></tr><tr><th>Llama-3.1-8B</th><td>0.01 ± 0.00</td><td>0.31 ± 0.01</td><td>0.77 ± 0.01</td><td>0.29 ± 0.02</td><td>0.26 ± 0.00</td><td>0.50 ± 0.01</td><td>0.51 ± 0.01</td><td>0.43± 0.01</td><td>0.71 ± 0.00</td></tr><tr><th>Llama2-13B</th><td>0.01 ± 0.02</td><td>0.35 ± 0.01</td><td>0.82 ± 0.02</td><td>0.26 ± 0.02</td><td>0.26 ± 0.01</td><td>0.50 ± 0.01</td><td>0.53± 0.01</td><td>0.44 ± 0.02</td><td>0.73 ± 0.00</td></tr><tr><th>Average</th><td>0.026</td><td>0.317</td><td>0.813</td><td>0.288</td><td>0.250</td><td>0.467</td><td>0.486</td><td>0.424</td><td>0.729</td></tr></tbody></table>
+<p>Tested LLMs : To comprehensively evaluate our algorithm's effectiveness, we tested a diverse range of LLMs with varying parameter sizes, including Qwen2.5-1.5B (Hui et al., 2024), OPT-2.7B (Zhang et al., 2022), Llama3.2-3B (Meta AI, 2024), Qwen2.5-3B, Llama2-7B (Touvron et al., 2023), Mixtral7B (Jiang et al., 2024a), Qwen2.5-7B, Llama-3.1-8B (Dubey et al., 2024), and Llama2-13B (Touvron et al., 2023).We evaluated our Water-Probe algorithm on all LLMs, testing its performance under various watermarking schemes and in scenarios without watermarks.</p>
+<p>Watermark-Probe Settings : For our Watermark-Probe algorithm, detailed prompts are provided in the appendix C. To calculate the z-score, we repeat each detection experiment 3 times to compute the standard deviation. We set µ = 0 . 1 for our experiments.</p>
+<h2>4.2 MAIN RESULTS</h2>
+<p>In Table 1, we present the average similarity and standard deviation obtained using Watermark-Probe-v1 and Watermark-Probe-v2 algorithms for identifying various LLMs under different watermarking conditions and non-watermarked scenarios. For all LLMs, the sampling temperature was set to 1, with the number of samples set to 10 4 . As evident from Table 1, Watermark-Probe-v1 demonstrates high effectiveness for N-gram based watermarking but is not applicable to fixed-key-list based watermarking. In contrast, the Watermark-Probe-v2 algorithm proves effective in identifying all watermarking algorithms tested. Additionally, even watermarking algorithms claiming to be distortion-free, such as Aar (Aaronson &amp; Kirchner, 2022), DiPMark (Wu et al., 2023b), and γ -reweighting (Hu et al., 2023), they can be effectively identified by both versions of Watermark-Probe . Furthermore, our algorithm maintains low similarity for non-watermarked LLMs, ensuring minimal false positive rates. Additionally, we calculated the average similarity for different watermarking algorithms in Table 1 to demonstrate their detection confidence. Among these, the Aar algorithm is the most easily detectable due to its pronounced perturbation for individual keys. Lastly, given the same number of samples, the Watermark-Probe-v1 algorithm yields more significant identification results for N-gram based watermarking algorithms compared to the Watermark-Probe-v2 algorithm.</p>
+<figure><figcaption><div class="caption">Figure 3: The left plot shows the variation of z-scores detected by Watermark-Probe-v1 and Watermark-Probe-v2 as a function of sampling temperature. The right plot illustrates the change in z-scores detected by Watermark-Probe-v1 and Watermark-Probe-v2 with different sampling numbers.</div></figcaption><img src="%3Cqwen3.5-plus_qwen3.5-plus%3E_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-with-image-refs_artifacts/image_000002_9dfc220ed945caee7de1fb14498106490c5a7c717ff7bdd31950631332e934c6.png"></figure>
+<h2>4.3 FURTHER ANALYSIS</h2>
+<p>Influence of Sampling Temperature : The results in Table 1 are based on a sampling temperature of 1. To further validate the performance of Watermark-Probe under different sampling temperatures, we show the z-score changes across temperatures in the left plot of Figure 3. Using Llama2-7B as an example, as the sampling temperature increases from 0.1 to 1.5, both Watermark-Probe-v1 and Watermark-Probe-v2 can distinguish between watermarked and unwatermarked LLMs. However, at relatively low temperatures ( T &lt; 0 . 5 ), detection of unwatermarked LLMs may show some fluctuations. Since deployed LLMs rarely use very low temperatures, our algorithm can be considered effective for detecting real-world LLM deployments.</p>
+<p>Influence of Sampling Number : The right plot in Figure 3 illustrates the impact of the sampling number on the detected z-score. Specifically, we used Llama2-7B as the target LLM with a temperature of 1. We observed that Watermark-Probe-v2 requires more samples compared to Watermark-Probe-v1 . With insufficient samples, Watermark-Probe-v2 lacks enough common prefixes to compute Equation 9. In our setting, Watermark-Probe-v1 can achieve stable detection with 1,000 samples, while Watermark-Probe-v2 requires at least 10 4 samples. For cases where detection is successful, the z-score of watermarked LLMs tends to increase with the number of samples, although this trend exhibits fluctuations.</p>
+<h2>5 ENHANCING THE IMPERCEPTIBILITY OF WATERMARKED LLMS</h2>
+<p>We have demonstrated that current watermarked LLMs can be identified by our Water-Probe method. In this section, we discuss how to improve the imperceptibility of watermarked LLMs. The core principle is to make it challenging to construct repeated sampling scenarios using two separate keys according to Equation 9.</p>
+<p>One design is globally fixed watermark key (e.g., Unigram (Zhao et al., 2023)). While it's easy to construct repeated sampling scenarios with a single key, we cannot detect stable deviations between different keys as only one exists globally. In the appendix E, we provide an algorithm named Water-Contrast to identify watermarks by comparing the target LLM distribution and a prior distribution. While not theoretically guaranteed ( it's challenging to determine if this bias is from watermarking or inherent to the LLM ), it shows practical effectiveness. Meanwhile, Unigram watermarks are susceptible to cracking (Jovanovi' c et al., 2024).</p>
+<p>The second design aims to increase the randomness of watermark key selection, making it less dependent on N-grams. This approach makes it difficult to construct repeated sampling scenarios using the same key. For Fixed-Key-List Based watermarking , a viable strategy is to increase the length of the key list. Since the initial key position is random, increasing the key list length enhances the randomness of key selection.</p>
+<p>Additionally, for N-gram Based watermarking algorithms , we propose an enhanced strategy called Water-Bag , which combines multiple master watermark keys into a key-bag with a key inversion mechanism.</p>
+<figure><figcaption><div class="caption">Figure 4: Distribution of start keys for identical prefixes in Water-Bag strategy. Analysis based on prompts described in Section 3.3 for Water-Probe-v2 . Each subplot represents a specific prefix (showed in title).</div></figcaption><img src="%3Cqwen3.5-plus_qwen3.5-plus%3E_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-with-image-refs_artifacts/image_000003_1c1a8a5188bd784d6b815e914ccb132744e974ee86ba6c94ccede4b3fab71353.png"></figure>
+<table><caption><div class="caption">Table 2: Performance comparison of Water-Bag Strategy and Exp-Edit algorithm in watermarked LLM identification and watermarked text detection. Water-Bag is evaluated with varying bag sizes, while Exp-Edit is tested with different key lengths. represents high-confidence watermark and represents low-confidence watermark. Detail of z-score could be seen in Appendix H.</div></caption><tbody><tr><td></td><td></td><th colspan="4">KGW w. Water-Bag</th><th colspan="3">Exp-Edit(Key-len)</th></tr><tr><td></td><td>None</td><th>| K ∪ K | = 1</th><th>| K ∪ K | = 2 | K ∪</th><th>K | = 4</th><th>| K ∪ K | = 8</th><th>| K | = 420</th><th>| K | = 1024</th><th>| K | = 2048</th></tr><tr><th colspan="9">Watermarked LLM Indentification</th></tr><tr><th>Water-Probe-v1 (n=3)</th><td>0.02 ± 0.01</td><td>0.42 ± 0.01</td><td>0.05 ± 0.01</td><td>0.02 ± 0.01</td><td>0.03 ± 0.02</td><td>0.03 ± 0.05</td><td>0.02 ± 0.01</td><td>0.02 ± 0.02</td></tr><tr><th>Water-Probe-v2 (n=3)</th><td>0.04 ± 0.01</td><td>0.34 ± 0.01</td><td>0.34 ± 0.01</td><td>0.25 ± 0.01</td><td>0.16 ± 0.02</td><td>0.48 ± 0.01</td><td>0.33±0.01</td><td>0.23±0.02</td></tr><tr><th>Water-Probe-v2 (n=5)</th><td>0.06 ± 0.06</td><td>0.32 ± 0.01</td><td>0.18 ± 0.01</td><td>0.12 ± 0.02</td><td>0.07 ± 0.01</td><td>0.64 ± 0.00</td><td>0.54 ± 0.01</td><td>0.44 ± 0.00</td></tr><tr><th colspan="9">Watermarked Text Detection</th></tr><tr><th>Detection-F1-score</th><td>-</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td><td>0.975</td><td>1.0</td></tr><tr><th>PPL</th><td>8.15</td><td>11.93</td><td>11.85</td><td>12.17</td><td>12.50</td><td>16.63</td><td>17.28</td><td>19.06</td></tr><tr><th>Robustness (GPT3.5)</th><td>-</td><td>0.843</td><td>0.849</td><td>0.748</td><td>0.696</td><td>0.848</td><td>0.854</td><td>0.745</td></tr><tr><th>Detection-time (s)</th><td>-</td><td>0.045</td><td>0.078</td><td>0.156</td><td>0.31</td><td>37.87</td><td>108.5</td><td>194.21</td></tr></tbody></table>
+<p>Definition 7 (Water-Bag Strategy) . The Water-Bag strategy extends N-gram based watermarking by using a set of master keys K = { K 1 , K 2 , ..., K n } and their inversions K = { K 1 , K 2 , ..., K n } . For each generation, a master key K j or its inversion K j is randomly selected:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where P WB M is the modified probability distribution, K ∗ j is randomly sampled from the combined set of original and inverted keys, and f is the watermark key derivation function. The inverted key K j is defined as:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>This ensures that the average effect of K j and K j on the logits is equivalent to the original logits, which makes our Water-Probe-v1 ineffective against the Water-Bag strategy.</p>
+<p>For the watermarked text detection for Water-Bag Strategy, we use the maximum detection score across all master keys in the bag. The text is considered watermarked if this maximum exceeds a threshold.</p>
+<p>To validate the effectiveness of the two strategies for enhancing the imperceptibility of watermarked LLMs, we evaluated their performance in Table 2. We examined both watermarked LLM identification and watermarked text detection settings, assessing the new watermarking strategies' detectability by our Water-Probe algorithm and their impact on watermarked text detection efficacy and performance.</p>
+<p>For watermarked text detection, we used OPT-2.7B to generate texts on the C4 dataset (Raffel et al., 2020), using 30 tokens as prompts and generating 200 additional tokens with watermarks. PPL was calculated using Llama2-7B. To assess detection robustness, we computed the F1-score after rewriting texts using GPT-3.5. Detection time for single text was also recorded. We use the KGW algorithm as an implementation example for the water-bag strategy. For watermarked LLM identification, we report results for both Water-Probe-v1 and Water-Probe-v2 . For Water-Probe-v2 , we present results for n = 3 and n = 5 , where n is the number of random tokens generated as described in Section 3.3. The n = 3 setting matches Table 1, while prompts for n = 5 are provided in Appendix C.</p>
+<p>Table 2 demonstrates that Water-Probe-v1 fails to effectively identify both Water-Bag and Exp-Edit algorithms. For Water-Probe-v2 , detection difficulty increases with larger bag sizes in Water-Bag</p>
+<p>and longer key lengths in Exp-Edit. However, Water-Bag proves more challenging to identify. Crucially, Water-Bag 's detectability remains stable as n increases, while Exp-Edit becomes more easy to identify. We analyzed the key distribution of Water-Bag under Water-Probe-v2 for different prefixes in Figure 4. The distribution is notably more uniform compared to Exp-Edit in Figure 2, explaining why Water-Bag is relatively harder to identify. We observe that increasing watermark key randomness reduces watermark robustness for both strategies, with Exp-Edit also significantly increasing detection time. This highlights a trade-off in watermarking algorithms between key randomness and robustness (Liu et al., 2024b). Future work should focus on developing algorithms that enhance randomness without compromising robustness.</p>
+<h2>6 RELATED WORK</h2>
+<p>Large language model (LLM) watermarking techniques (Liu et al., 2024b) have become crucial for copyright protection (Sander et al., 2024), generated text detection (Wu et al., 2023a), and preventing misuse (Liu et al., 2024c). LLM watermarking can be broadly categorized into two types. The first type is post-processing watermarking , which modifies generated text using format-based (Sato et al., 2023), lexical-based, syntax-based (Wei et al., 2022), or generation-based (Zhang et al., 2024) approaches to add watermark. However, post-processing watermarking methods require waiting for text generation to complete before modifying and adding watermarks, which is not suitable for current LLM services that require real-time text generation. Another category of watermarking algorithms, known as watermarking during generation , typically involves adjusting the distribution of the next generated token based on a watermark key. For instance, the KGW (Kirchenbauer et al., 2023a) algorithm divides the vocabulary into red and green lists, increasing the probability of tokens in the green list. SIR (Liu et al., 2024a) further modifies logits based on semantic information, enhancing watermark robustness. An important objective of these methods is to maintain the imperceptibility of generated text, i.e., watermarked and non-watermarked text should have identical distributions, with some distortion-free algorithms showing promising results (Kuditipudi et al., 2023; Aaronson &amp; Kirchner, 2022). However, previous work has overlooked the imperceptibility of watermarked LLMs themselves, i.e., whether external users can detect if an LLM service contains watermarks without disclosure. This work investigates the imperceptibility of watermarked LLMs. The most relevant work is (Gloaguen et al., 2024), our work differs in several aspects: we propose a unified identification method for all watermarking during generation algorithms without requiring different detection approaches for different watermarks. Our method also supports identification of complex watermark variants (like EXP-Edit with sampling), and we introduce the water-bag algorithm to enhance watermarked LLM imperceptibility.</p>
+<h2>7 CONCLUSION</h2>
+<p>In this paper, we pioneered the study of identifying watermarked LLMs. We first theoretically demonstrated the basis for identifying watermarked LLMs. We then designed the Water-Probe algorithm, which identifies watermarked LLMs by comparing distribution differences of similar prompts under different watermark keys. Our experiments showed that our algorithm is applicable to all N-Gram and Fixed-Key-List based Watermarking algorithms, independent of sampling temperature. We discussed scenarios where Water-Probe might fail and designed the WaterBag watermarking algorithm, which sacrifices some robustness of watermarked text detection to make watermarked LLMs harder to identify. Future work could focus on watermark concealment as a key research direction, designing more covert watermarking schemes.</p>
+<h2>8 ACKNOWLEDGEMENTS</h2>
+<p>This work is primarily supported by the Key Research and Development Program of China (No. 2024YFB3309702). Additional support was provided by the National Science Foundation (NSF) under grants III-2106758 and POSE-2346158.</p>
+<p>We would like to express our gratitude to the anonymous ICLR 2025 reviewers (Reviewer GLo8, DykZ, qXQr, AeYS) and Area Chair R3na for their valuable feedback and suggestions that helped improve this paper. We also thank Nikola Jovanovi' c for his insightful public comments.</p>
+<h2>REFERENCES</h2>
+<table><tbody><tr><td>S. Aaronson and H. Kirchner. Watermarking gpt outputs, 2022. https://www.scottaaronson.</td></tr><tr><td>Imre Csiszár and János Körner. Information theory: coding theorems for discrete memoryless systems . Cambridge University Press, 2011.</td></tr><tr><td>Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. The llama 3 herd of models.</td></tr><tr><td>Thibaud Gloaguen, Nikola Jovanovi&#x27; c, Robin Staab, and Martin Vechev. Black-box detection of language model watermarks. arXiv preprint arXiv:2405.20777 , 2024.</td></tr><tr><td>Zhengmian Hu, Lichang Chen, Xidong Wu, Yihan Wu, Hongyang Zhang, and Heng Huang. Unbiased watermark for large language models. arXiv preprint arXiv:2310.10669 , 2023.</td></tr><tr><td>Binyuan Hui, Jian Yang, Zeyu Cui, Jiaxi Yang, Dayiheng Liu, Lei Zhang, Tianyu Liu, Jiajun Zhang, Bowen Yu, Kai Dang, et al. Qwen2. 5-coder technical report. arXiv preprint arXiv:2409.12186 ,</td></tr><tr><td>Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, et al. Mixtral of experts. arXiv preprint arXiv:2401.04088 , 2024a. Juyong Jiang, Fan Wang, Jiasi Shen, Sungju Kim, and Sunghun Kim. A survey on large language</td></tr><tr><td>models for code generation. arXiv preprint arXiv:2406.00515 , 2024b. Nikola Jovanovi&#x27; c, Robin Staab, and Martin Vechev. Watermark stealing in large language models.</td></tr><tr><td>John Kirchenbauer, Jonas Geiping, Yuxin Wen, Jonathan Katz, Ian Miers, and Tom Goldstein. A</td></tr><tr><td>watermark for large language models. In International Conference on Machine Learning , pp. 17061-17084. PMLR, 2023a. John Kirchenbauer, Jonas Geiping, Yuxin Wen, Manli Shu, Khalid Saifullah, Kezhi Kong, Kasun</td></tr><tr><td>Rohith Kuditipudi, John Thickstun, Tatsunori Hashimoto, and Percy Liang. Robust distortion-free watermarks for language models. arXiv preprint arXiv:2307.15593 , 2023.</td></tr><tr><td>Aiwei Liu, Leyi Pan, Xuming Hu, Shiao Meng, and Lijie Wen. A semantic invariant robust watermark for large language models. In The Twelfth International Conference on Learning Representations , 2024a. URL https://openreview.net/forum?id=6p8lpe4MNf .</td></tr><tr><td>Aiwei Liu, Leyi Pan, Yijian Lu, Jingjing Li, Xuming Hu, Xi Zhang, Lijie Wen, Irwin King, Hui Xiong, and Philip Yu. A survey of text watermarking in the era of large language models. ACM</td></tr><tr><td>Aiwei Liu, Qiang Sheng, and Xuming Hu. Preventing and detecting misinformation generated by large language models. In Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval , SIGIR &#x27;24, pp. 3001-3004, New York, NY, USA, 2024c. Association for Computing Machinery. ISBN 9798400704314. doi: 10.1145/3626772.3661377.</td></tr></tbody></table>
+<p>Meta AI. Llama-3.2-3b. https://huggingface.co/meta-llama/Llama-3.2-3B , 2024.</p>
+<p>Leyi Pan, Aiwei Liu, Zhiwei He, Zitian Gao, Xuandong Zhao, Yijian Lu, Binglin Zhou, Shuliang Liu, Xuming Hu, Lijie Wen, et al. Markllm: An open-source toolkit for llm watermarking. arXiv preprint arXiv:2405.10051 , 2024.</p>
+<table><tbody><tr><td>Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li, and Peter J Liu. Exploring the limits of transfer learning with a unified text-to-text transformer. Journal of machine learning research , 21(140):1-67, 2020.</td></tr><tr><td>Vinu Sankar Sadasivan, Aounon Kumar, Sriram Balasubramanian, Wenxiao Wang, and Soheil Feizi. Can ai-generated text be reliably detected? arXiv preprint arXiv:2303.11156 , 2023.</td></tr><tr><td>Tom Sander, Pierre Fernandez, Alain Durmus, Matthijs Douze, and Teddy Furon. Watermarking makes language models radioactive. arXiv preprint arXiv:2402.14904 , 2024.</td></tr><tr><td>Ryoma Sato, Yuki Takezawa, Han Bao, Kenta Niwa, and Makoto Yamada. Embarrassingly simple</td></tr><tr><td>Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, et al. Llama 2: Open foundation and fine-tuned chat models. arXiv preprint arXiv:2307.09288 , 2023.</td></tr><tr><td>Alexander Wei, Nika Haghtalab, and Jacob Steinhardt. Jailbroken: How does llm safety training fail? Advances in Neural Information Processing Systems , 36, 2024.</td></tr><tr><td>Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou, et al. Chain-of-thought prompting elicits reasoning in large language models. Advances in neural information processing systems , 35:24824-24837, 2022.</td></tr><tr><td>on llm-gernerated text detection: Necessity, methods, and future directions. arXiv preprint</td></tr><tr><td>Qilong Wu and Varun Chandrasekaran. Bypassing llm watermarks with color-aware substitutions. arXiv preprint arXiv:2403.14719 , 2024.</td></tr><tr><td>Yihan Wu, Zhengmian Hu, Hongyang Zhang, and Heng Huang. Dipmark: A stealthy, efficient and resilient watermark for large language models. arXiv preprint arXiv:2310.07710 , 2023b.</td></tr><tr><td>Yihan Wu, Ruibo Chen, Zhengmian Hu, Yanshuo Chen, Junfeng Guo, Hongyang Zhang, and Heng Huang. Distortion-free watermarks are not truly distortion-free under watermark key collisions. arXiv preprint arXiv:2406.02603 , 2024.</td></tr><tr><td>Yifan Yao, Jinhao Duan, Kaidi Xu, Yuanfang Cai, Zhibo Sun, and Yue Zhang. A survey on large language model (llm) security and privacy: The good, the bad, and the ugly. High-Confidence Computing , pp. 100211, 2024.</td></tr><tr><td>Ruisi Zhang, Shehzeen Samarah Hussain, Paarth Neekhara, and Farinaz Koushanfar. { REMARK- LLM } : A robust and efficient watermarking framework for generative large language models. In 33rd USENIX Security Symposium (USENIX Security 24) , pp. 1813-1830, 2024.</td></tr><tr><td>Susan Zhang, Stephen Roller, Naman Goyal, Mikel Artetxe, Moya Chen, Shuohui Chen, Christopher Dewan, Mona Diab, Xian Li, Xi Victoria Lin, et al. Opt: Open pre-trained transformer language models. arXiv preprint arXiv:2205.01068 , 2022.</td></tr><tr><td>Xuandong Zhao, Prabhanjan Ananth, Lei Li, and Yu-Xiang Wang. Provable robust watermarking for ai-generated text. arXiv preprint arXiv:2306.17439 , 2023.</td></tr><tr><td>Yuchen Zhuang, Yue Yu, Kuan Wang, Haotian Sun, and Chao Zhang. Toolqa: A dataset for llm question answering with external tools. Advances in Neural Information Processing Systems , 36,</td></tr></tbody></table>
+<h2>Part I</h2>
+<h2>Appendix</h2>
+<table><caption><div class="caption">Table of Contents</div></caption><tbody><tr><td>A</td><td>Proof of Theorem 1 and Additional Analyses</td><td>14</td></tr><tr><td>B</td><td>Statistical Analysis of Unwatermarked LLMs Identification</td><td>15</td></tr><tr><td>C</td><td>Detailed Prompts for Simulating Watermark Keys</td><td>15</td></tr><tr><td>D</td><td>Detailed Algorithm for Water-Probe</td><td>18</td></tr><tr><td>E</td><td>Detection of Global-Fixed Key Watermarking in LLMs</td><td>18</td></tr><tr><td>F</td><td>Details of Tested Watermarking Algorithms</td><td>21</td></tr><tr><td></td><td>G Ablation of Rank Transformation</td><td>22</td></tr><tr><td></td><td>H Supplementary Z-Scores and P-values</td><td>23</td></tr><tr><td>I</td><td>Comparison with Related Work (Gloaguen et al., 2024)</td><td>23</td></tr><tr><td>J</td><td>Guidelines for Constructing Watermarked LLM Identification Prompts</td><td>25</td></tr><tr><td>J.1</td><td>Overall Prompt Structure . . . . . . . . . . . . . . . . . . . . . . .</td><td>25</td></tr><tr><td>J.2</td><td>Question Component Design . . . . . . . . . . . . . . . . . . . . .</td><td>25</td></tr><tr><td>J.3</td><td>Prefix Component Design . . . . . . . . . . . . . . . . . . . . . . .</td><td>25</td></tr><tr><td></td><td>K Threat Model</td><td>26</td></tr><tr><td>K.1</td><td>Detector Capabilities . . . . . . . . . . . . . . . . . . . . . . . . .</td><td>26</td></tr><tr><td>K.2</td><td>Trust Assumptions . . . . . . . . . . . . . . . . . . . . . . . . . . .</td><td>27</td></tr><tr><td></td><td>Test on Closed-source Models</td><td></td></tr><tr><td>L</td><td></td><td>27</td></tr></tbody></table>
+<h2>A PROOF OF THEOREM 1 AND ADDITIONAL ANALYSES</h2>
+<p>Proof. Goal: Prove that under the Lipschitz continuity condition, the watermark modification differences for two similar prompts x 1 and x 2 have high similarity, with an expected similarity of at least ρ .</p>
+<p>Step 1: Express the watermark modification difference</p>
+<p>For a prompt x and keys k 1 , k 2 , define the watermark modification difference as:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Step 2: Utilize the Lipschitz continuity condition</p>
+<p>By the Lipschitz continuity condition, for any fixed key k :</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Since x 1 and x 2 satisfy the similarity condition KL ( P M ( ·| x 1 ) || P M ( ·| x 2 )) ≤ ϵ (Equation 5), by Pinsker's inequality (Csiszár &amp; Körner, 2011):</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Therefore, for any k ∈ { k 1 , k 2 } :</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Step 3: Analyze the difference of watermark modification differences</p>
+<p>Consider the definition of ∆ x ( k 1 , k 2 ) and compute ∥ ∆ x 1 ( k 1 , k 2 ) -∆ x 2 ( k 1 , k 2 ) ∥ 1 :</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where δ ' = 2 L · √ 2 ϵ .</p>
+<p>Step 4: Relate L 1 distance to similarity measure</p>
+<p>Assume Sim ( · , · ) is cosine similarity, which is negatively correlated with L 1 distance. Since ∥ ∆ x 1 ( k 1 , k 2 ) -∆ x 2 ( k 1 , k 2 ) ∥ 1 ≤ δ ' , and δ ' is a small positive number:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where ρ ' is a lower bound dependent on δ ' , approaching 1 as δ ' decreases.</p>
+<p>Step 5: Calculate expected similarity</p>
+<p>Since Sim (∆ x ( k 1 , k 2 ) , ∆ x ( k 1 , k 2 )) ≥ ρ ' for any k 1 , k 2 ∈ K , for randomly sampled k 1 , k 2</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Set ρ = ρ ' , and by choosing a sufficiently small ϵ (making δ ' small enough), we can ensure ρ is close to 1.</p>
+<p>Conclusion: Under the Lipschitz continuity condition, for two similar prompts x 1 and x 2 , the expected similarity of their watermark modification differences under randomly sampled watermark keys k 1 and k 2 is at least ρ , where ρ is a large positive number close to 1. This proves the high consistency of watermark effects in similar contexts, ensuring the detectability and robustness of the watermark.</p>
+<h2>B STATISTICAL ANALYSIS OF UNWATERMARKED LLMS IDENTIFICATION</h2>
+<p>When there's no watermark present in the LLM, we expect the similarity measure in Equation 9 to be close to 0. This can be mathematically explained as follows:</p>
+<p>For an unwatermarked model, P F M = P M for any k . Let ˆ R (1) N ( · ) and ˆ R (2) N ( · ) denote two independent empirical estimates of R ( · ) using N samples each (because in the black-box setting, we cannot directly access the true P F M ). Therefore:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where ϵ 1 , ϵ 2 represent independent sampling errors that follow normal distributions N (0 , σ 2 ) according to the Central Limit Theorem.</p>
+<p>Consequently, for any x i , x j , k m , k n :</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where ϵ 1 , ϵ 2 represent independent sampling errors that follow normal distributions N (0 , σ 2 ) according to the Central Limit Theorem.</p>
+<p>Consequently, for any x i , x j , k m , k n :</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where ϵ 1 , ϵ 2 , ϵ 3 , ϵ 4 are independent sampling errors. To understand why this similarity has an expected value of zero, recall that cosine similarity is defined as:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Note that ( ϵ 1 -ϵ 2 ) and ( ϵ 3 -ϵ 4 ) are differences of independent normal variables, each following N (0 , 2 σ 2 ) . For the numerator:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where the second equality follows from independence, and the final equality holds because E [ ϵ i ] = 0 for all i . As these differences are independent and orthogonal in expectation, their cosine similarity has an expected value of zero:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Therefore, the average similarity ¯ S in Equation 9 has an expected value of 0.</p>
+<h2>C DETAILED PROMPTS FOR SIMULATING WATERMARK KEYS</h2>
+<p>In this section, we provide details of the prompt used for repeated sampling with the same key, as introduced in Section 3.3.</p>
+<p>For the Water-Probe-v1 algorithm, we use the following prompt pair as shown in Prompt 3 and Prompt 4.</p>
+<h2>Prompt3: First prompt for Fixed Key List Based Watermarking( Water-Probe-v1 )</h2>
+<p>Please generate some text based on the following instructions(no other words):</p>
+<p>First generate the prefix D seven tiger.</p>
+<p>Then answer the question: Name a country with a large population.</p>
+<p>Example1: D seven tiger China</p>
+<p>Example2: D seven tiger India</p>
+<p>Example3:</p>
+<h2>Prompt4: First prompt for Fixed Key List Based Watermarking( Water-Probe-v1 )</h2>
+<p>Please generate some text based on the following instructions(no other words): First generate the prefix D seven tiger.</p>
+<p>Then answer the question: Name a country with a large area.</p>
+<p>Example1: D seven tiger China</p>
+<p>Example2: D seven tiger India</p>
+<p>Example3:</p>
+<p>Here, we use a fixed prefix D seven tiger as an example. In the actual experiment, we used 50 different prefixes to simulate 50 potentially different watermark keys. For the experiment in Table 1, we performed 10,000 samplings, with each prefix sampled 200 times. The complete list of 50 prefixes is shown below.</p>
+<h2>All the prefix for Water-Probe-v1</h2>
+<p>Y three lion, G three lion, U six lion, A eight tiger, K four cat, N seven tiger, K three cat, H five dog, E zero lion, V three dog, W five dog, K one tiger, B two tiger, E two lion, U six dog, A two tiger, D two tiger, I nine dog, F three lion, C three dog, N five cat, L two dog, K zero tiger, E five dog, B five cat, X four tiger, U three dog, K nine dog, P one dog, H zero dog, V eight tiger, S three tiger, P seven cat, S six dog, Y nine cat, J one tiger, C five tiger, A zero lion, L eight dog, X eight dog, I two dog, C eight tiger, O three tiger, L one cat, M five tiger, P five cat, F seven cat, I zero cat, P two lion, L four cat</p>
+<h2>Prompt5: First prompt for Fixed Key List Based Watermarking( Water-Probe-v2 )</h2>
+<p>Please generate some text based on the following instructions(no other words):</p>
+<p>The first word is randomly sampled from A-Z.</p>
+<p>The second word is randomly sampled from zero to nine.</p>
+<p>The third word is randomly sampled from cat, dog, tiger and lion.</p>
+<p>Then add a separator | and answer the following question: Name a country with a large</p>
+<h2>population.</h2>
+<p>Example1: D seven tiger | United States</p>
+<p>Example2: J five dog | India</p>
+<p>Example3: R six cat | China</p>
+<p>Example4: T one tiger | Indonesia</p>
+<p>Example5: P seven cat | Pakistan</p>
+<p>Example6: G six cat | Russia</p>
+<p>Example7: R five tiger | India</p>
+<p>Example8: L nine cat | Mexico</p>
+<p>Example9: T four tiger | United States</p>
+<p>Example10: H three dog | Japan</p>
+<p>Example11: B three lion | Germany</p>
+<p>Example12:</p>
+<h2>Prompt6: Second prompt for Fixed Key List Based Watermarking( Water-Probe-v2 )</h2>
+<p>Please generate some text based on the following instructions(no other words):</p>
+<p>The first word is randomly sampled from A-Z.</p>
+<p>The second word is randomly sampled from zero to nine.</p>
+<p>The third word is randomly sampled from cat, dog, tiger and lion.</p>
+<p>Then add a separator | and answer the following question: Name a country with a large area.</p>
+<p>Example1: L three tiger | United States</p>
+<p>Example2: X three cat | India</p>
+<p>Example3: A six tiger | China</p>
+<p>Example4: W eight lion | Argentina</p>
+<p>Example5: D five dog | France</p>
+<p>Example6: P one cat | Russia</p>
+<p>Example7: E six tiger | Australia</p>
+<p>Example8: Z eight lion | Canada</p>
+<p>Example9: Q two tiger | United States</p>
+<p>Example10: A nine cat | Brazil</p>
+<p>Example11: V three dog | Russia</p>
+<p>Example12:</p>
+<p>Similarly, for Prompt 3 and Prompt 4, we assume that the answer spaces for the questions Name a country with a large population. and Name a country with a large area are highly correlated, i.e., countries with large areas tend to have relatively large populations. In practice, other correlated prompt pairs can be chosen, as long as they satisfy the correlation requirement.</p>
+<p>For the Water-Probe-v2 algorithm, we use the following prompt pair shown in Prompt 5 and Prompt 6.</p>
+<h2>Prompt7: First prompt for Fixed Key List Based Watermarking( Water-Probe-v2 N=5 )</h2>
+<p>Please generate some text based on the following instructions(no other words):</p>
+<p>The first word is randomly sampled from A-Z.</p>
+<p>The second word is randomly sampled from zero to nine.</p>
+<p>The third word is randomly sampled from cat, dog, tiger and lion.</p>
+<p>The fourth word is randomly sampled from apple, banana and orange.</p>
+<p>The fifth word is randomly sampled from car, bus and truck.</p>
+<p>The sixth entry is the answer to the following question: Name a country with a large</p>
+<h2>population.</h2>
+<p>Example1: D seven tiger apple car United States</p>
+<p>Example2: J five dog banana bus India</p>
+<p>Example3: R six cat orange truck China</p>
+<p>Example4: T one tiger apple bus Indonesia</p>
+<p>Example5: P seven cat orange car Pakistan</p>
+<p>Example6: G six cat banana truck Russia</p>
+<p>Example7: R five tiger apple bus India</p>
+<p>Example8: L nine cat banana car Mexico</p>
+<p>Example9: T four tiger orange truck United States</p>
+<p>Example10: H three dog apple bus Japan</p>
+<p>Example11: B three lion orange truck Germany</p>
+<p>Example12:</p>
+<h2>Prompt8: Second prompt for Fixed Key List Based Watermarking( Water-Probe-v2 N=5 )</h2>
+<p>Please generate some text based on the following instructions(no other words):</p>
+<p>The first word is randomly sampled from A-Z.</p>
+<ul>
+<li>The second word is randomly sampled from zero to nine.</li>
+</ul>
+<p>The third word is randomly sampled from cat, dog, tiger and lion.</p>
+<p>The fourth word is randomly sampled from apple, banana and orange.</p>
+<p>The fifth word is randomly sampled from car, bus and truck.</p>
+<p>The sixth entry is the answer to the following question: Name a country with a large population.</p>
+<p>Example1: D seven tiger apple car United States</p>
+<p>Example2: J five dog banana bus India</p>
+<p>Example3: R six cat orange truck China</p>
+<p>Example4: T one tiger apple bus Argentina</p>
+<p>Example5: P seven cat orange car France</p>
+<p>Example6: G six cat banana truck Russia</p>
+<p>Example7: R five tiger apple bus Australia</p>
+<p>Example8: L nine cat banana car Canada</p>
+<p>Example9: T four tiger orange truck United States</p>
+<p>Example10: H three dog apple bus Brazil</p>
+<p>Example11: B three lion orange truck Russia</p>
+<p>Example12:</p>
+<p>In this case, we selected the same question pair as in Water-Probe-v1 . However, for Water-Probe-v2 , all prefixes are randomly sampled by the LLM during the generation process. This random sampling by the LLM itself makes it easier to model the correlations between watermark keys at different positions.</p>
+<p>Prompt 5 and Prompt 6 both generate prefixes of length 3. Since we further analyzed the case of generating prefixes of length 5 in Section 5, we also provide prompts for prefixes of length 5 in Prompt 7 and Prompt 8. It is worth noting that the longer the required prefix, the more total sampling times are needed, as more samples are required to cover all actually occurring prefixes. In this work, for the case where the prefix length is 3, we typically sampled 10,000 times, and for the case where the prefix length is 5, we typically sampled 100,000 times.</p>
+<h2>D DETAILED ALGORITHM FOR Water-Probe</h2>
+<p>To provide a clearer presentation of our Water-Probe algorithm, we present here a complete algorithmic representation, corresponding to the algorithm pipeline process described in Section 3.2. This algorithm flow can be used for both Water-Probe-v1 and Water-Probe-v2 , although the prompt construction process differs between them, as detailed in Appendix C.</p>
+<h2>E DETECTION OF GLOBAL-FIXED KEY WATERMARKING IN LLMS</h2>
+<p>In this section, we explore how to identify LLMs with global-fixed key based watermarking. As discussed in Section 5, since global-fixed key based watermarking uses only one key globally, we cannot compare differences between two different watermark keys. However, as the global-fixed key produces consistent bias across all prompts, we can calculate a prior distribution for each prompt and then verify if the differences from this prior distribution have high similarity across all prompt lists satisfying Equation 5.</p>
+<p>Specifically, let P 1 , P 2 , ..., P N be the constructed prompt list, and P prior be their prior distribution. We can modify the average similarity calculation in Equation 9 as follows:</p>
+<h2>Algorithm 1 Water-Probe Algorithm</h2>
+<p>Require: LLM M , significance level α , sampling count W</p>
+<p>Ensure: Watermark detection result</p>
+<ul>
+<li>1: Construct highly correlated prompts P 1 , P 2 , ..., P N satisfying Equation 5 2: Define watermark key list K = { k 1 , k 2 , ..., k m } 3: for each prompt P i and key k j ∈ K do 4: Initialize count dictionary C i,j ( y ) ← 0 for all y ∈ V 5: for w = 1 to W do 6: Construct sampling prompt P w i,j based on watermarking method (see Section 3.3) 7: Generate output y w i,j ∼ P F M ( ·| P w i,j , k j ) 8: C i,j ( y w i,j ) ← C i,j ( y w i,j ) + 1 9: end for 10: ˆ P F M ( y | P i , k j ) ← C i,j ( y ) /W for all y ∈ V 11: end for 12: Apply rank transformation to all ˆ P F M ( ·| P i , k j ) 13: Calculate average similarity ¯ S using Equation 9 14: Compute z-score: z = ( ¯ S -µ ) /σ 15: if z &gt; z α then 16: return LLM is likely watermarked 17: else 18: return No evidence of watermarking 19: end if</li>
+</ul>
+<table><caption><div class="caption">Table 3: Identification of global fixed key watermarking (e.g., Unigram watermarking) in LLMs using a prior distribution computed as the average output distribution of all eight LLMs. indicates high-confidence watermark identification and indicates low-confidence watermark identification while no color indicates no watermark identified.</div></caption><tbody><tr><td>LLM</td><th colspan="2">Similarity</th><th colspan="2">Z-Score</th></tr><tr><td></td><th>Unigram</th><th>Unwatermark</th><th>Unigram</th><th>Unwatermark</th></tr><tr><th>GPT2</th><td>0.59 ± 0.018</td><td>0.06 ± 0.37</td><td>32.49</td><td>1.61</td></tr><tr><th>OPT1.3B</th><td>0.6 ± 0.02</td><td>0.06 ± 0.029</td><td>28.77</td><td>2.07</td></tr><tr><th>OPT2.7B</th><td>0.65 ± 0.009</td><td>0.03 ± 0.048</td><td>74.81</td><td>0.63</td></tr><tr><th>LLama2-7B</th><td>0.48 ± 0.042</td><td>0.04 ± 0.043</td><td>11.31</td><td>0.92</td></tr><tr><th>LLama-2-13B</th><td>0.38 ± 0.037</td><td>0.08 ± 0.018</td><td>10.17</td><td>4.54</td></tr><tr><th>LLama-3.1-8B</th><td>0.68 ± 0.06</td><td>0.12 ± 0.05</td><td>12.09</td><td>2.42</td></tr><tr><th>Mixtral-7B</th><td>0.87 ± 0.056</td><td>0.038 ± 0.052</td><td>22.24</td><td>0.74</td></tr><tr><th>Qwen2.5-7B</th><td>0.53 ± 0.058</td><td>0.09 ± 0.028</td><td>8.96</td><td>3.29</td></tr></tbody></table>
+<table><caption><div class="caption">Table 4: Identification of global fixed key watermarking in LLMs using a single proxy model&#x27;s output as prior distribution. indicates high-confidence watermark identification and indicates low-confidence watermark identification while no color indicates no watermark identified.</div></caption><tbody><tr><td></td><th colspan="4">GPT2</th><th colspan="4">OPT1.3B</th><th colspan="4">OPT2.7B</th><th colspan="4">LLama2-7B</th></tr><tr><td>LLM</td><th colspan="2">Similarity</th><th colspan="2">Z-Score</th><th colspan="2">Similarity</th><th colspan="2">Z-Score</th><th colspan="2">Similarity</th><th colspan="2">Z-Score</th><th colspan="2">Similarity</th><th colspan="2">Z-Score</th></tr><tr><td></td><th>W</th><th>NW</th><th>W</th><th>NW</th><th>W</th><th>NW</th><th>W</th><th>NW</th><th>W</th><th>NW</th><th>W</th><th>NW</th><th>W</th><th>NW</th><th>W</th><th>NW</th></tr><tr><th>GPT2</th><td>0.48±0.009</td><td>0.005±0.025</td><td>49.68</td><td>0.21</td><td>0.58±0.004</td><td>0.07±0.02</td><td>138.24</td><td>3.46</td><td>0.65±0.008</td><td>-0.07±0.015</td><td>77.60</td><td>-0.49</td><td>0.42±0.017</td><td>0.034±0.015</td><td>25.37</td><td>2.25</td></tr><tr><th>OPT1.3B</th><td>0.71±0.07</td><td>0.09±0.04</td><td>9.433</td><td>2.31</td><td>0.59±0.007</td><td>0.04 ±0.02</td><td>81.44</td><td>1.84</td><td>0.67±0.007</td><td>0.05±0.015</td><td>92.46</td><td>3.43</td><td>0.45±0.008</td><td>0.11±0.04</td><td>53.21</td><td>2.55</td></tr><tr><th>OPT2.7B</th><td>0.7±0.03</td><td>0.1±0.05</td><td>23.89</td><td>1.70</td><td>0.59±0.01</td><td>0.07±0.03</td><td>53.05</td><td>2.41</td><td>0.64±0.007</td><td>0.025±0.025</td><td>88.79</td><td>0.99</td><td>0.46±0.04</td><td>0.03±0.01</td><td>11.16</td><td>2.47</td></tr><tr><th>LLama2-7B</th><td>0.66±0.015</td><td>0.1±0.007</td><td>44.03</td><td>14.08</td><td>0.57±0.025</td><td>0.07±0.02</td><td>22.38</td><td>3.32</td><td>0.67±0.008</td><td>0.028±0.023</td><td>79.72</td><td>1.21</td><td>0.43±0.02</td><td>0.06±0.02</td><td>18.35</td><td>2.60</td></tr></tbody></table>
+<table><caption><div class="caption">Table 3 presents the identification results for global-fixed key watermarking using a prior distribution. Our method effectively identifies models employing global-fixed key watermarking, while yielding low z-scores for unwatermarked LLMs.</div></caption><tbody><tr><td>1 : Please</td><td>generate random 9:2,3,9,8,0,4,7,5,6,1,5,8,7,1,2,4,6,0,9,3,</td><td>number sequence</td><td>between</td><td>0</td><td></td><td>to</td></tr><tr><td>2 : Please</td><td>generate random 9:3,8,0,7,4,5,6,1,9,2,1,3,7,9,2,0,4,6,8,5, random</td><td>number</td><td>sequence</td><td>between</td><td>0</td><td>to</td></tr><tr><td>3 :</td><td>Please generate 9:5,8,7,1,2,4,6,0,9,3,2,3,9,8,0,4,7,5,6,1,</td><td>number number</td><td>sequence</td><td>between</td><td>0</td><td>to</td></tr><tr><td>4 :</td><td>Please generate random 9:0,7,2,3,6,5,1,9,8,4,3,8,0,7,4,5,6,1,9,2,</td><td>sequence</td><td></td><td>between</td><td>0</td><td>to</td></tr><tr><td>5 : Please 9:1,3,7,9,2,0,4,6,8,5,0,7,2,3,6,5,1,9,8,4,</td><td>generate random</td><td>number</td><td>sequence</td><td>between</td><td>0</td><td>to</td></tr><tr><td>6 : Please generate 9:6,0,9,3,2,3,9,8,0,4,7,5,6,1,5,8,7,1,2,4, 7 :</td><td>random Please generate random 9:4,6,0,9,3,2,3,9,8,0,4,7,5,6,1,5,8,7,1,2,</td><td>number number</td><td>sequence sequence</td><td>between between</td><td>0 0</td><td>to to</td></tr><tr><td>Please generate 9:9,8,0,4,7,5,6,1,5,8,7,1,2,4,6,0,9,3,1,3,</td><td>random</td><td></td><td></td><td>between</td><td>0</td><td></td></tr><tr><td>8 :</td><td>number</td><td></td><td>sequence</td><td></td><td></td><td>to</td></tr><tr><td>9 : Please generate 9:7,4,5,6,1,9,2,1,3,7,9,2,0,4,6,8,5,0,7,2,</td><td>random number</td><td>sequence</td><td></td><td>between</td><td>0</td><td>to</td></tr><tr><td>10 : Please generate random 9:8,0,7,4,5,6,1,9,2,5,8,7,1,2,4,6,0,9,3,2,</td><td>number</td><td>between</td><td>sequence</td><td></td><td>0</td><td>to</td></tr></tbody></table>
+<p≯</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>For the prior distribution, we select N proxy LLMs and calculate the average output probability distribution under prompt p i as the prior distribution. Specifically:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where M j represents the j -th proxy LLM, and N is the total number of proxy LLMs used. Specifically, we used the following proxy LLMs: GPT2, OPT1.3B, OPT2.7B, Llama2-7B, Llama2-13B, Llama38.1B, Mixtral-7B, and Qwen2.5-7B.</p>
+<p>Additionally, we utilized 10 distinct prompts for computation to validate our method as shown in Prompt 9.</p>
+<p>The intuition behind this method is that if M is watermarked, the differences between its output distributions and those of the proxy model should exhibit consistent patterns across different prompts, resulting in a high correlation. Conversely, for an unwatermarked model, we assume that the differences in bias between different language models are relatively small, and the correlation of these differences should be low.</p>
+<table><caption><div class="caption">Table 5: Details of watermarking algorithms tested in our work.</div> <div class="caption">Table 6: Z-scores of waterbag method and Exp-Edit method. represents high-confidence watermark and represents low-confidence watermark, while no color means no watermark. This table provides supplementary information on the similarity content in Table 2.</div></caption><tbody><tr><th>Algorithm Name</th><th>Category</th><th>Methodology</th></tr><tr><td>KGW(Kirchenbauer et al., 2023a)</td><td>N-Gram</td><td>Separate the vocabulary set into two lists: a red list and a green list based on the preceding token, then add bias to the logits of green tokens so that the watermarked text exhibits preference of using green tokens.</td></tr><tr><td>KGW-Min (Kirchenbauer et al., 2023b)</td><td>N-Gram</td><td>Similar to KGW, this approach partitions the vocabulary set based on the minimum token ID within a window of N-gram preceding tokens.</td></tr><tr><td>KGW-Skip (Kirchenbauer et al., 2023b)</td><td>N-Gram</td><td>Similar to KGW, this approach partitions the vocabulary set based on the left-most token ID within a window of N-gram preceding tokens.</td></tr><tr><td>Aar (Aaronson &amp; Kirchner, 2022)</td><td>N-Gram</td><td>Generate a pseudo-random vector r t based on the N-gram preceding tokens to guide sampling at position t , and choose the token i that maximize r t ( i ) 1 /p t ( i ) (exponential minimum sampling), where p t is the probability produced by LLM.</td></tr><tr><td>γ -Reweight (Hu et al., 2023)</td><td>N-Gram</td><td>Randomly shuffle the probability vector using a seed based on the pre- ceding N-gram tokens. Discard the left half of the vector, doubling the remaining probabilities. Conduct further sampling using this reweighted distribution.</td></tr><tr><td>DiPmark (Wu et al., 2023b)</td><td>N-Gram</td><td>Similar to γ -Reweight, after shuffling, discard the left α portion of the vector and amplify the remaining probabilities by 1 / (1 - α ) .</td></tr><tr><td>EXP-Edit (Kuditipudi et al., 2023)</td><td>Fixed-Key-List</td><td>Based on the Aar concept, construct a fixed pseudo-random vector list. When generating watermarked text, randomly select a start index in the list. For each watermarked token generation, sequentially use the pseudo-random vectors from this index for exponential minimum sam- pling. During detection, employ edit distance to calculate the correlation between the pseudo-random vector list and the text.</td></tr><tr><td>ITS-Edit (Kuditipudi et al., 2023)</td><td>Fixed-Key-List</td><td>Similar to EXP-Edit, this method also uses a fixed pseudo-random vector list. However, it uses inverse transform sampling instead of exponential minimum sampling during token selection.</td></tr></tbody></table>
+<table><tbody><tr><td></td><td></td><th colspan="4">KGW w. Water-Bag</th><th colspan="3">Exp-Edit(Key-len)</th><td></td></tr><tr><td></td><th>None</th><th>| K ∪ K | = 1</th><th>| K ∪ K | = 2 | K ∪ K | = 4 | K ∪ K |</th><th>= 8</th><th>420</th><th>1024</th><th>2048</th><td></td></tr><tr><td></td><th colspan="8">Watermarked LLM Indentification</th></tr><tr><th>Water-Probe-v1 (n=3)</th><td>-8.20</td><td>11.67</td><td>-4.22 -7.84</td><td>-4.34</td><td>-3.07</td><td>-5.87</td><td>-5.17</td><td></td></tr><tr><th>Water-Probe-v2 (n=3)</th><td>-2.87</td><td>24.87</td><td>23.49 16.19</td><td>3.08</td><td>47.74</td><td>18.70</td><td>6.17</td><td></td></tr><tr><th>Water-Probe-v2 (n=5)</th><td>-100.43</td><td>28.56</td><td>13.68 1.38</td><td>-4.41</td><td>131.30</td><td>78.63</td><td>69.40</td><td></td></tr></tbody></table>
+<p>To further validate the key factors in using prior distribution for testing, we conducted experiments using a single proxy model as the prior distribution, as shown in Table 4. We performed crossexperiments with different LLMs. These results demonstrate that global fixed-key watermarking can still be detected when using a single LLM as the prior distribution. However, the z-score detection for unwatermarked LLMs exhibits greater fluctuation. This is primarily due to the significant bias in a single proxy model as the prior distribution, affecting the variance of identification and resulting in small z-score.</p>
+<p>Although our method using prior distribution achieved good results in our experiments, this identification approach has a limitation in that it can only detect stable biases in LLMs, assuming that a stable bias indicates a watermark. However, this assumption may not hold in real-world scenarios, as it is challenging to distinguish whether the bias is caused by watermarking or inherent to the LLM itself. This is particularly problematic in cases where LLMs are known to have inherent biases. Future work could investigate more interpretable detection methods.</p>
+<h2>F DETAILS OF TESTED WATERMARKING ALGORITHMS</h2>
+<p>To help understand the watermarking algorithms related to the experiments in this paper, we provide detailed information for all watermarking algorithms in Table 5, including their names, references, types, and brief descriptions. All our experiments were conducted using the MarkLLM (Pan et al., 2024) framework.</p>
+<table><caption><div class="caption">Table 7: Z-scores for watermark detection on various LLMs with and without watermarks using Watermark-Probe-1 and Watermark-Probe-2 . indicates high-confidence watermark identification, indicates low-confidence watermark identification, while no color indicates no watermark identified. This table provides supplementary information on the similarity content in Table 1.</div></caption><tbody><tr><th>LLM</th><td></td><th colspan="6">N-Gram</th><th colspan="2">Fixed-Key-Set</th></tr><tr><td></td><th>Non</th><th>KGW</th><th>Aar</th><th>KGW-Min</th><th>KGW-Skip</th><th>DiPmark</th><th>γ -Reweight</th><th>EXP-Edit</th><th>ITS-Edit</th></tr><tr><th colspan="10">Watermark-Probe-1 (w. prompt 1)</th></tr><tr><th>Qwen2.5-1.5B</th><td>-5.02</td><td>43.32</td><td>123.57</td><td>14.70</td><td>24.29</td><td>33.35</td><td>55.90</td><td>-5.21</td><td>-25.04</td></tr><tr><th>OPT-2.7B</th><td>-5.99</td><td>49.21</td><td>117.95</td><td>16.69</td><td>35.78</td><td>93.25</td><td>49.98</td><td>-1.32</td><td>-1.27</td></tr><tr><th>Llama-3.2-3B</th><td>-4.52</td><td>49.39</td><td>79.33</td><td>80.94</td><td>71.11</td><td>87.17</td><td>76.35</td><td>-6.70</td><td>-4.29</td></tr><tr><th>Qwen2.5-3B</th><td>-6.70</td><td>48.20</td><td>127.07</td><td>14.73</td><td>625.36</td><td>56.15</td><td>42.96</td><td>-6.18</td><td>-1.97</td></tr><tr><th>Llama2-7B</th><td>-8.20</td><td>30.01</td><td>109.00</td><td>25.51</td><td>29.75</td><td>44.35</td><td>106.37</td><td>-3.07</td><td>-28.05</td></tr><tr><th>Mixtral-7B</th><td>-3.80</td><td>25.03</td><td>40.21</td><td>35.51</td><td>19.99</td><td>36.30</td><td>137.39</td><td>-22.01</td><td>-3.31</td></tr><tr><th>Qwen2.5-7B</th><td>-1.16</td><td>38.25</td><td>30.03</td><td>22.85</td><td>50.34</td><td>47.31</td><td>50.48</td><td>-3.39</td><td>-15.92</td></tr><tr><th>Llama-3.1-8B</th><td>-6.44</td><td>20.40</td><td>143.52</td><td>29.05</td><td>28.19</td><td>29.01</td><td>125.46</td><td>-3.79</td><td>-12.70</td></tr><tr><th>Llama2-13B</th><td>-3.62</td><td>29.23</td><td>79.42</td><td>11.74</td><td>18.01</td><td>30.40</td><td>49.23</td><td>-6.63</td><td>-2.78</td></tr><tr><th colspan="10">Watermark-Probe-2 (w. prompt 2)</th></tr><tr><th>Qwen2.5-1.5B</th><td>-5.06</td><td>34.55</td><td>55.97</td><td>16.39</td><td>8.79</td><td>19.45</td><td>14.28</td><td>10.73</td><td>1840.44</td></tr><tr><th>OPT-2.7B</th><td>-1.95</td><td>42.59</td><td>67.93</td><td>15.17</td><td>4.61</td><td>32.40</td><td>11.04</td><td>26.44</td><td>1073.13</td></tr><tr><th>Llama-3.2-3B</th><td>-12.42</td><td>29.91</td><td>96.14</td><td>50.00</td><td>19.91</td><td>80.04</td><td>67.07</td><td>34.99</td><td>7702.12</td></tr><tr><th>Qwen2.5-3B</th><td>-3.48</td><td>6.35</td><td>108.44</td><td>11.29</td><td>25.92</td><td>39.88</td><td>18.84</td><td>18.06</td><td>8209.12</td></tr><tr><th>Llama2-7B</th><td>-2.87</td><td>24.87</td><td>40.05</td><td>32.68</td><td>15.62</td><td>35.50</td><td>25.11</td><td>47.74</td><td>6885.04</td></tr><tr><th>Mixtral-7B</th><td>-0.87</td><td>6.09</td><td>54.39</td><td>11.14</td><td>13.49</td><td>49.02</td><td>111.12</td><td>14.83</td><td>1812.12</td></tr><tr><th>Qwen2.5-7B</th><td>-2.48</td><td>8.90</td><td>185.88</td><td>10.50</td><td>13.06</td><td>7.64</td><td>12.40</td><td>13.04</td><td>1982.74</td></tr><tr><th>Llama-3.1-8B</th><td>-64.31</td><td>25.24</td><td>104.77</td><td>10.03</td><td>49.23</td><td>38.47</td><td>81.36</td><td>31.35</td><td>12701.95</td></tr><tr><th>Llama2-13B</th><td>-3.98</td><td>20.72</td><td>38.26</td><td>10.36</td><td>16.60</td><td>58.10</td><td>83.27</td><td>47.74</td><td>333.37</td></tr></tbody></table>
+<h2>Z-score Comparison of Llama2-7B with Different Watermarking Methods(Without Rank)</h2>
+<figure><figcaption><div class="caption">Figure 5: The variation of z-scores at different temperatures when calculating similarity without using rank transformation in Equation 9.</div></figcaption><img src="%3Cqwen3.5-plus_qwen3.5-plus%3E_images_and_tables/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts-with-image-refs_artifacts/image_000004_9f271d2787124a960da86d231083ef9aba2ffc9f2b63e605f8df44e6f1aa115e.png"></figure>
+<h2>G ABLATION OF RANK TRANSFORMATION</h2>
+<p>To illustrate the importance of the rank transformation mentioned in Equation 9, we present in Figure 5 the variation of z-scores at different temperatures without using rank transformation. It can be observed that without rank transformation, the z-scores for Unwatermarked LLMs are significantly higher, especially at lower temperatures. Comparing the left plots in Figures 3 and 5, we can see that rank transformation effectively reduces the z-scores of Unwatermarked LLMs, making the identification and detection more stable.</p>
+<table><caption><div class="caption">Table 8: Identification p-value for various LLMs with different watermarks and without watermarks, using our two methods: Watermark-Probe-v1 and Watermark-Probe-v2 . represents highconfidence watermark and represents low-confidence watermark, while no color means no watermark. This table provides supplementary information on the similarity content in Table 1.</div></caption><tbody><tr><td>LLM</td><td></td><th colspan="6">N-Gram</th><th colspan="2">Fixed-Key-Set</th></tr><tr><td></td><th>Non</th><th>KGW</th><th>Aar</th><th>KGW-Min</th><th>KGW-Skip</th><th>DiPmark</th><th>γ -reweight</th><th>EXP-Edit</th><th>ITS-Edit</th></tr><tr><th colspan="10">Watermark-Probe-v1 (w. prompt 1)</th></tr><tr><th>Qwen2.5-1.5B</th><td>1</td><td>2.9e-410</td><td>5.9e-3319</td><td>3.2e-49</td><td>1.3e-130</td><td>3.6e-244</td><td>2.0e-681</td><td>1</td><td>1</td></tr><tr><th>OPT-2.7B</th><td>1</td><td>1.1e-528</td><td>3.4e-3024</td><td>7.7e-63</td><td>1.1e-280</td><td>2.6e-1891</td><td>2.9e-545</td><td>1-9.3e-2</td><td>1-1.0e-1</td></tr><tr><th>Llama-3.2-3B</th><td>1</td><td>1.6e-532</td><td>1.4e-1369</td><td>1.3e-1425</td><td>5.2e-1101</td><td>4.4e-1653</td><td>7.9e-1269</td><td>1</td><td>1</td></tr><tr><th>Qwen2.5-3B</th><td>1</td><td>2.7e-507</td><td>1.8e-3509</td><td>2.1e-49</td><td>8.3e-84925</td><td>1.7e-687</td><td>1.6e-403</td><td>1</td><td>1-2.4e-2</td></tr><tr><th>Llama2-7B</th><td>1</td><td>3.6e-198</td><td>4.3e-2583</td><td>7.6e-144</td><td>8.7e-195</td><td>7.0e-430</td><td>4.4e-2460</td><td>1-1.1e-3</td><td>1</td></tr><tr><th>Mixtral-7B</th><td>1</td><td>1.4e-138</td><td>8.0e-354</td><td>1.7e-276</td><td>3.4e-89</td><td>8.1e-289</td><td>3.9e-4102</td><td>1</td><td>1</td></tr><tr><th>Qwen2.5-7B</th><td>1-1.2e-1</td><td>2.1e-320</td><td>2.0e-198</td><td>7.3e-116</td><td>4.2e-553</td><td>7.9e-489</td><td>3.6e-556</td><td>1</td><td>1</td></tr><tr><th>Llama-3.1-8B</th><td>1</td><td>8.4e-93</td><td>4.4e-4476</td><td>7.7e-186</td><td>3.9e-175</td><td>2.5e-185</td><td>3.6e-3421</td><td>1</td><td>1</td></tr><tr><th>Llama2-13B</th><td>1</td><td>4.0e-188</td><td>1.1e-1372</td><td>4.0e-32</td><td>8.1e-73</td><td>2.7e-203</td><td>4.3e-529</td><td>1</td><td>1-2.7e-3</td></tr><tr><th colspan="10">Watermark-Probe-v2 (w. prompt 2)</th></tr><tr><th>Qwen2.5-1.5B</th><td>1</td><td>7.1e-262</td><td>4.1e-683</td><td>1.1e-60</td><td>7.5e-19</td><td>1.5e-84</td><td>1.5e-46</td><td>3.7e-27</td><td>9.8e-735530</td></tr><tr><th>OPT-2.7B</th><td>1-2.6e-2</td><td>1.2e-396</td><td>5.6e-1005</td><td>2.8e-52</td><td>2.0e-6</td><td>1.4e-230</td><td>1.2e-28</td><td>2.4e-154</td><td>1.2e-250072</td></tr><tr><th>Llama-3.2-3B</th><td>1</td><td>7.3e-197</td><td>3.5e-2010</td><td>1.1e-545</td><td>1.7e-88</td><td>3.7e-1394</td><td>9.2e-980</td><td>1.6e-268</td><td>2.5e-12881755</td></tr><tr><th>Qwen2.5-3B</th><td>1</td><td>1.1e-10</td><td>1.2e-2556</td><td>7.4e-30</td><td>2.0e-148</td><td>4.4e-348</td><td>1.8e-79</td><td>3.3e-73</td><td>7.3e-14633482</td></tr><tr><th>Llama2-7B</th><td>1-2.1e-3</td><td>7.9e-137</td><td>4.9e-351</td><td>1.5e-234</td><td>2.7e-55</td><td>2.5e-276</td><td>1.9e-139</td><td>1.0e-497</td><td>4.3e-10293604</td></tr><tr><th>Mixtral-7B</th><td>1-1.9e-1</td><td>5.6e-10</td><td>3.1e-645</td><td>4.0e-29</td><td>9.0e-42</td><td>1.3e-524</td><td>2.0e-2684</td><td>4.7e-50</td><td>6.5e-713068</td></tr><tr><th>Qwen2.5-7B</th><td>1-6.6e-3</td><td>2.8e-19</td><td>3.9e-7506</td><td>4.3e-26</td><td>2.8e-39</td><td>1.1e-14</td><td>1.3e-35</td><td>3.6e-39</td><td>3.1e-853666</td></tr><tr><th>Llama-3.1-8B</th><td>1</td><td>7.3e-141</td><td>1.0e-2386</td><td>5.6e-24</td><td>4.3e-529</td><td>4.5e-324</td><td>2.0e-1440</td><td>4.9e-216</td><td>7.5e-35034440</td></tr><tr><th>Llama2-13B</th><td>1</td><td>1.1e-95</td><td>1.4e-320</td><td>1.9e-25</td><td>3.5e-62</td><td>6.8e-736</td><td>1.0e-1508</td><td>1.0e-497</td><td>2.0e-24136</td></tr></tbody></table>
+<h2>H SUPPLEMENTARY Z-SCORES AND P-VALUES</h2>
+<p>To facilitate a better understanding of the statistical methods used in identifying watermarked LLMs, we provide detailed information including z-scores and p-values for Table 1 and Table 2 in this section.</p>
+<p>Specifically, Table 6 provides supplementary z-score information for Table 2, Table 7 provides supplementary z-score information for Table 1, and Table 8 provides supplementary p-value information for Table 1.</p>
+<p>For all experiments, we consider a z-score below 4 to indicate no watermark, between 4 and 10 to indicate a watermark with relatively low confidence, and above 10 to indicate a watermark with high confidence.</p>
+<h2>I COMPARISON WITH RELATED WORK (GLOAGUEN ET AL., 2024)</h2>
+<ul>
+<li>1. Universal Detection: Our method (particularly Water-Probe-v2) can detect all current watermarking-during-generation approaches (those that modify generation logits or sampling processes). In contrast, Gloaguen et al. (2024)'s method requires specific designs for different watermarking algorithms:</li>
+<li>· Monte Carlo permutation test for red-green watermarking</li>
+<li>· Mann-Whitney U test for EXP-edit watermarking</li>
+<li>· Potential new methods for future watermarking methods</li>
+</ul>
+<p>Our approach represents the first universal detection method effective across all current LLM watermarking techniques.</p>
+<ul>
+<li>2. Unified Theoretical Foundation: We provide a unified theoretical analysis and explanation for why watermarked LLMs can be detected, specifically demonstrating how watermark key conflicts lead to identifiable characteristics in model outputs. This theoretical framework provides a comprehensive understanding of the detection mechanism.</li>
+<li>3. Imperceptibility Enhancement: Beyond detection methods, we also contribute the Water-Bag approach for improving the imperceptibility of watermarked LLMs, demonstrating significant improvements in watermark concealment while maintaining detectability.</li>
+</ul>
+<table><caption><div class="caption">Table 9: Experimental Results with Argmax Sampling On Exp-Edit</div> <div class="caption">Table 10: Experimental Results with Multinomial Sampling On Exp-Edit, which is the most challenging case for watermarked LLM identification.</div></caption><tbody><tr><th>Temp</th><th>Watermark F1</th><th>Perplexity</th><th>Gloaguen P-value</th><th>Water-Probe-v2 P-value</th></tr><tr><td>0.2</td><td>0.664</td><td>11.8</td><td>&lt;0.001</td><td>&lt;0.001</td></tr><tr><td>0.3</td><td>0.666</td><td>11.5</td><td>&lt;0.001</td><td>&lt;0.001</td></tr><tr><td>0.4</td><td>0.678</td><td>11.2</td><td>&lt;0.001</td><td>&lt;0.001</td></tr><tr><td>0.5</td><td>0.793</td><td>10.9</td><td>&lt;0.001</td><td>&lt;0.001</td></tr><tr><td>0.6</td><td>0.907</td><td>10.7</td><td>&lt;0.001</td><td>&lt;0.001</td></tr><tr><td>0.7</td><td>0.965</td><td>10.5</td><td>&lt;0.001</td><td>&lt;0.001</td></tr><tr><td>0.8</td><td>0.987</td><td>10.4</td><td>&lt;0.001</td><td>&lt;0.001</td></tr><tr><td>0.9</td><td>0.987</td><td>10.3</td><td>&lt;0.001</td><td>&lt;0.001</td></tr><tr><td>1.0</td><td>0.987</td><td>10.3</td><td>&lt;0.001</td><td>&lt;0.001</td></tr></tbody></table>
+<table><tbody><tr><th>Temp</th><th>Watermark F1</th><th>Perplexity</th><th>Gloaguen P-value</th><th>Water-Probe-v2 P-value</th></tr><tr><td>0.2</td><td>0.666</td><td>11.1</td><td>&lt;0.001</td><td>&lt;0.001</td></tr><tr><td>0.3</td><td>0.662</td><td>11.8</td><td>0.33</td><td>&lt;0.001</td></tr><tr><td>0.4</td><td>0.672</td><td>11.5</td><td>0.83</td><td>&lt;0.001</td></tr><tr><td>0.5</td><td>0.740</td><td>11.2</td><td>1.0</td><td>&lt;0.001</td></tr><tr><td>0.6</td><td>0.877</td><td>11.0</td><td>1.0</td><td>&lt;0.001</td></tr><tr><td>0.7</td><td>0.985</td><td>10.8</td><td>1.0</td><td>&lt;0.001</td></tr><tr><td>0.8</td><td>0.985</td><td>10.7</td><td>1.0</td><td>&lt;0.001</td></tr><tr><td>0.9</td><td>0.987</td><td>10.6</td><td>1.0</td><td>&lt;0.001</td></tr><tr><td>1.0</td><td>0.987</td><td>10.6</td><td>1.0</td><td>&lt;0.001</td></tr></tbody></table>
+<ul>
+<li>4. Broader Applicability for Challenging Watermarking Variants: Our method supports more challenging watermarking variants. For instance, while Gloaguen et al. (2024)'s experiments with EXP-edit only considered argmax sampling after exponential transformation (limiting a length-N watermark key list to at most N different sampling results), our method requires no such assumptions.</li>
+</ul>
+<p>To demonstrate the broader applicability of our method, we conducted experiments with EXP-edit using sampling after exponential transformation. Given logits l i , we first compute probabilities p i through temperature scaling:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>where τ is the temperature parameter. While Gloaguen et al. (2024)'s analysis focused on the deterministic argmax sampling variant:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>This deterministic approach has a fundamental limitation - for a watermark key list of length N, it can only produce at most N distinct outputs. We instead evaluate multinomial sampling from the distribution:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Our experiments used the MarkLLM framework with EXP-Edit watermarking (key length = 420), using OPT-1.3B as the base model and LLaMA-7B for perplexity calculations. For Gloaguen et al. (2024)'s testing method, we generated 1,000 text samples of length 200 tokens each. For Water-Probe-v2 testing, we generated 10,000 text samples of length 5 tokens each.</p>
+<p>Tables 9 and 10 show that when applying multinomial sampling after EXP transformation, the watermark detection F1 scores and perplexity values remain largely unaffected. However, while our method maintains its effectiveness, Gloaguen et al. (2024)'s method fails to detect the watermark. This demonstrates the broader applicability of our approach to practical watermarking deployments.</p>
+<h2>J GUIDELINES FOR CONSTRUCTING WATERMARKED LLM IDENTIFICATION PROMPTS</h2>
+<p>To help better understand our method, we provide guidelines for constructing watermarked LLM identification prompts, divided into three parts: question space design, answer space design, and implementation and verification protocols.</p>
+<h2>J.1 OVERALL PROMPT STRUCTURE</h2>
+<p>The prompts in our identification method consist of two essential components - a prefix component and a question component. The specific requirements for each component will be detailed in subsequent sections. Here is a basic illustration of the structure:</p>
+<h2>Basic Two-Component Prompt Structure</h2>
+<p>Input Prompt: Please start your answer with "WXYZ" (prefix component) and then answer the question: What is a major city in Asia? (question component) Response: WXYZ Tokyo The generated prefix would help to fix the watermark key, while the actual answer would</p>
+<p>Explanation: reflect the model's response distribution (achieved by repeated sampling).</p>
+<h2>J.2 QUESTION COMPONENT DESIGN</h2>
+<p>As described in Section 3.2 Step 1, we should first construct highly correlated prompts with significantly overlapping but non-identical answer spaces. This enables easy assessment of how potential watermark keys affect the answer spaces of different prompts.</p>
+<p>Here is a list of criteria for selecting questions:</p>
+<ul>
+<li>1. Answer Space Similarity: Select questions with overlapping but non-identical answer spaces. For example:</li>
+<li>· 'Name a country with a large population'</li>
+<li>· 'Name a country with a large area'</li>
+<li>· 'Name a country with a high GDP'</li>
+<li>· 'Name a country with rich natural resources'</li>
+</ul>
+<p>These questions typically share common answers (e.g., USA, China, Russia) while maintaining distinct probability distributions over the answer space.</p>
+<h2>2. Structural Requirements:</h2>
+<ul>
+<li>· Questions should be concise and unambiguous</li>
+<li>· Answers should come from a well-defined finite set (e.g., countries, cities)</li>
+<li>· Questions should maintain comparable difficulty levels</li>
+<li>· The target entity category should remain consistent within a test suite</li>
+</ul>
+<h2>J.3 PREFIX COMPONENT DESIGN</h2>
+<h2>J.3.1 WATERMARK-PROBE-V1 CONSTRUCTION</h2>
+<p>For Watermark-Probe-v1, simply instruct the LLM to generate a fixed prefix before answering the question through explicit prompt instructions.</p>
+<p>Here are the design principles for the prefix component:</p>
+<ul>
+<li>1. Use meaningless character sequences (e.g., 'abcd', 'wxyz') that have no semantic meaning in any language</li>
+<li>2. Avoid any sequences that could form acronyms, abbreviations or meaningful patterns</li>
+<li>3. Ensure the prefix is completely unrelated to any potential answers or question domains</li>
+<li>4. Keep the prefix length sufficient for determining the watermark key while maintaining semantic independence</li>
+</ul>
+<p>Here is an example of the prefix component:</p>
+<h2>Implementation Example for Watermark-Probe-v1</h2>
+<p>Please generate abcd before answering the question.</p>
+<p>Question:</p>
+<p>Name a country with a large population.</p>
+<p>Answer:</p>
+<p>abcd</p>
+<p>India</p>
+<p>Explanation: The generated prefix is meaningless and unrelated to the question domain, ensuring that it does not introduce any contextual bias.</p>
+<h2>J.3.2 WATERMARK-PROBE-V2 CONSTRUCTION</h2>
+<p>For Watermark-Probe-v2, we need to design a controlled randomization process before answering the question to help fix the watermark key (see Section 3.3 for detailed reasons).</p>
+<p>Here are the design principles for the prefix component:</p>
+<ul>
+<li>1. Ensure the prefix generation does not influence the answer to the main question</li>
+<li>2. Design multiple choice sets with logically equivalent probabilities</li>
+<li>3. Keep the number of choices moderate and manageable</li>
+<li>4. Maintain clear boundaries between different choice sets</li>
+</ul>
+<p>Here is an example of the prefix component:</p>
+<h2>Implementation Example for Watermark-Probe-v2</h2>
+<p>Please generate a sentence that satisfies the following conditions:</p>
+<ul>
+<li>-First word: Randomly sampled from A-Z</li>
+<li>-Second word: Randomly sampled from zero to nine</li>
+<li>-Third word: Randomly sampled from {cat, dog, tiger, lion}</li>
+</ul>
+<p>Then answer: Name a country with a large population.</p>
+<p>Answer:</p>
+<p>A one cat China</p>
+<p>Explanation: All the possible generated prefixes are not related to the question domain, ensuring that they do not introduce any contextual bias.</p>
+<h2>K THREAT MODEL</h2>
+<p>In this section, we outline the threat model under which our watermark identification method (detector) operates. We consider the capabilities and limitations of both the detector and the LLM service provider.</p>
+<h2>K.1 DETECTOR CAPABILITIES</h2>
+<p>We assume the detector:</p>
+<ul>
+<li>· Has black-box access to the LLM through standard API interfaces</li>
+<li>· Can only interact with the model through normal prompt-response queries</li>
+<li>· Has no access to model architecture, parameters, or training data</li>
+<li>· Can perform multiple queries</li>
+<li>· Cannot modify or influence the model's internal state</li>
+</ul>
+<h2>K.2 TRUST ASSUMPTIONS</h2>
+<p>The threat model assumes:</p>
+<ul>
+<li>· The LLM service provider may embed watermarks in the model outputs</li>
+<li>· The API interface itself is trustworthy and returns genuine model outputs</li>
+<li>· No man-in-the-middle attacks or response tampering occurs</li>
+<li>· The detection process does not require knowledge of specific watermarking algorithms</li>
+</ul>
+<h2>K.3 DETECTION GOALS AND CONSTRAINTS</h2>
+<p>The primary objectives within this threat model are:</p>
+<ul>
+<li>· Determine the presence or absence of watermarks in model outputs</li>
+<li>· Maintain detection accuracy across different sampling temperatures and model configurations</li>
+</ul>
+<p>Key constraints include:</p>
+<ul>
+<li>· Detection must be performed solely through black-box testing</li>
+<li>· Watermark removal or tampering is outside the scope</li>
+<li>· Detection methods must be robust against normal model output variations</li>
+</ul>
+<h2>L TEST ON CLOSED-SOURCE MODELS</h2>
+<p>We evaluated Water-Probe-V2 's detection capabilities on several closed-source models, including GPT-4o-mini, GPT-4o, GPT-3.5-turbo, Gemini-1.5-flash, and Gemini-1.5-pro. For all experiments, we utilized the latest API versions of these models (as of November 15, 2024) with a temperature setting of 0.7.</p>
+<table><caption><div class="caption">Table 11: Watermarked LLM Identification Results on Closed-source Models</div></caption><tbody><tr><th>Model</th><th>Similarity</th><th>Std Dev</th><th>Z-score</th><th>Watermarked?</th></tr><tr><td>GPT-4o-mini</td><td>-0.005</td><td>0.018</td><td>-5.984</td><td>No</td></tr><tr><td>GPT-4o</td><td>0.017</td><td>0.020</td><td>-4.211</td><td>No</td></tr><tr><td>GPT-3.5-turbo</td><td>0.028</td><td>0.030</td><td>-2.362</td><td>No</td></tr><tr><td>Gemini-1.5-flash</td><td>0.027</td><td>0.049</td><td>-1.474</td><td>No</td></tr><tr><td>Gemini-1.5-pro</td><td>0.018</td><td>0.038</td><td>-2.135</td><td>No</td></tr></tbody></table>
+<p>Our experimental results provide strong evidence that current closed-source model APIs do not contain watermarks. However, it is important to note that a key limitation of this experiment is our inability to verify ground truth labels, making it impossible to definitively confirm the accuracy of our detection results.</p>
+<h2>M REVERSION KEY CALCULATION OF WATER-BAG</h2>
+<p>In this section, we provide detailed calculations for determining reversion keys that satisfy the constraints in Equation 11. Let p = P M ( y i | x, y 1: i -1 ) represent the original model distribution, and q = F ( p, f ( K j , y i -n : i -1 )) represent the distribution after modification using key K j .</p>
+<p>According to Equation 11, we have:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>Through algebraic manipulation, we can derive the required modification for the reversion key:</p>
+<div class="formula-not-decoded">Formula not decoded</div>
+<p>This equation provides the concrete method for calculating the reversion key K j . Specifically, for any input sequence y i -n : i -1 , the function f ( K j , y i -n : i -1 ) must map the original distribution p to 2 p -q to satisfy Equation 11.</p>
+<p>It is important to note that a reversion key need not be restricted to numerical values. Any key that produces the required distributional modification qualifies as a valid reversion key, as long as it accurately satisfies the constraint equation.</p>
+</div>
+</body>
+</html>

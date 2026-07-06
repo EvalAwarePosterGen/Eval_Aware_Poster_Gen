@@ -1,0 +1,45 @@
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": [],
+      "bold": [
+        "Vision Transformer",
+        "CNN"
+      ],
+      "italic": [
+        "Federated Learning"
+      ]
+    },
+    "method": {
+      "bold_contrast": [
+        "DP-CutMixSL"
+      ],
+      "bold": [
+        "Split Learning",
+        "self-attention"
+      ],
+      "italic": [
+        "smashed"
+      ]
+    },
+    "results": {
+      "bold_contrast": [
+        "DP-CutMixSL"
+      ],
+      "bold": [
+        "accuracy",
+        "CIFAR-10"
+      ],
+      "italic": [
+        "privacy"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 2,
+    "total_bold": 6,
+    "total_italic": 3,
+    "sections_processed": 3,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

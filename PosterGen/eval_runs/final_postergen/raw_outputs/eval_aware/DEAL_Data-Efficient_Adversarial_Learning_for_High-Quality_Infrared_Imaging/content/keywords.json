@@ -1,0 +1,80 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "thermal degradation simulation",
+        "mini-max optimization"
+      ],
+      "bold": [
+        "Thermal imaging",
+        "infrared data",
+        "adversarial attacks"
+      ],
+      "italic": [
+        "dynamic"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "unified paradigm",
+        "adversarial framework"
+      ],
+      "bold": [
+        "Infrared imaging",
+        "thermal degradation",
+        "degradation factors"
+      ],
+      "italic": [
+        "first"
+      ]
+    },
+    "problem_formulation": {
+      "bold_contrast": [
+        "Adversarial formulation",
+        "adversarial learning paradigm"
+      ],
+      "bold": [
+        "training data",
+        "mini-max optimization",
+        "robustness"
+      ],
+      "italic": [
+        "simultaneously"
+      ]
+    },
+    "experiments_single_degradation": {
+      "bold_contrast": [
+        "Stripe noise restoration"
+      ],
+      "bold": [
+        "PyTorch",
+        "V100 GPU",
+        "MI"
+      ],
+      "italic": [
+        "competitive"
+      ]
+    },
+    "dual_interaction_network": {
+      "bold_contrast": [
+        "dual interaction network",
+        "Spiking-Guided Separation Module"
+      ],
+      "bold": [
+        "Scale Transform Module",
+        "STM",
+        "SSM"
+      ],
+      "italic": [
+        "paired"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 9,
+    "total_bold": 15,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color, technical terms for bold, and emphasis words for italic"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "1": {
+    "caption": "Figure 1: Illustration of our Water-Probe algorithm for identifying watermarked LLMs. We first\nconstruct two prompts with similar output distributions, then sample repeatedly using two fixed\nwatermark keys for each prompt. The presence of a watermark is determined by comparing the\nsimilarity of distribution differences between the two prompts. Details in \u00a73.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/assets/figure-1.png",
+    "width": 1053,
+    "height": 245,
+    "aspect": 4.297959183673469
+  },
+  "2": {
+    "caption": "Figure 2: Distribution of start keys for identical prefixes in Exp-Edit watermarking. Analysis based\non prompts described in Section 3.3 for Watermark-Probe-v2. Each subplot represents a specific\nprefix(in title).\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/assets/figure-2.png",
+    "width": 1057,
+    "height": 209,
+    "aspect": 5.057416267942584
+  },
+  "3": {
+    "caption": "Figure 2: Distribution of start keys for identical prefixes in Exp-Edit watermarking. Analysis based\non prompts described in Section 3.3 for Watermark-Probe-v2. Each subplot represents a specific\nprefix(in title).\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/assets/figure-3.png",
+    "width": 936,
+    "height": 175,
+    "aspect": 5.348571428571429
+  },
+  "4": {
+    "caption": "Figure 3: The left plot shows the variation of z-scores detected by Watermark-Probe-v1 and\nWatermark-Probe-v2 as a function of sampling temperature. The right plot illustrates the change\nin z-scores detected by Watermark-Probe-v1 and Watermark-Probe-v2 with different sampling\nnumbers.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/assets/figure-4.png",
+    "width": 1046,
+    "height": 276,
+    "aspect": 3.789855072463768
+  },
+  "5": {
+    "caption": "Figure 4: Distribution of start keys for identical prefixes in Water-Bag strategy. Analysis based on\nprompts described in Section 3.3 for Water-Probe-v2. Each subplot represents a specific prefix\n(showed in title).\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/assets/figure-5.png",
+    "width": 1060,
+    "height": 202,
+    "aspect": 5.247524752475248
+  },
+  "6": {
+    "caption": "Figure 5: The variation of z-scores at different temperatures when calculating similarity without\nusing rank transformation in Equation 9.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/assets/figure-6.png",
+    "width": 940,
+    "height": 493,
+    "aspect": 1.9066937119675456
+  }
+}

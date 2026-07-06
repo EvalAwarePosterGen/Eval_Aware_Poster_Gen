@@ -29,6 +29,7 @@ class StoryBoardCurator:
             structured_sections = state.get("structured_sections")
             narrative_content = state.get("narrative_content")
             classified_visuals = state.get("classified_visuals")
+            reader_goals = state.get("reader_goals") or {}
 
             if not structured_sections:
                 log_agent_error(self.name, "missing structured_sections from parser")
@@ -46,7 +47,7 @@ class StoryBoardCurator:
             story_board, inp, out = self._create_story_board(
                 structured_sections, narrative_content, classified_visuals,
                 state.get("images", {}), state.get("tables", {}),
-                visual_context, state["text_model"], state
+                visual_context, reader_goals, state["text_model"], state
             )
             state["tokens"].add_text(inp, out)
             
@@ -55,6 +56,7 @@ class StoryBoardCurator:
             if validation_result["warnings"]:
                 log_agent_warning(self.name, f"height validation warnings: {validation_result['warnings']}")
             log_agent_info(self.name, f"column utilizations: {validation_result['column_utilizations']}")
+            self._log_reader_goal_coverage(story_board, reader_goals)
             
             state["story_board"] = story_board
             state["current_agent"] = self.name
@@ -74,7 +76,7 @@ class StoryBoardCurator:
             
         return state
 
-    def _create_story_board(self, structured_sections, narrative_content, classified_visuals, images, tables, visual_context, config, state):
+    def _create_story_board(self, structured_sections, narrative_content, classified_visuals, images, tables, visual_context, reader_goals, config, state):
         log_agent_info(self.name, "generating spatial content plan")
         agent = LangGraphAgent("expert spatial poster designer", config, state, "curator")
         
@@ -87,7 +89,8 @@ class StoryBoardCurator:
             "available_tables": json.dumps({k: {"caption": v.get("caption", ""), "aspect": v.get("aspect", 1.0)} 
                                           for k, v in tables.items()}, indent=2),
             "available_height_per_column": visual_context["available_height_per_column"],
-            "visual_heights_info": json.dumps(visual_context["visual_assets_heights"], indent=2)
+            "visual_heights_info": json.dumps(visual_context["visual_assets_heights"], indent=2),
+            "reader_goals": json.dumps(reader_goals, indent=2)
         }
         
         max_attempts = self.validation_config["max_llm_attempts"]
@@ -241,6 +244,26 @@ class StoryBoardCurator:
                     return False
         
         return True
+
+    def _log_reader_goal_coverage(self, story_board: Dict, reader_goals: Dict):
+        goals = reader_goals.get("reader_goals") if isinstance(reader_goals, dict) else []
+        if not goals:
+            return
+
+        goal_ids = {str(goal.get("goal_id")) for goal in goals if goal.get("goal_id")}
+        sections = story_board.get("spatial_content_plan", {}).get("sections", [])
+        covered = set()
+        for section in sections:
+            answers = section.get("answers_reader_goals") or []
+            if isinstance(answers, str):
+                answers = [answers]
+            covered.update(str(goal_id) for goal_id in answers if goal_id)
+
+        missing = sorted(goal_ids - covered)
+        if missing:
+            log_agent_warning(self.name, f"reader goals not explicitly assigned in storyboard: {missing}")
+        else:
+            log_agent_info(self.name, "all reader goals explicitly assigned in storyboard")
 
     def _prepare_visual_context_for_curator(self, state: PosterState) -> Dict[str, Any]:
         """prepare visual assets height information for curator's spatial planning"""

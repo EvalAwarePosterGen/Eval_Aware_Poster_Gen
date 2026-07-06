@@ -1,0 +1,11 @@
+{
+  "dataset": "postergen_enriched",
+  "method": "gt_reference",
+  "paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts",
+  "source_output": null,
+  "poster_png": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/poster.png",
+  "poster_pptx": null,
+  "poster_json": null,
+  "content_dir": null,
+  "normalized_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts"
+}

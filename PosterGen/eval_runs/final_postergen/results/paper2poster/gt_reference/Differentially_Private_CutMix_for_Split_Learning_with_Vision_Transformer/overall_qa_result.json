@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.5,
+    "avg_understanding_accuracy": 0.68,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.5,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 2,
+                    "accuracy": 1.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "D",
+                    "reference": "Title at the top-left of the poster"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Top-right logos (Yonsei University is the first logo, Seong-Lyun Kim is the last author)"
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "Top-right logos (MIT logo is present, Praneeth Vepakomma is affiliated with MIT)"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Motivation section, first bullet point ('large memory size and computing cost')"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Motivation section (privacy leak) and Differential Privacy Analysis (smashed data size Dx is large)"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Motivation section ('ViT often omits pooling') and Differential Privacy Analysis ('Without pooling')"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "Proposed section header ('Proposed: DP-CutMixSL')"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Proposed section diagram (Step 2 'Cutout smashed data') and DP-CutMixSL's Operation point 2"
+                },
+                "Question 11": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 12": {
+                    "answer": "A",
+                    "reference": "Differential Privacy Analysis section (Theorem 1 'RDP bounds')"
+                },
+                "Question 13": {
+                    "answer": "D",
+                    "reference": "Numerical Evaluation table headers ('Models w/ CIFAR-10', 'Models w/ Fashion-MNIST')"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "B",
+                    "reference": "Numerical Evaluation table columns ('ViT-Tiny', 'PiT-Tiny', 'VGG-16')"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "DP-CutMixSL's Operation point 1 ('Gaussian noise mechanism')"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Proposed section diagram ('Mixer' box) and Algorithm 1 ('Runs on mixer')"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Algorithm 1 ('samples {a1, ..., an} ~ Dir(\u03b1)')"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "DP-CutMixSL's Operation point 3 ('put together by the server')"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Numerical Evaluation table values (e.g., 73.77) and Question 29 context"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "A",
+                    "reference": "Differential Privacy Analysis section title and Theorem 1"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Text below graphs ('Mixing Group Size vs. Accuracy (Right)')"
+                },
+                "Question 29": {
+                    "answer": "A",
+                    "reference": "Numerical Evaluation table (Row 'CutMixSL (proposed)', Column 'ViT-Tiny' under CIFAR-10)"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Numerical Evaluation table (Row 'SL w. Vanilla CutMix', Column 'VGG-16' under CIFAR-10)"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Proposed section diagram (Schematic of DP-CutMixSL)"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Proposed section images (Step 2 and 3 showing Cutout and Mixup data)"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "Motivation section images ((a) Input raw image, (b) Smashed data of ViT, (c) Smashed data of CNN)"
+                },
+                "Question 36": {
+                    "answer": "B",
+                    "reference": "Left graph in Numerical Evaluation (X-axis 'Noise Variance', Y-axis 'Acc@1(%)' and 'RDP epsilon')"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Numerical Evaluation table (CutMixSL (proposed) has 73.77, highest in ViT-Tiny CIFAR-10)"
+                },
+                "Question 38": {
+                    "answer": "A",
+                    "reference": "Differential Privacy Analysis point 2 ('Mixup is the best for privacy')"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "A",
+                    "reference": "Motivation section ('Integrating the above yields a patch-level randomized CutMix')"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Numerical Evaluation text point 1 ('CutMix SL achieves highst accuracy')"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Motivation section ('vision transformer (ViT)')"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "Motivation section ('Split learning (SL)')"
+                }
+            },
+            "understanding_accuracy": 0.68,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "D",
+                    "reference": "Title and Motivation section (Objective)"
+                },
+                "Question 2": {
+                    "answer": "B",
+                    "reference": "Motivation section, first bullet point"
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "Motivation section (Reference [2] title implies distributed learning without sharing raw data)"
+                },
+                "Question 4": {
+                    "answer": "C",
+                    "reference": "Motivation section, first bullet point"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Motivation section, first bullet point"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Motivation section (point 1) and Differential Privacy Analysis (point 1)"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Differential Privacy Analysis section, point 1"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Motivation section (point 1) and Differential Privacy Analysis (point 1)"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Title and Motivation section"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Motivation section, Objective"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Motivation section, last bullet point"
+                },
+                "Question 13": {
+                    "answer": "C",
+                    "reference": "Differential Privacy Analysis section, point 2"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Numerical Evaluation section, point 2"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "Differential Privacy Analysis (point 2) and Numerical Evaluation (table)"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Title and Section headers"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Motivation section"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Motivation section (patch-level) and Proposed diagram (Clients)"
+                },
+                "Question 19": {
+                    "answer": "D",
+                    "reference": "Differential Privacy Analysis section, point 2"
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "Differential Privacy Analysis (Theorem 1)"
+                },
+                "Question 21": {
+                    "answer": "C",
+                    "reference": "Proposed section, DP-CutMixSL's Operation point 1"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "Proposed section, DP-CutMixSL's Operation point 2"
+                },
+                "Question 23": {
+                    "answer": "D",
+                    "reference": "Algorithm 1 (Runs on mixer)"
+                },
+                "Question 24": {
+                    "answer": "D",
+                    "reference": "Proposed section, DP-CutMixSL's Operation point 3"
+                },
+                "Question 25": {
+                    "answer": "D",
+                    "reference": "Algorithm 1 (samples ~ Dir)"
+                },
+                "Question 26": {
+                    "answer": "A",
+                    "reference": "Numerical Evaluation section, table and text point 1"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Numerical Evaluation table"
+                },
+                "Question 28": {
+                    "answer": "C",
+                    "reference": "Differential Privacy Analysis (point 2) and Numerical Evaluation graph"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "Numerical Evaluation graph (Right)"
+                },
+                "Question 30": {
+                    "answer": "B",
+                    "reference": "Motivation section (point 3) and Title"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Motivation section, point 2"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "Motivation section, point 2"
+                },
+                "Question 36": {
+                    "answer": "B",
+                    "reference": "Differential Privacy Analysis (point 1) and Proposed section (point 2)"
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "Motivation section, point 3"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Proposed section, DP-CutMixSL's Operation point 2"
+                },
+                "Question 39": {
+                    "answer": "A",
+                    "reference": "Differential Privacy Analysis (point 3) and Numerical Evaluation graph"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Differential Privacy Analysis (point 3) and Numerical Evaluation graph"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Numerical Evaluation section, point 1 and table"
+                },
+                "Question 47": {
+                    "answer": "A",
+                    "reference": "Title and Numerical Evaluation section"
+                },
+                "Question 48": {
+                    "answer": "D",
+                    "reference": "Motivation section, point 1"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Numerical Evaluation section, point 2"
+                },
+                "Question 50": {
+                    "answer": "A",
+                    "reference": "Title and Motivation section"
+                }
+            }
+        }
+    }
+}

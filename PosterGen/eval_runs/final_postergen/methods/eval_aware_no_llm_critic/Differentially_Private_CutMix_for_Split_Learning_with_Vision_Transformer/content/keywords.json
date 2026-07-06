@@ -1,0 +1,74 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "DP-CutMixSL",
+        "DP-CutMix"
+      ],
+      "bold": [
+        "Vision transformer",
+        "CNN",
+        "federated learning"
+      ],
+      "italic": [
+        "privacy-preserving"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "Split learning"
+      ],
+      "bold": [
+        "Edge devices",
+        "Federated learning",
+        "ViT"
+      ],
+      "italic": [
+        "privacy-preserving"
+      ]
+    },
+    "dp_cutmixsl_methodology": {
+      "bold_contrast": [
+        "DP-CutMixSL"
+      ],
+      "bold": [
+        "ViT",
+        "CNN",
+        "self-attention"
+      ],
+      "italic": [
+        "smashed data"
+      ]
+    },
+    "numerical_evaluation": {
+      "bold_contrast": [
+        "CutMixSL"
+      ],
+      "bold": [
+        "CIFAR-10",
+        "Fashion-MNIST",
+        "ViT-tiny"
+      ],
+      "italic": []
+    },
+    "differential_privacy_analysis": {
+      "bold_contrast": [
+        "DP-CutMixSL"
+      ],
+      "bold": [
+        "R\u00e9nyi differential privacy",
+        "Theorem 1"
+      ],
+      "italic": [
+        "privacy budgets"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 6,
+    "total_bold": 14,
+    "total_italic": 4,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Reduce text density to improve skimability and free space for visual elements.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Large Language Models (LLMs) have achieved remarkable progress in various tasks, but their extensive use raises concerns about copyright protection and misuse. Text watermarking techniques",
+      "- Current research on LLM watermarking has focused on improving detectability, minimizing impact on generated text quality, and enhancing robustness against text modifications. However, no work",
+      "- This is crucial because LLM service providers may not want to disclose watermark presence, as it could reduce user willingness to use the service and"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Large Language Models (LLMs) have achieved remarkable progress in various tasks, but their extensive use raises concerns about copyright protection and misuse. Text watermarking techniques",
+      "- Current research on LLM watermarking has focused on improving detectability, minimizing impact on generated text quality, and enhancing robustness against text modifications. However, no work",
+      "- This is crucial because LLM service providers may not want to disclose watermark presence, as it could reduce user willingness to use the service and"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "compress_section",
+    "section_id": "preliminaries_and_problem_definition",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Definition 1 (Large Language Model): An LLM M is a function that, given an input x and partial output sequence y1:i\u22121, produces a probability distribution",
+      "- Definition 2 (Watermark Rule): A watermark rule is a function F that adjusts the current LLM's predicted probability distribution based on a watermark key k.",
+      "- Watermarking Algorithm Categories:"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  }
+]

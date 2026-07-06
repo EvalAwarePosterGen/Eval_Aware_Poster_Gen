@@ -1,0 +1,111 @@
+{
+  "model": "gt_reference",
+  "file_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster accurately displays the complete paper title 'Can Watermarked LLMs be Identified by Users via Crafted Prompts?' and lists all author names (Aiwei Liu, Sheng Guan, Yiming Liu, Leyi Pan, Yifei Zhang, Liancheng Fang, Lijie Wen, Philip S. Yu, Xuming Hu) exactly as they appear in the official poster. The affiliations and conference logo (ICLR) are also correctly presented. There are no errors in authorship or title accuracy.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster is visually identical to the official poster provided as ground truth. It maintains the exact same three-column layout, spacing between sections, margins, and padding around figures and tables. The distribution of white space effectively separates the dense content into readable chunks without appearing overcrowded or excessively empty, perfectly matching the balanced design of the original.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster is identical to the official ground truth poster. All visual elements, including diagrams, charts, logos, and text, exhibit high clarity and resolution suitable for presentation. There are no duplicated images within the layout; each visual asset is unique and serves a specific purpose in explaining the research. The text is sharp and readable, and the graphical representations are clear.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster perfectly matches the dimensions and aspect ratio of the official ground truth poster. It utilizes a standard landscape orientation suitable for academic conference displays, providing ample width for a multi-column layout that organizes the dense content effectively without extreme length/width proportions. The size accommodates all text, figures, and tables legibly, meeting the requirement for dimension appropriateness.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster is identical to the official ground truth poster. It demonstrates an optimal visual-to-text ratio by effectively using diagrams and flowcharts to explain complex methodologies (such as the Water-Probe method and watermarking processes) and tables to present experimental results. This visual content significantly aids in conveying the research findings clearly and concisely, reducing text density while maintaining information richness, which aligns perfectly with the evaluation criteria.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. It perfectly replicates the color scheme (purple header, white background, specific table highlighting), typography (font styles and sizes for titles, headers, and body text), and design elements (diagrams, tables, logos, and layout structure). The branding is cohesive, and the layout adheres strictly to academic poster standards as demonstrated by the original.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster is identical to the official ground truth poster. As such, it perfectly maintains the logical alignment between images and text. Diagrams illustrating the watermarking process are placed directly adjacent to their definitions, the central method diagram visually supports the 'Water-Probe' text description, and experiment tables are correctly positioned under the results section. The thematic connection between visual aids and textual content is optimal, ensuring high comprehension.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster is an exact duplicate of the official poster provided as ground truth. All sections, including 'What is LLM Watermarking?', 'Water-Probe Method', 'Water-Bag', and 'Experiment Results', contain identical text, formulas, data tables, and diagrams. There are no discrepancies in terminology, data representations, or findings.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster is identical to the official ground truth poster. It exhibits a highly logical information flow, organizing content from left to right: starting with background definitions and the problem statement, moving to the proposed methodology and technical details in the center, and concluding with experimental results and extensions on the right. This sequence intuitively guides the viewer through the research narrative.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster is identical to the official ground truth poster. It is highly self-contained, featuring a clear title, structured sections (Introduction, Method, Results), detailed diagrams, mathematical formulas, and comprehensive tables. The text provides sufficient context to understand the problem (identifying watermarked LLMs), the proposed solutions (Water-Probe and Water-Bag), and the experimental outcomes without requiring verbal explanation from the presenter.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "Clearly states the primary research goal of identifying watermarked LLMs using crafted prompts in a black-box setting.": {
+      "reason": "The poster clearly states the primary research goal in its title ('Can Watermarked LLMs be Identified by Users via Crafted Prompts?') and explicitly defines the problem in the bottom-left section ('Problem: How to Identify Watermarked LLM?'). It details the method of using crafted prompts ('Water-Probe Method') to detect watermarks by analyzing output distributions, which aligns with the black-box setting implied by interacting with external LLM services (shown by logos like OpenAI, Gemini, etc.). Since the generated poster is identical to the ground truth, it fully satisfies the criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Includes the Water-Bag defense strategy proposal for enhancing watermark imperceptibility through key merging.": {
+      "reason": "The generated poster explicitly includes the section titled 'Water-Bag: Improve the Imperceptibility of Watermark' in the top right column. It details the key idea of enhancing watermark imperceptibility by using multiple master keys with inversion sampling and describes the method of randomly selecting a key or its inversion from a key-bag. This content matches the ground truth and fully satisfies the evaluation criterion regarding the Water-Bag defense strategy proposal.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Explains the Water-Probe method's core logic: comparing consistency of sampling distribution differences across correlated prompts.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It contains a dedicated section titled 'Water-Probe Method to Identify Watermarked LLMs' which explicitly details the core logic. Under 'Key Idea' and 'Method', it states the need to 'Construct highly correlated prompts' and 'Analyze cross-prompt watermark consistency'. Furthermore, the 'Details of Watermark Consistency Check' section provides the mathematical formulation for comparing similarity scores across these prompts. Thus, it fully explains the core logic of comparing consistency of sampling distribution differences across correlated prompts.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Displays experimental results covering multiple watermarking algorithms such as KGW, Aar, and Exp-Edit.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It includes the section 'Water-Probe: Experiment Results' which features a table titled 'Experiment on Open-Source LLMs with different watermarks.' This table explicitly contains columns for the watermarking algorithms 'KGW', 'Aar', and 'Exp-Edit', displaying the experimental results for each. Therefore, the criterion is fully satisfied.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Contains a visual diagram or flowchart illustrating the Water-Probe identification pipeline.": {
+      "reason": "The generated poster contains a clear visual diagram in the center column under the section 'Water-Probe Method to Identify Watermarked LLMs'. This diagram illustrates the pipeline where Prompt 1 and Prompt 2 are fed into multiple LLM instances (LLM 1 to LLM N) to analyze output distributions and perform a 'Watermark Consistency Check'. This matches the ground truth and fully satisfies the criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Presents quantitative detection metrics such as similarity scores or z-scores in a table or chart format.": {
+      "reason": "The generated poster includes a section titled 'Water-Probe: Experiment Results' which contains tables presenting quantitative data. Furthermore, the bottom right section explicitly features a table with columns for 'Similarity', 'Std Dev', and 'z-score', directly satisfying the requirement to present quantitative detection metrics in a table format.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Highlights the low false positive rate achieved when testing against non-watermarked LLMs.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It includes the 'Experiment on closed-source LLMs' section in the bottom right corner. This table explicitly lists models (GPT-4o, Gemini, etc.), indicates 'Watermarked? No' for all of them, and shows low or negative Z-scores. This data effectively highlights that the method achieves a low false positive rate when testing against these non-watermarked LLMs, satisfying the evaluation criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Maintains readable text density appropriate for a poster format using bullet points and concise phrasing.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It effectively maintains readable text density appropriate for an academic poster format. It utilizes bullet points extensively in the 'Method' sections (e.g., 'Construct highly correlated prompts...', 'Sample outputs...') and uses concise phrasing for key ideas and steps. The layout organizes dense information into clear columns with distinct headers, ensuring readability despite the high information content typical of research posters.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Differentiates between the two prompt construction strategies used for n-gram based versus fixed-key-list based watermarking.": {
+      "reason": "The poster explicitly differentiates between the two watermarking strategies in the 'What is LLM Watermarking?' section on the left. It lists 'Two type of watermarking: N-gram based and fixed key list based' and provides separate subsections with diagrams for 'N-gram based Watermarking' and 'Fixed Key-list based Watermarking', illustrating the distinct generation mechanisms (e.g., context dependency vs. key list dependency) for each.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Organizes content into logical sections including Introduction, Method, Experiments, and Conclusion.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It effectively organizes content into logical sections: 'What is LLM Watermarking?' serves as the Introduction, 'Water-Probe Method' and 'Water-Bag' constitute the Method section, and 'Experiment Results' along with the closed-source LLM table serve as the Experiments section. Although there is no explicit header labeled 'Conclusion', the final experimental table provides the concluding findings (identifying which models are watermarked), fulfilling the logical requirement of a conclusion within the flow of the poster.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "common_score": 1.0,
+  "specific_score": 1.0,
+  "duration_seconds": 96.162
+}

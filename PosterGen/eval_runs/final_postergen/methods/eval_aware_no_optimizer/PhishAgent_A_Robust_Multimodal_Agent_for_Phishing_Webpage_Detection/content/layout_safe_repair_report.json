@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "core_components",
+      "rationale": "Column balance gap is high; move a low-risk section from middle to left.",
+      "layout_health": 0.875,
+      "overflow_count": 0,
+      "from": "middle",
+      "to": "left"
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "detection_gaps",
+      "rationale": "Left column lacks visual evidence (0.2223 utilization); add small infographic or icon set to balance visual weight and improve engagement",
+      "layout_health": 0.8985,
+      "overflow_count": 0
+    }
+  ],
+  "rejected": [
+    {
+      "action": "move_section",
+      "section_id": "core_components",
+      "reason": "proposal_not_applicable"
+    }
+  ],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.6751,
+    "layout_health": 0.0,
+    "overflow_count": 3,
+    "column_utilization": {
+      "left": 0.2223,
+      "middle": 1.4396,
+      "right": 1.0281
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.8655,
+    "layout_health": 0.8985,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.917,
+      "middle": 0.8485,
+      "right": 1.0281
+    }
+  }
+}

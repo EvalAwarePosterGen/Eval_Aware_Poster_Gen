@@ -1,0 +1,80 @@
+{
+  "overall_score": 0.4178,
+  "subscores": {
+    "content_fidelity": 0.0,
+    "paperquiz_coverage": 0.4125,
+    "layout_health": 0.3898,
+    "readability": 0.9244,
+    "aesthetic_proxy": 0.6536
+  },
+  "layout": {
+    "layout_health": 0.3898,
+    "overflow_count": 2,
+    "overlap_count": 0,
+    "overflow_elements": [
+      {
+        "id": "water_bag_strategy",
+        "type": "section_container",
+        "right": 53.0,
+        "bottom": 37.719
+      },
+      {
+        "id": "water_bag_strategy_text",
+        "type": "text",
+        "right": 52.7,
+        "bottom": 37.719
+      }
+    ],
+    "overlap_pairs": [],
+    "column_utilization": {
+      "left": 0.9205,
+      "middle": 0.9625,
+      "right": 1.0975
+    },
+    "column_balance_gap": 0.177,
+    "target_utilization_error": 0.0935
+  },
+  "content": {
+    "source_fidelity_proxy": 0.0,
+    "bullet_traceability": 0.0,
+    "long_bullet_count": 0,
+    "total_bullet_count": 34,
+    "sections_with_evidence": 0
+  },
+  "reader": {
+    "paperquiz_coverage_proxy": 0.4125,
+    "role_coverage": 0.75,
+    "covered_roles": [
+      "method",
+      "middle",
+      "problem",
+      "result",
+      "right"
+    ],
+    "high_importance_question_score": 0.0,
+    "key_visual_visible": false
+  },
+  "design": {
+    "aesthetic_proxy": 0.6536,
+    "readability_proxy": 0.9244,
+    "text_area_ratio": 0.5554,
+    "visual_area_ratio": 0.1894,
+    "whitespace_ratio": 0.2553,
+    "visual_balance": 1.0,
+    "visual_text_proximity": 0.25,
+    "typography_hierarchy": 0.8754,
+    "contrast_score": 1.0
+  },
+  "issues": [
+    {
+      "type": "overflow",
+      "severity": "high",
+      "message": "One or more elements overflow poster bounds."
+    },
+    {
+      "type": "reader_coverage",
+      "severity": "medium",
+      "message": "Reader simulation predicts weak PaperQuiz coverage."
+    }
+  ]
+}

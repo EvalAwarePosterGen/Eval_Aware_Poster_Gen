@@ -1,0 +1,30 @@
+{
+  "1": {
+    "caption": "Figure 1: A schematic illustration of DP-CutMixSL operations.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_optimizer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/assets/figure-1.png",
+    "width": 1046,
+    "height": 344,
+    "aspect": 3.0406976744186047
+  },
+  "2": {
+    "caption": "Figure 2: Examples of data obtained by performing various interpolation schemes on (a) raw image\nand (b) smashed data.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_optimizer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/assets/figure-2.png",
+    "width": 1026,
+    "height": 270,
+    "aspect": 3.8
+  },
+  "3": {
+    "caption": "Figure 3: Accuracy and  under the CIFAR-10 dataset: (a) accuracy and  of DP-SL, DP-MixSL, and\nDP-CutMixSL w.r.t noise variance; (b) accuracy and  of DP-MixSL and DP-CutMixSL w.r.t the\nmixing group size; (c) accuracy of various SL-based techniques according to number of clients.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_optimizer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/assets/figure-3.png",
+    "width": 1058,
+    "height": 273,
+    "aspect": 3.8754578754578755
+  },
+  "4": {
+    "caption": "Figure 4: Comparison between raw image and smashed data of ViT and CNN.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_optimizer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/assets/figure-4.png",
+    "width": 860,
+    "height": 282,
+    "aspect": 3.049645390070922
+  }
+}

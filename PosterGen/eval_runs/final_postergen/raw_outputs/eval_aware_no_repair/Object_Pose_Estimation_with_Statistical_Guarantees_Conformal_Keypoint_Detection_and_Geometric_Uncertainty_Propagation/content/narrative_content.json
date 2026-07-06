@@ -1,0 +1,11 @@
+{
+  "and": "Object pose estimation is fundamental to robotics and augmented reality, relying on keypoint detection to determine object position. Standard pipelines perform well on benchmarks but lack transparency regarding their own reliability.",
+  "but": "Crucially, these techniques offer no provable guarantees on estimation quality and often fail silently due to outliers in safety-critical scenarios. Researchers currently lack a formal way to quantify uncertainty or bound worst-case errors against the ground truth.",
+  "therefore": "We introduce conformal keypoint detection and geometric uncertainty propagation to create the first pose estimator with provable worst-case error bounds. Our method generates statistical prediction sets that guarantee ground truth coverage while maintaining competitive accuracy.",
+  "poster_hook": "The First Object Pose Estimator with Mathematical Safety Guarantees.",
+  "key_impact": "Enables trustworthy deployment of vision systems in safety-critical fields like autonomous driving and robotic manipulation by preventing silent failures.",
+  "meta": {
+    "poster_title": "Object Pose Estimation with Statistical Guarantees: Conformal Keypoint Detection and Geometric Uncertainty Propagation",
+    "authors": "H. Yang, M. Pavone"
+  }
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.7903,
+    "top_candidates": [
+      {
+        "name": "trim_dense_text",
+        "action": {
+          "type": "compress_sections",
+          "section_ids": [
+            "introduction"
+          ]
+        },
+        "score": 0.7903,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.5099,
+          "readability": 0.8778,
+          "aesthetic_proxy": 0.6068
+        }
+      },
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "left_bottom_contribution",
+          "from": "left",
+          "to": "right"
+        },
+        "score": 0.7903,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.5099,
+          "readability": 0.8778,
+          "aesthetic_proxy": 0.6068
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "middle_bottom_privacy",
+              "target_column": "right"
+            }
+          ]
+        },
+        "score": 0.7903,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.5099,
+          "readability": 0.8778,
+          "aesthetic_proxy": 0.6068
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": 0.0
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "visual_scores": {
+    "visual_hierarchy": 0.35,
+    "readability": 0.65,
+    "layout_balance": 0.15,
+    "figure_text_alignment": 0.5,
+    "aesthetic_coherence": 0.4
+  },
+  "observations": [
+    "The poster header displays 'Untitled' and 'Authors not found', indicating a critical metadata or rendering failure.",
+    "Layout is severely left-heavy; the right column is completely empty (0% utilization).",
+    "Text density is high in the left column, while the middle column contains dense mathematical formulas.",
+    "Only one figure is present, located in the methodology section; no results figures are visible.",
+    "The reading flow stops abruptly at the middle column, leaving the right side dead space."
+  ],
+  "risks": [
+    "Viewers will likely perceive the poster as a draft or broken render due to the missing title.",
+    "The lack of visual balance makes the poster look incomplete and unprofessional.",
+    "Without results figures, the core scientific contribution is not visually communicated.",
+    "Dense text blocks will deter readers from engaging with the methodology."
+  ],
+  "suggested_next_repairs": [
+    {
+      "action": "emphasize_section",
+      "target": "Title and Author Header",
+      "rationale": "Replace 'Untitled' placeholders to establish credibility and context immediately."
+    },
+    {
+      "action": "move_section",
+      "target": "Background and Related Work",
+      "rationale": "Move to the empty right column to balance the visual weight across the poster."
+    },
+    {
+      "action": "reduce_visual",
+      "target": "Methodology Text Block",
+      "rationale": "Simplify complex formulas and dense text to improve scanability."
+    },
+    {
+      "action": "emphasize_section",
+      "target": "Results Section",
+      "rationale": "Add visual evidence (charts/graphs) to the right column to support claims."
+    }
+  ],
+  "status": "complete",
+  "image_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/postergen_original/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/poster.png",
+  "input_tokens": 200,
+  "output_tokens": 1361.1000000000001,
+  "score_normalization_version": "vlm_score_norm_v1",
+  "visual_scores_raw": {
+    "visual_hierarchy": 0.35,
+    "readability": 0.65,
+    "layout_balance": 0.15,
+    "figure_text_alignment": 0.5,
+    "aesthetic_coherence": 0.4
+  },
+  "score_scale_detected": "unit"
+}

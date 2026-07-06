@@ -1,0 +1,111 @@
+{
+  "model": "eval_aware_no_optimizer",
+  "file_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "Includes the Water-Bag defense strategy proposal for enhancing watermark imperceptibility through key merging.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Clearly states the primary research goal of identifying watermarked LLMs using crafted prompts in a black-box setting.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Explains the Water-Probe method's core logic: comparing consistency of sampling distribution differences across correlated prompts.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Differentiates between the two prompt construction strategies used for n-gram based versus fixed-key-list based watermarking.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Displays experimental results covering multiple watermarking algorithms such as KGW, Aar, and Exp-Edit.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Presents quantitative detection metrics such as similarity scores or z-scores in a table or chart format.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Contains a visual diagram or flowchart illustrating the Water-Probe identification pipeline.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Highlights the low false positive rate achieved when testing against non-watermarked LLMs.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Organizes content into logical sections including Introduction, Method, Experiments, and Conclusion.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Maintains readable text density appropriate for a poster format using bullet points and concise phrasing.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.0,
+  "specific_score": 0.0,
+  "duration_seconds": 69.566
+}

@@ -1,0 +1,88 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs).",
+          "- Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of annotators.",
+          "- In this paper, we introduce a novel stable arena framework to address these issues by enhancing the ELO Rating System."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- The rapid advancement of large language models (LLMs) has led to the proliferation of model arenas\u2014platforms designed to compare and evaluate multiple models. The ELO rating system forms the theoretical foundation for evaluation systems in.",
+          "- A significant issue with the current ELO method is its instability, attributed to two main factors:",
+          "1) Algorithmic perspective: The existing ELO method treats data as dynamic, making results highly sensitive to the order in which data is presented. When the same records are shuffled and re-evaluated, ELO yields inconsistent scores."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "background_and_related_work",
+        "section_title": "Background and Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Arena-based evaluation is an important subfield within LLM evaluation. Unlike traditional evaluation paradigms which assess model performance against predefined benchmarks, arena-based evaluation involves models competing directly with.",
+          "- Current research divides into three key categories:",
+          "- Battle Scenarios:** The classic battle scenario is exemplified by Chatbot Arena, where models respond to the same question and annotators compare outputs. This approach is susceptible to annotator biases. Several studies incorporate."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "preliminary_elo_rating_system",
+        "section_title": "Preliminary: ELO Rating System",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Arena-based Evaluation compares models head-to-head on benchmarks with results annotated by evaluators. Let S = {(i, j, k, Wij)|i, j \u2208 [N], k \u2208 [M]} represent the comparative dataset, where N is number of models and M is number of.",
+          "- ELO Rating System:** Each competitor is assigned rating R representing relative strength. When two models compete, their ratings calculate expected probability:",
+          "- P(Ri, Rj) = 1/(1+e^(-C(Ri-Rj)))"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "methodology_m_elo_and_am_elo",
+        "section_title": "Methodology: m-ELO and am-ELO",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- 4.1 MLE for ELO (m-ELO) Estimation",
+          "- Traditional ELO is based on iterative algorithm with results dependent on sample order. Inspired by MLE insensitivity to sample order, we propose m-ELO. For record dataset S, log-likelihood function:",
+          "- ln L = \u03a3(Wij\u00b7ln P(Ri, Rj) + Wji\u00b7ln P(Rj, Ri))"
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

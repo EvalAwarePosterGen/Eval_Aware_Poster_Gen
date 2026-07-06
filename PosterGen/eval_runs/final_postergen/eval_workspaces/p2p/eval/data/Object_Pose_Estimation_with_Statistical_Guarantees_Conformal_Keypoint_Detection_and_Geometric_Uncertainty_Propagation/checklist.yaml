@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "The poster title explicitly includes key terms such as 'Object Pose', 'Statistical Guarantees', and 'Conformal'.",
+      "max_score": 5
+    },
+    {
+      "description": "A pipeline diagram visually demonstrates the transformation from input heatmaps to circular or elliptical keypoint prediction sets.",
+      "max_score": 5
+    },
+    {
+      "description": "The Pose Uncertainty Set (PURSE) is defined and visually represented (e.g., via 3D bounds or manifold plots).",
+      "max_score": 5
+    },
+    {
+      "description": "The RANSAG algorithm is explicitly named and described as the method for computing the average pose.",
+      "max_score": 5
+    },
+    {
+      "description": "Worst-case error bounds are illustrated, showing the difference between average pose and groundtruth (e.g., using colored duck models).",
+      "max_score": 5
+    },
+    {
+      "description": "Experimental results include a plot or table validating that PURSE coverage probability matches the user-specified confidence level.",
+      "max_score": 5
+    },
+    {
+      "description": "Quantitative results compare the average pose accuracy against representative baseline methods (e.g., PVNet or sparse keypoint methods).",
+      "max_score": 5
+    },
+    {
+      "description": "Visual elements clearly distinguish between probabilistic uncertainty sets and deterministic point estimates.",
+      "max_score": 5
+    },
+    {
+      "description": "Key mathematical equations (e.g., nonconformity functions or coverage guarantees) are displayed legibly with defined variables.",
+      "max_score": 5
+    },
+    {
+      "description": "The poster layout logically separates sections into Motivation, Methodology (Conformal/Propagation), and Experimental Validation.",
+      "max_score": 5
+    }
+  ]
+}

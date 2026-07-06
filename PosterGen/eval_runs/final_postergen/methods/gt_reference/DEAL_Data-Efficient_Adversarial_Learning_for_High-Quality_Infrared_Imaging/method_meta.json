@@ -1,0 +1,11 @@
+{
+  "dataset": "postergen_enriched",
+  "method": "gt_reference",
+  "paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging",
+  "source_output": null,
+  "poster_png": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/poster.png",
+  "poster_pptx": null,
+  "poster_json": null,
+  "content_dir": null,
+  "normalized_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/gt_reference/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging"
+}

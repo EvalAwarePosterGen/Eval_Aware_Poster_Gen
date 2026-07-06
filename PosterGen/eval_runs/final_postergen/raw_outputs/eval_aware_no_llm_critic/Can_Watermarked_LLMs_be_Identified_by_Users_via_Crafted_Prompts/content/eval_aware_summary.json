@@ -1,0 +1,174 @@
+{
+  "metric_scores": {
+    "overall_score": 0.6848,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.525,
+      "layout_health": 0.7613,
+      "readability": 0.663,
+      "aesthetic_proxy": 0.3458
+    },
+    "layout": {
+      "layout_health": 0.7613,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.3448,
+        "middle": 0.5622,
+        "right": 0.5621
+      },
+      "column_balance_gap": 0.2173,
+      "target_utilization_error": 0.4103
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 8,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.525,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": false
+    },
+    "design": {
+      "aesthetic_proxy": 0.3458,
+      "readability_proxy": 0.663,
+      "text_area_ratio": 0.3901,
+      "visual_area_ratio": 0.029,
+      "whitespace_ratio": 0.5809,
+      "visual_balance": 0.0,
+      "visual_text_proximity": 0.0,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  },
+  "optimizer_rounds": 2,
+  "repair_count": 2,
+  "repair_proposal_count": 2,
+  "repair_actions": [
+    {
+      "action": "move_section",
+      "section_id": "preliminaries",
+      "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+      "layout_health": 0.7613,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "water_bag_strategy",
+      "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+      "layout_health": 0.7613,
+      "overflow_count": 0
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 2,
+    "accepted": [
+      {
+        "action": "move_section",
+        "section_id": "preliminaries",
+        "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+        "layout_health": 0.7613,
+        "overflow_count": 0,
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "action": "emphasize_section",
+        "section_id": "water_bag_strategy",
+        "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+        "layout_health": 0.7613,
+        "overflow_count": 0
+      }
+    ],
+    "rejected": [],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.6705,
+      "layout_health": 0.6898,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.6438,
+        "middle": 0.5622,
+        "right": 0.2631
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.6848,
+      "layout_health": 0.7613,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.3448,
+        "middle": 0.5622,
+        "right": 0.5621
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.575,
+      "strengths": [
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": [
+        "Some bullets are too long for fast poster reading.",
+        "Problem-method-result story may be incomplete.",
+        "Visual evidence is unevenly distributed across columns."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.738,
+      "strengths": [
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": [
+        "Some bullets are too long for fast poster reading.",
+        "Problem-method-result story may be incomplete.",
+        "Visual evidence is unevenly distributed across columns."
+      ]
+    },
+    "deep_read": {
+      "score": 0.554,
+      "strengths": [
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": [
+        "Some bullets are too long for fast poster reading.",
+        "Problem-method-result story may be incomplete.",
+        "Visual evidence is unevenly distributed across columns."
+      ]
+    }
+  }
+}

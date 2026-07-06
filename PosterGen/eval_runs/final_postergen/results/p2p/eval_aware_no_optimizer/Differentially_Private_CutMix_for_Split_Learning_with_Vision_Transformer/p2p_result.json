@@ -1,0 +1,111 @@
+{
+  "model": "eval_aware_no_optimizer",
+  "file_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "Introduction section explicitly states the privacy leakage and communication cost problems of ViT in Split Learning.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The patch-level CutMix mechanism and Gaussian noise injection process are visually or textually explained.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Poster header clearly displays the paper title and author affiliations.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "A schematic diagram illustrates the DP-CutMixSL workflow involving Mixer, Clients, and Server roles.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Experimental results include a table or chart comparing top-1 accuracy against baselines like DP-SL and DP-MixSL.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Scalability results showing accuracy improvement as the number of clients increases are included.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Privacy analysis section includes the Rényi DP bound inequality or explicitly states the privacy ranking among methods.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Graphs depict the accuracy-privacy trade-off regarding noise variance or mixing group size.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Visual layout uses columns or numbering to guide the reader logically from problem to method to results.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Conclusion section summarizes the main contribution regarding higher accuracy and privacy guarantees.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.0,
+  "specific_score": 0.0,
+  "duration_seconds": 69.423
+}

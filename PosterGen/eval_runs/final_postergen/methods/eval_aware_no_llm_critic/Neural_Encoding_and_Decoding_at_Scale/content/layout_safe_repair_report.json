@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "proposal_count": 1,
+  "accepted": [],
+  "rejected": [
+    {
+      "action": "move_section",
+      "section_id": "emergent_properties",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.7237,
+        "layout_health": 0.0,
+        "overflow_count": 4,
+        "column_utilization": {
+          "left": 0.725,
+          "middle": 1.2589,
+          "right": 0.3759
+        }
+      }
+    }
+  ],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.8867,
+    "layout_health": 0.815,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.725,
+      "middle": 0.6689,
+      "right": 0.9659
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.8867,
+    "layout_health": 0.815,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.725,
+      "middle": 0.6689,
+      "right": 0.9659
+    }
+  }
+}

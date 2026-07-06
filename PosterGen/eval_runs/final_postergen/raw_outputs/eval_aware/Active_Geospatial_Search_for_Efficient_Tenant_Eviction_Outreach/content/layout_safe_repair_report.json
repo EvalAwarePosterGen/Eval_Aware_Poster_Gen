@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "proposal_count": 2,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "introduction",
+      "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+      "layout_health": 0.8073,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "experiments_and_data",
+      "rationale": "Metric issue flags right column lacks visual evidence; ensure strategy's compact tables are placed here for balance",
+      "layout_health": 0.8073,
+      "overflow_count": 0
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.6524,
+    "layout_health": 0.0079,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 1.1744,
+      "middle": 0.5318,
+      "right": 0.3244
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.8123,
+    "layout_health": 0.8073,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.7937,
+      "middle": 0.5318,
+      "right": 0.7051
+    }
+  }
+}

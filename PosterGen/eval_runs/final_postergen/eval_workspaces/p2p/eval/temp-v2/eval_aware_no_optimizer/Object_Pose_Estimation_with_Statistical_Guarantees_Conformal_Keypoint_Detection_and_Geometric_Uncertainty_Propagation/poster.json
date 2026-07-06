@@ -1,0 +1,141 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the safety-critical problem and conformal prediction foundation \u2192 Middle column presents the core PURSE methodology with key visual anchor \u2192 Right column validates theoretical guarantees with empirical results",
+      "space_utilization_approach": "Distribute 3 available figures strategically: figure_2 (47%) in left for theory, figure_1 (15%) in middle as key visual, figure_3 (33%) in right for results. Balance text density to fill remaining column space",
+      "column_balance_rationale": "Left gets 2 sections with 1 large visual (figure_2), middle gets 3 sections with key visual (figure_1), right gets 2 sections sharing figure_3. This ensures all columns reach 85-95% utilization without overflow"
+    },
+    "sections": [
+      {
+        "section_id": "problem_motivation",
+        "section_title": "Problem & Motivation",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Gap:** Two-stage pose estimation lacks provable guarantees for safety-critical applications",
+          "- \u25e6 Detected keypoints may be arbitrarily wrong (outliers)",
+          "- \u25e6 No formal uncertainty quantification or worst-case error bounds"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Opens left column with problem statement to establish motivation before technical content"
+      },
+      {
+        "section_id": "conformal_foundation",
+        "section_title": "Conformal Prediction Foundation",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Theoretical Guarantee:** Inductive conformal prediction provides set predictions with probabilistic coverage",
+          "- \u25e6 Coverage: 1-\u03b5 \u2264 P[y \u2208 F^\u03b5(x)] \u2264 1-\u03b5+1/(n+1)",
+          "- \u25e6 Requires only exchangeability assumption (weaker than independence)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates Beta distribution of conditional coverage showing theoretical guarantees",
+            "placement_rationale": "Large visual (47% height) anchors left column middle section, demonstrates statistical foundation"
+          }
+        ],
+        "spatial_rationale": "Provides theoretical background needed to understand conformal keypoint detection methodology"
+      },
+      {
+        "section_id": "core_method",
+        "section_title": "Our Core Method",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Two-Stage Innovation:** Conformal keypoint detection + Geometric uncertainty propagation",
+          "- \u25e6 Converts heatmaps into circular/elliptical prediction sets with 90% coverage guarantee",
+          "- \u25e6 Propagates keypoint uncertainty to 6D pose forming PURSE"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Complete workflow visualization showing conformalization, PURSE formation, RANSAG sampling, and error bounds",
+            "placement_rationale": "MANDATORY key_visual placement - anchors middle column top as core contribution visualization"
+          }
+        ],
+        "spatial_rationale": "CRITICAL: Contains key_visual with importance_level=1 as the single most important section per design rules"
+      },
+      {
+        "section_id": "uncertainty_propagation",
+        "section_title": "Uncertainty Propagation",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **PURSE Definition:** Pose UnceRtainty SEt contains groundtruth with probability 1-\u03b5",
+          "- \u25e6 Nonconvex set defined by quadratic and linear constraints on SE(3)",
+          "- \u25e6 Groundtruth pose \u2208 PURSE iff groundtruth keypoints \u2208 ICP prediction sets"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Continues middle column technical depth after key visual, explains PURSE mechanics"
+      },
+      {
+        "section_id": "error_bounds",
+        "section_title": "Worst-Case Error Bounds",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **SDP Relaxation:** Converts nonconvex maximization to convex semidefinite program",
+          "- \u25e6 Computes upper bounds on rotation error (\u03bb=1) and translation error (\u03bb=0)",
+          "- \u25e6 Bounds hold with probability 1-\u03b5 when PURSE covers groundtruth"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes middle column methodology with computational details and performance metrics"
+      },
+      {
+        "section_id": "coverage_validation",
+        "section_title": "Coverage Validation",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Empirical Coverage:** Validated on LineMOD Occlusion dataset (1214 test images, 8 objects)",
+          "- \u25e6 \u03b5=0.1: ~90% coverage across all objects (within \u00b15% of target)",
+          "- \u25e6 \u03b5=0.4: ~60% coverage, stays above target probability"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Primary results figure showing empirical coverage and worst-case error bound correctness",
+            "placement_rationale": "Main results visual anchors right column, demonstrates theoretical guarantees hold in practice"
+          }
+        ],
+        "spatial_rationale": "Opens right column with primary validation results, shares figure_3 with error bounds section"
+      },
+      {
+        "section_id": "error_bound_analysis",
+        "section_title": "Error Bound Analysis",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Bound Correctness:** Blue circles never cross y=x diagonal (bounds always exceed actual errors)",
+          "- \u25e6 Bounds tighten as \u03b5 increases from 0.1 to 0.4",
+          "- \u25e6 Conservative when keypoint prediction sets are large"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes right column with detailed error bound analysis, shares figure_3 from coverage section"
+      }
+    ]
+  }
+}

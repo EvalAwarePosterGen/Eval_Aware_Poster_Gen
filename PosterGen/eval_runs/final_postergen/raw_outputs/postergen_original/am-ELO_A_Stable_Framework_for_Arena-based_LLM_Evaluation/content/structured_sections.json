@@ -1,0 +1,127 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Abstract",
+      "section_type": "foundation",
+      "content": "Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs). Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of annotators. In this paper, we introduce a novel stable arena framework to address these issues by enhancing the ELO Rating System. Specifically, we replace the iterative update method with a Maximum Likelihood Estimation (MLE) approach, m-ELO, and provide theoretical proof of the consistency and stability of the MLE approach for model ranking. Additionally, we proposed the am-ELO, which modify the Elo Rating's probability function to incorporate annotator abilities, enabling the simultaneous estimation of model scores and annotator reliability. Experiments demonstrate that this method ensures stability, proving that this framework offers a more robust, accurate, and stable evaluation method for LLMs.",
+      "key_points": [
+        "Existing ELO rating systems suffer from instability due to ranking inconsistency",
+        "Proposed m-ELO uses Maximum Likelihood Estimation instead of iterative updates",
+        "am-ELO incorporates annotator abilities into the probability function",
+        "Framework reduces inconsistency to 30% compared to traditional ELO"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. The ELO rating system forms the theoretical foundation for the evaluation systems in most existing model arenas.\n\nA significant issue with the current ELO method is its instability, attributed to two main factors:\n1) Algorithmic perspective: The existing ELO method treats data as dynamic, making results highly sensitive to the order in which data is presented. When the same records are shuffled and re-evaluated, the ELO method often yields inconsistent scores.\n2) Annotator variability: Human annotators vary across different aspects such as quality, relevance, and importance of texts. The arena-based evaluation paradigm overlooks these individual differences among humans.\n\nIgnoring this variability introduces biases and instability into the evaluation process, undermining the credibility of both the results and the decisions derived from them.\n\nIn this work, we propose a novel stable arena framework to address these shortcomings. To mitigate inconsistencies in ELO scores, we introduce a maximum likelihood estimation (MLE)-driven ELO rating method (m-ELO). Furthermore, to account for variability in annotator performance, we propose an annotator ability-aware enhancement method for ELO (am-ELO), grounded in psychometrics. By modifying the ELO probability function, we estimate the annotator's ability and adjust their contribution accordingly.\n\nThrough experiments on real-world datasets, we demonstrate that our framework effectively models annotators while ensuring the consistency of ELO scores. In simulation experiments, our method reduces the inconsistency of ELO scores to 30% compared to the traditional ELO method.",
+      "key_points": [
+        "ELO rating system is foundational for model arena evaluation",
+        "Two main instability sources: data order sensitivity and annotator variability",
+        "Proposed m-ELO uses MLE for order-independent estimation",
+        "am-ELO incorporates annotator ability parameters",
+        "30% reduction in inconsistency compared to traditional ELO"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1",
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Background and Related Work",
+      "section_type": "foundation",
+      "content": "Arena-based evaluation is an important subfield within the broader domain of LLM evaluation. Unlike traditional evaluation paradigms which typically assess a model's performance against predefined benchmarks, arena-based evaluation involves models competing directly with others. Current research can be divided into three key categories:\n\nBattle Scenarios: The classic battle scenario is exemplified by the Chatbot Arena, in which models respond to the same question and annotators compare their outputs. However, this approach is susceptible to the inherent biases of the annotators. Several studies have incorporated multiple models working collaboratively to generate and evaluate responses, enabling iterative improvements.\n\nAnnotators: In arena-based evaluation, the comparison of results typically involves human annotators or highly capable LLMs, such as GPT-4 and Claude. Some researchers have explored the use of specialized referee models designed to enhance the evaluation process.\n\nRanking Systems for LLM Evaluation: Among existing approaches, many arena-based methods rely on the ELO Rating System to model LLMs' capabilities. The ELO rating system, grounded in the Bradley-Terry model, is widely used in competitive games to predict the likelihood of one competitor outperforming another based on their relative abilities. However, due to its dynamic nature tailored for traditional competitive games, the ELO system introduces instability in LLM evaluation. To mitigate this instability, existing approaches typically perform multiple random shuffles of the annotated dataset and calculate ELO scores for each iteration. The statistical summary is then used as the final evaluation metric, though this does not fundamentally resolve the inconsistency introduced by sequential updates.",
+      "key_points": [
+        "Arena-based evaluation involves direct model competition",
+        "Three research categories: Battle Scenarios, Annotators, Ranking Systems",
+        "ELO system based on Bradley-Terry model widely used for ranking",
+        "Current mitigation strategies use multiple shuffles but don't solve root inconsistency"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Methodology: m-ELO and am-ELO",
+      "section_type": "method",
+      "content": "The traditional ELO rating estimation method is based on an iterative algorithm, and results are highly dependent on the order of samples. Inspired by the insensitivity of maximum likelihood estimation (MLE) to sample order, we propose an MLE-driven ELO estimation algorithm, termed m-ELO.\n\nFor the record dataset S, the log-likelihood function is:\nln L = \u03a3(i,j,Wij)\u2208S [Wij ln P(Ri, Rj) + Wji ln P(Rj, Ri)]\n\nwhere P(Ri, Rj) = 1/(1+e^(-C(Ri-Rj))). The result (R*1, R*2, ..., R*N) is obtained by solving the extreme point using gradient descent. The gradient with respect to rating Rn is:\n\u2202ln L/\u2202Rn = \u03a3(n,j,Wnj)\u2208S C(Wnj - P(Rn, Rj))\n\nBy comparing with traditional ELO update formula, we observe that ELO performs gradient descent with learning rate K/C on the MLE for each annotated sample. Gradient descent based on individual samples rarely converges, revealing a key shortcoming of traditional ELO.\n\nFor annotator modeling (am-ELO), we replace the fixed value C with a parameter \u03b8k specific to annotator k:\nP(Ri, Rj|\u03b8k) = 1/(1+e^(-\u03b8k(Ri-Rj)))\n\nThis maintains symmetry while allowing discriminative ability modeling. When \u03b8k > 0, the annotator has normal discriminative ability. When \u03b8k < 0, it indicates an anomalous annotator.\n\nThe gradients for model n and annotator m are:\n\u2202ln L/\u2202Rn = \u03a3\u03b8k(Wnj - P(Rn, Rj|\u03b8k))\n\u2202ln L/\u2202\u03b8m = \u03a3(Ri - Rj)(Wij - P(Ri, Rj|\u03b8m))\n\nTo ensure stability, we impose normalization constraint: \u03b81 + \u03b82 + ... + \u03b8M = 1, based on the assumption that majority of annotators label responsibly.",
+      "key_points": [
+        "m-ELO replaces iterative updates with MLE for order-independent estimation",
+        "Traditional ELO is essentially gradient descent on MLE with individual samples",
+        "am-ELO introduces annotator-specific ability parameter \u03b8k",
+        "\u03b8k > 0 indicates normal annotator, \u03b8k < 0 indicates anomalous annotator",
+        "Normalization constraint ensures ranking stability"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Stable Arena Framework",
+      "section_type": "method",
+      "content": "The am-ELO algorithm performs gradient descent on the negative log-likelihood function over the entire dataset to find the extreme point, returning both model scores and annotator abilities. When considering only m-ELO, the concavity of its log-likelihood function enables the use of Newton's method during optimization, allowing dynamic adjustment of the learning rate for improved convergence efficiency.\n\nThe Stable Arena Framework introduces a novel paradigm for arena-based evaluation with careful data screening before and after applying am-ELO:\n\n1. Pre-filtering: Upon incorporating new annotation samples, filter out annotators who have fewer than \u03b4 annotation records. Annotators with fewer records tend to produce less reliable results, though they are not permanently excluded.\n\n2. Post-evaluation filtering: After evaluating both models and annotators, filter annotators based on estimated abilities. Annotators with negative ability values, or those with ability values below threshold \u03b5, are deemed detrimental and either warned or excluded.\n\n3. Reward mechanism: Since higher \u03b8 indicates greater consistency between annotations and overall ranking, the LLM evaluation platform can reward annotators proportionally to their demonstrated abilities.\n\nThe framework operates in a continuous loop, accumulating new data, evaluating with am-ELO, filtering anomalous annotators, and outputting stable ELO scores. This ensures robust evaluations that adapt as more data becomes available while maintaining consistency across evaluation rounds.",
+      "key_points": [
+        "Framework uses gradient descent with Newton's method for efficient optimization",
+        "Pre-filtering removes annotators with insufficient records (<\u03b4)",
+        "Post-filtering removes annotators with negative or low ability (\u03b8<\u03b5)",
+        "Continuous loop allows framework to adapt with new data",
+        "Annotator rewards can be tied to ability scores"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Experiments and Results",
+      "section_type": "evaluation",
+      "content": "We conduct experiments on the Chatbot dataset collected from 13,000 distinct IP addresses in Chatbot Arena (April-June 2023), consisting of 33,000 curated conversations with pairwise human preferences. After filtering annotators with fewer than 50 records, the dataset contains 42 annotators, 20 models, and 4,321 response logs.\n\nBaseline comparison includes traditional ELO (1000 shuffles averaged), m-ELO, and am-ELO. MLE solved using gradient descent with learning rate 0.1 and 2000 iterations.\n\nKey Results:\n1. Prediction Performance: am-ELO shows significantly lower log-likelihood loss than m-ELO and traditional ELO, demonstrating better fitting ability. am-ELO achieves MSE of 0.1208\u00b10.0034 and AUC of 0.7581\u00b10.0067, outperforming both baselines.\n\n2. Model Ranking: Ranking trends align closely across methods, but differences emerge for models with similar abilities (koala-13b, vicuna-7b, gpt-13b). am-ELO and m-ELO correctly rank vicuna-7b higher than koala-13b based on performance against 'Better' models, while traditional ELO incorrectly ranks koala-13b higher due to victories over 'Worse' models.\n\n3. Convergence: All MLE-based methods converge to local minimum. am-ELO achieves stable rankings more efficiently than m-ELO. am-ELO without normalization converges fastest but stabilizes at consistency of 0.4 (reversed rankings).\n\n4. Stability Under Perturbation: Four perturbation strategies tested (Random, Equal, Flip, Mixed). am-ELO maintains higher consistency across perturbations, reducing inconsistency rate to 30% compared to m-ELO or traditional ELO. Anomalous annotators identified with ability scores below 0.\n\n5. Anomaly Detection: F1-score for detecting perturbations reached 90% at \u03b5=0 and up to 95% at \u03b5=0.005, demonstrating effective anomalous annotator identification.",
+      "key_points": [
+        "Dataset: 42 annotators, 20 models, 4,321 response logs from Chatbot Arena",
+        "am-ELO achieves best prediction performance (MSE: 0.1208, AUC: 0.7581)",
+        "Correctly ranks similar-ability models unlike traditional ELO",
+        "30% reduction in inconsistency under perturbations",
+        "95% F1-score for anomalous annotator detection at \u03b5=0.005"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_3",
+        "figure_4",
+        "figure_5",
+        "figure_6",
+        "figure_7"
+      ],
+      "contains_tables": [
+        "table_1",
+        "table_2"
+      ]
+    },
+    {
+      "section_name": "Conclusion",
+      "section_type": "foundation",
+      "content": "This study explored the instability of the ELO method in LLM evaluation, emphasizing its impact on reliability of evaluation outcomes. We introduced the Stable Arena Framework, which utilizes the MLE approach for ELO rating estimation and incorporates annotator ability parameters into the probability function.\n\nKey contributions:\n1. m-ELO replaces iterative updates with MLE for order-independent, consistent estimation\n2. am-ELO incorporates annotator ability modeling for more accurate evaluations\n3. Stable Arena Framework provides continuous evaluation with annotator filtering\n4. Experiments demonstrate more stable convergence and effective anomalous annotator identification\n5. Rankings more aligned with human intuition compared to traditional ELO\n\nThese findings suggest our approach can significantly reduce ELO instability, enhancing credibility and robustness of LLM evaluation while providing a stable and easily implementable framework for arena-based evaluation.\n\nLimitations: Annotator modeling dimensions are somewhat simplistic, primarily capturing discriminatory ability and consistency with other annotators. This makes it challenging to fully capture annotator's broader capabilities. Future work aims to refine annotator ability dimensions to better leverage crowdsourcing for arena-based evaluation.",
+      "key_points": [
+        "Stable Arena Framework successfully addresses ELO instability",
+        "m-ELO and am-ELO provide theoretically grounded improvements",
+        "Framework enhances credibility and robustness of LLM evaluation",
+        "Limitation: annotator modeling dimensions are simplistic",
+        "Future work: refine annotator ability dimensions"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 7,
+    "foundation_sections": 4,
+    "method_sections": 2,
+    "evaluation_sections": 1
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "1": {
+    "caption": "Figure 1. Comprehensive evaluation: numerical benchmark comparisons, training data efficiency of DAS, and perceptual comparisons.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/assets/figure-1.png",
+    "width": 1308,
+    "height": 296,
+    "aspect": 4.418918918918919
+  },
+  "2": {
+    "caption": "Figure 2. Schematic of the major components of proposed paradigm. We present a data-efficient adversarial learning strategy, which\nconstructs the dynamic degradation generation to guide the image enhancement procedure with a Dynamic Adversarial Solution (DAS) at\n(a). The concrete architecture of dual interaction network, consisting of Scale Transform Module (STM) and Spiking-guided Separation\nModule (SSM) is shown at (b). Spiking-guided Separation to capture sharp intensities of thermal degradation is depicted at (c).\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/assets/figure-2.png",
+    "width": 1309,
+    "height": 595,
+    "aspect": 2.2
+  },
+  "3": {
+    "caption": "Figure 3. Visual comparisons of stripe noise removing with several advanced competitors.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/assets/figure-3.png",
+    "width": 1313,
+    "height": 513,
+    "aspect": 2.5594541910331383
+  },
+  "4": {
+    "caption": "Figure 4. Infrared image super-resolution compared with several state-of-the-art methods.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/assets/figure-4.png",
+    "width": 1282,
+    "height": 449,
+    "aspect": 2.8552338530066814
+  },
+  "5": {
+    "caption": "Figure 5. Visual comparisons of low-contrast enhancement with\nseveral advanced competitors under different corrupted degrees.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/assets/figure-5.png",
+    "width": 613,
+    "height": 389,
+    "aspect": 1.575835475578406
+  },
+  "6": {
+    "caption": "Figure 6. Infrared enhancement on two challenging scenarios.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/assets/figure-6.png",
+    "width": 646,
+    "height": 419,
+    "aspect": 1.541766109785203
+  },
+  "7": {
+    "caption": "Figure 7. Feature visualization based on w/ and w/o SSM.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/assets/figure-7.png",
+    "width": 647,
+    "height": 494,
+    "aspect": 1.3097165991902835
+  },
+  "8": {
+    "caption": "Validation of proposed architecture. We visualize the\nfeatures with and without SSM in Fig. 7, demonstrating a\nnoticeable improvement in identifying specific degradation\nfactors. For instance, utilizing the SSM can effectively iden-\ntify the stripe streaks. Furthermore, the structure of bumps\nand buildings also can be remarkably highlighted for the\nrestoration. These instances demonstrate our superiority.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/assets/figure-8.png",
+    "width": 629,
+    "height": 355,
+    "aspect": 1.771830985915493
+  },
+  "9": {
+    "caption": "UTV+LINF+IAT UTV+KXNet+IAT Ours\nFigure 9. Object detection comparisons with several advanced\ncompetitors under three composited degradation factors.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/assets/figure-9.png",
+    "width": 615,
+    "height": 775,
+    "aspect": 0.7935483870967742
+  }
+}

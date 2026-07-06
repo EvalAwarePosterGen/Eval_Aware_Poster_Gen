@@ -1,0 +1,529 @@
+{
+    "avg_detail_accuracy": 0.5,
+    "avg_understanding_accuracy": 0.2653061224489796,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.5,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Top-left title text"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Top-left text under title"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "Top-right logo"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "The Safety Challenge section, first bullet point"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "The Safety Challenge section, second bullet point (outlier keypoints)"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Geometric Uncertainty Propagation section (SE(3) and quadratic constraints imply nonconvex)"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "The Safety Challenge section, third bullet point"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Title and Our Conformal Pipeline section"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "Our Conformal Pipeline diagram, label (b)"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Geometric Uncertainty Propagation section, first bullet"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Our Conformal Pipeline section, third bullet"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Coverage Validation Results bar charts (object names like ape, can, cat are from LineMOD Occlusion)"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Coverage Validation Results section, third bullet"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Our Conformal Pipeline section, second bullet"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Our Conformal Pipeline section, second bullet (Geometric uncertainty propagation leads to PURSE/Pose)"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Geometric Uncertainty Propagation section, third bullet"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Coverage Validation Results section, second bullet"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "A",
+                    "reference": "Conformal Prediction Foundation section, second bullet"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "Our Conformal Pipeline section, third bullet"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Coverage Validation Results section, second bullet"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Coverage Validation Results section, second bullet"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Our Conformal Pipeline diagram, label (a)"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Our Conformal Pipeline diagram, label (b)"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "Coverage Validation Results scatter plots (Covered label)"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Coverage Validation Results bar charts (LineMOD objects)"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "D",
+                    "reference": "Our Conformal Pipeline section, first bullet"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Error Bounds & Accuracy section, third bullet"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Geometric Uncertainty Propagation section (SE(3) and quadratic constraints)"
+                },
+                "Question 48": {
+                    "answer": "D",
+                    "reference": "Geometric Uncertainty Propagation section, first bullet"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "Our Conformal Pipeline section (compute average pose)"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Conformal Prediction Foundation section, first bullet"
+                }
+            },
+            "understanding_accuracy": 0.2653061224489796,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Title and CVPR logo"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "The Safety Challenge section"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Geometric Uncertainty Propagation section"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Conformal Prediction Foundation section"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Error Bounds & Accuracy section"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 14": {
+                    "answer": "A",
+                    "reference": "Our Conformal Pipeline section (diagram e)"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "The Safety Challenge section"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 17": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Error Bounds & Accuracy section"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Coverage Validation Results section (chart labels)"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Conformal Prediction Foundation section"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "D",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 24": {
+                    "answer": "B",
+                    "reference": "Geometric Uncertainty Propagation section"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Our Conformal Pipeline section (diagram b)"
+                },
+                "Question 26": {
+                    "answer": "D",
+                    "reference": "Conformal Prediction Foundation section (graph)"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Our Conformal Pipeline section (diagram e)"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Title and CVPR logo"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "The Safety Challenge section"
+                },
+                "Question 33": {
+                    "answer": "D",
+                    "reference": "Our Conformal Pipeline section (diagram a)"
+                },
+                "Question 34": {
+                    "answer": "D",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Coverage Validation Results section (chart labels)"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Our Conformal Pipeline section (diagram a)"
+                },
+                "Question 38": {
+                    "answer": "C",
+                    "reference": "The Safety Challenge section"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Error Bounds & Accuracy section"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "Our Conformal Pipeline section"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "The Safety Challenge section"
+                },
+                "Question 43": {
+                    "answer": "C",
+                    "reference": "Our Conformal Pipeline section (diagram b)"
+                },
+                "Question 44": {
+                    "answer": "C",
+                    "reference": "Geometric Uncertainty Propagation section"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Error Bounds & Accuracy section"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Coverage Validation Results section (scatter plots)"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Title"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            }
+        }
+    }
+}

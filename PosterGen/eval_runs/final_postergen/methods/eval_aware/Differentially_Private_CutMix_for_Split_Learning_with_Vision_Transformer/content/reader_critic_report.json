@@ -1,0 +1,146 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.6,
+      "strengths": [
+        "Problem statement clearly positioned in top-left Introduction.",
+        "Key visual (Figure 3) placed centrally in Methodology."
+      ],
+      "failures": [
+        "Key Results section contains meta-text ('Summarizes key results') instead of actual findings.",
+        "Right column lacks visual anchor for results despite being the result column."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.7,
+      "strengths": [
+        "Logical left-to-right flow from Problem to Method to Results.",
+        "High content fidelity ensures traceability to paper sections."
+      ],
+      "failures": [
+        "Middle column overloaded (0.62 utilization) disrupts visual balance.",
+        "Differential Privacy Analysis math density may block story flow."
+      ]
+    },
+    "deep_read": {
+      "score": 0.7,
+      "strengths": [
+        "Bullet traceability is perfect (1.0) ensuring claims are grounded.",
+        "Methodology details align with paper evidence."
+      ],
+      "failures": [
+        "Visual area ratio too low (0.0733) for deep evidence verification.",
+        "Numerical Evaluation lacks specific accuracy tables or graphs in right column."
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.85,
+    "content_fidelity": 1.0,
+    "visual_hierarchy": 0.5,
+    "readability": 0.8
+  },
+  "repair_suggestions": [
+    {
+      "action": "compress_section",
+      "section_id": "methodology_dp_cutmixsl_framework",
+      "target_column": "middle",
+      "priority": 1,
+      "rationale": "Middle column utilization is 0.62 (overloaded); compressing ViT vs CNN bullets reduces density."
+    },
+    {
+      "action": "move_section",
+      "section_id": "differential_privacy_analysis",
+      "target_column": "right",
+      "priority": 2,
+      "rationale": "Section header assigns Middle but budget assigns Right; moving to Right balances column utilization (Left 0.26 vs Middle 0.62)."
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "key_results",
+      "target_column": "right",
+      "priority": 1,
+      "rationale": "Current text is meta-placeholder; replace with specific claim 'Highest accuracy compared to DP-SL' from paper_section_5."
+    },
+    {
+      "action": "emphasize_section"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "differential_privacy_analysis",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.8072,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.6737,
+      "readability": 0.8778,
+      "aesthetic_proxy": 0.5013
+    },
+    "layout": {
+      "layout_health": 0.6737,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.2631,
+        "middle": 0.6195,
+        "right": 0.3564
+      },
+      "column_balance_gap": 0.3563,
+      "target_utilization_error": 0.487
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 2,
+      "total_bullet_count": 14,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.5013,
+      "readability_proxy": 0.8778,
+      "text_area_ratio": 0.3004,
+      "visual_area_ratio": 0.0733,
+      "whitespace_ratio": 0.6263,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  }
+}

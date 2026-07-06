@@ -1,0 +1,41 @@
+[
+  {
+    "action": "emphasize_section",
+    "section_id": "coverage_validation",
+    "priority": 1,
+    "rationale": "Right column utilization at 78% below 85-95% target; strengthening results section visibility improves balance",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 0.89
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "error_bound_analysis",
+    "priority": 2,
+    "rationale": "Adding visual takeaway near Figure 3 improves visual-text proximity score (currently 0.25)",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** We inject Conformal Keypoint Detection and Geometric Uncertainty Propagation into the standard pipeline to create a Pose Uncertainty Set with statistical guarantees. This framework",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "We inject Conformal Keypoint Detection and Geometric Uncertainty Propagation into the standard pipeline to create a Pose Uncertainty Set with statistical guarantees. This framework computes average poses with computable worst-case error bounds, achieving competitive accuracy while ensuring safety.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  },
+  {
+    "action": "reduce_visual",
+    "section_id": "conformal_foundation",
+    "priority": 3,
+    "rationale": "Figure 2 at 47% height competes with problem statement; reducing size improves skim_5s anchor clarity",
+    "layout_safe_status": "pending",
+    "visual_updates": [
+      {
+        "visual_id": "figure_2",
+        "old_scale": 1.0,
+        "new_scale": 0.85
+      }
+    ]
+  }
+]

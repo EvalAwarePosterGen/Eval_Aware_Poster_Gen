@@ -1,0 +1,51 @@
+{
+  "visual_scores": {
+    "visual_hierarchy": 0.7,
+    "readability": 0.9,
+    "layout_balance": 0.2,
+    "figure_text_alignment": 0.5,
+    "aesthetic_coherence": 0.75
+  },
+  "observations": [
+    "The poster has a strong typographic hierarchy with clear, bold section headers.",
+    "The central 'Adversarial Learning Framework' figure serves as an effective visual anchor.",
+    "There is severe layout overflow; the bottom-right section title 'Composited Degradation & Appli' is truncated.",
+    "The middle column is significantly over-utilized compared to the left column, creating visual instability.",
+    "Text contrast and font sizes are generally excellent for conference viewing distances."
+  ],
+  "risks": [
+    "Critical content in the bottom-right corner is physically cut off and unreadable.",
+    "The overflow suggests the poster may not print correctly on standard dimensions.",
+    "The 'Dual Interaction Network' section feels disconnected from the main flow due to crowding."
+  ],
+  "suggested_next_repairs": [
+    {
+      "action": "move_section",
+      "target": "Dual Interaction Network",
+      "rationale": "Move this section to the under-utilized left column to balance column width and resolve middle-column overflow."
+    },
+    {
+      "action": "compress_section",
+      "target": "Single Degradation Performance",
+      "rationale": "Reduce the size of the image grid to create vertical space for the bottom-right section."
+    },
+    {
+      "action": "emphasize_section",
+      "target": "Composited Degradation & Application",
+      "rationale": "Ensure the full title is visible and the section fits within the poster bounds to prevent data loss."
+    }
+  ],
+  "status": "complete",
+  "image_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/eval_aware_no_llm_critic/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/poster.png",
+  "input_tokens": 200,
+  "output_tokens": 1540.5,
+  "score_normalization_version": "vlm_score_norm_v1",
+  "visual_scores_raw": {
+    "visual_hierarchy": 0.7,
+    "readability": 0.9,
+    "layout_balance": 0.2,
+    "figure_text_alignment": 0.5,
+    "aesthetic_coherence": 0.75
+  },
+  "score_scale_detected": "unit"
+}

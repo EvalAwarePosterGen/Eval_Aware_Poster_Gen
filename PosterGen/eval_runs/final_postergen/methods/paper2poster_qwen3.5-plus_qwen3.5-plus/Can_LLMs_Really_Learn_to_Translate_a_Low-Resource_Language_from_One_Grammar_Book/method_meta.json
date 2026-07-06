@@ -1,0 +1,17 @@
+{
+  "dataset": "postergen_enriched",
+  "method": "paper2poster_qwen3.5-plus_qwen3.5-plus",
+  "paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book",
+  "source_output": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/qwen3.5-plus_qwen3.5-plus_generated_posters/Paper2Poster-data/final_postergen/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book",
+  "poster_png": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/paper2poster_qwen3.5-plus_qwen3.5-plus/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/poster.png",
+  "poster_pptx": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/paper2poster_qwen3.5-plus_qwen3.5-plus/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/poster.pptx",
+  "poster_json": null,
+  "content_dir": null,
+  "normalized_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/paper2poster_qwen3.5-plus_qwen3.5-plus/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/paper.pdf",
+  "source_generator": "Paper2Poster.PosterAgent.new_pipeline",
+  "requested_model_name_t": "qwen3.5-plus",
+  "requested_model_name_v": "qwen3.5-plus",
+  "upstream_model_alias_t": "qwen3.5-plus",
+  "upstream_model_alias_v": "qwen3.5-plus"
+}

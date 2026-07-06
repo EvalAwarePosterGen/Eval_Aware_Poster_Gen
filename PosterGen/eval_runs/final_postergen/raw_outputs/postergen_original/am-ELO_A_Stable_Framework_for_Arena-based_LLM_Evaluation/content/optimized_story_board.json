@@ -1,0 +1,99 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes ELO instability problem; Middle column presents the Stable Arena Framework solution with key performance visual; Right column validates robustness and anomaly detection capabilities.",
+      "space_utilization_approach": "Balanced visual distribution (1-2-2) ensures no column overflow. Large visuals paired with concise text; smaller visuals supported by detailed explanations.",
+      "column_balance_rationale": "Middle column anchored by mandatory key visual (figure_3) plus method diagram. Left and Right columns balanced with single problem visual and dual result visuals respectively to maintain ~60% visual density across poster."
+    },
+    "sections": [
+      {
+        "section_id": "left_problem",
+        "section_title": "Evaluation Instability",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Core Challenge:** Traditional ELO ratings suffer from ranking inconsistency",
+          "\u25e6 Scores vary based on data presentation order",
+          "\u25e6 Annotator variability ignored"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "\u2022 Arena-based evaluation is fundamental for LLM assessment",
+          "\u2022 Existing ELO frameworks suffer instability from ranking inconsistency",
+          "\u2022 We introduce stable arena framework enhancing ELO Rating System"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 LLM advancement led to model arenas for comparative evaluation",
+          "\u2022 ELO rating system forms theoretical foundation for most arenas",
+          "\u2022 **Instability Sources:**",
+          "\u25e6 Algorithmic: Results sensitive to data presentation order",
+          "\u25e6 Annotator: Human variability in quality and relevance assessment"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "background_and_related_work",
+        "section_title": "Background and Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "\u2022 Arena-based evaluation involves direct model competition",
+          "\u2022 ELO system based on Bradley-Terry model widely used for ranking",
+          "\u2022 Current mitigation uses multiple shuffles but doesn't solve inconsistency"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "methodology_m_elo_and_am_elo",
+        "section_title": "Methodology: m-ELO and am-ELO",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "\u2022 Traditional ELO uses iterative algorithm dependent on sample order",
+          "\u2022 **m-ELO:** MLE-driven estimation insensitive to sample order",
+          "\u25e6 Log-likelihood: ln L = \u03a3(i,j,Wij)\u2208S [Wij ln P(Ri, Rj) + Wji ln P(Rj, Ri)]",
+          "\u25e6 Solved via gradient descent for order-independent ratings",
+          "\u2022 **am-ELO:** Incorporates annotator ability parameter \u03b8k",
+          "\u25e6 P(Ri, Rj|\u03b8k) = 1/(1+e^(-\u03b8k(Ri-Rj)))",
+          "\u25e6 \u03b8k > 0: normal annotator, \u03b8k < 0: anomalous annotator",
+          "\u2022 Normalization constraint ensures ranking stability"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      }
+    ]
+  }
+}

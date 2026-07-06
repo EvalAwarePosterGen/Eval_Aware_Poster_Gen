@@ -1,0 +1,18 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "core_components",
+    "rationale": "Column balance gap is high; move a low-risk section from middle to left.",
+    "layout_health": 0.875,
+    "overflow_count": 0,
+    "from": "middle",
+    "to": "left"
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "detection_gaps",
+    "rationale": "Left column lacks visual evidence (0.2223 utilization); add small infographic or icon set to balance visual weight and improve engagement",
+    "layout_health": 0.8985,
+    "overflow_count": 0
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "parallel examples"
+      ],
+      "bold": [
+        "XLR",
+        "Machine Translation from One Book",
+        "Kalamang"
+      ],
+      "italic": [
+        "unseen"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "in-context learning"
+      ],
+      "bold": [
+        "LLMs",
+        "grammar book",
+        "XLR"
+      ],
+      "italic": [
+        "kgv"
+      ]
+    },
+    "methodology": {
+      "bold_contrast": [
+        "Grammar Books for Translation"
+      ],
+      "bold": [
+        "NLLB-1.3B",
+        "parallel data",
+        "LLM-based approach"
+      ],
+      "italic": [
+        "ablation"
+      ]
+    },
+    "experimental_setup": {
+      "bold_contrast": [],
+      "bold": [
+        "Gemini-1.5-Flash-001",
+        "1M token",
+        "CHRF++"
+      ],
+      "italic": [
+        "BOOKall"
+      ]
+    },
+    "results_analysis": {
+      "bold_contrast": [
+        "parallel sentences"
+      ],
+      "bold": [
+        "4-8 points",
+        "Table 2",
+        "Table 3"
+      ],
+      "italic": [
+        "kgv",
+        "npi"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 14,
+    "total_italic": 6,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

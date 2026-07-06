@@ -1,0 +1,140 @@
+{
+  "overall": {
+    "total_runtime_seconds": 987.98,
+    "total_runtime_minutes": 16.47,
+    "total_api_calls": 11,
+    "total_input_tokens": 41850,
+    "total_output_tokens": 4366,
+    "total_tokens": 46216
+  },
+  "component_timing": {
+    "parser": {
+      "time_seconds": 748.3,
+      "percentage": 75.74
+    },
+    "curator": {
+      "time_seconds": 75.11,
+      "percentage": 7.6
+    },
+    "layout_optimizer": {
+      "time_seconds": 59.19,
+      "percentage": 5.99
+    },
+    "color_agent": {
+      "time_seconds": 62.47,
+      "percentage": 6.32
+    },
+    "font_agent": {
+      "time_seconds": 42.72,
+      "percentage": 4.32
+    },
+    "title_designer": {
+      "time_seconds": 0.0,
+      "percentage": 0.0
+    },
+    "renderer": {
+      "time_seconds": 0.16,
+      "percentage": 0.02
+    }
+  },
+  "api_calls_by_agent": {
+    "parser": {
+      "count": 8,
+      "input_tokens": 33077,
+      "output_tokens": 2073,
+      "calls": [
+        {
+          "type": "text",
+          "input_tokens": 6386,
+          "output_tokens": 0,
+          "timestamp": 1780965719.2039764
+        },
+        {
+          "type": "text",
+          "input_tokens": 6386,
+          "output_tokens": 0,
+          "timestamp": 1780965794.1078296
+        },
+        {
+          "type": "text",
+          "input_tokens": 6386,
+          "output_tokens": 40,
+          "timestamp": 1780965858.6829312
+        },
+        {
+          "type": "text",
+          "input_tokens": 6236,
+          "output_tokens": 150,
+          "timestamp": 1780965911.6883607
+        },
+        {
+          "type": "text",
+          "input_tokens": 426,
+          "output_tokens": 0,
+          "timestamp": 1780965986.478651
+        },
+        {
+          "type": "text",
+          "input_tokens": 426,
+          "output_tokens": 0,
+          "timestamp": 1780966061.414858
+        },
+        {
+          "type": "text",
+          "input_tokens": 426,
+          "output_tokens": 0,
+          "timestamp": 1780966135.9733427
+        },
+        {
+          "type": "text",
+          "input_tokens": 6405,
+          "output_tokens": 1883,
+          "timestamp": 1780966197.1873865
+        }
+      ]
+    },
+    "curator": {
+      "count": 1,
+      "input_tokens": 4439,
+      "output_tokens": 0,
+      "calls": [
+        {
+          "type": "text",
+          "input_tokens": 4439,
+          "output_tokens": 0,
+          "timestamp": 1780966272.2982738
+        }
+      ]
+    },
+    "color_agent": {
+      "count": 1,
+      "input_tokens": 200,
+      "output_tokens": 2173,
+      "calls": [
+        {
+          "type": "vision",
+          "input_tokens": 200,
+          "output_tokens": 2173,
+          "timestamp": 1780966334.7689266
+        }
+      ]
+    },
+    "font_agent": {
+      "count": 1,
+      "input_tokens": 4134,
+      "output_tokens": 120,
+      "calls": [
+        {
+          "type": "text",
+          "input_tokens": 4134,
+          "output_tokens": 120,
+          "timestamp": 1780966436.6608
+        }
+      ]
+    }
+  },
+  "model_info": {
+    "text_model": "Alibaba/qwen3.5-plus",
+    "vision_model": "Alibaba/qwen3.5-plus"
+  }
+}

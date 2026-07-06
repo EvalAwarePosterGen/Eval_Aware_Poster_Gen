@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "add_takeaway",
+      "section_id": "key_results",
+      "rationale": "Current text is meta-placeholder; replace with specific claim 'Highest accuracy compared to DP-SL' from paper_section_5.",
+      "layout_health": 0.6857,
+      "overflow_count": 0
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.6744,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    }
+  ],
+  "rejected": [
+    {
+      "action": "move_section",
+      "section_id": "differential_privacy_analysis",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.7958,
+        "layout_health": 0.6402,
+        "overflow_count": 0,
+        "column_utilization": {
+          "left": 0.2427,
+          "middle": 0.3817,
+          "right": 0.6978
+        }
+      }
+    }
+  ],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.8072,
+    "layout_health": 0.6737,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.2631,
+      "middle": 0.6195,
+      "right": 0.3564
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.8027,
+    "layout_health": 0.6744,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.2427,
+      "middle": 0.6195,
+      "right": 0.46
+    }
+  }
+}

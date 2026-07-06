@@ -1,0 +1,130 @@
+{
+    "1": {
+        "caption": "Figure 1. Comprehensive evaluation: numerical benchmark comparisons, training data efficiency of DAS, and perceptual comparisons.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-1.png",
+        "width": 2438,
+        "height": 568,
+        "figure_size": 1384784,
+        "figure_aspect": 4.292253521126761
+    },
+    "3": {
+        "caption": "Figure 2. Schematic of the major components of proposed paradigm. We present a data-efficient adversarial learning strategy, which constructs the dynamic degradation generation to guide the image enhancement procedure with a Dynamic Adversarial Solution (DAS) at (a). The concrete architecture of dual interaction network, consisting of Scale Transform Module (STM) and Spiking-guided Separation Module (SSM) is shown at (b). Spiking-guided Separation to capture sharp intensities of thermal degradation is depicted at (c).",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-3.png",
+        "width": 2428,
+        "height": 499,
+        "figure_size": 1211572,
+        "figure_aspect": 4.865731462925852
+    },
+    "4": {
+        "caption": "Figure 4. Infrared image super-resolution compared with several state-of-the-art methods.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-4.png",
+        "width": 2434,
+        "height": 1956,
+        "figure_size": 4760904,
+        "figure_aspect": 1.2443762781186094
+    },
+    "5": {
+        "caption": "Figure 5. Visual comparisons of low-contrast enhancement with several advanced competitors under different corrupted degrees.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-5.png",
+        "width": 378,
+        "height": 289,
+        "figure_size": 109242,
+        "figure_aspect": 1.3079584775086506
+    },
+    "6": {
+        "caption": "Original",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-6.png",
+        "width": 377,
+        "height": 289,
+        "figure_size": 108953,
+        "figure_aspect": 1.3044982698961938
+    },
+    "7": {
+        "caption": "DALE",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-7.png",
+        "width": 379,
+        "height": 295,
+        "figure_size": 111805,
+        "figure_aspect": 1.2847457627118644
+    },
+    "11": {
+        "caption": "Figure 6. Infrared enhancement on two challenging scenarios.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-11.png",
+        "width": 1224,
+        "height": 779,
+        "figure_size": 953496,
+        "figure_aspect": 1.571245186136072
+    },
+    "12": {
+        "caption": "Figure 7. Feature visualization based on w/ and w/o SSM.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-12.png",
+        "width": 1219,
+        "height": 926,
+        "figure_size": 1128794,
+        "figure_aspect": 1.316414686825054
+    },
+    "13": {
+        "caption": "Figure 8. Depth estimation under low-resolution infrared images.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-13.png",
+        "width": 1166,
+        "height": 599,
+        "figure_size": 698434,
+        "figure_aspect": 1.9465776293823038
+    },
+    "16": {
+        "caption": "Degraded",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-16.png",
+        "width": 379,
+        "height": 282,
+        "figure_size": 106878,
+        "figure_aspect": 1.3439716312056738
+    },
+    "17": {
+        "caption": "SEID+KXNet+IAT",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-17.png",
+        "width": 378,
+        "height": 280,
+        "figure_size": 105840,
+        "figure_aspect": 1.35
+    },
+    "19": {
+        "caption": "UTV+LINF+IAT",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-19.png",
+        "width": 376,
+        "height": 275,
+        "figure_size": 103400,
+        "figure_aspect": 1.3672727272727272
+    },
+    "20": {
+        "caption": "OursDegraded",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-20.png",
+        "width": 377,
+        "height": 306,
+        "figure_size": 115362,
+        "figure_aspect": 1.2320261437908497
+    },
+    "21": {
+        "caption": "SEID+KXNet+IAT",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-21.png",
+        "width": 377,
+        "height": 312,
+        "figure_size": 117624,
+        "figure_aspect": 1.2083333333333333
+    },
+    "22": {
+        "caption": "UTV+LINF+IAT",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-22.png",
+        "width": 382,
+        "height": 312,
+        "figure_size": 119184,
+        "figure_aspect": 1.2243589743589745
+    },
+    "23": {
+        "caption": "Figure 9. Object detection comparisons with several advanced competitors under three composited degradation factors.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-picture-23.png",
+        "width": 377,
+        "height": 313,
+        "figure_size": 118001,
+        "figure_aspect": 1.2044728434504792
+    }
+}

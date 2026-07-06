@@ -1,0 +1,618 @@
+[
+  {
+    "column_id": 0,
+    "sections": [
+      {
+        "section_id": "problem_motivation",
+        "section_title": "The ELO Instability Problem",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Issue:** Traditional ELO ratings suffer from ranking inconsistency due to data order sensitivity",
+          "- \u25e6 Same records shuffled yield different scores",
+          "- \u25e6 Undermines credibility of model comparisons"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Illustrates ELO score instability with error bars showing standard deviation across different annotators",
+            "placement_rationale": "Top-left position immediately establishes the problem visually before presenting solution"
+          }
+        ],
+        "spatial_rationale": "Left column top follows human reading pattern (Z-pattern). Problem first creates urgency for methodological solution.",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does The ELO Instability Problem establish?",
+        "visual_role": "supporting",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. These arenas play a critical role in driving innovation and shaping the deployment of cutting-edge LLMs",
+            "match_score": 0.625
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Preliminary: ELO Rating System",
+            "section_type": "foundation",
+            "evidence_text": "Arena-based Evaluation is a highly anticipated method in LLMs evaluation, where models are compared head-to-head on benchmarks or datasets and the results are annotated by evaluators. Let S = {(i, j, k, Wij)|i, j \u2208 [N], k \u2208 [M]} represent the comparative dataset we have",
+            "match_score": 0.5
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Background and Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Arena-based evaluation is an important subfield within the broader domain of LLM evaluation. Unlike traditional evaluation paradigms, which typically assess a model's performance against predefined benchmarks, arena-based evaluation involves models competing directly with others. Current research in this area can generally be divided into three",
+            "match_score": 0.417
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "supporting",
+            "evidence_text": "Figure 1. An example of ELO score. The error bar represents\nthe standard deviation and the error line represents the difference\nbetween the maximum or minimum value and the mean value. The\nline chart represents the ELO scores estimated from the records of\nthe specific annotator.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Critical Issue:** Traditional ELO ratings suffer from ranking inconsistency due to data order sensitivity",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. These arenas play a critical role in driving innovation and shaping the deployment of cutting-edge LLMs",
+              "match_score": 0.625
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Same records shuffled yield different scores",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_1",
+              "visual_role": "supporting",
+              "evidence_text": "Figure 1. An example of ELO score. The error bar represents\nthe standard deviation and the error line represents the difference\nbetween the maximum or minimum value and the mean value. The\nline chart represents the ELO scores estimated from the records of\nthe specific annotator.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Undermines credibility of model comparisons",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. These arenas play a critical role in driving innovation and shaping the deployment of cutting-edge LLMs",
+              "match_score": 0.625
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0
+      },
+      {
+        "section_id": "background_context",
+        "section_title": "Arena Evaluation Background",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "- Current Paradigm:** Model arenas use ELO rating system based on Bradley-Terry model for pairwise comparisons",
+          "- Limitation:** Existing mitigation uses multiple random shuffles but doesn't resolve fundamental sequential update inconsistency"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Left column bottom provides necessary context without competing with problem visual. Low text density balances column height.",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Arena Evaluation Background establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Background and Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Arena-based evaluation is an important subfield within the broader domain of LLM evaluation. Unlike traditional evaluation paradigms, which typically assess a model's performance against predefined benchmarks, arena-based evaluation involves models competing directly with others. Current research in this area can generally be divided into three",
+            "match_score": 0.607
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. These arenas play a critical role in driving innovation and shaping the deployment of cutting-edge LLMs",
+            "match_score": 0.464
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs). Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of",
+            "match_score": 0.393
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Current Paradigm:** Model arenas use ELO rating system based on Bradley-Terry model for pairwise comparisons",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs). Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of",
+              "match_score": 0.393
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Limitation:** Existing mitigation uses multiple random shuffles but doesn't resolve fundamental sequential update inconsistency",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs). Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of",
+              "match_score": 0.393
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1
+      }
+    ]
+  },
+  {
+    "column_id": 1,
+    "sections": [
+      {
+        "section_id": "core_methodology",
+        "section_title": "Our Stable Arena Framework",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **m-ELO:** Replaces iterative updates with Maximum Likelihood Estimation for order-independent scoring",
+          "- \u25e6 Log-likelihood function is concave with at most one extreme point (Theorem 4.1)",
+          "- \u25e6 Eliminates data ordering sensitivity"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "KEY VISUAL: Shows normalized ELO scores and loss comparison across evaluation methods, demonstrating method superiority",
+            "placement_rationale": "Middle column top with importance_level=1 anchors the entire poster. This is the primary contribution visual per classified_visuals.",
+            "is_key_visual": true
+          }
+        ],
+        "spatial_rationale": "CRITICAL: Contains key_visual (figure_3) with importance_level=1 in middle column top. This is the poster's core contribution section.",
+        "design_role": "method",
+        "reader_question": "How does Our Stable Arena Framework explain the core technical idea?",
+        "visual_role": "key_visual",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Methodology: m-ELO and am-ELO",
+            "section_type": "method",
+            "evidence_text": "**4.1 MLE for ELO (m-ELO) Estimation** The traditional ELO rating estimation method is based on an iterative algorithm, and the results are highly dependent on the order of the samples. This explains why ELO ratings often lack consistency. Inspired by the insensitivity of maximum likelihood",
+            "match_score": 0.708
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. These arenas play a critical role in driving innovation and shaping the deployment of cutting-edge LLMs",
+            "match_score": 0.417
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs). Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of",
+            "match_score": 0.375
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_3",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 3. The result of each LLMs on different evaluation method. Specifically, the line chart represents the normalized ELO scores\u2191\n(ranging from 0 to 1) of each LLM under different evaluation methods. The bar chart represents the Loss\u2193 (log-likelihood function) of\neach LLM's match records under different evaluation methods.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **m-ELO:** Replaces iterative updates with Maximum Likelihood Estimation for order-independent scoring",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Methodology: m-ELO and am-ELO",
+              "section_type": "method",
+              "evidence_text": "**4.1 MLE for ELO (m-ELO) Estimation** The traditional ELO rating estimation method is based on an iterative algorithm, and the results are highly dependent on the order of the samples. This explains why ELO ratings often lack consistency. Inspired by the insensitivity of maximum likelihood",
+              "match_score": 0.708
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Log-likelihood function is concave with at most one extreme point (Theorem 4.1)",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_3",
+              "visual_role": "key_visual",
+              "evidence_text": "Figure 3. The result of each LLMs on different evaluation method. Specifically, the line chart represents the normalized ELO scores\u2191\n(ranging from 0 to 1) of each LLM under different evaluation methods. The bar chart represents the Loss\u2193 (log-likelihood function) of\neach LLM's match records under different evaluation methods.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Eliminates data ordering sensitivity",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Methodology: m-ELO and am-ELO",
+              "section_type": "method",
+              "evidence_text": "**4.1 MLE for ELO (m-ELO) Estimation** The traditional ELO rating estimation method is based on an iterative algorithm, and the results are highly dependent on the order of the samples. This explains why ELO ratings often lack consistency. Inspired by the insensitivity of maximum likelihood",
+              "match_score": 0.708
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 2,
+        "repair_note": "emphasized_by_layout_safe_balancer"
+      },
+      {
+        "section_id": "technical_framework",
+        "section_title": "Method Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Stable Arena Framework Pipeline:",
+          "1) Filter annotators with fewer than \u03b4 annotation records",
+          "2) Apply am-ELO gradient descent on negative log-likelihood"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Compares traditional iterative ELO method with proposed am-ELO method based on MLE",
+            "placement_rationale": "Supports core methodology section with visual workflow comparison. Positioned below key_visual for logical flow."
+          }
+        ],
+        "spatial_rationale": "Middle column bottom complements core method with technical implementation details. Figure_2 provides visual method comparison.",
+        "design_role": "method",
+        "reader_question": "How does Method Architecture explain the core technical idea?",
+        "visual_role": "method_workflow",
+        "importance_score": 0.85,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Methodology: m-ELO and am-ELO",
+            "section_type": "method",
+            "evidence_text": "**4.1 MLE for ELO (m-ELO) Estimation** The traditional ELO rating estimation method is based on an iterative algorithm, and the results are highly dependent on the order of the samples. This explains why ELO ratings often lack consistency. Inspired by the insensitivity of maximum likelihood",
+            "match_score": 0.924
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. These arenas play a critical role in driving innovation and shaping the deployment of cutting-edge LLMs",
+            "match_score": 0.412
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs). Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of",
+            "match_score": 0.353
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "method_workflow",
+            "evidence_text": "Figure 2. The traditional iterative ELO method and our proposed\nam-ELO method based on MLE.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Stable Arena Framework Pipeline:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs). Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of",
+              "match_score": 0.353
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "1) Filter annotators with fewer than \u03b4 annotation records",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Methodology: m-ELO and am-ELO",
+              "section_type": "method",
+              "evidence_text": "**4.1 MLE for ELO (m-ELO) Estimation** The traditional ELO rating estimation method is based on an iterative algorithm, and the results are highly dependent on the order of the samples. This explains why ELO ratings often lack consistency. Inspired by the insensitivity of maximum likelihood",
+              "match_score": 0.924
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "2) Apply am-ELO gradient descent on negative log-likelihood",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_2",
+              "visual_role": "method_workflow",
+              "evidence_text": "Figure 2. The traditional iterative ELO method and our proposed\nam-ELO method based on MLE.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3
+      }
+    ]
+  },
+  {
+    "column_id": 2,
+    "sections": [
+      {
+        "section_id": "main_results",
+        "section_title": "Experimental Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Dataset:** 42 annotators, 20 models, 4,321 response logs from real annotation data",
+          "- \u2022 **Key Finding:** Method reduces ELO score inconsistency to 30% compared to traditional ELO",
+          "- \u25e6 Validated through simulation experiments on real-world datasets"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_4",
+            "visual_purpose": "Shows Loss and Consistency of evaluation method at each epoch on Chatbot dataset",
+            "placement_rationale": "Right column top presents primary experimental validation. Directly supports 30% inconsistency reduction claim."
+          }
+        ],
+        "spatial_rationale": "Right column top follows natural reading flow after methodology. Primary results visual establishes experimental credibility.",
+        "design_role": "method",
+        "reader_question": "How does Experimental Results explain the core technical idea?",
+        "visual_role": "method_workflow",
+        "importance_score": 0.89,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. These arenas play a critical role in driving innovation and shaping the deployment of cutting-edge LLMs",
+            "match_score": 0.583
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Methodology: m-ELO and am-ELO",
+            "section_type": "method",
+            "evidence_text": "**4.1 MLE for ELO (m-ELO) Estimation** The traditional ELO rating estimation method is based on an iterative algorithm, and the results are highly dependent on the order of the samples. This explains why ELO ratings often lack consistency. Inspired by the insensitivity of maximum likelihood",
+            "match_score": 0.558
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Preliminary: ELO Rating System",
+            "section_type": "foundation",
+            "evidence_text": "Arena-based Evaluation is a highly anticipated method in LLMs evaluation, where models are compared head-to-head on benchmarks or datasets and the results are annotated by evaluators. Let S = {(i, j, k, Wij)|i, j \u2208 [N], k \u2208 [M]} represent the comparative dataset we have",
+            "match_score": 0.417
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_4",
+            "visual_role": "method_workflow",
+            "evidence_text": "Figure 5. The Loss and Consistency of the evaluation method at\neach epoch on the Chatbot dataset.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Dataset:** 42 annotators, 20 models, 4,321 response logs from real annotation data",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Preliminary: ELO Rating System",
+              "section_type": "foundation",
+              "evidence_text": "Arena-based Evaluation is a highly anticipated method in LLMs evaluation, where models are compared head-to-head on benchmarks or datasets and the results are annotated by evaluators. Let S = {(i, j, k, Wij)|i, j \u2208 [N], k \u2208 [M]} represent the comparative dataset we have",
+              "match_score": 0.417
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 **Key Finding:** Method reduces ELO score inconsistency to 30% compared to traditional ELO",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Methodology: m-ELO and am-ELO",
+              "section_type": "method",
+              "evidence_text": "**4.1 MLE for ELO (m-ELO) Estimation** The traditional ELO rating estimation method is based on an iterative algorithm, and the results are highly dependent on the order of the samples. This explains why ELO ratings often lack consistency. Inspired by the insensitivity of maximum likelihood",
+              "match_score": 0.558
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Validated through simulation experiments on real-world datasets",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Preliminary: ELO Rating System",
+              "section_type": "foundation",
+              "evidence_text": "Arena-based Evaluation is a highly anticipated method in LLMs evaluation, where models are compared head-to-head on benchmarks or datasets and the results are annotated by evaluators. Let S = {(i, j, k, Wij)|i, j \u2208 [N], k \u2208 [M]} represent the comparative dataset we have",
+              "match_score": 0.417
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4
+      },
+      {
+        "section_id": "consistency_validation",
+        "section_title": "Consistency & Robustness",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Perturbation Analysis:** ELO score consistency tested under four types of perturbation",
+          "- \u25e6 am-ELO maintains stable annotator ability estimates as perturbation increases",
+          "- \u2022 **Outlier Detection:** Framework identifies anomalous annotators (\u03b8k < 0) automatically"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_5",
+            "visual_purpose": "Demonstrates ELO score consistency under perturbation and annotator ability changes",
+            "placement_rationale": "Right column bottom provides secondary validation. Complements main results with robustness analysis."
+          }
+        ],
+        "spatial_rationale": "Right column bottom completes results narrative with validation depth. Figure_5 excluded figure_6 (50% height) per overflow rules.",
+        "design_role": "method",
+        "reader_question": "How does Consistency & Robustness explain the core technical idea?",
+        "visual_role": "supporting",
+        "importance_score": 0.73,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Methodology: m-ELO and am-ELO",
+            "section_type": "method",
+            "evidence_text": "**4.1 MLE for ELO (m-ELO) Estimation** The traditional ELO rating estimation method is based on an iterative algorithm, and the results are highly dependent on the order of the samples. This explains why ELO ratings often lack consistency. Inspired by the insensitivity of maximum likelihood",
+            "match_score": 0.458
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. These arenas play a critical role in driving innovation and shaping the deployment of cutting-edge LLMs",
+            "match_score": 0.333
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs). Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of",
+            "match_score": 0.292
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_5",
+            "visual_role": "supporting",
+            "evidence_text": "Figure 6. This figure contains four line charts and four scatter plots, corresponding to the ELO score consistency under the four types of\nperturbation, as well as the changes in annotator abilities obtained from am-ELO as the level of perturbation increases.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Perturbation Analysis:** ELO score consistency tested under four types of perturbation",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_5",
+              "visual_role": "supporting",
+              "evidence_text": "Figure 6. This figure contains four line charts and four scatter plots, corresponding to the ELO score consistency under the four types of\nperturbation, as well as the changes in annotator abilities obtained from am-ELO as the level of perturbation increases.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 am-ELO maintains stable annotator ability estimates as perturbation increases",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_5",
+              "visual_role": "supporting",
+              "evidence_text": "Figure 6. This figure contains four line charts and four scatter plots, corresponding to the ELO score consistency under the four types of\nperturbation, as well as the changes in annotator abilities obtained from am-ELO as the level of perturbation increases.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 **Outlier Detection:** Framework identifies anomalous annotators (\u03b8k < 0) automatically",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs). Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of",
+              "match_score": 0.292
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 5
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "visual_scores": {
+    "visual_hierarchy": 0.6,
+    "readability": 0.7,
+    "layout_balance": 0.4,
+    "figure_text_alignment": 0.6,
+    "aesthetic_coherence": 0.75
+  },
+  "observations": [
+    "Middle column utilization exceeds 100% (1.13), causing visual overflow and clutter.",
+    "Right column is significantly underutilized (0.69), leaving large whitespace at the bottom.",
+    "Column balance gap is high (0.44), making the poster look unstable.",
+    "Spiking-Guided Separation section is at risk of being cut off or appearing cramped due to overflow.",
+    "Super-Resolution section lacks sufficient visual weight to balance the layout."
+  ],
+  "risks": [
+    "High severity overflow may cause text or figures in the middle column to be unprintable or unreadable.",
+    "Visual imbalance distracts the reader from the logical Left-to-Right narrative flow.",
+    "Weak role coverage (0.5) suggests results are not visually emphasized enough compared to methods."
+  ],
+  "suggested_next_repairs": [
+    {
+      "action": "compress_section",
+      "target": "middle_method_spiking",
+      "rationale": "Reduce height of Spiking-Guided Separation section to resolve high-severity overflow (1.13 utilization)."
+    },
+    {
+      "action": "move_section",
+      "target": "middle_method_spiking",
+      "rationale": "Shift Spiking-Guided Separation to the underfilled right column to improve column balance (0.44 gap)."
+    },
+    {
+      "action": "emphasize_section",
+      "target": "right_results_superres",
+      "rationale": "Expand Super-Resolution section to utilize empty space in the right column and improve result visibility."
+    }
+  ],
+  "status": "complete",
+  "image_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/eval_aware_no_repair/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/poster.png",
+  "input_tokens": 200,
+  "output_tokens": 1322.1000000000001,
+  "score_normalization_version": "vlm_score_norm_v1",
+  "visual_scores_raw": {
+    "visual_hierarchy": 0.6,
+    "readability": 0.7,
+    "layout_balance": 0.4,
+    "figure_text_alignment": 0.6,
+    "aesthetic_coherence": 0.75
+  },
+  "score_scale_detected": "unit"
+}

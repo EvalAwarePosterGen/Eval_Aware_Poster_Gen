@@ -1,0 +1,219 @@
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "postergen_original", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "postergen_original", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 30.393}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 30.439}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 30.802}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 29.269}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 29.015}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 29.384}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 29.292}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 29.313}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 29.61}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 29.391}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 29.586}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 29.397}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 29.423}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 29.361}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 29.919}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 28.597}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 29.097}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 29.092}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 29.228}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 29.433}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 29.099}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 29.304}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 29.111}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 29.382}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 29.414}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 29.181}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 29.607}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 28.988}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 29.272}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 29.991}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 29.17}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 28.939}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 28.986}
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "postergen_original", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 70.867}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 69.068}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 69.078}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 70.341}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 69.479}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 69.709}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 69.576}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 69.566}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 69.089}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 69.945}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 70.894}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 69.88}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 69.45}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 69.81}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 69.678}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 69.22}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 69.423}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_repair", "status": "complete", "mode": "checklist", "duration_seconds": 69.255}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_llm_critic", "status": "complete", "mode": "checklist", "duration_seconds": 69.769}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware", "status": "complete", "mode": "checklist", "duration_seconds": 69.035}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 68.759}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_optimizer", "status": "complete", "mode": "checklist", "duration_seconds": 70.304}
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "postergen_original", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 30.618}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 30.877}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 31.044}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 29.605}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 30.006}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 30.019}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 29.451}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 30.49}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 30.076}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 29.461}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 29.515}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 30.036}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 29.571}
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "postergen_original", "status": "skipped", "reason": "missing_normalized_poster_png"}
+{"paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 61.549}
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_optimizer", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_repair", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "eval_aware_no_llm_critic", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 64.665}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 123.919}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 75.828}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 46.369}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 198.207}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 97.188}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 118.426}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 108.368}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 186.761}
+{"paper_id": "Neural_Encoding_and_Decoding_at_Scale", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 68.191}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 101.129}
+{"paper_id": "Object_Pose_Estimation_with_Statistical_Guarantees_Conformal_Keypoint_Detection_and_Geometric_Uncertainty_Propagation", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 73.417}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 56.708}
+{"paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 179.73}
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 162.566}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 73.812}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 119.634}
+{"paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 96.162}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "postergen_original", "status": "complete", "mode": "checklist", "duration_seconds": 189.738}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "gt_reference", "status": "complete", "mode": "checklist", "duration_seconds": 155.05}
+{"paper_id": "Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach", "status": "skipped", "reason": "missing_reference_poster_or_checklist"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book", "method": "postergen_original", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging", "method": "postergen_original", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "eval_aware", "status": "skipped", "mode": "checklist", "reason": "existing_result"}
+{"paper_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer", "method": "postergen_original", "status": "skipped", "mode": "checklist", "reason": "existing_result"}

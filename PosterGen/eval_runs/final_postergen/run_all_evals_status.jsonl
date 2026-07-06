@@ -1,0 +1,159 @@
+{"stage": "prepare_assets", "status": "complete", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "generate_postergen", "status": "complete", "return_code": 0, "duration_seconds": 47871.278}
+{"stage": "generate_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generation", "status": "skipped", "reason": "metric_stage_disabled"}
+{"stage": "internal_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "internal_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 0.266}
+{"stage": "vlm_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generation", "status": "skipped", "reason": "metric_stage_disabled"}
+{"stage": "internal_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "internal_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 0.162}
+{"stage": "vlm_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generation", "status": "skipped", "reason": "metric_stage_disabled"}
+{"stage": "internal_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "internal_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 0.174}
+{"stage": "vlm_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "vlm_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 2.951}
+{"stage": "paper2poster_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "paper2poster_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 3080.458}
+{"stage": "p2p_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "p2p_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 326.259}
+{"stage": "aggregate", "status": "start"}
+{"stage": "aggregate", "status": "complete", "return_code": 0, "duration_seconds": 0.79}
+{"stage": "run_all_evals", "status": "complete_with_failures", "methods": "eval_aware,postergen_original,paper2poster_qwen3.5-plus_qwen3.5-plus,eval_aware_no_optimizer,eval_aware_no_repair,eval_aware_no_llm_critic", "dirty_methods": "", "methods_root": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "generate_postergen", "status": "complete", "return_code": 0, "duration_seconds": 2065.002}
+{"stage": "generate_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "failed", "return_code": 1, "reason": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/__init__.py\", line 1, in <module>\n    from . import (\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/gen_outline_layout.py\", line 327\n    table_iter = []s\n                   ^\nSyntaxError: invalid syntax"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "generate_postergen", "status": "complete", "return_code": 0, "duration_seconds": 986.874}
+{"stage": "generate_paper2poster", "status": "skipped", "reason": "no_paper2poster_methods"}
+{"stage": "generate_gt_reference", "status": "skipped", "reason": "gt_reference_not_requested"}
+{"stage": "vlm_eval_eval_aware_postergen_original_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "vlm_eval_eval_aware_postergen_original_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 1345.184}
+{"stage": "p2p_eval_eval_aware_postergen_original_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "failed", "return_code": 1, "reason": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/__init__.py\", line 1, in <module>\n    from . import (\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/gen_outline_layout.py\", line 327\n    table_iter = []s\n                   ^\nSyntaxError: invalid syntax"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "generate_postergen", "status": "complete", "return_code": 0, "duration_seconds": 262.803}
+{"stage": "generate_paper2poster", "status": "skipped", "reason": "no_paper2poster_methods"}
+{"stage": "generate_gt_reference", "status": "start"}
+{"stage": "generate_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 0.27}
+{"stage": "vlm_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "vlm_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 3.955}
+{"stage": "vlm_eval_postergen_original_gt_reference", "status": "start"}
+{"stage": "vlm_eval_postergen_original_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 17.276}
+{"stage": "p2p_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "p2p_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 1.06}
+{"stage": "p2p_eval_postergen_original_gt_reference", "status": "start"}
+{"stage": "p2p_eval_postergen_original_gt_reference", "status": "complete", "return_code": 0, "duration_seconds": 149.968}
+{"stage": "aggregate", "status": "start"}
+{"stage": "aggregate", "status": "complete", "return_code": 0, "duration_seconds": 0.734}
+{"stage": "run_all_evals", "status": "complete_with_failures", "methods": "eval_aware,postergen_original,eval_aware_no_optimizer,eval_aware_no_repair,eval_aware_no_llm_critic,gt_reference", "dirty_methods": "gt_reference,postergen_original", "methods_root": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "failed", "return_code": 1, "reason": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/__init__.py\", line 1, in <module>\n    from . import (\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/gen_outline_layout.py\", line 327\n    table_iter = []s\n                   ^\nSyntaxError: invalid syntax"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "generate_postergen", "status": "complete", "return_code": 0, "duration_seconds": 279.968}
+{"stage": "generate_paper2poster", "status": "skipped", "reason": "no_paper2poster_methods"}
+{"stage": "generate_gt_reference", "status": "start"}
+{"stage": "generate_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 0.029}
+{"stage": "vlm_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "vlm_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 3.8}
+{"stage": "vlm_eval_postergen_original_gt_reference", "status": "start"}
+{"stage": "vlm_eval_postergen_original_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 17.335}
+{"stage": "p2p_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "p2p_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 0.945}
+{"stage": "p2p_eval_postergen_original_gt_reference", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "failed", "return_code": 1, "reason": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/__init__.py\", line 1, in <module>\n    from . import (\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/gen_outline_layout.py\", line 327\n    table_iter = []s\n                   ^\nSyntaxError: invalid syntax"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "generate_postergen", "status": "complete", "return_code": 0, "duration_seconds": 1025.214}
+{"stage": "generate_paper2poster", "status": "skipped", "reason": "no_paper2poster_methods"}
+{"stage": "generate_gt_reference", "status": "start"}
+{"stage": "generate_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 0.033}
+{"stage": "vlm_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "vlm_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 4.112}
+{"stage": "vlm_eval_postergen_original_gt_reference", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "failed", "return_code": 1, "reason": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/__init__.py\", line 1, in <module>\n    from . import (\n  File \"/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/Paper2Poster/PosterAgent/gen_outline_layout.py\", line 327\n    table_iter = []s\n                   ^\nSyntaxError: invalid syntax"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "generate_postergen", "status": "complete", "return_code": 0, "duration_seconds": 1007.365}
+{"stage": "generate_paper2poster", "status": "skipped", "reason": "no_paper2poster_methods"}
+{"stage": "generate_gt_reference", "status": "start"}
+{"stage": "generate_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 0.029}
+{"stage": "vlm_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "vlm_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 3.692}
+{"stage": "vlm_eval_postergen_original_gt_reference", "status": "start"}
+{"stage": "vlm_eval_postergen_original_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 107.945}
+{"stage": "p2p_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "start"}
+{"stage": "p2p_eval_eval_aware_eval_aware_no_optimizer_eval_aware_no_repair_eval_aware_no_llm_critic", "status": "complete", "return_code": 0, "duration_seconds": 1.061}
+{"stage": "p2p_eval_postergen_original_gt_reference", "status": "start"}
+{"stage": "p2p_eval_postergen_original_gt_reference", "status": "complete", "return_code": 0, "duration_seconds": 565.487}
+{"stage": "aggregate", "status": "start"}
+{"stage": "aggregate", "status": "complete", "return_code": 0, "duration_seconds": 0.871}
+{"stage": "run_all_evals", "status": "complete_with_failures", "methods": "eval_aware,postergen_original,eval_aware_no_optimizer,eval_aware_no_repair,eval_aware_no_llm_critic,gt_reference", "dirty_methods": "gt_reference,postergen_original", "methods_root": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "generate_postergen", "status": "complete", "return_code": 0, "duration_seconds": 0.018}
+{"stage": "generate_paper2poster", "status": "skipped", "reason": "no_paper2poster_methods"}
+{"stage": "generate_gt_reference", "status": "start"}
+{"stage": "generate_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 0.029}
+{"stage": "vlm_eval_postergen_original_gt_reference", "status": "start"}
+{"stage": "vlm_eval_postergen_original_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 192.426}
+{"stage": "p2p_eval_postergen_original_gt_reference", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "skipped", "reason": "no_postergen_methods"}
+{"stage": "generate_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "start"}
+{"stage": "prepare_assets", "status": "skipped", "reason": "manifest_exists", "manifest": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/manifest.json"}
+{"stage": "paper2poster_preflight", "status": "complete", "stdout": "paper2poster preflight ok"}
+{"stage": "generate_postergen", "status": "start"}
+{"stage": "generate_postergen", "status": "complete", "return_code": 0, "duration_seconds": 0.013}
+{"stage": "generate_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "start"}
+{"stage": "generate_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "complete", "return_code": 0, "duration_seconds": 0.049}
+{"stage": "generate_gt_reference", "status": "start"}
+{"stage": "generate_gt_reference", "status": "complete_with_failures", "return_code": 2, "duration_seconds": 0.016}
+{"stage": "internal_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "start"}
+{"stage": "internal_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "complete", "return_code": 0, "duration_seconds": 0.088}
+{"stage": "vlm_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "start"}
+{"stage": "vlm_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "complete", "return_code": 0, "duration_seconds": 45.376}
+{"stage": "vlm_eval_gt_reference", "status": "start"}
+{"stage": "vlm_eval_gt_reference", "status": "complete", "return_code": 0, "duration_seconds": 38.48}
+{"stage": "paper2poster_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "start"}
+{"stage": "paper2poster_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "complete", "return_code": 0, "duration_seconds": 1061.908}
+{"stage": "paper2poster_eval_gt_reference", "status": "start"}
+{"stage": "paper2poster_eval_gt_reference", "status": "complete", "return_code": 0, "duration_seconds": 624.447}
+{"stage": "p2p_eval_eval_aware_postergen_original_paper2poster_qwen3.5-plus_qwen3.5-plus", "status": "start"}

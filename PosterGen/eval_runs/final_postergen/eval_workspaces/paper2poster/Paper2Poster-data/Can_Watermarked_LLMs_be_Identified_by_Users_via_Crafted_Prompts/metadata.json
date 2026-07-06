@@ -1,0 +1,21 @@
+{
+  "paper_id": "Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts",
+  "title": "Can Watermarked LLMs be Identified by Users via Crafted Prompts",
+  "dataset": "postergen_enriched",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/paper.pdf",
+  "logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/logo.png",
+  "aff_logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/aff.png",
+  "reference_poster_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/poster.png",
+  "qa_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/o3_qa.json",
+  "checklist_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/checklist.yaml",
+  "poster_pdf_path": null,
+  "meta_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Can_Watermarked_LLMs_be_Identified_by_Users_via_Crafted_Prompts/meta.json",
+  "qa_source": "existing",
+  "reference_poster_source": null,
+  "reference_poster_is_official": false,
+  "checklist_source": "existing",
+  "paper2poster_eval_available": true,
+  "gt_dependent_eval_available": true,
+  "p2p_eval_available": true,
+  "diagnostic_checklist": false
+}

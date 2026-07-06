@@ -1,0 +1,153 @@
+[
+  {
+    "column_id": 0,
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Problem:** ViT outpaces CNN but creates challenges for privacy-preserving distributed learning with large model sizes.",
+          "\u2022 **Solution:** DP-CutMixSL proposes patch-level randomized CutMix for privacy-preserving inter-client interpolation with differential privacy.",
+          "\u2022 **Results:** Achieves higher accuracy than Vanilla SL while boosting privacy guarantees and communication efficiency."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Motivation:** Edge devices generate massive data; FL keeps data local but becomes ill-suited for ViT due to large model communication costs.",
+          "\u2022 **Challenge:** SL copes with large models but ViT lacks pooling layers, making smashed data similar to raw input causing privacy leakage.",
+          "\u2022 **Contribution:** DP-CutMixSL injects Gaussian noise then applies patch-level CutMix, theoretically proven to amplify DP guarantee with highest accuracy."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "conclusion",
+        "section_title": "Conclusion",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Summary:** DP-CutMixSL successfully addresses privacy-preserving distributed ML for ViT with theoretical DP analysis and numerical validation.",
+          "\u2022 **Future Work:** Generate multiple outputs with finer resolution interpolations; investigate other patchified architectures beyond ViT."
+        ],
+        "visual_assets": []
+      }
+    ]
+  },
+  {
+    "column_id": 1,
+    "sections": [
+      {
+        "section_id": "dp_cutmixsl_methodology",
+        "section_title": "DP-CutMixSL Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **ViT vs CNN:** ViT has less feature distortion, captures global spatial information via self-attention, operates at patch-level.",
+          "\u2022 **Privacy Implication:** Hidden representation regularization efficient but mutual information high, leading to privacy leakage vulnerability.",
+          "\u2022 **Patch CutMix:** Mixer generates random sequences with mixing ratio \u03bbi; clients acquire Cutout smashed data by masking before server aggregation.",
+          "\u2022 **DP Mechanism:** Gaussian noise injected before patch masking; server aggregates DP-Cutout data generating DP-CutMix with reduced communication cost."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "differential_privacy_analysis",
+        "section_title": "Differential Privacy Analysis",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Setup:** n clients' smashed data si and labels yi with upper bounds; Gaussian noise Ns and Ny applied for differential privacy.",
+          "\u2022 **Theorem 1:** RDP privacy budgets satisfy \u03b5Mix(\u03b1) \u2264 \u03b5CutMix(\u03b1) \u2264 \u03b5o(\u03b1) for DP-MixSL, DP-CutMixSL, and DP-SL respectively.",
+          "\u2022 **Privacy Ranking:** DP-MixSL achieves tightest RDP bound; DP-CutMixSL provides better privacy than DP-SL with accuracy trade-off."
+        ],
+        "visual_assets": []
+      }
+    ]
+  },
+  {
+    "column_id": 2,
+    "sections": [
+      {
+        "section_id": "numerical_evaluation",
+        "section_title": "Numerical Evaluation",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Experimental Setup:** CIFAR-10 and Fashion-MNIST datasets with ViT-tiny, PiT-tiny, VGG-16 models; cut-layer after embedding process.",
+          "\u2022 **Accuracy Results:** CutMixSL outperforms state-of-the-art SL algorithms in top-1 accuracy across most configurations except one VGG-16 case.",
+          "\u2022 **Architecture Suitability:** Patch-level CutMix better suited for ViT than CNN; ViT focuses on globality via self-attention.",
+          "\u2022 **Privacy-Accuracy Trade-off:** DP-CutMixSL shows optimal accuracy except at high noise variance; tighter RDP bound than DP-SL.",
+          "\u2022 **Scalability:** All SL techniques guarantee scalability from 2 to 10 clients; CutMixSFL with weight averaging further improves accuracy."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "results visualization",
+            "placement_rationale": "supports numerical evaluation findings"
+          },
+          {
+            "visual_id": "table_1",
+            "visual_purpose": "accuracy comparison",
+            "placement_rationale": "displays top-1 accuracy across methods"
+          }
+        ]
+      },
+      {
+        "section_id": "reconstruction_attack_robustness",
+        "section_title": "Reconstruction Attack Robustness",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Evaluation Method:** Reconstruction loss measured between raw data and reconstructed data using decoder model with convolutional layers.",
+          "\u2022 **Robustness Ranking:** Cutout shows highest robustness, followed by patch CutMix, Mixup, with smashed data most vulnerable to attacks.",
+          "\u2022 **Privacy Mechanism:** Patch CutMix injects large-size noise into local information necessary for reconstruction via inherent masking.",
+          "\u2022 **Training Impact:** Larger training dataset size improves decoder model training, reducing overall reconstruction loss across all methods."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_4",
+            "visual_purpose": "reconstruction comparison",
+            "placement_rationale": "visualizes attack robustness across methods"
+          },
+          {
+            "visual_id": "table_2",
+            "visual_purpose": "loss comparison",
+            "placement_rationale": "quantifies reconstruction loss by method"
+          }
+        ]
+      }
+    ]
+  }
+]

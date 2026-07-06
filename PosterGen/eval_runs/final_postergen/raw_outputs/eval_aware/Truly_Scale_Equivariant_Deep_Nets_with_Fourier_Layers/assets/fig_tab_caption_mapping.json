@@ -1,0 +1,61 @@
+{
+  "_page_1_Figure_0.jpeg": {
+    "block_id": "/page/1/Figure/0",
+    "block_type": "Figure",
+    "captions": [
+      "(a) Illustration that regular CNNs are not scale-equivariant.\n(b) Illustration that our model is scale-equivaraint.\n"
+    ],
+    "page": 1
+  },
+  "_page_3_Figure_0.jpeg": {
+    "block_id": "/page/3/Figure/0",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 2. In (a), we illustrate an ideal low-pass filter showing that it zeros out the high frequencies. In (b), we\nillustrate the structure described in Claim 1 for a linear G˜. The gray regions correspond to the value being zero.\n"
+    ],
+    "page": 3
+  },
+  "_page_7_Table_0.jpeg": {
+    "block_id": "/page/7/Table/0",
+    "block_type": "Table",
+    "captions": [
+      "Table 2. Accuracy of different models on MNIST-scale\n",
+      "Table 1. Accuracy of different models on MNIST-scale\n(ideal downsampling) with all scales.\n"
+    ],
+    "page": 7
+  },
+  "_page_8_Table_0.jpeg": {
+    "block_id": "/page/8/Table/0",
+    "block_type": "Table",
+    "captions": [
+      "Table 4. The classification accuracy of different models\n",
+      "Table 3. MNIST-scale accuracy with different numbers\nof training samples.\n",
+      "Ideal interpolation suffers from artifacts known as the ringing effect caused by Gibbs phe-\nnomenon [23]; see the down-scaled image in Fig. 3a. In practice, a non-ideal low-pass filter will be\nused instead. Taking this into consideration, we conduct the experiments using a more commonly\nused anti-aliasing scheme with a Gaussian blur instead of the ideal low-pass filter.\n"
+    ],
+    "page": 8
+  },
+  "_page_8_Table_3.jpeg": {
+    "block_id": "/page/8/Table/3",
+    "block_type": "Table",
+    "captions": [
+      "Table 5. Ablation on consistency loss.\n"
+    ],
+    "page": 8
+  },
+  "_page_9_Figure_0.jpeg": {
+    "block_id": "/page/9/Figure/0",
+    "block_type": "Figure",
+    "captions": [
+      ""
+    ],
+    "page": 9
+  },
+  "_page_9_Table_4.jpeg": {
+    "block_id": "/page/9/Table/4",
+    "block_type": "Table",
+    "captions": [
+      "Table 6. The accuracy of different models on MNIST-scale (non-ideal downsampling).\n"
+    ],
+    "page": 9
+  }
+}

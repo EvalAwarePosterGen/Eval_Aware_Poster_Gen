@@ -1,0 +1,137 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes phishing threat magnitude and detection gaps \u2192 Middle column presents PhishAgent's multimodal architecture and core components \u2192 Right column validates performance through accuracy, efficiency, and robustness metrics",
+      "space_utilization_approach": "Figure_1 (20% height) anchors middle column top for immediate method comprehension; Figure_2 (32% height) supports technical depth below; Left and right columns use dense hierarchical text with result callouts to compensate for limited visual assets while maintaining 85-95% column utilization",
+      "column_balance_rationale": "Middle column receives both figures (52% total height) as it contains the core innovation; Left column uses 3 sections with text-heavy content to build problem context; Right column uses 2 sections with result metrics formatted as visual callouts to demonstrate impact"
+    },
+    "sections": [
+      {
+        "section_id": "threat_landscape",
+        "section_title": "Phishing Threat Landscape",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Scale:** 1,077,501 phishing attacks reported in Q4 2023 alone",
+          "- \u25e6 Nearly 5 million attacks throughout the year",
+          "- \u25e6 U.S. businesses lost $12.5 billion in 2023"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "References overall detection workflow context for threat understanding",
+            "placement_rationale": "Figure provides system overview that contextualizes the threat being addressed"
+          }
+        ],
+        "spatial_rationale": "Top-left position establishes immediate problem urgency; hooks audience with concrete financial impact before introducing solution"
+      },
+      {
+        "section_id": "detection_gaps",
+        "section_title": "Current Detection Limitations",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- Conventional Methods:** Static rules fail to adapt to new phishing techniques",
+          "- Reference-Based:** Knowledge bases become outdated, incomplete brand coverage",
+          "- MLLM Approaches:** Vulnerable to adversarial attacks, struggle with local brands"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Builds on threat context by explaining why existing solutions fail; creates logical need for PhishAgent innovation"
+      },
+      {
+        "section_id": "agent_architecture",
+        "section_title": "PhishAgent Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Four-Module Design:** Preprocessing, Offline KB, Online KB, Agent Core",
+          "- \u25e6 Multimodal retriever combines CLIP text and image encoders",
+          "- \u25e6 Dual query strategy: domain-based and brand name-based search"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Primary system overview showing all four modules and data flow",
+            "placement_rationale": "MANDATORY key_visual placement - anchors entire poster around core contribution; top-middle position ensures immediate visibility"
+          }
+        ],
+        "spatial_rationale": "Top-middle with importance_level=1 contains the key_visual as required; serves as poster's central anchor point for all other content"
+      },
+      {
+        "section_id": "core_components",
+        "section_title": "Core Decision Components",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "1) **MBE:** Sequential text then image extraction for adversarial robustness",
+          "2) **Domain Checker:** Immediate benign classification if domain matches KB",
+          "3) **Target Brand Checker:** LLM verifies brand-domain mismatch for phishing"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Details multimodal retriever encoding and contrastive learning training",
+            "placement_rationale": "Complements figure_1 by providing technical depth on retrieval mechanism; 32% height fits bottom-middle position"
+          }
+        ],
+        "spatial_rationale": "Bottom-middle position allows detailed component explanation after architecture overview; figure_2 provides visual support for retrieval technical details"
+      },
+      {
+        "section_id": "performance_results",
+        "section_title": "Accuracy & Efficiency Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **TR-OP Dataset:** 96.10% Accuracy, 96.13% F1, 2.25s runtime",
+          "- \u25e6 10%+ improvement over state-of-the-art on SG-SCAN-1k",
+          "- \u25e6 Consistent 94-96% accuracy across all three datasets"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "References detection pipeline that achieves reported performance metrics",
+            "placement_rationale": "Connects results back to the architecture that enables them; reinforces end-to-end system validation"
+          }
+        ],
+        "spatial_rationale": "Top-right position presents primary validation immediately after method; quantifiable metrics demonstrate superiority over baselines"
+      },
+      {
+        "section_id": "robustness_validation",
+        "section_title": "Adversarial Robustness",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Attack Types Tested:** Brand spoofing (HTML, screenshot, combined), obfuscation, typosquatting",
+          "- Performance Retention:** Only ~4% accuracy drop under combined SC+HTML attacks",
+          "- Critical Components:** IBE and Online KB most essential (removal drops accuracy to 85.88% and 81.58%)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Shows contrastive learning that enables robustness against adversarial manipulation",
+            "placement_rationale": "Technical foundation for robustness claims; training process visual supports adversarial resistance explanation"
+          }
+        ],
+        "spatial_rationale": "Bottom-right concludes poster with robustness validation; addresses key limitation of existing MLLM approaches mentioned in left column"
+      }
+    ]
+  }
+}

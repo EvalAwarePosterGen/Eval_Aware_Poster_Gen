@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.48,
+    "avg_understanding_accuracy": 0.64,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.48,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Title at the top of the poster"
+                },
+                "Question 2": {
+                    "answer": "C",
+                    "reference": "Author affiliations section (Superscript 1)"
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "Author list at the top (6 names)"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Conclusion & Impact section ('housing stability')"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "D",
+                    "reference": "Proposed Methodology section ('maximize identified target properties')"
+                },
+                "Question 10": {
+                    "answer": "A",
+                    "reference": "Motivation & Problem section ('Balance exploration... vs. exploitation')"
+                },
+                "Question 11": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Title and Motivation & Problem section"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section ('Tabular (court filings...)')"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section ('Dataset: 26,700...')"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology section ('Hierarchical AGS (HAGS)') and Conclusion"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Proposed Methodology section ('State includes features, past outcomes, and remaining budget')"
+                },
+                "Question 19": {
+                    "answer": "B",
+                    "reference": "Proposed Methodology section ('two-level decision making')"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Table in Experiments & Results (Column '15')"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "D",
+                    "reference": "Experiments & Results section ('Metric: Average targets found')"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section ('Costs: Uniform query costs and distance-based costs')"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "Table in Experiments & Results (Row HAGS, Column 15)"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section ('Uniform cost improvement: 3% to 17%')"
+                },
+                "Question 32": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section ('Distance-based cost improvement: 42% to 70%')"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Diagram in Proposed Methodology section"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section ('enhances performance')"
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "Table in Experiments & Results (6 baseline rows)"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Experiments & Results section ('Hierarchical architecture crucial for efficacy at scale vs flat AGS')"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Conclusion & Impact section ('outperforms baselines by 5%-50%')"
+                },
+                "Question 42": {
+                    "answer": "C",
+                    "reference": "Experiments & Results section ('42% to 70%')"
+                },
+                "Question 43": {
+                    "answer": "A",
+                    "reference": "Conclusion & Impact section ('Improves outreach effectiveness')"
+                },
+                "Question 44": {
+                    "answer": "D",
+                    "reference": "Motivation & Problem section ('Balance exploration... vs. exploitation')"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology section ('address scalability issues')"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "B",
+                    "reference": "Proposed Methodology section ('Active Geospatial Search (AGS)')"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "Title and Motivation & Problem section"
+                }
+            },
+            "understanding_accuracy": 0.64,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Conclusion & Impact section mentions 'housing stability'"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Motivation & Problem section, last bullet point"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "D",
+                    "reference": "Proposed Methodology section, last bullet point"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Proposed Methodology section, bullet 'actions select unqueried parcels'"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Proposed Methodology section, last bullet point"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Proposed Methodology section, bullet 'Hierarchical AGS (HAGS) proposed to address scalability issues'"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Motivation & Problem section, bullet 'Canvassing provides resources like legal aid'"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Proposed Methodology section, first bullet point"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Proposed Methodology section and Conclusion & Impact section"
+                },
+                "Question 18": {
+                    "answer": "D",
+                    "reference": "Proposed Methodology section ('Modeled as a budget-constrained Markov Decision Process') and Diagram"
+                },
+                "Question 19": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section, last bullet point"
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "Experiments & Results section, bullet 'HAGS outperforms all baselines'"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology section, third bullet point"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Diagram labels 'Shared Prediction Module' and 'Search Module'"
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "Proposed Methodology section, bullet 'Decomposes area into regions, then parcels'"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Experiments & Results section, bullet 'HAGS outperforms all baselines'"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "Experiments & Results section, bullet 'Uniform cost improvement: 3% to 17%'"
+                },
+                "Question 28": {
+                    "answer": "D",
+                    "reference": "Experiments & Results section, bullet 'Distance-based cost improvement: 42% to 70%'"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section, bullet 'Distance-based cost improvement: 42% to 70%'"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Experiments & Results section, bullet 'Hierarchical architecture crucial for efficacy at scale vs flat AGS'"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section, bullet 'Features: Tabular... + Satellite images'"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "Experiments & Results section, first bullet point"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "C",
+                    "reference": "Experiments & Results section, last bullet point"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "Experiments & Results section, last bullet point"
+                },
+                "Question 36": {
+                    "answer": "D",
+                    "reference": "Conclusion & Impact section, second bullet point"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Title and Conclusion & Impact section content"
+                },
+                "Question 40": {
+                    "answer": "C",
+                    "reference": "Diagram showing 'Update' from 'Past Search Outcome'"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "Proposed Methodology section, bullet 'Hierarchical AGS (HAGS) proposed to address scalability issues'"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "D",
+                    "reference": "Experiments & Results section, bullet 'Hierarchical architecture crucial for efficacy at scale vs flat AGS'"
+                },
+                "Question 45": {
+                    "answer": "C",
+                    "reference": "Proposed Methodology section (implication of scalability issues)"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "Conclusion & Impact section, first bullet point"
+                },
+                "Question 47": {
+                    "answer": "B",
+                    "reference": "Experiments & Results section, bullet 'Hierarchical architecture crucial for efficacy at scale'"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Conclusion & Impact section, first bullet point"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Conclusion & Impact section, second bullet point"
+                }
+            }
+        }
+    }
+}

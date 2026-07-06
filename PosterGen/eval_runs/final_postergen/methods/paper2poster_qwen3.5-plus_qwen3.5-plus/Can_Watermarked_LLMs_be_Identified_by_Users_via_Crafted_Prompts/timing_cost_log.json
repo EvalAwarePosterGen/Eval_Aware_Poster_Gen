@@ -1,0 +1,8 @@
+{
+  "overall": {
+    "total_runtime_seconds": 2619.538943529129,
+    "total_api_calls": null,
+    "total_tokens": 327826,
+    "source": "paper2poster_log"
+  }
+}

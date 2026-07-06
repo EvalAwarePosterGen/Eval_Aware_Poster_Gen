@@ -1,0 +1,11 @@
+{
+  "and": "Extremely low-resource languages lack training data, yet over half have existing grammar books. Large Language Models offer a promising way to leverage these texts for translation without massive corpora.",
+  "but": "We discovered that translation gains stem almost entirely from parallel examples within the books, not the grammatical explanations. Models fail to learn from linguistic rules for translation, making full grammar books inefficient and costly.",
+  "therefore": "Data collection should prioritize parallel sentences over linguistic descriptions for translation tasks. For linguistic analysis, structured typological features work best, and small fine-tuned models match expensive long-context systems.",
+  "poster_hook": "Can AI truly learn a new language from just one grammar book?",
+  "key_impact": "Optimizes resource allocation for language preservation by proving parallel data outweighs grammatical theory for translation.",
+  "meta": {
+    "poster_title": "Can LLMs Really Learn to Translate a Low-Resource Language from One Grammar Book?",
+    "authors": "S. Aycock, D. Stap, D. Wu, C. Monz, K. Sima'an"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Abstract",
+      "section_type": "foundation",
+      "content": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing. However, these networks are not truly scale-equivariant in practice. Specifically, they do not consider anti-aliasing as they formulate the down-scaling operation in the continuous domain.\n\nTo address this shortcoming, we directly formulate downscaling in the discrete domain with consideration of anti-aliasing. We then propose a novel architecture based on Fourier layers to achieve truly scale-equivariant deep nets, i.e., absolute zero equivariance-error. Following prior works, we test this model on MNIST-scale and STL-10 datasets. Our proposed model achieves competitive classification performance while maintaining zero equivariance-error.\n\nOur contributions are as follows:\n- We formulate down-scaling in the discrete domain with considerations of anti-aliasing.\n- We propose a family of deep nets that is truly scale-equivariant by designing novel scale-equivariant modules based on Fourier layers.\n- We conduct extensive experiments validating the proposed approach. On MNIST and STL datasets, the proposed model achieves an absolute zero end-to-end scale-equivariance error while maintaining competitive classification accuracy.",
+      "key_points": [
+        "Existing scale-equivariant networks don't consider anti-aliasing in discrete domain",
+        "Proposed model achieves absolute zero equivariance-error",
+        "Novel architecture based on Fourier layers",
+        "Tested on MNIST-scale and STL-10 datasets with competitive accuracy"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then its corresponding mask should also be scaled accordingly, i.e., scale-equivariant. These invariant and equivariant properties are important to many computer vision tasks due to the nature of images.\n\nRecently, there has been a line of work on developing scale-equivariant convolutions networks to more effectively learn multi-resolution features. At a high level, these works achieve scale-equivariant convolution layers through weight-sharing and kernel resizing. However, this discretization leads to non-negligible equivariance error.\n\nDespite these successes, we point out that the aforementioned works are not truly scale-equivariant in practice. Specifically, these works are derived using a continuous domain down-scaling operation, i.e., there is no need to consider anti-aliasing. However, when performing a down-scaling on discrete space, the Nyquist theorem tells us that an anti-alias filter is necessary to avoid high-frequency content to alias into lower frequencies.\n\nIn this work, we formulate down-scaling as the ideal downsampling from signal processing. We then propose a family of deep nets that are truly scale-equivariant based on this ideal downsampling. This involves rethinking all the components in the deep net, including convolution layers, nonlinearities, and pooling layers.\n\nWe further point out that truly scale-invariant classifiers are not desirable. A truly scale-invariant model's performance is limited by the lowest-resolution image. Instead, the more desirable property is that a high-resolution image should achieve a better performance than its corresponding low-resolution image. This motivated us to design a classifier architecture suitable for this property.",
+      "key_points": [
+        "Scale-equivariance is crucial for computer vision tasks",
+        "Prior works use continuous domain down-scaling without anti-aliasing",
+        "Nyquist theorem requires anti-alias filter for discrete domain down-scaling",
+        "High-resolution images should achieve better performance than low-resolution (scale-consistency)",
+        "All deep net components need rethinking for true scale-equivariance"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Preliminaries",
+      "section_type": "foundation",
+      "content": "Discrete Fourier Transform (DFT). Given an input vector x \u2208 R^N, we consider F: R^N \u2192 C^N be the discrete Fourier Transform (DFT) which has the form:\n\nX = F(x) such that X[k] \u225c (1/N) \u03a3(n=0 to N-1) x[n]e^(-j(2\u03c0/N)kn)\n\nwhere j denotes the unit imaginary number. The corresponding inverse DFT (IDFT) is defined as x = F^(-1)(X).\n\nBy the convolution property of DFT, the circular convolution between x and a kernel k can be represented as the element-wise multiplication in the Fourier domain:\n\nF(x \u229b k) = F(x) \u2299 F(k) = X \u2299 K\n\nDown-scaling operation. To reduce the scale of a signal x \u2208 R^N, one could perform a subsampling Sub_R by a factor of R. However, naively subsampling leads to aliasing. Hence, anti-aliasing is performed in a multi-rate system. The ideal anti-aliasing filter h zeros out all the high-frequency content.\n\nWe define the overall down-scaling operation to be the ideal downsampling D_R by a factor of R, which performs anti-aliasing followed by a subsampling operation:\n\nD_R(x) \u225c Sub_R(h \u229b x) \u2200 R < N\n\nScale-equivariance. A deep net g is scale-equivariant if:\n\ng(D_R(x)) = D_R(g(x)) \u2200 x and R < dim(x)\n\nScale-invariance can be defined similarly as g(D_R(x)) = g(x).",
+      "key_points": [
+        "DFT enables element-wise multiplication for circular convolution in Fourier domain",
+        "Naive subsampling leads to aliasing artifacts",
+        "Ideal downsampling includes anti-aliasing filter before subsampling",
+        "Scale-equivariance requires g(D_R(x)) = D_R(g(x))",
+        "Scale-invariance is different from scale-equivariance"
+      ],
+      "importance": "medium",
+      "contains_figures": [
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Approach",
+      "section_type": "method",
+      "content": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including the convolution layer, non-linearities, and pooling layers.\n\n**Claim 1:** Let g denote a deep net such that y = g(x). If this deep net g can be equivalently represented as a set of functions G\u0303_k: C^(2k+1) \u2192 C such that Y[k] = G\u0303_k(X[-k:k]) \u2200 k, then g is scale-equivariant. In other words, an output's frequency terms can only have dependencies on the terms in X that are even lower in frequencies.\n\n**Spatially local Fourier layer:** For computer vision, learning local features is crucial. We propose a localized Fourier layer where we constrain the degree of freedom in the kernel K such that the respective spatial kernel k is spatially localized. The spatially local Fourier layer is scale-equivariant.\n\n**Scale-equivariant non-linearity:** Element-wise non-linearities (e.g., ReLU) in the spatial domain are generally not scale-equivariant. We propose a scale-equivariant non-linearity \u03c3_s in the spatial domain where Y[k] = F(\u03c3 \u2218 F^(-1)(X[-|k|:|k|]))[k].\n\n**Scale-equivariant pooling:** We propose scale-equivariant pooling Pool^s_w where Y[k] = F(Pool^v(F^(-1)(X[-w|k|:w|k|])))[k] \u2200 k \u2264 d/(2w).\n\n**Classifier for equivariant features:** Instead of scale-invariance, we ensure scale-consistency where high-resolution images achieve better performance. Our classifier outputs prediction per scale: \u0177[k] = MLP \u2218 Pool(F^(-1)(Pad_H(\u03a6[-|k|/2:|k|/2]))) \u2200 k \u2208 R(x). Training uses sum of cross-entropy loss and consistency loss to encourage high-resolution performance to be better than low-resolution.",
+      "key_points": [
+        "Output frequency terms can only depend on lower frequency input terms",
+        "Spatially local Fourier layer enforces localized receptive fields",
+        "Scale-equivariant non-linearity operates on frequency-limited subsets",
+        "Scale-equivariant pooling satisfies Claim 1 by construction",
+        "Classifier ensures scale-consistency (high-res outperforms low-res)",
+        "Training uses cross-entropy + consistency hinge loss"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Experiments",
+      "section_type": "evaluation",
+      "content": "**Datasets:** We conduct experiments on MNIST-scale and STL-10 datasets following our theoretical setup using ideal downsampling.\n\n**Evaluation Metrics:**\n- Classification accuracy for task performance\n- Scale-consistency rate: percentage where high-res loss \u2264 low-res loss\n- Equivariance-error: ||g(D_R(x)) - D_R(g(x))||\u00b2 / ||g(D_R(x))||\u00b2\n\n**MNIST-scale Results (Ideal downsampling):** Our approach achieved zero equivariance error and the highest accuracy (0.9889). All models achieve similar accuracy, but there is a notable difference in scale consistency rate (0.9716 vs 0.6621 for CNN). This means our model properly captures additional information from increased resolution.\n\n**Generalization to unseen scales:** Our model guarantees zero equivariance error even for unseen scales and achieves comparable performance to baselines trained with data augmentation.\n\n**Data efficiency:** Our model is more data efficient than baselines. With 1000 training samples, we achieve 0.9606 accuracy vs 0.8577 for standard CNN.\n\n**STL-10 Results:** Our model achieves zero equivariance error with higher accuracy (0.7332) and scale consistency (0.6770) over baselines.\n\n**Non-ideal downsampling:** Using Gaussian blur instead of ideal low-pass filter, our model still achieves lower equivariance error (0.05) than baselines despite theory-practice gap.",
+      "key_points": [
+        "Zero equivariance error achieved on MNIST-scale and STL-10",
+        "Highest accuracy: 0.9889 (MNIST), 0.7332 (STL-10)",
+        "Scale-consistency rate: 0.9716 (MNIST) vs 0.6621 for CNN",
+        "More data efficient than baselines with limited training samples",
+        "Generalizes to unseen scales with zero equivariance error",
+        "Robust to non-ideal downsampling (0.05 equivariance error)"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_3"
+      ],
+      "contains_tables": [
+        "table_1",
+        "table_2",
+        "table_3",
+        "table_4",
+        "table_5",
+        "table_6"
+      ]
+    },
+    {
+      "section_name": "Conclusion",
+      "section_type": "foundation",
+      "content": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower frequency content of output does not depend on the higher frequency content of the input.\n\nFurthermore, we motivated the scale-consistency property that the performance of higher-resolution input should be better than that of the lower resolution and designed a suitable classifier architecture.\n\nEmpirically, our approach achieves competitive accuracy on image classification tasks, with improved scale consistency and lower equivariance-error compared to baselines.\n\nSimilar to other equivariant methodologies, defining consistent scales or group actions to achieve equivalence before constructing the model is crucial. Moreover, a common challenge all equivariant and invariant techniques face is the significant demands on memory and computational resources. In our upcoming research, we plan to enhance our approach by applying it to high-resolution image datasets and dense prediction tasks, such as instance segmentation.",
+      "key_points": [
+        "Zero end-to-end equivariance error achieved",
+        "Discrete domain down-scaling with anti-aliasing formulation",
+        "Fourier layers enforce frequency dependency constraints",
+        "Scale-consistency ensures high-res outperforms low-res",
+        "Competitive accuracy with improved scale consistency",
+        "Future work: high-resolution datasets and dense prediction tasks"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 6,
+    "foundation_sections": 3,
+    "method_sections": 1,
+    "evaluation_sections": 1
+  }
+}

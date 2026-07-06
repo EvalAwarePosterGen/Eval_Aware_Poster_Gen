@@ -1,0 +1,30 @@
+{
+  "method": "eval_aware_no_repair",
+  "dataset": "postergen_enriched",
+  "paper_id": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/paper.pdf",
+  "poster_name": "DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging",
+  "output_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging",
+  "poster_png": null,
+  "poster_pptx": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/eval_aware_no_repair/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/poster.pptx",
+  "content_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/eval_aware_no_repair/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/content",
+  "poster_width": 54.0,
+  "poster_height": 36.0,
+  "use_eval_aware": true,
+  "text_model": "Alibaba/qwen3.5-plus",
+  "vision_model": "Alibaba/qwen3.5-plus",
+  "runtime_seconds": 899.44,
+  "total_api_calls": 10,
+  "total_tokens": 52402,
+  "eval_aware_options": {
+    "disable_metric_optimizer": false,
+    "disable_repair": true,
+    "use_old_repair": false,
+    "disable_llm_reader_critic": false,
+    "disable_reader_critic": false
+  },
+  "post_render_vlm_enabled": false,
+  "source_output": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging",
+  "poster_json": null,
+  "normalized_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/methods/eval_aware_no_repair/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging"
+}

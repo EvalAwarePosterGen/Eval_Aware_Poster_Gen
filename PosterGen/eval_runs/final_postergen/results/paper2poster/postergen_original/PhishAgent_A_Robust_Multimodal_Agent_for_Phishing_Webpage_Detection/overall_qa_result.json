@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.62,
+    "avg_understanding_accuracy": 0.98,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.62,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "F": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "G": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Title at the top of the poster"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "C",
+                    "reference": "Top-right logo (NUS National University of Singapore)"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Author list under the title (7 names)"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Introduction section, Phishing Threat Scale bullet"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Introduction section, Phishing Threat Scale bullet"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Introduction section, Existing Approach Limitations bullet"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "Introduction section, PhishAgent Solution bullet (10+ seconds)"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Inferred from PhishAgent Solution/Key Innovation"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Multimodal Agent Architecture, Offline Knowledge-Based Module bullet"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "Multimodal Agent Architecture, Offline Knowledge-Based Module bullet"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section (TR-OP, SG-SCAN-1k, TR-AP)"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Experiments and Results, Evaluation Datasets bullet"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "Experiments and Results, Local Brand Testing bullet"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Experiments and Results, Large-scale Validation bullet"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Multimodal Agent Architecture, System Overview bullet"
+                },
+                "Question 18": {
+                    "answer": "B",
+                    "reference": "Multimodal Agent Architecture, System Overview bullet"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Multimodal Agent Architecture, Webpage Encoding bullet (c_t, c_i notation)"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "Multimodal Agent Architecture, Online Knowledge-Based Module bullet"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Multimodal Agent Architecture, Agent Core Components bullet (MBE, DC, TBC, RP)"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "Key Results, Resource Efficiency bullet"
+                },
+                "Question 23": {
+                    "answer": "D",
+                    "reference": "Introduction, PhishAgent Solution bullet (Single iteration design)"
+                },
+                "Question 24": {
+                    "answer": "A",
+                    "reference": "Multimodal Agent Architecture, Offline Knowledge-Based Module bullet"
+                },
+                "Question 25": {
+                    "answer": "D",
+                    "reference": "Key Results (Accuracy, F1, Speed/Time)"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Key Results, Detection Scale (Counts detected)"
+                },
+                "Question 27": {
+                    "answer": "A",
+                    "reference": "Key Results, Adversarial Resistance (Performance reduction)"
+                },
+                "Question 28": {
+                    "answer": "A",
+                    "reference": "Key Results, Detection Accuracy bullet"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "Key Results, Speed Improvement bullet"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "Key Results, Detection Scale bullet"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Multimodal Agent Architecture section (Figure 1 equivalent)"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "Multimodal Agent Architecture, Preprocessing Module (Extracts logo image)"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "Key Results, Speed Improvement bullet"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Key Results, Component Criticality (15% F1 drop from 96.1%)"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Key Results, Component Criticality (10% F1 improvement implies drop)"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Key Results, Detection Scale bullet"
+                },
+                "Question 40": {
+                    "answer": "B",
+                    "reference": "Multimodal Agent Architecture, Recheck Procedure bullet"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Key Results, Adversarial Resistance bullet"
+                },
+                "Question 42": {
+                    "answer": "A",
+                    "reference": "Key Results (Accuracy and Speed)"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "Introduction, Key Innovation (Integration of online and offline)"
+                },
+                "Question 44": {
+                    "answer": "B",
+                    "reference": "Key Results, Speed Improvement (Real-time deployment) & Field Study"
+                },
+                "Question 45": {
+                    "answer": "D",
+                    "reference": "Introduction, MLLM Vulnerabilities bullet"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Related Work, Reference-based Approaches bullet"
+                },
+                "Question 47": {
+                    "answer": "B",
+                    "reference": "Related Work, Search Engine-based Approaches bullet"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Standard definition implied by Phishing Webpage Detection context"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Related Work, Reference-based Approaches bullet"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Multimodal Agent Architecture, Webpage/Brand Encoding (Text and Image)"
+                }
+            },
+            "understanding_accuracy": 0.98,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Title and Introduction section ('Phishing Threat Scale')"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Introduction section, first bullet point ('1,077,501 reported attacks')"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Introduction section, first bullet point ('losses exceeding $12.5 billion')"
+                },
+                "Question 4": {
+                    "answer": "A",
+                    "reference": "Introduction section (Phishing Threat Scale stat) and Experiments section (mention of APWG)"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Title ('Phishing Webpage Detection') and Key Results ('Brand spoofing')"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Introduction section, 'Existing Approach Limitations' ('static and don't adapt')"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Introduction section, 'MLLM Vulnerabilities' ('limited unfamiliar information')"
+                },
+                "Question 8": {
+                    "answer": "C",
+                    "reference": "Introduction ('10+ seconds') and Key Results ('12.35 seconds for GEPAgent')"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "Introduction ('struggle with maintaining comprehensive knowledge bases') and Related Work"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Related Work section, 'Search Engine-based Approaches' ('not all legitimate webpages are indexed')"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Introduction section, 'PhishAgent Solution' ('designed for low-latency')"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Key Results ('Detection Accuracy', 'Speed Improvement') and Experiments ('Baseline Comparisons')"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Key Results section, 'Adversarial Resistance'"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Key Results ('Detection Scale: Field study') and Experiments ('Local Brand Testing')"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "Multimodal Agent Architecture section, 'Agent Core Components' ('Recheck Procedure')"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "Title and Introduction section ('PhishAgent Solution')"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Multimodal Agent Architecture section, 'Offline Knowledge-Based Module' and 'Webpage Encoding'"
+                },
+                "Question 18": {
+                    "answer": "D",
+                    "reference": "Key Results section ('Detection Accuracy', 'Speed Improvement', 'Resource Efficiency')"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "Introduction section, 'PhishAgent Solution' ('Single iteration design')"
+                },
+                "Question 20": {
+                    "answer": "C",
+                    "reference": "Introduction section, 'Key Innovation' ('Integration of both online and offline knowledge bases')"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Multimodal Agent Architecture section, 'System Overview' and module bullets"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "Multimodal Agent Architecture section, 'System Overview' ('interconnected through the Agent Core')"
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "Multimodal Agent Architecture section, 'Preprocessing Module'"
+                },
+                "Question 24": {
+                    "answer": "A",
+                    "reference": "Multimodal Agent Architecture section, 'Offline Knowledge-Based Module' ('Utilizes KnowPhish')"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Multimodal Agent Architecture section, 'Online Knowledge-Based Module' ('domain-based query... and brand name-based query')"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Key Results section, 'Detection Accuracy' ('96.10% accuracy on TR-OP dataset')"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "Key Results section, 'Speed Improvement' ('2.25 seconds versus 12.35 seconds')"
+                },
+                "Question 28": {
+                    "answer": "A",
+                    "reference": "Key Results section, 'Component Criticality' ('10% F1 improvement')"
+                },
+                "Question 29": {
+                    "answer": "A",
+                    "reference": "Key Results section, 'Detection Scale' ('4,139 detected')"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Key Results section, 'Speed Improvement' (General inference time 2.25s, closest option)"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Key Results section, 'Adversarial Resistance' ('brand spoofing and obfuscation attacks')"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "Key Results section, 'Adversarial Resistance' (Context of 'obfuscation attacks')"
+                },
+                "Question 33": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, 'Local Brand Testing' ('SG-SCAN-1k')"
+                },
+                "Question 34": {
+                    "answer": "A",
+                    "reference": "Multimodal Agent Architecture section, 'Preprocessing Module' ('Extracts logo image')"
+                },
+                "Question 35": {
+                    "answer": "D",
+                    "reference": "Multimodal Agent Architecture section, 'Webpage Encoding' (Implied by multimodal combination)"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Introduction section, 'Key Innovation' ('comprehensive brand coverage')"
+                },
+                "Question 37": {
+                    "answer": "D",
+                    "reference": "Key Results section, 'Resource Efficiency' ('external API reliance for MLLMs')"
+                },
+                "Question 38": {
+                    "answer": "A",
+                    "reference": "Key Results section, 'Adversarial Resistance' ('Maintains robust performance')"
+                },
+                "Question 39": {
+                    "answer": "C",
+                    "reference": "Key Results section, 'Adversarial Resistance' and 'Component Criticality'"
+                },
+                "Question 40": {
+                    "answer": "C",
+                    "reference": "Introduction section, 'Key Innovation' ('Integration of both online and offline knowledge bases')"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "Introduction section, 'MLLM Vulnerabilities' ('susceptible to adversarial attacks')"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "Introduction and Related Work sections ('static and don't adapt to new phishing techniques')"
+                },
+                "Question 43": {
+                    "answer": "C",
+                    "reference": "Related Work section, 'Search Engine-based Approaches' ('indexed or ranked highly')"
+                },
+                "Question 44": {
+                    "answer": "A",
+                    "reference": "Key Results section, 'Resource Efficiency' ('requires only 1.6GB GPU memory')"
+                },
+                "Question 45": {
+                    "answer": "C",
+                    "reference": "Related Work section, 'Reference-based Approaches' ('Can become outdated')"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "Key Results section ('Detection Accuracy', 'Speed Improvement')"
+                },
+                "Question 47": {
+                    "answer": "C",
+                    "reference": "Key Results section, 'Adversarial Resistance' ('Maintains robust performance')"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Introduction section, 'Key Innovation' ('Integration of... knowledge bases')"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "Multimodal Agent Architecture section, 'Recheck Procedure' ('enhances adversarial robustness')"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Title and Introduction section ('PhishAgent Solution')"
+                }
+            }
+        }
+    }
+}

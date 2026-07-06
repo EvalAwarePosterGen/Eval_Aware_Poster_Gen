@@ -1,0 +1,45 @@
+[
+  {
+    "action": "compress_section",
+    "section_id": "abstract",
+    "priority": 1,
+    "rationale": "Left column utilization is 121%; compressing abstract reduces overflow and clarifies problem section.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs).",
+      "- Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying",
+      "- In this paper, we introduce a novel stable arena framework to address these issues by enhancing the ELO Rating System."
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "stable_arena_framework",
+    "priority": 1,
+    "rationale": "Right column utilization is 0%; adding result takeaways restores Problem-Method-Result narrative flow.",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** We introduce a Stable Arena Framework that replaces unstable iterative updates with consistent statistical estimation, reducing score inconsistency by 30% while filtering unreliable judges.",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "We introduce a Stable Arena Framework that replaces unstable iterative updates with consistent statistical estimation, reducing score inconsistency by 30% while filtering unreliable judges.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  },
+  {
+    "action": "compress_section",
+    "section_id": "abstract",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs).",
+      "- Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying",
+      "- In this paper, we introduce a novel stable arena framework to address these issues by enhancing the ELO Rating System."
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  }
+]

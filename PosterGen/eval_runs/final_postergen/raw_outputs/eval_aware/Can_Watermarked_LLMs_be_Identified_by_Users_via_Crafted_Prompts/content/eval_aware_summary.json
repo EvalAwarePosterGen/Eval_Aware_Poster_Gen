@@ -1,0 +1,187 @@
+{
+  "metric_scores": {
+    "overall_score": 0.8185,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.6625,
+      "layout_health": 0.7877,
+      "readability": 0.9314,
+      "aesthetic_proxy": 0.7043
+    },
+    "layout": {
+      "layout_health": 0.7877,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.6052,
+        "middle": 0.9462,
+        "right": 0.7005
+      },
+      "column_balance_gap": 0.3411,
+      "target_utilization_error": 0.1802
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 1,
+      "total_bullet_count": 22,
+      "sections_with_evidence": 7
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.6625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": false
+    },
+    "design": {
+      "aesthetic_proxy": 0.7043,
+      "readability_proxy": 0.9314,
+      "text_area_ratio": 0.4181,
+      "visual_area_ratio": 0.146,
+      "whitespace_ratio": 0.4359,
+      "visual_balance": 1.0,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      }
+    ]
+  },
+  "optimizer_rounds": 1,
+  "repair_count": 3,
+  "repair_proposal_count": 3,
+  "repair_actions": [
+    {
+      "action": "emphasize_section",
+      "section_id": "waterprobe_core",
+      "rationale": "Key visual visibility flagged false - increase Figure 1 size or add visual callout box to anchor poster",
+      "layout_health": 0.7809,
+      "overflow_count": 0
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "waterprobe_core",
+      "rationale": "PaperQuiz coverage weak (0.6625) - add 1-sentence takeaway box summarizing Water-Probe's unique contribution",
+      "layout_health": 0.7931,
+      "overflow_count": 0
+    },
+    {
+      "action": "move_section",
+      "section_id": "comparative_analysis",
+      "rationale": "Column balance gap is high; move a low-risk section from right to middle.",
+      "layout_health": 0.7877,
+      "overflow_count": 0,
+      "from": "right",
+      "to": "middle"
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 3,
+    "accepted": [
+      {
+        "action": "emphasize_section",
+        "section_id": "waterprobe_core",
+        "rationale": "Key visual visibility flagged false - increase Figure 1 size or add visual callout box to anchor poster",
+        "layout_health": 0.7809,
+        "overflow_count": 0
+      },
+      {
+        "action": "add_takeaway",
+        "section_id": "waterprobe_core",
+        "rationale": "PaperQuiz coverage weak (0.6625) - add 1-sentence takeaway box summarizing Water-Probe's unique contribution",
+        "layout_health": 0.7931,
+        "overflow_count": 0
+      },
+      {
+        "action": "move_section",
+        "section_id": "comparative_analysis",
+        "rationale": "Column balance gap is high; move a low-risk section from right to middle.",
+        "layout_health": 0.7877,
+        "overflow_count": 0,
+        "from": "right",
+        "to": "middle"
+      }
+    ],
+    "rejected": [],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.8209,
+      "layout_health": 0.7809,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.6052,
+        "middle": 0.6049,
+        "right": 0.9382
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.8185,
+      "layout_health": 0.7877,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.6052,
+        "middle": 0.9462,
+        "right": 0.7005
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.7,
+      "strengths": [
+        "Problem section positioned left-top establishes research gap clearly",
+        "Water-Probe methodology in middle column with Figure 1 as potential anchor",
+        "Clear three-column narrative flow (Problem \u2192 Method \u2192 Results)"
+      ],
+      "failures": [
+        "Key visual visibility flagged as false in metrics - Figure 1 may not stand out enough",
+        "Right column overload (0.9382 utilization) draws attention away from method",
+        "Visual-text proximity score (0.25) suggests visuals disconnected from supporting text"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.75,
+      "strengths": [
+        "All three design roles covered (problem, method, result)",
+        "Content fidelity is perfect (1.0) - claims match source paper",
+        "Bullet traceability is complete across all 7 sections"
+      ],
+      "failures": [
+        "PaperQuiz coverage weak (0.6625) - readers may not retain key contributions",
+        "Column balance gap (0.3334) disrupts story flow - right column too dense",
+        "Sampling_strategy section assigned to middle but layout_budget targets right column"
+      ]
+    },
+    "deep_read": {
+      "score": 0.8,
+      "strengths": [
+        "5 visuals strategically distributed matching poster strategy",
+        "All sections have source evidence with direct traceability",
+        "No overflow or overlap issues detected"
+      ],
+      "failures": [
+        "21 total bullets may create cognitive overload for deep readers",
+        "Visual area ratio (0.146) is low relative to text area (0.3943)",
+        "Right column has 3 sections vs 2 in left/middle - uneven evidence distribution"
+      ]
+    }
+  }
+}

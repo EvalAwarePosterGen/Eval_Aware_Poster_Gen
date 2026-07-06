@@ -1,0 +1,124 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Abstract",
+      "section_type": "foundation",
+      "content": "Recent work has demonstrated that large-scale, multi-animal models are powerful tools for characterizing the relationship between neural activity and behavior. Current large-scale approaches focus exclusively on either predicting neural activity from behavior (encoding) or predicting behavior from neural activity (decoding), limiting their ability to capture the bidirectional relationship. To bridge this gap, we introduce a multimodal, multi-task model that enables simultaneous Neural Encoding and Decoding at Scale (NEDS). Central to our approach is a novel multitask-masking strategy, which alternates between neural, behavioral, within-modality, and cross-modality masking. We pretrain our method on the International Brain Laboratory (IBL) repeated site dataset, which includes recordings from 83 animals performing the same visual decision-making task. NEDS achieves state-of-the-art performance for both encoding and decoding when pretrained on multi-animal data and then fine-tuned on new animals. Surprisingly, NEDS's learned embeddings exhibit emergent properties: even without explicit training, they are highly predictive of the brain regions in each recording. Our approach is a step towards a foundation model of the brain that enables seamless translation between neural activity and behavior.",
+      "key_points": [
+        "NEDS enables simultaneous neural encoding and decoding at scale",
+        "Uses novel multitask-masking strategy alternating between neural, behavioral, within-modality, and cross-modality masking",
+        "Pretrained on IBL dataset with 83 animals performing visual decision-making task",
+        "Achieves state-of-the-art performance for both encoding and decoding tasks",
+        "Learned embeddings show emergent properties predicting brain regions without explicit training"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Systems neuroscience has experienced a revolution in data acquisition, from brain-wide recordings using Neuropixels probes to automated tracking of behavior from video data. While these multi-animal, multimodal datasets open new avenues for understanding the relationship between neural activity and behavior, they necessitate analysis approaches that can effectively leverage massive volumes of data.\n\nRecent efforts have focused on developing large-scale models trained across multiple sessions and animals. These works demonstrate that with increasing scale of neural data comes improved performance on downstream tasks such as predicting neural activity from behavior (encoding) or predicting behavior from neural activity (decoding). Despite their promise, most preexisting large-scale modeling approaches are constrained by their task-specific nature, focusing exclusively on either encoding or decoding. This limits their ability to model the bidirectional relationship between neural activity and behavior.\n\nTo address this need, we propose a method for simultaneous Neural Encoding and Decoding at Scale (NEDS). Our approach leverages recent advances in self-supervised learning and multimodal masked modeling, training a transformer-based model to jointly capture the relationship between neural activity and behavior. We utilize a multi-task-masking strategy that alternates between neural, behavioral, within-modality, and cross-modal masking. After training, NEDS can perform decoding by masking behavior and predicting it from neural activity, or encoding by masking neural activity and predicting it from behavior.\n\nWe evaluate our approach on the IBL repeated site dataset, which consists of Neuropixels recordings targeting the same brain regions across 83 mice performing the same decision-making task. We benchmark NEDS on encoding and decoding of key task variables including whisker motion, wheel velocity, choice, and the block prior. NEDS outperforms equivalent unimodal encoding and decoding methods and achieves superior performance compared to preexisting large-scale modeling approaches including POYO+ and NDT2 when pretrained on trial-aligned data from 73 animals and fine-tuned on data from 10 held-out animals.\n\nKey contributions:\n- A unified modeling approach for encoding and decoding of behavior at scale (NEDS) that achieves state-of-the-art performance in both tasks\n- A demonstration that both encoding and decoding performance scale meaningfully with the amount of pretraining data and model capacity\n- A demonstration of emergent properties: pretraining NEDS across many animals produces embeddings that accurately predict the brain regions in each session",
+      "key_points": [
+        "Large-scale neural data requires new analysis approaches to leverage massive volumes",
+        "Existing models are task-specific, focusing on either encoding OR decoding exclusively",
+        "NEDS unifies encoding and decoding within a single multimodal transformer framework",
+        "Evaluated on IBL dataset with 83 mice across 5 brain regions",
+        "Outperforms POYO+ and NDT2 baselines on all decoding tasks",
+        "Emergent property: neuron embeddings predict brain regions without explicit training"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Related Work",
+      "section_type": "foundation",
+      "content": "Neural encoding and decoding models: Neural decoding and encoding are complementary analyses in systems neuroscience. Decoding quantifies what information is present in the neural activity while encoding quantifies how neural activity represents this information. Traditional decoding models include linear regression, reduced rank regression, or deep learning approaches. Improvements in decoding methodologies have significant potential for real-world applications, such as brain-computer interfaces. Encoding models classically take the form of linear or generalized linear models (GLMs). Recent advancements in deep learning have led to considerable improvements in this domain.\n\nMultimodal models of neural activity and behavior: Recent advancements in large-scale electrophysiology and video tracking have facilitated the collection of massive neurobehavioral datasets. This has led to the development of novel multimodal approaches for understanding the relationship between neural activity and behavior. One common strategy is to use latent variable modeling to learn a shared embedding space for neural and behavioral data, as demonstrated by methods like PSID and TNDM. More recently, masked modeling approaches, such as the masked VAE (M-VAE), have shown promise. A limitation of M-VAE is its sequential VAE architecture (RNN-VAE), which poses scaling challenges and limits its applicability to multi-animal datasets.\n\nLarge-scale models for neural analysis: Traditional analyses of neural data and behavior have been limited to single-animal, single-session models. Recent evidence suggests that this paradigm neglects shared information between animals performing similar tasks. To exploit this shared information, ongoing work has focused on developing large-scale models that can be trained on neural data and behavior from many animals and brain regions. Notable examples include POYO+, a multi-task, multi-animal decoding approach, and NDT2, a masked modeling approach for neural prediction that can be fine-tuned for decoding. Critically, both these models are task-specific: POYO+ is restricted to decoding and NDT2 can be fine-tuned for decoding but not encoding. To improve the scientific utility of large-scale neural models, they must be capable of performing both encoding and decoding.",
+      "key_points": [
+        "Traditional encoding/decoding models are limited to single modality prediction",
+        "Multimodal approaches like PSID and TNDM learn shared embedding spaces",
+        "M-VAE uses masked modeling but has scaling limitations due to RNN architecture",
+        "Large-scale models (POYO+, NDT2) exploit shared information across animals",
+        "Existing large-scale models are task-specific and cannot perform both encoding and decoding",
+        "NEDS addresses this limitation by unifying both capabilities"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Methods",
+      "section_type": "method",
+      "content": "We present a multimodal, multi-task model for Neural Encoding and Decoding at Scale (NEDS). The key innovation lies in the use of multi-task-masking in which NEDS alternates between neural, behavioral, within-modality, and cross-modal masking during training. This approach enables NEDS to learn the conditional expectations between neural activity and behavior, unifying neural encoding and decoding within a single framework. We implement NEDS as a multimodal transformer in which each modality is tokenized independently and processed through a shared transformer.\n\nDataset: We use the IBL repeated site dataset consisting of Neuropixels recordings from 10 labs with standardized experimental pipelines. The recordings target the same five brain regions across 83 adult mice performing a complex decision-making task. We train on data from up to 73 animals, holding out 10 animals for evaluation. For neural data, we use trial-aligned, spike-sorted data, excluding neurons with firing rates less than 2 Hz. We utilize a total of 27,380 neurons from 225 brain regions. We bin neural activity using 20ms windows and fix trial-length to 2 seconds (100 time bins). For behavioral data, we use four task variables: whisker motion, wheel speed, choice (left/right), and the block prior.\n\nMulti-task-masking: We define four masking schemes:\n1. Neural masking: Neural activity X is fully masked, model learns to predict based on behavior Y (encoding: E[X|Y])\n2. Behavior masking: Behavior Y is fully masked, model learns to predict based on neural activity X (decoding: E[Y|X])\n3. Within-modality random masking: Random tokens masked and reconstructed from same modality, improves modality-specific representations\n4. Cross-modal random masking: Random tokens masked and reconstructed from both modalities, improves cross-modal learning\n\nArchitecture: Modality-specific tokenization maps neural and behavioral data to token sequences using linear embeddings. For neural data, we tokenize each 20ms time bin. For continuous behavioral data, we utilize temporal tokenization. For discrete behavioral data, we replicate each value T times to align with temporal resolution. We add learnable modality-specific embeddings and rotary position embeddings (RoPE) to each token. Tokens from all modalities are concatenated into a single unified sequence as input to the shared transformer encoder.\n\nThe multimodal transformer encoder employs an encoder-only transformer architecture with standard transformer blocks, pre-normalization, and feed-forward layers. Self-attention mechanism computes pairwise interactions between all tokens, enabling the model to capture dependencies within modalities, across modalities, and across time steps. We use separate linear decoders to reconstruct each modality by splitting the transformer encoder output by modality and transforming each subset using its corresponding decoder.\n\nTraining objective: Neural activity X is modeled by Poisson emission with time-varying rates. Continuous behaviors Y are modeled by Gaussian with fixed variance (MSE loss). Discrete behaviors are modeled by categorical distribution (cross-entropy loss).",
+      "key_points": [
+        "NEDS uses multi-task-masking alternating between 4 masking schemes during training",
+        "Dataset: 83 mice, 27,380 neurons, 225 brain regions, 20ms time bins",
+        "Four masking schemes: neural, behavior, within-modality, and cross-modal",
+        "Multimodal transformer with modality-specific tokenization and shared encoder",
+        "Uses rotary position embeddings and modality-specific embeddings",
+        "Separate linear decoders for each modality enable flexible reconstruction",
+        "Poisson loss for neural activity, MSE for continuous behavior, cross-entropy for discrete"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Experiments",
+      "section_type": "evaluation",
+      "content": "We evaluate the ability of NEDS to model the relationship between neural activity and behavior using two supervised prediction tasks:\n\n1. Neural encoding: Predicting spiking activity from behavioral and task variables including choice, block prior, wheel speed, and whisker motion energy. We use the co-bps metric (bits per spike) which measures neural reconstruction performance.\n\n2. Neural decoding: Predicting behavioral and task variables from spiking activity. For choice and block prediction, we use classification accuracy. For wheel speed and motion energy, we quantify performance using single-trial R\u00b2.\n\nBaselines: We compare NEDS against linear baselines (standard linear regression, multi-session reduced-rank neural encoding/decoding) and non-linear baselines (POYO+ and NDT2). POYO+ is a multi-session, multi-task neural decoding algorithm. NDT2 is a multi-session, masked modeling approach for neural self-prediction that can be fine-tuned for decoding.\n\nSingle-session experiments: We train NEDS on training trials from one held-out animal and evaluate on test trials for the same animal. We compare to linear baselines and a unimodal version of NEDS without multimodal, multi-task training. Extensive hyperparameter tuning was conducted by initializing 50 random models with hyperparameters randomly selected from predefined ranges.\n\nMulti-session experiments: We evaluate NEDS, POYO+, and NDT2 on 10 held-out animals after pretraining on trials from 73 animals. After pretraining, we fine-tune each approach on training trials from 10 held-out animals, allowing adaptation of session-specific model components. Hyperparameter tuning is performed on a subset of 10 animals, then optimal architecture is scaled to 73 animals.\n\nBrain region classification: We evaluate how well neuron embeddings predict the brain region where each neuron is located. We extract neuron-specific embeddings by taking corresponding rows from input and output matrices and concatenating them. We train a linear support vector classifier on neuron embeddings from 10 held-out animals after fine-tuning. Analysis focuses on five main brain regions: posterior thalamus (PO), lateral posterior nucleus (LP), dentate gyrus (DG), hippocampal CA1, and anteromedial visual area (VISa).",
+      "key_points": [
+        "Two evaluation tasks: neural encoding (bps metric) and decoding (accuracy/R\u00b2)",
+        "Baselines include linear models, POYO+, and NDT2",
+        "Single-session: train and evaluate on same animal",
+        "Multi-session: pretrain on 73 animals, fine-tune on 10 held-out",
+        "Brain region classification tests emergent properties of neuron embeddings",
+        "Five brain regions evaluated: PO, LP, DG, CA1, VISa"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_2",
+        "figure_3",
+        "figure_4"
+      ],
+      "contains_tables": [
+        "table_1"
+      ]
+    },
+    {
+      "section_name": "Results",
+      "section_type": "evaluation",
+      "content": "Single-session results: NEDS outperforms linear baselines in neural encoding and decoding of both continuous and discrete behaviors, with exception of block prior. Multimodal NEDS surpasses its unimodal counterpart on all tasks except block decoding, improving encoding by 5% and decoding by 2-7%, highlighting advantages of jointly modeling both modalities during training.\n\nMulti-session results: NEDS benefits significantly from pretraining on 74 sessions, yielding substantial improvements in both encoding and decoding, achieving best performance across all baselines for all tasks. Multi-session NEDS consistently outperforms single-session NEDS across all tasks, with decoding improving by 4-11% and encoding improving by 24%. NEDS outperforms NDT2 by 11-37% and POYO+ by 1-13% across all decoding tasks. Importantly, NEDS is also able to perform neural encoding unlike these methods.\n\nTask variable importance: Movement-related variables (wheel speed, whisker motion energy) explain larger proportion of neural variance than cognition-related variables (choice, block). Encoding performance for all task variables combined is significantly higher than for any individual task variable, suggesting task variables capture distinct information about neural activity.\n\nBrain region classification: Despite receiving no explicit brain region information during training, embeddings of multi-session NEDS exhibit clear separability between different brain regions. Multi-session NEDS achieves highest classification accuracy of all methods (83%). Classifier errors reveal potential similarities between specific brain regions, such as PO and LP (both in posterior thalamus, known for multimodal sensory integration). Surprisingly, similarities between LP and DG suggest these regions might have subset of neurons with similar functionality.\n\nModel size effect: A 12-million-parameter model overfits when trained on single session, leading to degraded performance. This supports choice of smaller model (3M parameters) for single-session NEDS and larger model (12M parameters) for multi-session training.",
+      "key_points": [
+        "Multimodal NEDS improves encoding by 5% and decoding by 2-7% over unimodal",
+        "Multi-session pretraining improves decoding by 4-11% and encoding by 24%",
+        "NEDS outperforms NDT2 by 11-37% and POYO+ by 1-13% on decoding tasks",
+        "Movement variables explain more neural variance than cognition variables",
+        "Brain region classification achieves 83% accuracy without explicit training",
+        "Emergent similarities found between PO-LP and LP-DG brain regions",
+        "Model size must match data scale: 12M parameters overfits single-session data"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_2",
+        "figure_3",
+        "figure_4"
+      ],
+      "contains_tables": [
+        "table_1",
+        "table_9",
+        "table_10"
+      ]
+    },
+    {
+      "section_name": "Discussion",
+      "section_type": "foundation",
+      "content": "We introduce an approach for Neural Encoding and Decoding at Scale (NEDS). Our method leverages multi-task-m"
+    }
+  ]
+}

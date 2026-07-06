@@ -1,0 +1,144 @@
+{
+  "metric_scores": {
+    "overall_score": 0.9055,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.9122,
+      "readability": 0.9564,
+      "aesthetic_proxy": 0.7601
+    },
+    "layout": {
+      "layout_health": 0.9122,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.8518,
+        "middle": 0.9713,
+        "right": 0.9953
+      },
+      "column_balance_gap": 0.1435,
+      "target_utilization_error": 0.0716
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 0,
+      "total_bullet_count": 17,
+      "sections_with_evidence": 6
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "impact",
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.7601,
+      "readability_proxy": 0.9564,
+      "text_area_ratio": 0.3424,
+      "visual_area_ratio": 0.3344,
+      "whitespace_ratio": 0.3232,
+      "visual_balance": 1.0,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": []
+  },
+  "optimizer_rounds": 1,
+  "repair_count": 2,
+  "repair_proposal_count": 0,
+  "repair_actions": [
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "stability_analysis",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    },
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "method_workflow",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 0,
+    "accepted": [],
+    "rejected": [],
+    "rescue_actions": [
+      {
+        "action": "compress_section_for_layout_rescue",
+        "section_id": "stability_analysis",
+        "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+      },
+      {
+        "action": "compress_section_for_layout_rescue",
+        "section_id": "method_workflow",
+        "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+      }
+    ],
+    "pre_repair": {
+      "overall_score": 0.7227,
+      "layout_health": 0.0,
+      "overflow_count": 4,
+      "column_utilization": {
+        "left": 0.8518,
+        "middle": 1.0383,
+        "right": 1.097
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.9055,
+      "layout_health": 0.9122,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.8518,
+        "middle": 0.9713,
+        "right": 0.9953
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.875,
+      "strengths": [
+        "Key visual is present in the reading path.",
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": [
+        "Layout overflow may hide content."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.621,
+      "strengths": [
+        "Key visual is present in the reading path.",
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": [
+        "Layout overflow may hide content."
+      ]
+    },
+    "deep_read": {
+      "score": 0.735,
+      "strengths": [
+        "Key visual is present in the reading path.",
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": [
+        "Layout overflow may hide content."
+      ]
+    }
+  }
+}

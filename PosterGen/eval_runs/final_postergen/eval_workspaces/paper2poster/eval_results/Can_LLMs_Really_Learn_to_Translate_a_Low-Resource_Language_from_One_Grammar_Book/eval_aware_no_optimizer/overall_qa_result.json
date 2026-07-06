@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.26,
+    "avg_understanding_accuracy": 0.54,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.26,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 3,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Top-right logo 'u x a University Of Amsterdam' (ILLC)"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Abstract: 'Extremely low-resource (XLR) languages lack substantial corpora'"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Related Work: 'newly documented XLR language Kalamang, plus a grammar book'"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Abstract: 'investigate where grammar books help'"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Methodology Chart: 'Typ + Bookp' bar is highest"
+                },
+                "Question 11": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Experimental Setup: 'Nepali and Paraguayan Guarani', Data: 'Kalamang'"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Methodology: 'manually filter the grammar books into parallel examples and word pairs, and explanatory, descriptive text'"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Methodology: 'fine-tuning NLLB-1.3B'"
+                },
+                "Question 18": {
+                    "answer": "B",
+                    "reference": "Methodology: 'extract categorical typological feature specifications from Grambank'"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Experimental Setup: '1M token context window'"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Experimental Setup: '128k tokens context'"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Experimental Setup: 'evaluate translation automatically with CHRF++'"
+                },
+                "Question 25": {
+                    "answer": "B",
+                    "reference": "Experimental Setup: 'takes into account word order as well as character n-gram overlap'"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            },
+            "understanding_accuracy": 0.54,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Abstract and Introduction sections mention 'Extremely low-resource (XLR) languages'."
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Experimental Setup section mentions 'handle the entire grammar book' due to context window."
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Related Work section mentions 'newly documented XLR language Kalamang'."
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Experimental Setup section states 'evaluate translation automatically with CHRF++'."
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Introduction section mentions 'Machine Translation from One Book... claims LLMs can learn to translate'."
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Methodology section states 'filter the grammar books into parallel examples... and explanatory, descriptive text'."
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Methodology section implies unstructured format by mentioning 'filter... to disentangle'."
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "Abstract section states 'investigate where grammar books help... and we explore what kind of grammatical knowledge'."
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Abstract section states 'investigate where grammar books help'."
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "A",
+                    "reference": "Methodology section states 'compare the LLM-based approach with a standard MT approach... expect similar results'."
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Abstract section states 'investigate where grammar books help'."
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Abstract section mentions testing 'grammaticality judgment' to explore 'grammatical knowledge'."
+                },
+                "Question 16": {
+                    "answer": "B",
+                    "reference": "Methodology section introduces 'Typological Feature Prompting'."
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Methodology section describes 'manually filter the grammar books into parallel examples... and explanatory... text'."
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Methodology section compares 'LLM-based approach' with 'fine-tuning NLLB-1.3B'."
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Abstract section mentions 'gloss prediction' (Interlinear Glossed Text)."
+                },
+                "Question 20": {
+                    "answer": "C",
+                    "reference": "Abstract and Methodology sections distinguish between translation signal (parallel) and grammatical knowledge (explanations)."
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Experimental Setup section lists 'Gemini-1.5-Flash-001'."
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Methodology section states 'We manually filter the grammar books'."
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "D",
+                    "reference": "Abstract section lists 'grammaticality judgment' as a task."
+                },
+                "Question 26": {
+                    "answer": "D",
+                    "reference": "Methodology section focuses on disentangling signal from 'translations' (parallel) vs explanations."
+                },
+                "Question 27": {
+                    "answer": "D",
+                    "reference": "Methodology section states 'We expect similar results to be achieved'."
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Methodology section implies parallel data provides the translation signal."
+                },
+                "Question 29": {
+                    "answer": "D",
+                    "reference": "Methodology chart shows 'Typ + Book_p' (green) outperforming 'Book_all' (pink) by up to ~7-8%."
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "B",
+                    "reference": "Methodology chart shows 'Typ + Book_p' has the highest accuracy."
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Methodology chart shows 'Book_-p' (orange) lower than 'Book_p' (purple)."
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Methodology section implies parallel data is the primary signal for translation."
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Experimental Setup mentions '1M token context window' needed for the book, implying books are large."
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "A",
+                    "reference": "Methodology section mentions 'fine-tuning NLLB-1.3B' (a small model)."
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "Methodology section describes incorporating 'typological information' which relates to grammatical differences."
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Experimental Setup mentions '1M token context window, which can handle the entire grammar book'."
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Methodology section focuses on disentangling signal, implying explanations may not be the main driver for MT."
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Abstract and Methodology sections distinguish utility for translation (parallel) vs linguistic tasks (grammar)."
+                },
+                "Question 48": {
+                    "answer": "A",
+                    "reference": "Methodology section compares fine-tuning NLLB (small) with LLMs, expecting similar results."
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Methodology section identifies parallel data as the source of translation signal."
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Experimental Setup and Methodology imply books are large (1M tokens) and need filtering."
+                }
+            }
+        }
+    }
+}

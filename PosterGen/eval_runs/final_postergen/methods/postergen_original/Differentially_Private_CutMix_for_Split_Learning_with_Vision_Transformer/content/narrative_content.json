@@ -1,0 +1,11 @@
+{
+  "and": "Vision Transformers dominate computer vision but are too large for standard Federated Learning on edge devices. Split Learning reduces costs, yet ViT smashed data closely resembles raw inputs, creating significant privacy risks.",
+  "but": "However, standard privacy protections degrade model accuracy, while unprotected Split Learning leaves data vulnerable to reconstruction attacks. Existing methods fail to balance strong privacy guarantees with the high performance required for ViT tasks.",
+  "therefore": "Therefore, we introduce DP-CutMixSL, which applies patch-level randomized CutMix and differential privacy directly to smashed data. This framework achieves higher accuracy than standard Split Learning while theoretically amplifying privacy guarantees and reducing communication costs.",
+  "poster_hook": "Unlocking Privacy-Preserving Vision Transformers for Edge Devices Without Sacrificing Accuracy",
+  "key_impact": "Enables secure, efficient distributed learning on resource-constrained edge devices using state-of-the-art Vision Transformers, paving the way for private AI in health and mobile applications.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

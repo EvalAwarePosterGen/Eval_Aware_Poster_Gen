@@ -1,0 +1,44 @@
+{
+  "status": "complete",
+  "proposal_count": 2,
+  "accepted": [
+    {
+      "action": "move_section",
+      "section_id": "preliminaries",
+      "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+      "layout_health": 0.7613,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "water_bag_strategy",
+      "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+      "layout_health": 0.7613,
+      "overflow_count": 0
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.6705,
+    "layout_health": 0.6898,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.6438,
+      "middle": 0.5622,
+      "right": 0.2631
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.6848,
+    "layout_health": 0.7613,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.3448,
+      "middle": 0.5622,
+      "right": 0.5621
+    }
+  }
+}

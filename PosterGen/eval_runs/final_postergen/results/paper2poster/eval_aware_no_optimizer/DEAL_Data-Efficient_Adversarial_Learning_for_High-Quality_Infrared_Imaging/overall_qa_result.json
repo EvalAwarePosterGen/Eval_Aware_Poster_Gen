@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.52,
+    "avg_understanding_accuracy": 0.84,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.52,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "K": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title of the poster: 'DEAL: Data-Efficient Adversarial Learning...'"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Top-right logo: 'Dalian University of Technology'"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "A",
+                    "reference": "Abstract section: 'caused by hardware limitations and unpredictable environmental factors'"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Abstract section: 'The scarcity of high-quality infrared data'"
+                },
+                "Question 6": {
+                    "answer": "B",
+                    "reference": "Abstract section: 'The scarcity of high-quality infrared data'"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Introduction section: 'Two major obstacles hinder infrared enhancement research' (implied lack of mechanisms for complex degradations)"
+                },
+                "Question 8": {
+                    "answer": "C",
+                    "reference": "Proposed Method - Problem section: 'train an all-in-one model is crucial'"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Abstract section: 'modeling degraded factors as adversarial'"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Proposed Method - Dual section: 'enhancing spatial structure and removing noise/artifacts'"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Proposed Method - Problem section: 'multiple degradations may occur simultaneously'"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Experiments - Single Degradation section: 'Trained on 50 images'"
+                },
+                "Question 13": {
+                    "answer": "C",
+                    "reference": "Experiments - Single Degradation section: 'from M3FD'"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Abstract/Proposed Method - Problem section: 'mini-max optimization'"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Abstract/Proposed Method - Dual section: 'dual-interaction network'"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Proposed Method - Dual section: 'Scale Transform Module (STM)' and 'Spiking-guided Separation Module (SSM)'"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "C",
+                    "reference": "Experiments - Single Degradation section: 'ye=1e-4'"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Experiments - Single Degradation section: 'yg=2e-4'"
+                },
+                "Question 22": {
+                    "answer": "D",
+                    "reference": "Experiments - Single Degradation section: '840 epochs'"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "B",
+                    "reference": "Proposed Method - Dual section: 'comprises paired operations: scale transform and spiking-guided separation'"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "Abstract section: 'integrates thermal degradation simulation'"
+                },
+                "Question 41": {
+                    "answer": "A",
+                    "reference": "Abstract/Proposed Method - Dual section: 'dual-interaction network'"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Experiments - Single Degradation section: 'Results show: Highest MI indicating effective restoration'"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Proposed Method - Dual section: 'Spiking-guided Separation Module (SSM)'"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Proposed Method - Dual section: 'Scale Transform Module (STM)'"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Experiments - Single Degradation section: 'Degradation model optimized with SGD'"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Introduction section: 'visual perception tasks'"
+                }
+            },
+            "understanding_accuracy": 0.84,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Introduction section, first bullet point"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Title and Abstract mention Thermal Imaging"
+                },
+                "Question 3": {
+                    "answer": "A",
+                    "reference": "Introduction section, first bullet point"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Title and Abstract refer to 'Thermal imaging'"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Poster Title"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Abstract, first bullet"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Abstract, first and second bullets"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Abstract, first bullet"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Experiments section implies restoration of infrared characteristics is unique"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "Abstract and Introduction"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Abstract and Proposed Method - Problem"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "Proposed Method - Problem diagram and text"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Experiments section mentions restoration of characteristics"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Proposed Method - Problem section"
+                },
+                "Question 15": {
+                    "answer": "B",
+                    "reference": "Proposed Method - Problem section"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Abstract and Proposed Method - Problem"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Abstract and Experiments section"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Abstract"
+                },
+                "Question 19": {
+                    "answer": "B",
+                    "reference": "Proposed Method - Dual section"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Experiments section"
+                },
+                "Question 21": {
+                    "answer": "D",
+                    "reference": "Proposed Method - Problem diagram and text"
+                },
+                "Question 22": {
+                    "answer": "D",
+                    "reference": "Abstract and Proposed Method - Problem"
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "Proposed Method - Problem diagram"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Proposed Method - Problem diagram and Experiments section"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Proposed Method - Dual section"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Experiments section"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Experiments - Single Degradation section"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Title and Experiments section"
+                },
+                "Question 29": {
+                    "answer": "A",
+                    "reference": "Experiments - Single Degradation section"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "A",
+                    "reference": "Proposed Method - Dual section mentions enhancing spatial structure"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "Proposed Method - Dual section"
+                },
+                "Question 33": {
+                    "answer": "B",
+                    "reference": "Implied by 'effective restoration' in Experiments"
+                },
+                "Question 34": {
+                    "answer": "A",
+                    "reference": "Proposed Method - Dual section"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "Introduction section mentions 'small target detection'"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Title and Experiments section"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Abstract"
+                },
+                "Question 38": {
+                    "answer": "B",
+                    "reference": "Abstract"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Experiments section option A phrasing / Abstract"
+                },
+                "Question 40": {
+                    "answer": "B",
+                    "reference": "Introduction section"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Abstract"
+                },
+                "Question 42": {
+                    "answer": "D",
+                    "reference": "Abstract and Proposed Method - Problem"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "B",
+                    "reference": "Abstract"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "Title and Abstract"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Proposed Method - Problem"
+                },
+                "Question 48": {
+                    "answer": "A",
+                    "reference": "Proposed Method - Dual"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Experiments section"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Abstract"
+                }
+            }
+        }
+    }
+}

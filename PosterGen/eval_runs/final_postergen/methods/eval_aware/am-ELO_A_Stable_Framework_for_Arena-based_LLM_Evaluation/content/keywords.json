@@ -1,0 +1,56 @@
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": [],
+      "bold": [
+        "ELO ratings",
+        "ranking inconsistency",
+        "data order sensitivity",
+        "ELO rating system",
+        "Bradley-Terry model",
+        "pairwise comparisons"
+      ],
+      "italic": [
+        "shuffled"
+      ]
+    },
+    "method": {
+      "bold_contrast": [
+        "m-ELO",
+        "am-ELO"
+      ],
+      "bold": [
+        "Maximum Likelihood Estimation",
+        "Log-likelihood function",
+        "Theorem 4.1",
+        "gradient descent",
+        "negative log-likelihood",
+        "Stable Arena Framework"
+      ],
+      "italic": [
+        "\u03b4"
+      ]
+    },
+    "results": {
+      "bold_contrast": [],
+      "bold": [
+        "30%",
+        "42 annotators",
+        "20 models",
+        "4,321 response logs",
+        "Perturbation Analysis",
+        "Outlier Detection"
+      ],
+      "italic": [
+        "\u03b8k"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 2,
+    "total_bold": 18,
+    "total_italic": 3,
+    "sections_processed": 6,
+    "formatting_strategy": "Semantic-based highlighting with method names (m-ELO, am-ELO) prioritized for contrast color as core contributions, quantitative results bolded for impact, Greek symbols italicized as technical notation"
+  }
+}

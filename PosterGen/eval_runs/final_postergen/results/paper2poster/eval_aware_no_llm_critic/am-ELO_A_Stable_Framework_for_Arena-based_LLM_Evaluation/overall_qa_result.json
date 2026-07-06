@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.48,
+    "avg_understanding_accuracy": 0.44,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.48,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "ELO Instability Problem section"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "ELO Instability Problem section"
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "Arena Evaluation Background section"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "ELO Instability Problem section"
+                },
+                "Question 9": {
+                    "answer": "A",
+                    "reference": "Stable Arena Framework section"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Method Architecture section"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Stable Arena Framework header"
+                },
+                "Question 12": {
+                    "answer": "D",
+                    "reference": "Stable Arena Framework section"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Arena Evaluation Background section"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Stable Arena Framework section"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "C",
+                    "reference": "Method Architecture section"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Method Architecture section"
+                },
+                "Question 25": {
+                    "answer": "C",
+                    "reference": "Performance Validation section"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Stability Under Perturbations section"
+                },
+                "Question 27": {
+                    "answer": "A",
+                    "reference": "Stability Under Perturbations section"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Stable Arena Framework section"
+                },
+                "Question 29": {
+                    "answer": "A",
+                    "reference": "Performance Validation section"
+                },
+                "Question 30": {
+                    "answer": "D",
+                    "reference": "Performance Validation section"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Stability Under Perturbations section"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "B",
+                    "reference": "Stable Arena Framework section"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "D",
+                    "reference": "Performance Validation section"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Stability Under Perturbations section"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Stable Arena Framework header"
+                },
+                "Question 42": {
+                    "answer": "C",
+                    "reference": "ELO Instability Problem section"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Performance Validation section"
+                },
+                "Question 50": {
+                    "answer": "A",
+                    "reference": "Performance Validation section"
+                }
+            },
+            "understanding_accuracy": 0.44,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "C",
+                    "reference": "Arena Evaluation Background section mentions 'Battle Scenarios: Models compete directly (e.g., Chatbot Arena)' and model names like gpt-13b imply LLMs."
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "ELO Instability Problem section title and bullet points discuss 'Traditional ELO ratings'."
+                },
+                "Question 3": {
+                    "answer": "A",
+                    "reference": "Arena Evaluation Background section, first bullet point: 'Battle Scenarios: Models compete directly'."
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "ELO Instability Problem section title and 'Critical Flaw' bullet point regarding inconsistent rankings."
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "ELO Instability Problem section, 'Critical Flaw' bullet point: 'depending on data order'."
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Arena Evaluation Background section, 'Gap' bullet point mentions 'annotator variability'."
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "ELO Instability Problem section, third sub-bullet: 'Undermines confidence in model comparisons'."
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Stable Arena Framework section mentions 'm-ELO... replaces iterative updates for order independence'."
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Stable Arena Framework section title and Method Architecture section ('am-ELO (Our proposal)')."
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Stable Arena Framework section, first bullet point: 'm-ELO: Maximum Likelihood Estimation'."
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Method Architecture section diagram shows 'Annotator Ability' input to am-ELO."
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "ELO Instability Problem (inconsistency) and Stable Arena Framework (solution) sections."
+                },
+                "Question 15": {
+                    "answer": "B",
+                    "reference": "Stable Arena Framework section, third bullet point: 'Theorem: Concave function with at most one extreme point'."
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "Stable Arena Framework section, first bullet point: 'replaces iterative updates'."
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Method Architecture section diagram shows am-ELO estimating both ELO Score and Annotator Ability."
+                },
+                "Question 18": {
+                    "answer": "B",
+                    "reference": "Stable Arena Framework section, 'Theorem' bullet point implies stability/consistency."
+                },
+                "Question 19": {
+                    "answer": "D",
+                    "reference": "Stable Arena Framework section title."
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "Method Architecture section shows am-ELO incorporating Annotator Ability into the model."
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Stable Arena Framework section, first bullet point: 'Maximum Likelihood Estimation'."
+                },
+                "Question 22": {
+                    "answer": "D",
+                    "reference": "Method Architecture section, Algorithm Flow bullet point 2: 'Gradient descent on negative log-likelihood'."
+                },
+                "Question 23": {
+                    "answer": "B",
+                    "reference": "Method Architecture section diagram label 'Annotator Ability theta'."
+                },
+                "Question 24": {
+                    "answer": "D",
+                    "reference": "Method Architecture section, Algorithm Flow bullet point 1: 'Filter annotators with < delta records'."
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Stability Under Perturbations section, Key Finding: 'reduces inconsistency to 30%'."
+                },
+                "Question 27": {
+                    "answer": "A",
+                    "reference": "Performance Validation section: 'am-ELO achieves... (best among all methods)'."
+                },
+                "Question 28": {
+                    "answer": "C",
+                    "reference": "Stability Under Perturbations section, Key Finding: '70% improvement over traditional ELO'."
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Stable Arena Framework section title and Theorem about extreme point."
+                },
+                "Question 30": {
+                    "answer": "D",
+                    "reference": "Performance Validation section: 'Lower log-likelihood loss demonstrates better fitting'."
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "ELO Instability Problem section chart x-axis labels (koala-13b, vicuna-7b, gpt-13b)."
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "ELO Instability Problem chart visual convention and text 'Same records shuffled yield different scores'."
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Performance Validation section charts show 'Negative Annotators' below zero on 'Annotator's Abilities' axis."
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Arena Evaluation Background section: 'Battle Scenarios... (e.g., Chatbot Arena)'."
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Stable Arena Framework title and Stability Under Perturbations section ('reduces inconsistency')."
+                },
+                "Question 37": {
+                    "answer": "D",
+                    "reference": "ELO Instability Problem section: 'Undermines confidence in model comparisons'."
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "B",
+                    "reference": "Method Architecture (Annotator Ability) and Performance Validation (better fitting/accuracy)."
+                },
+                "Question 40": {
+                    "answer": "B",
+                    "reference": "Stability Under Perturbations section ('reduces inconsistency') and ICML 2025 logo."
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Method Architecture ('Annotator Ability') and Arena Evaluation Background ('annotator variability')."
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Stability Under Perturbations section, Key Finding: 'am-ELO reduces inconsistency'."
+                },
+                "Question 47": {
+                    "answer": "C",
+                    "reference": "Stability Under Perturbations section: 'Anomaly Detection' and Performance Validation charts."
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "C",
+                    "reference": "Stable Arena Framework section title."
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "ELO Instability Problem ('Undermines confidence') vs Stable Arena Framework ('reduces inconsistency')."
+                }
+            }
+        }
+    }
+}

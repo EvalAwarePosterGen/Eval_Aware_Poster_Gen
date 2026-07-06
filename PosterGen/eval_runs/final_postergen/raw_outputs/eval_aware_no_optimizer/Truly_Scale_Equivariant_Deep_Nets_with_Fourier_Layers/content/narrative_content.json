@@ -1,0 +1,11 @@
+{
+  "and": "Computer vision models must recognize objects regardless of image size to work effectively in real-world scenarios. Recent advances attempt to handle these scale changes using specialized convolutional networks.",
+  "but": "However, existing methods fail to achieve true scale-equivariance because they ignore critical anti-aliasing steps during downsampling. This oversight causes features to change unpredictably, breaking the model's reliability across different resolutions.",
+  "therefore": "We introduce a novel Fourier-based architecture that correctly handles downsampling with anti-aliasing in the discrete domain. Our model achieves absolute zero equivariance error while maintaining competitive accuracy on standard benchmarks.",
+  "poster_hook": "What if your vision model never lost track of an object, no matter how much you zoomed in or out?",
+  "key_impact": "This enables robust computer vision systems that work reliably across any image resolution, reducing the need for massive data augmentation and improving performance in low-resource settings.",
+  "meta": {
+    "poster_title": "Truly Scale-Equivariant Deep Nets with Fourier Layers",
+    "authors": "M.A. Rahman, R.A. Yeh"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem (Left): ELO instability in LLM evaluation \u2192 Method (Middle): MLE-based stable framework with annotator modeling \u2192 Results (Right): 70% inconsistency reduction with robust validation",
+      "space_utilization_approach": "Balanced 6-visual distribution (2 per column) with height-aware placement. Left: 10.6\" visual + text. Middle: 16.0\" visuals + dense technical content. Right: 20.5\" visuals + results summary.",
+      "column_balance_rationale": "Left column establishes problem foundation with moderate visual (38%). Middle column anchors key_visual (24%) with method diagram (34%) for technical depth. Right column uses convergence (24%) + stability (50%) visuals to demonstrate empirical validation without overflow."
+    },
+    "sections": [
+      {
+        "section_id": "problem_statement",
+        "section_title": "ELO Instability Problem",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Flaw:** Traditional ELO ratings produce inconsistent rankings depending on data order",
+          "- \u25e6 Same records shuffled yield different scores",
+          "- \u25e6 Undermines confidence in model comparisons"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Illustrates ELO score variability across annotators with error bars showing instability",
+            "placement_rationale": "Problem visualization anchors left column, establishes motivation before methodology"
+          }
+        ],
+        "spatial_rationale": "Left-top position follows human reading pattern (Z-pattern), establishes problem context before technical solution"
+      },
+      {
+        "section_id": "background_context",
+        "section_title": "Arena Evaluation Background",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "- Battle Scenarios:** Models compete directly (e.g., Chatbot Arena)",
+          "- Current Solutions:** Random shuffles with statistical summaries fail to resolve fundamental inconsistency",
+          "- Gap:** No method addresses both data order sensitivity AND annotator variability simultaneously"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Left-bottom provides supporting context without competing with problem visual, balances column height"
+      },
+      {
+        "section_id": "core_methodology",
+        "section_title": "Stable Arena Framework",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **m-ELO:** Maximum Likelihood Estimation replaces iterative updates for order independence",
+          "- \u25e6 Log-likelihood: ln L = \u03a3[Wij\u00b7ln P(Ri, Rj) + Wji\u00b7ln P(Rj, Ri)]",
+          "- \u25e6 Theorem: Concave function with at most one extreme point"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "KEY VISUAL: Shows normalized ELO scores and log-likelihood loss comparison across methods",
+            "placement_rationale": "MANDATORY key_visual placement - anchors middle column as core research contribution"
+          }
+        ],
+        "spatial_rationale": "Middle-top with importance_level=1 follows poster design pattern for core methodology, contains mandatory key_visual"
+      },
+      {
+        "section_id": "method_workflow",
+        "section_title": "Method Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Algorithm Flow:",
+          "1) Filter annotators with <\u03b4 records before evaluation",
+          "2) Gradient descent on negative log-likelihood over entire dataset"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Contrasts traditional iterative ELO with proposed am-ELO MLE-based approach",
+            "placement_rationale": "Supports core methodology section, visual workflow complements technical details above"
+          }
+        ],
+        "spatial_rationale": "Middle-bottom extends methodology content, pairs with key_visual section for complete method presentation"
+      },
+      {
+        "section_id": "experimental_results",
+        "section_title": "Performance Validation",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Prediction Accuracy:** am-ELO achieves MSE=0.1208, AUC=0.7581 (best among all methods)",
+          "- \u25e6 Outperforms traditional ELO (MSE=0.1238, AUC=0.7492)",
+          "- \u25e6 Lower log-likelihood loss demonstrates better fitting"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_5",
+            "visual_purpose": "Shows loss convergence and consistency across epochs for all evaluation methods",
+            "placement_rationale": "Right-top position presents primary performance metrics immediately after methodology"
+          }
+        ],
+        "spatial_rationale": "Right column follows intro\u2192method\u2192results pattern, top priority for main experimental findings"
+      },
+      {
+        "section_id": "stability_analysis",
+        "section_title": "Stability Under Perturbations",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Key Finding:** am-ELO reduces inconsistency to 30% (70% improvement over traditional ELO)",
+          "- Anomaly Detection:",
+          "- \u2022 90% accuracy at \u03b5=0 threshold"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_6",
+            "visual_purpose": "Four line charts and scatter plots showing ELO consistency under perturbations and annotator ability changes",
+            "placement_rationale": "Right-bottom validates robustness claims, largest visual (50%) placed where text density is lower"
+          }
+        ],
+        "spatial_rationale": "Right-bottom completes results narrative with stability validation, balances column with larger visual and moderate text"
+      }
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "metric_scores": {
+    "overall_score": 0.7503,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.725,
+      "layout_health": 0.6949,
+      "readability": 0.6997,
+      "aesthetic_proxy": 0.5007
+    },
+    "layout": {
+      "layout_health": 0.6949,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.7475,
+        "middle": 0.8366,
+        "right": 0.3448
+      },
+      "column_balance_gap": 0.4918,
+      "target_utilization_error": 0.257
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 7,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.725,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.5007,
+      "readability_proxy": 0.6997,
+      "text_area_ratio": 0.4466,
+      "visual_area_ratio": 0.0722,
+      "whitespace_ratio": 0.4812,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  },
+  "optimizer_rounds": 2,
+  "repair_count": 2,
+  "repair_proposal_count": 2,
+  "repair_actions": [
+    {
+      "action": "move_section",
+      "section_id": "related_work",
+      "rationale": "Right column utilization is 0.0%; moving Related Work balances layout (visual_balance 0.3333).",
+      "layout_health": 0.6852,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "right"
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "abstract",
+      "rationale": "PaperQuiz coverage is 0.725; adding a takeaway compensates for missing Results section.",
+      "layout_health": 0.6949,
+      "overflow_count": 0
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 2,
+    "accepted": [
+      {
+        "action": "move_section",
+        "section_id": "related_work",
+        "rationale": "Right column utilization is 0.0%; moving Related Work balances layout (visual_balance 0.3333).",
+        "layout_health": 0.6852,
+        "overflow_count": 0,
+        "from": "left",
+        "to": "right"
+      },
+      {
+        "action": "add_takeaway",
+        "section_id": "abstract",
+        "rationale": "PaperQuiz coverage is 0.725; adding a takeaway compensates for missing Results section.",
+        "layout_health": 0.6949,
+        "overflow_count": 0
+      }
+    ],
+    "rejected": [],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.6127,
+      "layout_health": 0.0207,
+      "overflow_count": 2,
+      "column_utilization": {
+        "left": 1.045,
+        "middle": 0.8366,
+        "right": 0.0
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.7503,
+      "layout_health": 0.6949,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.7475,
+        "middle": 0.8366,
+        "right": 0.3448
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.6,
+      "strengths": [
+        "Key visual (figure_1) is placed prominently in the middle column.",
+        "Problem statement (Phishing) is immediately visible in Abstract and Introduction."
+      ],
+      "failures": [
+        "Left column overflow (104.5%) risks hiding content during a quick scan.",
+        "Right column is completely empty (0.0% utilization), creating visual imbalance.",
+        "Title hierarchy is unclear among the top-left sections."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.4,
+      "strengths": [
+        "Method architecture (PhishAgent modules) is clearly defined in the middle column.",
+        "Traceability between bullets and source evidence is high (1.0)."
+      ],
+      "failures": [
+        "No Results or Evaluation section exists; the problem-method-result story is incomplete.",
+        "Introduction section overflow may obscure the research gap.",
+        "Role coverage is only 0.5 (missing result/outcome role)."
+      ]
+    },
+    "deep_read": {
+      "score": 0.5,
+      "strengths": [
+        "Content fidelity is perfect (1.0); no claims are invented.",
+        "Typography hierarchy score is strong (0.8754)."
+      ],
+      "failures": [
+        "Text density is too high (7 out of 14 bullets exceed word budget).",
+        "No visual evidence supports performance claims (e.g., latency, accuracy).",
+        "Visual balance is poor (0.3333) due to empty right column."
+      ]
+    }
+  }
+}

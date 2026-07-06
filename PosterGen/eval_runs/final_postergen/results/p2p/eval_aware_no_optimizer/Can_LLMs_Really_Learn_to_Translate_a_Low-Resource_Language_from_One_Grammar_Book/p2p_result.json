@@ -1,0 +1,111 @@
+{
+  "model": "eval_aware_no_optimizer",
+  "file_id": "Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "The poster includes a comparison between long-context LLMs (e.g., Gemini) and fine-tuned smaller models (e.g., NLLB) on translation tasks.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Translation performance results (e.g., CHRF++ scores) are presented comparing the full grammar book against subsets containing only parallel data.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster explicitly states the research question regarding whether LLMs can learn translation from grammar books versus parallel examples.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The methodology section distinguishes between parallel examples (BOOKpara) and grammatical explanations (BOOKnon-para) as separate input conditions.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The typological feature prompting method is described as a way to incorporate high-level grammatical knowledge.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Experimental results are summarized using visual aids like tables or bar charts rather than purely textual paragraphs.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Results for linguistic tasks such as grammaticality judgment or gloss prediction are included to show where grammatical knowledge is effective.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The conclusion clearly recommends prioritizing parallel data collection over linguistic descriptions for low-resource machine translation.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "The poster layout follows a logical scientific narrative flow from introduction to methods, results, and conclusions.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    },
+    "Text density is managed with bullet points or concise summaries to ensure key findings are legible.": {
+      "reason": "评估失败，无法获取有效结果。",
+      "score": -1,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.0,
+  "specific_score": 0.0,
+  "duration_seconds": 69.078
+}

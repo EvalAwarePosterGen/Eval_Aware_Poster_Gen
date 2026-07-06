@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.64,
+    "avg_understanding_accuracy": 0.7,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.64,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "L": {
+                    "total": 3,
+                    "correct": 1,
+                    "accuracy": 0.3333333333333333
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Top-left title text"
+                },
+                "Question 2": {
+                    "answer": "C",
+                    "reference": "Top-right logo (Washington University in St. Louis)"
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "Author list under title (6 names)"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Introduction section, first bullet point"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "D",
+                    "reference": "Active Geospatial Search Framework section, Optimization Objective"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Introduction section (AGS Framework and HAGS Solution bullets)"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Title and Introduction section"
+                },
+                "Question 13": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Data Features bullet"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Dataset bullet"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section, Data Features bullet"
+                },
+                "Question 16": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 17": {
+                    "answer": "A",
+                    "reference": "Introduction section, HAGS Solution bullet"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Active Geospatial Search Framework section, MDP Formulation bullet"
+                },
+                "Question 19": {
+                    "answer": "B",
+                    "reference": "Hierarchical AGS (HAGS) section, Two-Level Hierarchy bullet"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "Active Geospatial Search Framework section, Optimization Objective bullet"
+                },
+                "Question 21": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Uniform-Cost Performance bullet (budgets 15-400)"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "Experiments and Results section, Dataset bullet (26,700 properties implies 267 regions of 100)"
+                },
+                "Question 23": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Dataset bullet (26,700 properties implies 267 regions of 100)"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Experiments and Results section, Data Features bullet"
+                },
+                "Question 25": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Dataset bullet"
+                },
+                "Question 26": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, bullet headers"
+                },
+                "Question 27": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Uniform-Cost Performance bullet"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Active Geospatial Search Framework section, Problem Definition & Optimization Objective"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Uniform-Cost Performance bullet"
+                },
+                "Question 32": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Distance-Based Costs bullet"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Central diagram (shows Hierarchy1 and Hierarchy2)"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "C",
+                    "reference": "Experiments and Results section, Ablation Study bullet"
+                },
+                "Question 36": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Ablation Study bullet"
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section, Baseline Methods bullet"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Hierarchical AGS (HAGS) section, Scalability Solution & Key Findings"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Impact bullet"
+                },
+                "Question 42": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Distance-Based Costs bullet (42-70%)"
+                },
+                "Question 43": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section, Impact bullet"
+                },
+                "Question 44": {
+                    "answer": "C",
+                    "reference": "Active Geospatial Search Framework section, Policy Architecture bullet"
+                },
+                "Question 45": {
+                    "answer": "A",
+                    "reference": "Hierarchical AGS (HAGS) section, Scalability Solution & Key Findings"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "B",
+                    "reference": "Introduction section, AGS Framework bullet"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "Active Geospatial Search Framework section, Problem Definition bullet"
+                }
+            },
+            "understanding_accuracy": 0.7,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Introduction section, first bullet point ('Tenant evictions threaten housing stability')"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Active Geospatial Search Framework section, Problem Definition bullet ('sequential exploration... given time and resource limits')"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "D",
+                    "reference": "Active Geospatial Search Framework section, Problem Definition bullet ('goal of identifying as many locations with target property as possible given time and resource limits')"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Active Geospatial Search Framework section, Problem Definition and Policy Architecture bullets ('sequential exploration', 'Actions are parcel choices')"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Active Geospatial Search Framework section, Optimization Objective bullet ('Maximize targets identified within budget constraint')"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Hierarchical AGS (HAGS) section, Scalability Solution bullet ('scalability to large geographical areas')"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Introduction section, Canvassing Approach bullet ('Providing information about legal representation, utility payment subsidies...')"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Introduction section, AGS Framework bullet ('novel active geospatial search (AGS) framework')"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Introduction section, HAGS Solution bullet ('hierarchical reinforcement learning approach HAGS')"
+                },
+                "Question 18": {
+                    "answer": "D",
+                    "reference": "Active Geospatial Search Framework section, Policy Architecture bullet ('combined RL loss for search and supervised loss for prediction')"
+                },
+                "Question 19": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Ablation Study bullet ('Multi-modal data... outperforms either modality alone')"
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Uniform-Cost Performance bullet ('HAGS outperforms all baselines')"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Active Geospatial Search Framework section, MDP Formulation bullet ('Framework formulated as budget-constrained MDP')"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Active Geospatial Search Framework section, Policy Architecture bullet ('Search policy comprises prediction module... and search module')"
+                },
+                "Question 23": {
+                    "answer": "A",
+                    "reference": "Hierarchical AGS (HAGS) section, Scalability Solution and Two-Level Hierarchy bullets ('divides search space into N regions with K parcels each')"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "B",
+                    "reference": "Active Geospatial Search Framework section, Optimization Objective bullet ('binary cross-entropy loss')"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Experiments and Results section, Uniform-Cost Performance bullet ('HAGS outperforms all baselines')"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "Experiments and Results section, Uniform-Cost Performance bullet ('outperforms all baselines by 3-17%')"
+                },
+                "Question 28": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Distance-Based Costs bullet ('HAGS shows 42-70% improvement')"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Distance-Based Costs bullet ('42-70% improvement')"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section, Key Findings bullet ('Hierarchical architecture crucial for large-area scalability') and Baseline Methods list ('Small-area AGS')"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Data Features bullet ('Tabular features... Satellite imagery')"
+                },
+                "Question 32": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Dataset bullet ('St. Louis City and County')"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Experiments and Results section, Data Features bullet ('Satellite imagery from NAIP')"
+                },
+                "Question 34": {
+                    "answer": "C",
+                    "reference": "Experiments and Results section, Ablation Study bullet ('Multi-modal data combining visual and tabular features')"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section, Ablation Study bullet ('combined approach achieves best performance')"
+                },
+                "Question 36": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Impact bullet ('increase effectiveness of social service agency outreach programs')"
+                },
+                "Question 37": {
+                    "answer": "B",
+                    "reference": "Introduction section, Canvassing Approach bullet ('utility payment subsidies')"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Related Work section, Geospatial AI Applications bullet ('geospatial applications of optimization and AI in nonprofit and humanitarian domains')"
+                },
+                "Question 40": {
+                    "answer": "C",
+                    "reference": "Active Geospatial Search Framework section, Optimization Objective bullet ('Policy updates... as labels are observed')"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "Hierarchical AGS (HAGS) section, Scalability Solution bullet ('scalability to large geographical areas')"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Uniform-Cost Performance and Key Findings bullets ('HAGS outperforms all baselines', 'Hierarchical architecture crucial')"
+                },
+                "Question 45": {
+                    "answer": "C",
+                    "reference": "Hierarchical AGS (HAGS) section, Scalability Solution bullet ('scalability to large geographical areas with tens of thousands of parcels')"
+                },
+                "Question 46": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Impact bullet ('Framework increases eviction case discovery')"
+                },
+                "Question 47": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section, Key Findings bullet ('Hierarchical architecture crucial')"
+                },
+                "Question 48": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section, Key Findings bullet ('HAGS advantage greatest at lower budgets and lower target availability settings')"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section, Impact bullet ('increases eviction case discovery by 5-50% over baselines')"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section, Impact bullet ('connecting tenants with legal aid')"
+                }
+            }
+        }
+    }
+}

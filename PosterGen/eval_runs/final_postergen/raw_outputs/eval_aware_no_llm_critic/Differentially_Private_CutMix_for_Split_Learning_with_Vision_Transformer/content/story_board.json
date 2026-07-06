@@ -1,0 +1,87 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Vision transformer (ViT) has started to outpace conventional CNN in computer vision tasks. For privacy-preserving distributed learning with ViT, federated learning (FL) becomes ill-suited due to ViT's large model size and computing costs..",
+          "- We propose DP-CutMixSL, a differentially private (DP) SL framework by developing DP patch-level randomized CutMix (DP-CutMix), a novel privacy-preserving inter-client interpolation scheme that replaces randomly selected patches in smashed."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Motivation: Privacy-Preserving Distributed ML for ViT",
+          "- Edge devices generate vast amounts of fresh data. Federated learning (FL) keeps raw data locally stored while exchanging model parameters across devices. FL has been successful with CNN architectures, but ViT is aggressively taking over.",
+          "- Split learning (SL) copes with large models via model partitioning. Each device stores only a fraction of the model and offloads the rest to a parameter server, exchanging cut-layer forward activations (smashed data). However, ViT lacks."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "dp_cutmixsl_methodology",
+        "section_title": "DP-CutMixSL Methodology",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Major differences between ViT and CNN:",
+          "1. ViT has less feature distortion for hidden representation (smashed data) due to absence of pooling layer",
+          "2. ViT captures global spatial information via self-attention, while CNN focuses on local information"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "differential_privacy_analysis",
+        "section_title": "Differential Privacy Analysis",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We derive R\u00e9nyi differential privacy (RDP) of DP-CutMixSL, compared with DP-SL and DP-MixSL.",
+          "- Theorem 1: For order \u03b1, RDP privacy budgets satisfy Mix(\u03b1) \u2264 CutMix(\u03b1) \u2264 o(\u03b1) where:",
+          "- \u03b5o(\u03b1) = \u03b1/2 \u00b7 (\u0394\u00b2Ds/\u03c3s\u00b2 + Dy/\u03c3y\u00b2)"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "numerical_evaluation",
+        "section_title": "Numerical Evaluation",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Experimental Setup:",
+          "- Datasets: CIFAR-10 and Fashion-MNIST",
+          "- Models: ViT-tiny, PiT-tiny, VGG-16"
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

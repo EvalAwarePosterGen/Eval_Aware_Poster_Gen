@@ -1,0 +1,55 @@
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": [],
+      "bold": [
+        "watermarked LLMs",
+        "crafted prompts",
+        "N-Gram Based",
+        "Fixed-Key-List"
+      ],
+      "italic": [
+        "transparency"
+      ]
+    },
+    "method": {
+      "bold_contrast": [
+        "Water-Probe",
+        "Water-Bag"
+      ],
+      "bold": [
+        "Three-Step Pipeline",
+        "master keys",
+        "simulated fixed watermark keys"
+      ],
+      "italic": [
+        "correlated",
+        "inversions"
+      ]
+    },
+    "results": {
+      "bold_contrast": [
+        "Water-Probe-v2"
+      ],
+      "bold": [
+        "0.250-0.813",
+        "0.026-0.029",
+        "8 LLM architectures",
+        "1.5B to 13B",
+        "GPT-4o",
+        "GPT-3.5-turbo",
+        "Gemini"
+      ],
+      "italic": [
+        "z-scores"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 3,
+    "total_bold": 14,
+    "total_italic": 4,
+    "sections_processed": 3,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

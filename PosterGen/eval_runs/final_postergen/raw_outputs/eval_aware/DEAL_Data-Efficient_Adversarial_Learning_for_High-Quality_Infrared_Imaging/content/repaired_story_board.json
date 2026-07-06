@@ -1,0 +1,481 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors.",
+          "- The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations, makes it difficult to recover details using existing methods.",
+          "- We introduce thermal degradation simulation integrated into the training process via a mini-max optimization, by modeling these degraded factors as adversarial attacks on thermal images."
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Abstract establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors. The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations, makes it difficult to recover details using existing methods. We introduce thermal degradation simulation",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to effectively capture and convey temperature information, infrared imagery demonstrates reliability and environmental adaptability in adverse conditions. Unfortunately, infrared",
+            "match_score": 0.548
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Problem Formulation",
+            "section_type": "method",
+            "evidence_text": "In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial for infrared imaging. Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance",
+            "match_score": 0.457
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors. The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations, makes it difficult to recover details using existing methods. We introduce thermal degradation simulation",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations, makes it difficult to recover details using existing methods.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors. The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations, makes it difficult to recover details using existing methods. We introduce thermal degradation simulation",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- We introduce thermal degradation simulation integrated into the training process via a mini-max optimization, by modeling these degraded factors as adversarial attacks on thermal images.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors. The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations, makes it difficult to recover details using existing methods. We introduce thermal degradation simulation",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its",
+          "- Unfortunately, infrared modality is inevitably characterized by complex degradation factors in real-world dynamic and extreme imaging conditions. These corruptions are naturally detrimental to visual human",
+          "- We present the first attempt at establishing a unified paradigm for various thermal degradation. We formulate the learning process as an adversarial framework, separating it"
+        ],
+        "visual_assets": [],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Introduction establish?",
+        "visual_role": "none",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to effectively capture and convey temperature information, infrared imagery demonstrates reliability and environmental adaptability in adverse conditions. Unfortunately, infrared",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Problem Formulation",
+            "section_type": "method",
+            "evidence_text": "In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial for infrared imaging. Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance",
+            "match_score": 0.254
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_8",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "This paper proposed a data-efficient adversarial learning scheme to address dynamic complex corruptions in high-quality thermal imaging. Based on the dynamic adversarial solution, the degradation generation module effectively learns to simulate thermal-specific corruption, addressing the scarcity of high-quality thermal data. A dual interaction architecture was",
+            "match_score": 0.237
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to effectively capture and convey temperature.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to effectively capture and convey temperature information, infrared imagery demonstrates reliability and environmental adaptability in adverse conditions. Unfortunately, infrared",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Unfortunately, infrared modality is inevitably characterized by complex degradation factors in real-world dynamic and extreme imaging conditions. These corruptions are naturally detrimental to visual human observation and downstream.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to effectively capture and convey temperature information, infrared imagery demonstrates reliability and environmental adaptability in adverse conditions. Unfortunately, infrared",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- We present the first attempt at establishing a unified paradigm for various thermal degradation. We formulate the learning process as an adversarial framework, separating it into dynamic degradation generation and image enhancement. The.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "method",
+              "evidence_text": "In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial for infrared imaging. Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance",
+              "match_score": 0.254
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1,
+        "optimizer_note": "compressed_for_readability"
+      },
+      {
+        "section_id": "problem_formulation",
+        "section_title": "Problem Formulation",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an",
+          "- Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance the robustness of enhancement and alleviate the amount of training data. A",
+          "- min_\u03c9 L(N_E(x\u0302;\u03c9), y), s.t. {x\u0302 = N_G(x;\u03b8*), \u03b8* = argmax_\u03b8 L(N_E(N_G(x;\u03b8);\u03c9), y)}"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section",
+            "is_key_visual": true
+          }
+        ],
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Problem Formulation establish?",
+        "visual_role": "key_visual",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Problem Formulation",
+            "section_type": "method",
+            "evidence_text": "In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial for infrared imaging. Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to effectively capture and convey temperature information, infrared imagery demonstrates reliability and environmental adaptability in adverse conditions. Unfortunately, infrared",
+            "match_score": 0.39
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors. The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations, makes it difficult to recover details using existing methods. We introduce thermal degradation simulation",
+            "match_score": 0.293
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 2. Schematic of the major components of proposed paradigm. We present a data-efficient adversarial learning strategy, which\nconstructs the dynamic degradation generation to guide the image enhancement procedure with a Dynamic Adversarial Solution (DAS) at\n(a). The concrete architecture of dual interaction network, consisting of Scale Transform Module (STM) and Spiking-guided Separation\nModule (SSM) is shown at (b). Spiking-guided Separation to capture sharp intensities of thermal degradation is depicted at (c).\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial for.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "method",
+              "evidence_text": "In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial for infrared imaging. Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance the robustness of enhancement and alleviate the amount of training data. A hierarchical mini-max optimization is defined as:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "method",
+              "evidence_text": "In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial for infrared imaging. Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- min_\u03c9 L(N_E(x\u0302;\u03c9), y), s.t. {x\u0302 = N_G(x;\u03b8*), \u03b8* = argmax_\u03b8 L(N_E(N_G(x;\u03b8);\u03c9), y)}",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Problem Formulation",
+              "section_type": "method",
+              "evidence_text": "In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial for infrared imaging. Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 2,
+        "optimizer_note": "compressed_for_readability"
+      },
+      {
+        "section_id": "experiments_single_degradation",
+        "section_title": "Experiments - Single Degradation",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We used the PyTorch framework to implement models on a single V100 GPU. The degradation model was optimized using SGD, while the enhancement model utilized",
+          "- Stripe noise restoration. We introduce seven competitive methods for comparison: MaskedDN, GF, SEID, WDNN, WFAF, UTV, and LRSID. Three remarkable advantages of our proposed method:",
+          "1. Effectively restore inherent characteristics of infrared images with high data fidelity with the highest MI"
+        ],
+        "visual_assets": [],
+        "design_role": "method",
+        "reader_question": "How does Experiments - Single Degradation explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Experiments - Single Degradation",
+            "section_type": "evaluation",
+            "evidence_text": "We used the PyTorch framework to implement models on a single V100 GPU. The degradation model was optimized using SGD, while the enhancement model utilized Adam Optimizer. Learning rates \u03b3e and \u03b3g were set to 1e-4 and 2e-4. We only trained on 50 images from",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to effectively capture and convey temperature information, infrared imagery demonstrates reliability and environmental adaptability in adverse conditions. Unfortunately, infrared",
+            "match_score": 0.346
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Problem Formulation",
+            "section_type": "method",
+            "evidence_text": "In real-world thermal imaging, multiple degradations may occur simultaneously, resulting in a scarcity of high-quality training data. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial for infrared imaging. Adversarial formulation of degradation. We adhere to the adversarial learning paradigm to enhance",
+            "match_score": 0.331
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- We used the PyTorch framework to implement models on a single V100 GPU. The degradation model was optimized using SGD, while the enhancement model utilized Adam Optimizer. Learning rates \u03b3e and \u03b3g were set to 1e-4 and 2e-4. We only trained.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments - Single Degradation",
+              "section_type": "evaluation",
+              "evidence_text": "We used the PyTorch framework to implement models on a single V100 GPU. The degradation model was optimized using SGD, while the enhancement model utilized Adam Optimizer. Learning rates \u03b3e and \u03b3g were set to 1e-4 and 2e-4. We only trained on 50 images from",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Stripe noise restoration. We introduce seven competitive methods for comparison: MaskedDN, GF, SEID, WDNN, WFAF, UTV, and LRSID. Three remarkable advantages of our proposed method:",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments - Single Degradation",
+              "section_type": "evaluation",
+              "evidence_text": "We used the PyTorch framework to implement models on a single V100 GPU. The degradation model was optimized using SGD, while the enhancement model utilized Adam Optimizer. Learning rates \u03b3e and \u03b3g were set to 1e-4 and 2e-4. We only trained on 50 images from",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "1. Effectively restore inherent characteristics of infrared images with high data fidelity with the highest MI",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to effectively capture and convey temperature information, infrared imagery demonstrates reliability and environmental adaptability in adverse conditions. Unfortunately, infrared",
+              "match_score": 0.346
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4,
+        "optimizer_note": "compressed_for_readability"
+      },
+      {
+        "section_id": "dual_interaction_network",
+        "section_title": "Dual Interaction Network",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- We propose a dual interaction network, composed of paired operations, including scale transform and spiking-guided separation.",
+          "- Scale Transform Module (STM). Scale transform is widely leveraged for image restoration tasks, which can effectively enhance the spatial structure and remove noise and artifacts.",
+          "- Spiking-Guided Separation Module (SSM). We observe that the pixel intensity of degradation, such as infrared stripe noise, is typically higher than in other regions of"
+        ],
+        "visual_assets": [],
+        "design_role": "result",
+        "reader_question": "What evidence in Dual Interaction Network proves the method works?",
+        "visual_role": "none",
+        "importance_score": 0.53,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Dual Interaction Network",
+            "section_type": "method",
+            "evidence_text": "We propose a dual interaction network, composed of paired operations, including scale transform and spiking-guided separation. Scale Transform Module (STM). Scale transform is widely leveraged for image restoration tasks, which can effectively enhance the spatial structure and remove noise and artifacts. We construct a Scale",
+            "match_score": 1.0
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Infrared imaging plays a significant role in various visual perception tasks, such as multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to effectively capture and convey temperature information, infrared imagery demonstrates reliability and environmental adaptability in adverse conditions. Unfortunately, infrared",
+            "match_score": 0.404
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Experiments - Composited Degradation & Ablation",
+            "section_type": "evaluation",
+            "evidence_text": "Comparisons on Composited Degradation. We demonstrate effectiveness using widely-used benchmarks TNO and RoadScene, which encompass diverse composited degradation factors. We select representative state-of-the-art methods including UTV, SEID, LINF, and KXNet. The optimal MI and EN values indicate that our method effectively highlights thermal information in",
+            "match_score": 0.277
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- We propose a dual interaction network, composed of paired operations, including scale transform and spiking-guided separation.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Dual Interaction Network",
+              "section_type": "method",
+              "evidence_text": "We propose a dual interaction network, composed of paired operations, including scale transform and spiking-guided separation. Scale Transform Module (STM). Scale transform is widely leveraged for image restoration tasks, which can effectively enhance the spatial structure and remove noise and artifacts. We construct a Scale",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Scale Transform Module (STM). Scale transform is widely leveraged for image restoration tasks, which can effectively enhance the spatial structure and remove noise and artifacts. We construct a Scale Transform Module to further fine.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Dual Interaction Network",
+              "section_type": "method",
+              "evidence_text": "We propose a dual interaction network, composed of paired operations, including scale transform and spiking-guided separation. Scale Transform Module (STM). Scale transform is widely leveraged for image restoration tasks, which can effectively enhance the spatial structure and remove noise and artifacts. We construct a Scale",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Spiking-Guided Separation Module (SSM). We observe that the pixel intensity of degradation, such as infrared stripe noise, is typically higher than in other regions of the images. This type of noise usually results from inconsistencies or.",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Dual Interaction Network",
+              "section_type": "method",
+              "evidence_text": "We propose a dual interaction network, composed of paired operations, including scale transform and spiking-guided separation. Scale Transform Module (STM). Scale transform is widely leveraged for image restoration tasks, which can effectively enhance the spatial structure and remove noise and artifacts. We construct a Scale",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3,
+        "optimizer_note": "compressed_for_readability",
+        "repair_note": "moved_by_layout_safe_balancer_to_right"
+      }
+    ],
+    "poster_strategy": {}
+  }
+}

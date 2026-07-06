@@ -1,0 +1,47 @@
+{
+  "name": "llm_generated_scientific_poster_checklist",
+  "source": "llm_generated_diagnostic_not_official_gt",
+  "model": "qwen3.5-plus",
+  "checklist": [
+    {
+      "description": "The poster title clearly identifies the system name PhishAgent and the task of phishing detection.",
+      "max_score": 5
+    },
+    {
+      "description": "A system architecture diagram is present showing the Agent Core interacting with Online and Offline Knowledge Modules.",
+      "max_score": 5
+    },
+    {
+      "description": "The Multimodal Retriever component is visually explained indicating the use of both HTML text and Logo images for encoding.",
+      "max_score": 5
+    },
+    {
+      "description": "The methodology section distinguishes between Online search queries and Offline knowledge base retrieval mechanisms.",
+      "max_score": 5
+    },
+    {
+      "description": "Results section displays quantitative metrics such as detection accuracy or false positive rates in charts or tables.",
+      "max_score": 5
+    },
+    {
+      "description": "Efficiency or latency improvements are highlighted numerically compared to baseline methods like GEPAgent.",
+      "max_score": 5
+    },
+    {
+      "description": "Resilience against adversarial attacks is stated as a key finding or result category.",
+      "max_score": 5
+    },
+    {
+      "description": "Layout follows a logical visual flow from Problem Statement to Methodology then to Results.",
+      "max_score": 5
+    },
+    {
+      "description": "Text content is summarized in concise bullet points rather than dense paragraphs from the paper.",
+      "max_score": 5
+    },
+    {
+      "description": "The three main contributions including the Agent Retriever and Empirical Results are explicitly listed.",
+      "max_score": 5
+    }
+  ]
+}

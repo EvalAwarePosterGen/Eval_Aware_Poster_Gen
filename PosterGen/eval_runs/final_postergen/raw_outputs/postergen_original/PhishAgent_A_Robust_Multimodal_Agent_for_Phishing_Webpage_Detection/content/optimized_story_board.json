@@ -1,0 +1,112 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Phishing Threat Scale:** 1,077,501 reported attacks in Q4 2023 alone, contributing to nearly five million attacks throughout the year. U.S. businesses suffered losses exceeding $12.5 billion due to phishing in 2023.",
+          "\u2022 **Existing Approach Limitations:** Heuristic-based methods and blacklists are static and don't adapt to new phishing techniques. Reference-based approaches struggle with maintaining comprehensive knowledge bases.",
+          "\u2022 **MLLM Vulnerabilities:** Current MLLM-based approaches are susceptible to adversarial attacks and struggle with local brands due to limited unfamiliar information.",
+          "\u2022 **PhishAgent Solution:** Multimodal agent designed for low-latency phishing detection. Single iteration design reduces detection time from 10+ seconds to approximately 2.25 seconds.",
+          "\u2022 **Key Innovation:** Integration of both online and offline knowledge bases with MLLMs for comprehensive brand coverage and enhanced robustness."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Conventional Approaches:** Methods relying on heuristics, blacklists, and rule-based systems analyze webpage characteristics including URL, HTML structure, and suspicious keywords. These methods are static and depend on fixed criteria that fail to adjust to new phishing techniques.",
+          "\u2022 **Reference-based Approaches:** Compare target webpage information to known brand information using Brand Knowledge Base containing logos, aliases, and legitimate domains. Can become outdated and struggle to cover all brands comprehensively.",
+          "\u2022 **Search Engine-based Approaches:** Detect phishing by querying search engines with key descriptors from webpage content. Can lead to false positives as not all legitimate webpages are indexed or ranked highly.",
+          "\u2022 **LLM/MLLM-based Approaches:** Leverage advanced text and image processing capabilities using webpage URL, HTML content, and screenshots. Vulnerable to adversarial attacks and encounter difficulties with local brands.",
+          "\u2022 **Autonomous Agents:** GEPAgent demonstrated high accuracy but faced major drawback regarding execution time with average 10 seconds per sample, limiting practical deployment."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "multimodal_agent_architecture",
+        "section_title": "Multimodal Agent Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **System Overview:** PhishAgent consists of four main modules interconnected through the Agent Core for comprehensive phishing detection.",
+          "\u2022 **Preprocessing Module:** Extracts logo image, processes HTML to remove noninformative elements, and parses URL to extract domain for downstream processing.",
+          "\u2022 **Offline Knowledge-Based Module:** Retrieves brands from Brand Knowledge Base using multimodal retriever. Utilizes KnowPhish with approximately 20,000 potential phishing brands for comprehensive coverage.",
+          "\u2022 **Webpage Encoding:** Combines text and image encoders: E_W(w) = Norm(c_t^w * C_t(w.p_html) + c_i^w * C_i(w.logo)) for robust feature representation.",
+          "\u2022 **Brand Encoding:** E_B(b) = Norm(c_t^b * C_t(b.name \u2295 b.aka) + c_i^b * C_i(b.logo)) enables accurate brand matching through multimodal similarity.",
+          "\u2022 **Online Knowledge-Based Module:** Queries online sources using domain-based query for popularity evaluation and brand name-based query for webpage search. Combined results ensure comprehensive coverage.",
+          "\u2022 **Agent Core Components:** Multimodal Brand Extractor uses Text-based and Image-based extractors. Domain Checker verifies domain matches knowledge base. Target Brand Checker validates brand existence.",
+          "\u2022 **Recheck Procedure:** Reduces false negatives and enhances adversarial robustness through iterative verification of detection results.",
+          "\u2022 **Phishing Detection Logic:** Phishing = True if target brand recognized but domain doesn't match knowledge base from combined online and offline modules."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "experiments_and_results",
+        "section_title": "Experiments and Results",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Evaluation Datasets:** TR-OP dataset contains 4,000 samples with 2,000 phishing and 2,000 benign from OpenPhish and Tranco top 50k domains for benchmark evaluation.",
+          "\u2022 **Local Brand Testing:** SG-SCAN-1k includes 1,000 local Singapore webpages with 500 phishing and 500 benign samples for regional performance assessment.",
+          "\u2022 **Large-scale Validation:** TR-AP dataset provides 6,000 samples with 3,000 phishing and 3,000 benign from APWG for comprehensive evaluation.",
+          "\u2022 **Baseline Comparisons:** Evaluated against Phishpedia, PhishIntention, KPD, GEPAgent, and ChatPhishDetector for comprehensive performance benchmarking.",
+          "\u2022 **TR-OP Performance:** Achieves 96.10% accuracy versus 92.95% for GEPAgent and 95.80% for ChatPhish. F1 Score reaches 96.13% with 95.24% precision and 97.05% recall.",
+          "\u2022 **Inference Efficiency:** 2.25 seconds inference time compared to 12.35 seconds for GEPAgent, representing 5x speedup while maintaining higher accuracy.",
+          "\u2022 **Field Study Results:** PhishAgent detected 4,139 phishing webpages in SG-SCAN-unl versus only 681 by KnowPhish, demonstrating 6x improvement in detection capability.",
+          "\u2022 **Field Study Precision:** Maintains 95.10% precision slightly lower than KnowPhish 97.42% but achieves significant increase in total phishing detections.",
+          "\u2022 **Adversarial Robustness:** Tested against brand spoofing and brand obfuscation attacks. Greatest reduction approximately 4% from original performance under combined attacks.",
+          "\u2022 **Ablation Study Findings:** Removing Offline KB drops F1 to 94.83%. Removing Online KB critically drops F1 to 81.58%. Removing Image-based Extractor drops F1 to 85.88%."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "key_results",
+        "section_title": "Key Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Detection Accuracy:** PhishAgent achieves 96.10% accuracy on TR-OP dataset, outperforming GEPAgent by 3.15 percentage points with superior F1 score of 96.13%.",
+          "\u2022 **Speed Improvement:** 5x faster inference than previous agent-based approaches with 2.25 seconds versus 12.35 seconds for GEPAgent enabling real-time deployment.",
+          "\u2022 **Detection Scale:** Field study demonstrates 6x improvement in phishing webpage detection with 4,139 detected versus 681 by KnowPhish baseline system.",
+          "\u2022 **Adversarial Resistance:** Maintains robust performance with only approximately 4% reduction under combined brand spoofing and obfuscation attacks.",
+          "\u2022 **Component Criticality:** Online knowledge base proves essential with 15% F1 drop when removed. Image-based extractor critical for 10% F1 improvement.",
+          "\u2022 **Resource Efficiency:** Retriever requires only 1.6GB GPU memory enabling deployment in low-resource environments with external API reliance for MLLMs."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {
+      "optimization_approach": "conservative_expansion",
+      "target_utilization": "85-95%",
+      "adjustment_type": "within_column_text_expansion"
+    }
+  }
+}

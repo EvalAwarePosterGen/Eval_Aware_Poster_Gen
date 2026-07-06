@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.32,
+    "avg_understanding_accuracy": 0.52,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.32,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 2,
+                    "accuracy": 1.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "D",
+                    "reference": "Title of the poster"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Yonsei University logo at the top right"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Introduction section ('ViT's large model size imposes excessive energy')"
+                },
+                "Question 6": {
+                    "answer": "A",
+                    "reference": "Privacy Challenge & Motivation section ('Enables severe reconstruction attacks')"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Privacy Challenge & Motivation section ('due to lack of pooling layers')"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Introduction section ('Edge devices generate vast amounts of fresh data')"
+                },
+                "Question 9": {
+                    "answer": "C",
+                    "reference": "Introduction section ('DP-CutMixSL is a differentially private SL framework')"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Introduction section ('punching randomly selected patches')"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Introduction section (Contrast with FL 'excessive energy' implies SL efficiency)"
+                },
+                "Question 12": {
+                    "answer": "A",
+                    "reference": "Differential Privacy Analysis section ('DP-CutMix amplifies privacy...')"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Core Methodology Overview diagram (Shows patch-level mixing on smashed data)"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Introduction section ('injects random Gaussian noise')"
+                },
+                "Question 18": {
+                    "answer": "A",
+                    "reference": "Core Methodology Overview section ('Mixer generates random binary sequences')"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Core Methodology Overview section ('aggregated data')"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "A",
+                    "reference": "Differential Privacy Analysis section ('R\u00e9nyi Differential Privacy (RDP) bounds derived')"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "A",
+                    "reference": "Core Methodology Overview section diagram"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Differential Privacy Analysis section ('provides tighter bound than DP-SL')"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "A",
+                    "reference": "DP-CutMixSL Contribution section ('Patch-level randomized CutMix for inter-client interpolation')"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "B",
+                    "reference": "Privacy Challenge & Motivation section ('Enables severe reconstruction attacks')"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Title of the poster"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "Title of the poster"
+                }
+            },
+            "understanding_accuracy": 0.52,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "D",
+                    "reference": "Introduction section: 'Motivation: Privacy-Preserving Distributed ML for ViT.'"
+                },
+                "Question 2": {
+                    "answer": "B",
+                    "reference": "Title and Introduction section mention 'Vision Transformer' (ViT) as the focus architecture."
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "Introduction section: 'Federated learning (FL) keeps raw data locally...'"
+                },
+                "Question 4": {
+                    "answer": "C",
+                    "reference": "Title 'Split Learning' and Core Methodology Overview diagram showing model split between Client and Server."
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Introduction section: 'Edge devices generate vast amounts of fresh data.'"
+                },
+                "Question 6": {
+                    "answer": "D",
+                    "reference": "Introduction section: '...but ViT's large model size imposes excessive energy.'"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Privacy Challenge & Motivation section: 'ViT Privacy Risk: Split learning smashed data resembles raw inputs... Enables severe reconstruction attacks...'"
+                },
+                "Question 8": {
+                    "answer": "D",
+                    "reference": "Privacy Challenge & Motivation section: '...due to lack of pooling layers'"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Privacy Challenge & Motivation section: 'Split learning smashed data resembles raw inputs...'"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Privacy Challenge & Motivation and Title: Addresses 'Privacy Challenge' and 'Split Learning with Vision Transformer'."
+                },
+                "Question 11": {
+                    "answer": "A",
+                    "reference": "Introduction section: 'Motivation: Privacy-Preserving Distributed ML for ViT.'"
+                },
+                "Question 12": {
+                    "answer": "C",
+                    "reference": "Introduction section: 'Contributions: DP-CutMixSL is a differentially private SL framework with ViT via patch-level randomized CutMix.'"
+                },
+                "Question 13": {
+                    "answer": "C",
+                    "reference": "DP-CutMixSL Contribution section: 'Key Benefit: Amplifies differential privacy guarantees' and Differential Privacy Analysis: 'DP-CutMix amplifies privacy...'"
+                },
+                "Question 14": {
+                    "answer": "B",
+                    "reference": "Privacy Challenge & Motivation section: 'Existing Trade-off: Current methods sacrifice accuracy for privacy or vice versa'"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "DP-CutMixSL Contribution section: 'Core Innovation: Patch-level randomized CutMix for inter-client interpolation' implies finding the best scheme."
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Title and DP-CutMixSL Contribution section header."
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Introduction section: '...via patch-level randomized CutMix.'"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "DP-CutMixSL Contribution section: 'Core Innovation: Patch-level randomized CutMix for inter-client interpolation'"
+                },
+                "Question 19": {
+                    "answer": "D",
+                    "reference": "DP-CutMixSL Contribution section: 'Key Benefit: Amplifies differential privacy guarantees'"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Differential Privacy Analysis section: '...upper-bounded by DP-MixSL baseline' (MixSL uses Mixup)."
+                },
+                "Question 21": {
+                    "answer": "C",
+                    "reference": "Introduction section: 'Each device injects random Gaussian noise into smashed data...'"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "Introduction section: '...followed by punching randomly selected patches, yielding Cutout.'"
+                },
+                "Question 23": {
+                    "answer": "D",
+                    "reference": "Core Methodology Overview section: 'Patch-Level Mixing: Mixer generates random binary sequences...'"
+                },
+                "Question 24": {
+                    "answer": "A",
+                    "reference": "Core Methodology Overview diagram: 'Mixer' entity combines data from clients."
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Core Methodology Overview section: 'Mixer generates random binary sequences' (implies Bernoulli distribution for binary mask)."
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "D",
+                    "reference": "Differential Privacy Analysis section: 'Privacy Budget: ... provides tighter bound than DP-SL' and 'Key Benefit: Amplifies differential privacy guarantees'."
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "Introduction section: '...SL framework with ViT via patch-level randomized CutMix.' (ViT operates on patches)."
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Introduction section: '...punching randomly selected patches, yielding Cutout.' (Implies only fraction is shared/kept)."
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "A",
+                    "reference": "Privacy Challenge & Motivation section: 'Enables severe reconstruction attacks on edge devices'"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "A",
+                    "reference": "Title and Introduction section: 'Differentially Private CutMix for Split Learning with Vision Transformer' and 'Motivation: Privacy-Preserving Distributed ML for ViT.'"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Privacy Challenge & Motivation section: 'Existing Trade-off: Current methods sacrifice accuracy for privacy or vice versa'"
+                },
+                "Question 50": {
+                    "answer": "A",
+                    "reference": "Title: 'Differentially Private CutMix for Split Learning with Vision Transformer'"
+                }
+            }
+        }
+    }
+}

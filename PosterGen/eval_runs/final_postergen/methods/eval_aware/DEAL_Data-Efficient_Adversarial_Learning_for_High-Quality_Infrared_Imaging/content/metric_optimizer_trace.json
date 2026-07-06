@@ -1,0 +1,120 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.7583,
+    "top_candidates": [
+      {
+        "name": "trim_dense_text",
+        "action": {
+          "type": "compress_sections",
+          "section_ids": [
+            "introduction",
+            "problem_formulation",
+            "dual_interaction_network",
+            "experiments_single_degradation"
+          ]
+        },
+        "score": 0.7803,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.611,
+          "readability": 0.773,
+          "aesthetic_proxy": 0.5103
+        }
+      },
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "dual_interaction_network",
+          "from": "middle",
+          "to": "right"
+        },
+        "score": 0.7583,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.611,
+          "readability": 0.6264,
+          "aesthetic_proxy": 0.5103
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "dual_interaction_network",
+              "target_column": "right"
+            },
+            {
+              "section_id": "experiments_single_degradation",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.7583,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.611,
+          "readability": 0.6264,
+          "aesthetic_proxy": 0.5103
+        }
+      }
+    ],
+    "selected": "trim_dense_text",
+    "improvement": 0.022
+  },
+  {
+    "round": 2,
+    "current_score": 0.7803,
+    "top_candidates": [
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "dual_interaction_network",
+          "from": "middle",
+          "to": "right"
+        },
+        "score": 0.7803,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.611,
+          "readability": 0.773,
+          "aesthetic_proxy": 0.5103
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "dual_interaction_network",
+              "target_column": "right"
+            },
+            {
+              "section_id": "experiments_single_degradation",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.7803,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.611,
+          "readability": 0.773,
+          "aesthetic_proxy": 0.5103
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": 0.0
+  }
+]

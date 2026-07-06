@@ -1,0 +1,79 @@
+{
+  "section_keywords": {
+    "left_motivation": {
+      "bold_contrast": [
+        "scale-equivariance",
+        "anti-aliasing"
+      ],
+      "bold": [
+        "CNNs",
+        "discrete downsampling",
+        "equivariance error"
+      ],
+      "italic": [
+        "true"
+      ]
+    },
+    "left_background": {
+      "bold_contrast": [
+        "Nyquist Theorem",
+        "Scale-Consistency"
+      ],
+      "bold": [
+        "Anti-alias filter",
+        "discrete domain",
+        "high-frequency"
+      ],
+      "italic": [
+        "aliasing"
+      ]
+    },
+    "middle_core_method": {
+      "bold_contrast": [
+        "Fourier layers",
+        "Spatially local Fourier layers"
+      ],
+      "bold": [
+        "kernel freedom",
+        "frequency terms",
+        "Claim 1"
+      ],
+      "italic": [
+        "true"
+      ]
+    },
+    "abstract": {
+      "bold_contrast": [
+        "Fourier layers"
+      ],
+      "bold": [
+        "scale-equivariance",
+        "anti-aliasing",
+        "discrete domain"
+      ],
+      "italic": [
+        "truly"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "scale-equivariant"
+      ],
+      "bold": [
+        "image classification",
+        "semantic segmentation",
+        "multi-resolution"
+      ],
+      "italic": [
+        "truly"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 7,
+    "total_bold": 15,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

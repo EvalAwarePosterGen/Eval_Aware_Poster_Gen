@@ -1,0 +1,81 @@
+{
+  "section_keywords": {
+    "problem_motivation": {
+      "bold_contrast": [],
+      "bold": [
+        "Object pose estimation",
+        "provable guarantees",
+        "outliers"
+      ],
+      "italic": [
+        "arbitrarily"
+      ]
+    },
+    "conformal_theory": {
+      "bold_contrast": [],
+      "bold": [
+        "Inductive Conformal Prediction (ICP)",
+        "guaranteed coverage",
+        "exchangeability condition"
+      ],
+      "italic": [
+        "distribution"
+      ]
+    },
+    "core_method": {
+      "bold_contrast": [
+        "PURSE"
+      ],
+      "bold": [
+        "6D object pose",
+        "Groundtruth pose",
+        "probabilistic coverage"
+      ],
+      "italic": [
+        "iff"
+      ]
+    },
+    "ransag_algorithm": {
+      "bold_contrast": [
+        "RANSAG"
+      ],
+      "bold": [
+        "P3P",
+        "~100 valid samples",
+        "T=1000"
+      ],
+      "italic": [
+        "efficiently"
+      ]
+    },
+    "experimental_results": {
+      "bold_contrast": [],
+      "bold": [
+        "LineMOD Occlusion",
+        "~90%",
+        "~60%"
+      ],
+      "italic": [
+        "Empirical"
+      ]
+    },
+    "error_bound_validation": {
+      "bold_contrast": [],
+      "bold": [
+        "Bound Correctness",
+        "y=x diagonal",
+        "correctness guarantee"
+      ],
+      "italic": [
+        "never"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 2,
+    "total_bold": 18,
+    "total_italic": 6,
+    "sections_processed": 6,
+    "formatting_strategy": "Semantic-based highlighting with method names (PURSE, RANSAG) prioritized for contrast color as core novel contributions"
+  }
+}

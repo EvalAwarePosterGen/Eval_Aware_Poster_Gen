@@ -1,0 +1,85 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the scale-equivariance problem and anti-aliasing gap. Middle column details the Fourier-based solution and architecture. Right column validates zero equivariance-error and performance benchmarks.",
+      "space_utilization_approach": "Balanced visual distribution with 1 visual in Left, 1 in Middle, and 2 in Right to meet column constraints. Text density increased in"
+    },
+    "sections": [
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- In computer vision, models must adapt to changes in image resolution to effectively carry out tasks such as image segmentation; this is known as scale-equivariance. Recent works have made progress in developing scale-equivariant.",
+          "- To address this shortcoming, we directly formulate downscaling in the discrete domain with consideration of anti-aliasing. We propose a novel architecture based on Fourier layers to achieve truly scale-equivariant deep nets with absolute.",
+          "- Key contributions:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Scale-equivariance is crucial for computer vision tasks. For image classification, if an object is scaled, its label should remain the same (scale-invariant). For semantic segmentation, if an object is scaled, its mask should scale.",
+          "- Recent work on scale-equivariant convolutional networks achieves scale-equivariant convolution layers through weight-sharing and kernel resizing. However, these works formulate kernel resizing as a continuous operation and then discretize.",
+          "- The critical gap: prior works are not truly scale-equivariant in practice because they use continuous domain down-scaling operations without considering anti-aliasing. When performing down-scaling on discrete space, the Nyquist theorem."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "preliminaries",
+        "section_title": "Preliminaries",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Discrete Fourier Transform (DFT): Given input vector x \u2208 R^N, the DFT F: R^N \u2192 C^N has the form:",
+          "- X = F(x) where X[k] = (1/N) \u03a3(n=0 to N-1) x[n]e^(-j2\u03c0kn/N)",
+          "- The inverse DFT reconstructs x from X. By convolution property, circular convolution between x and kernel k can be represented as element-wise multiplication in Fourier domain: F(x \u229b k) = F(x) \u2299 F(k) = X \u2299 K"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "approach",
+        "section_title": "Approach",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Design Principle: From frequency perspective, ideal downsampling results in loss of higher frequency terms. If a feature's frequency terms depend on any higher frequency terms of input, it is not scale-equivariant.",
+          "- Claim 1: A deep net g is scale-equivariant if output frequency terms Y[k] = G\u0303_k(X[-k:k]) \u2200 k. Output frequency terms can only depend on input terms even lower in frequencies.",
+          "- Scale-Equivariant Fourier Networks:"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "experiments",
+        "section_title": "Experiments",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Datasets: MNIST-scale and STL10-scale following ideal downsampling theoretical setup. Also tested with non-ideal downsampling (Gaussian blur).",
+          "- Evaluation Metrics:",
+          "- Classification Accuracy"
+        ],
+        "visual_assets": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "and": "Phishing attacks cost businesses over $12.5 billion annually, driving the development of automated detection systems using knowledge bases and AI.",
+  "but": "Existing tools are often too slow, rely on outdated rules, or struggle against advanced manipulation tactics and local brand impersonation.",
+  "therefore": "We introduce PhishAgent, a multimodal agent achieving 96% accuracy in under 2.5 seconds by integrating diverse knowledge sources to robustly identify and block phishing attempts.",
+  "poster_hook": "Stop Phishing in 2 Seconds: High-Accuracy Defense Without the Delay.",
+  "key_impact": "Protects users and businesses from financial loss by enabling fast, reliable, and robust real-time webpage security.",
+  "meta": {
+    "poster_title": "PhishAgent: A Robust Multimodal Agent for Phishing Webpage Detection",
+    "authors": "T. Cao, C. Huang, Y. Li, H. Wang, A. He, N. Oo, B. Hooi"
+  }
+}

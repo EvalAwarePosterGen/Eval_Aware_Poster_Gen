@@ -1,0 +1,1118 @@
+{
+    "detail": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the title of the proposed method described in the text?",
+                "options": [
+                    "A. Neural Encoding and Decoding at Scale",
+                    "B. Foundation Model of the Brain",
+                    "C. Neural Data Transformer 2",
+                    "D. Multi-Session Neural Decoding"
+                ]
+            },
+            "Question 2": {
+                "question": "Which university is listed as affiliation number 1 for the authors?",
+                "options": [
+                    "A. The International Brain Laboratory",
+                    "B. University of Pennsylvania",
+                    "C. Columbia University",
+                    "D. Northwestern University"
+                ]
+            },
+            "Question 3": {
+                "question": "Which organization is listed as affiliation number 4?",
+                "options": [
+                    "A. Columbia University",
+                    "B. The International Brain Laboratory",
+                    "C. University of Pennsylvania",
+                    "D. Northwestern University"
+                ]
+            },
+            "Question 4": {
+                "question": "What is the domain of the correspondence email address provided?",
+                "options": [
+                    "A. northwestern.edu",
+                    "B. upenn.edu",
+                    "C. ibl.org",
+                    "D. columbia.edu"
+                ]
+            },
+            "Question 5": {
+                "question": "What limitation do current large-scale approaches have regarding neural activity and behavior?",
+                "options": [
+                    "A. focusing exclusively on single-animal models",
+                    "B. limiting their ability to capture the bidirectional relationship between neural activity and behavior",
+                    "C. preventing the use of Neuropixels probes for recording",
+                    "D. requiring unaligned data for pretraining"
+                ]
+            },
+            "Question 6": {
+                "question": "Systems neuroscience has experienced a revolution in data acquisition from what source?",
+                "options": [
+                    "A. standardized experimental pipelines",
+                    "B. automated tracking of behavior from video data",
+                    "C. brain-wide recordings using Neuropixels probes",
+                    "D. large-scale foundation models in natural language processing"
+                ]
+            },
+            "Question 7": {
+                "question": "Most preexisting large-scale modeling approaches are constrained by what nature?",
+                "options": [
+                    "A. their reliance on unaligned data",
+                    "B. their sequential VAE architecture",
+                    "C. their inability to use transformer blocks",
+                    "D. their task-specific nature"
+                ]
+            },
+            "Question 8": {
+                "question": "Overcoming the limitation of task-specific models will require multimodal models capable of what?",
+                "options": [
+                    "A. predicting neural activity from behavior only",
+                    "B. seamlessly translating between different modalities",
+                    "C. predicting behavior from neural activity only",
+                    "D. excluding neurons with firing rates less than 2 Hz"
+                ]
+            },
+            "Question 9": {
+                "question": "What is the acronym for the proposed method for simultaneous Neural Encoding and Decoding at Scale?",
+                "options": [
+                    "A. NDT2",
+                    "B. NEDS",
+                    "C. IBL",
+                    "D. POYO+"
+                ]
+            },
+            "Question 10": {
+                "question": "The approach leverages recent advances in self-supervised learning and what other field?",
+                "options": [
+                    "A. reduced rank regression",
+                    "B. brain-computer interfaces",
+                    "C. multimodal masked modeling",
+                    "D. generalized linear models"
+                ]
+            },
+            "Question 11": {
+                "question": "One contribution of this work is a unified modeling approach for encoding and decoding of behavior at scale that achieves what?",
+                "options": [
+                    "A. lower computational cost than linear models",
+                    "B. elimination of the need for fine-tuning",
+                    "C. state-of-the-art performance in both tasks",
+                    "D. exclusive focus on decoding tasks"
+                ]
+            },
+            "Question 12": {
+                "question": "Another contribution is a demonstration of emergent properties where pretrained NEDS produces embeddings that accurately predict what?",
+                "options": [
+                    "A. the brain regions in each session",
+                    "B. the stimulus appearance probability",
+                    "C. the wheel velocity outliers",
+                    "D. the animal's reaction time"
+                ]
+            },
+            "Question 13": {
+                "question": "Which dataset is used for all analyses in this paper?",
+                "options": [
+                    "A. FALCON benchmark",
+                    "B. Neural Latents Benchmark'21",
+                    "C. MC-RTT primate motor task dataset",
+                    "D. International Brain Laboratory (IBL) repeated site dataset"
+                ]
+            },
+            "Question 14": {
+                "question": "The dataset consists of Neuropixels recordings collected across how many adult mice?",
+                "options": [
+                    "A. 73 mice",
+                    "B. 225 mice",
+                    "C. 83 mice",
+                    "D. 10 mice"
+                ]
+            },
+            "Question 15": {
+                "question": "How is the neural activity binned in the dataset?",
+                "options": [
+                    "A. 10ms windows",
+                    "B. 100ms windows",
+                    "C. 20ms windows",
+                    "D. 50ms windows"
+                ]
+            },
+            "Question 16": {
+                "question": "How many task variables are used for the behavioral data?",
+                "options": [
+                    "A. Two task variables",
+                    "B. Five task variables",
+                    "C. Three task variables",
+                    "D. Four task variables"
+                ]
+            },
+            "Question 17": {
+                "question": "What is the key innovation of the NEDS approach?",
+                "options": [
+                    "A. the use of single-session models",
+                    "B. the use of linear regression baselines",
+                    "C. the use of unaligned data pretraining",
+                    "D. the use of multi-task-masking"
+                ]
+            },
+            "Question 18": {
+                "question": "The multi-task-masking strategy alternates between neural, behavioral, within-modality, and what other type of masking?",
+                "options": [
+                    "A. session masking",
+                    "B. cross-modal masking",
+                    "C. temporal masking",
+                    "D. spatial masking"
+                ]
+            },
+            "Question 19": {
+                "question": "NEDS is implemented as what type of architecture?",
+                "options": [
+                    "A. a multimodal transformer",
+                    "B. a variational autoencoder",
+                    "C. a recurrent neural network",
+                    "D. a generalized linear model"
+                ]
+            },
+            "Question 20": {
+                "question": "How are neural and behavioral data mapped to token sequences?",
+                "options": [
+                    "A. using modality-specific tokenizers",
+                    "B. using random projection matrices",
+                    "C. using fixed binary encodings",
+                    "D. using shared tokenizers"
+                ]
+            },
+            "Question 21": {
+                "question": "Neurons are excluded from the neural data if they have firing rates less than what value?",
+                "options": [
+                    "A. 5 Hz",
+                    "B. 20 Hz",
+                    "C. 2 Hz",
+                    "D. 10 Hz"
+                ]
+            },
+            "Question 22": {
+                "question": "The trial-length is fixed to what duration?",
+                "options": [
+                    "A. 10 seconds",
+                    "B. 2 seconds",
+                    "C. 5 seconds",
+                    "D. 1 second"
+                ]
+            },
+            "Question 23": {
+                "question": "The multi-session NEDS model is the largest model with approximately how many parameters in its transformer encoder?",
+                "options": [
+                    "A. 150 million parameters",
+                    "B. 6 million parameters",
+                    "C. 12 million parameters",
+                    "D. 3 million parameters"
+                ]
+            },
+            "Question 24": {
+                "question": "What is the value range for the Embedding Dimension hyperparameter?",
+                "options": [
+                    "A. [128, 256, 512]",
+                    "B. [512, 1024, 2048]",
+                    "C. [64, 128, 256]",
+                    "D. [256, 512, 1024]"
+                ]
+            },
+            "Question 25": {
+                "question": "What metric is used to measure neural reconstruction performance for encoding?",
+                "options": [
+                    "A. bits per spike (bps)",
+                    "B. single-trial R 2",
+                    "C. classification accuracy",
+                    "D. mean squared error"
+                ]
+            },
+            "Question 26": {
+                "question": "For choice and block prediction, what evaluation metric is used?",
+                "options": [
+                    "A. bits per spike",
+                    "B. single-trial R 2",
+                    "C. classification accuracy",
+                    "D. cross-entropy loss"
+                ]
+            },
+            "Question 27": {
+                "question": "For decoding wheel speed and motion energy, performance is quantified using what?",
+                "options": [
+                    "A. classification accuracy",
+                    "B. bits per spike",
+                    "C. single-trial R 2",
+                    "D. correlation coefficient"
+                ]
+            },
+            "Question 28": {
+                "question": "Brain region classification is evaluated using what method?",
+                "options": [
+                    "A. leave-one-out cross-validation",
+                    "B. 5-fold cross-validation",
+                    "C. holdout validation only",
+                    "D. 10-fold cross-validation"
+                ]
+            },
+            "Question 29": {
+                "question": "In the multi-session experiment, encoding improved by what percentage compared to single-session NEDS?",
+                "options": [
+                    "A. 24%",
+                    "B. 5%",
+                    "C. 11%",
+                    "D. 37%"
+                ]
+            },
+            "Question 30": {
+                "question": "In the multi-session experiment, decoding improved by what percentage range?",
+                "options": [
+                    "A. 11-37%",
+                    "B. 1-13%",
+                    "C. 4-11%",
+                    "D. 2-7%"
+                ]
+            },
+            "Question 31": {
+                "question": "What classification accuracy did multi-session NEDS achieve for brain region prediction?",
+                "options": [
+                    "A. 73%",
+                    "B. 90%",
+                    "C. 95%",
+                    "D. 83%"
+                ]
+            },
+            "Question 32": {
+                "question": "NEDS outperforms NDT2 by what percentage range across all decoding tasks?",
+                "options": [
+                    "A. 11-37%",
+                    "B. 20-50%",
+                    "C. 4-11%",
+                    "D. 1-13%"
+                ]
+            },
+            "Question 33": {
+                "question": "What does Figure 1A illustrate regarding the NEDS approach?",
+                "options": [
+                    "A. Brain region classification confusion matrix",
+                    "B. Multi-task-masking approach",
+                    "C. Multimodal transformer-based architecture",
+                    "D. Quantitative evaluation of single-session models"
+                ]
+            },
+            "Question 34": {
+                "question": "What does Figure 4A display regarding NEDS neuron embeddings?",
+                "options": [
+                    "A. A comparison of predicted trial-averaged firing rates",
+                    "B. A ranking of task variables for neural encoding",
+                    "C. A UMAP projection color-coded by distinct brain regions",
+                    "D. A scatterplot comparison of multi-session vs single-session"
+                ]
+            },
+            "Question 35": {
+                "question": "What does Figure 2C compare regarding single-session and multi-session NEDS?",
+                "options": [
+                    "A. Brain region classification performance",
+                    "B. Predicted wheel speed and whisker motion energy",
+                    "C. Single-trial variability for a neuron",
+                    "D. Predicted trial-averaged firing rates against ground truth"
+                ]
+            },
+            "Question 36": {
+                "question": "What emergent property do the learned embeddings exhibit without explicit training?",
+                "options": [
+                    "A. they are highly predictive of the brain regions in each recording",
+                    "B. they are highly predictive of the animal's age",
+                    "C. they are highly predictive of the session duration",
+                    "D. they are highly predictive of the task difficulty"
+                ]
+            },
+            "Question 37": {
+                "question": "How does NEDS performance compare to POYO+ and NDT2 after pretraining and fine-tuning?",
+                "options": [
+                    "A. NEDS achieves superior performance compared to these approaches",
+                    "B. NEDS performs similarly to POYO+ but worse than NDT2",
+                    "C. NEDS is only comparable on encoding tasks",
+                    "D. NEDS performs worse than both POYO+ and NDT2"
+                ]
+            },
+            "Question 38": {
+                "question": "POYO+ is restricted to which task?",
+                "options": [
+                    "A. decoding",
+                    "B. both encoding and decoding",
+                    "C. encoding",
+                    "D. self-supervised prediction only"
+                ]
+            },
+            "Question 39": {
+                "question": "NDT2 can be fine-tuned for decoding but not for what?",
+                "options": [
+                    "A. pretraining",
+                    "B. encoding",
+                    "C. classification",
+                    "D. regression"
+                ]
+            },
+            "Question 40": {
+                "question": "Which linear baseline is compared to NEDS in the single-session experiment?",
+                "options": [
+                    "A. standard linear regression",
+                    "B. support vector machine",
+                    "C. k-nearest neighbors",
+                    "D. random forest"
+                ]
+            },
+            "Question 41": {
+                "question": "The approach is described as a step towards what type of model?",
+                "options": [
+                    "A. a model for motor control only",
+                    "B. a specialized model for vision",
+                    "C. a foundation model of the brain",
+                    "D. a model for speech decoding"
+                ]
+            },
+            "Question 42": {
+                "question": "NEDS brings us closer to a foundation model of the brain at what resolution?",
+                "options": [
+                    "A. single-cell, single-spike resolution",
+                    "B. region-level resolution",
+                    "C. behavioral-level resolution",
+                    "D. population-level resolution"
+                ]
+            },
+            "Question 43": {
+                "question": "Altogether, the approach enables seamless translation between what two elements?",
+                "options": [
+                    "A. encoding and decoding metrics",
+                    "B. neural activity and behavior",
+                    "C. video data and audio data",
+                    "D. mice and monkeys"
+                ]
+            },
+            "Question 44": {
+                "question": "Looking ahead, extending the training paradigm to incorporate additional modalities presents what?",
+                "options": [
+                    "A. a computational constraint",
+                    "B. a redundant effort",
+                    "C. a promising direction",
+                    "D. a significant limitation"
+                ]
+            },
+            "Question 45": {
+                "question": "What is the first limitation mentioned regarding the data used for pretraining and evaluation?",
+                "options": [
+                    "A. we rely exclusively on video data",
+                    "B. we rely exclusively on human data",
+                    "C. we rely exclusively on unaligned data",
+                    "D. we rely exclusively on trial-aligned data"
+                ]
+            },
+            "Question 46": {
+                "question": "What is the second limitation mentioned regarding model optimization?",
+                "options": [
+                    "A. unable to predict brain regions",
+                    "B. unable to conduct extensive hyperparameter tuning",
+                    "C. unable to use transformer architectures",
+                    "D. unable to fine-tune on held-out animals"
+                ]
+            },
+            "Question 47": {
+                "question": "Future work could further investigate the nature of similarities between what?",
+                "options": [
+                    "A. different task variables",
+                    "B. specific brain regions",
+                    "C. different animal species",
+                    "D. different masking schemes"
+                ]
+            },
+            "Question 48": {
+                "question": "Pretraining NEDS with unaligned data could enhance what?",
+                "options": [
+                    "A. its computational speed",
+                    "B. its trial alignment",
+                    "C. its generalizability",
+                    "D. its parameter count"
+                ]
+            },
+            "Question 49": {
+                "question": "In the context of this work, what does neural encoding predict?",
+                "options": [
+                    "A. neural activity from behavior",
+                    "B. behavior from neural activity",
+                    "C. brain regions from embeddings",
+                    "D. task variables from choices"
+                ]
+            },
+            "Question 50": {
+                "question": "In the context of this work, what does neural decoding predict?",
+                "options": [
+                    "A. choices from task variables",
+                    "B. behavior from neural activity",
+                    "C. embeddings from brain regions",
+                    "D. neural activity from behavior"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "A. Neural Encoding and Decoding at Scale",
+            "Question 2": "C. Columbia University",
+            "Question 3": "B. The International Brain Laboratory",
+            "Question 4": "D. columbia.edu",
+            "Question 5": "B. limiting their ability to capture the bidirectional relationship between neural activity and behavior",
+            "Question 6": "C. brain-wide recordings using Neuropixels probes",
+            "Question 7": "D. their task-specific nature",
+            "Question 8": "B. seamlessly translating between different modalities",
+            "Question 9": "B. NEDS",
+            "Question 10": "C. multimodal masked modeling",
+            "Question 11": "C. state-of-the-art performance in both tasks",
+            "Question 12": "A. the brain regions in each session",
+            "Question 13": "D. International Brain Laboratory (IBL) repeated site dataset",
+            "Question 14": "C. 83 mice",
+            "Question 15": "C. 20ms windows",
+            "Question 16": "D. Four task variables",
+            "Question 17": "D. the use of multi-task-masking",
+            "Question 18": "B. cross-modal masking",
+            "Question 19": "A. a multimodal transformer",
+            "Question 20": "A. using modality-specific tokenizers",
+            "Question 21": "C. 2 Hz",
+            "Question 22": "B. 2 seconds",
+            "Question 23": "C. 12 million parameters",
+            "Question 24": "A. [128, 256, 512]",
+            "Question 25": "A. bits per spike (bps)",
+            "Question 26": "C. classification accuracy",
+            "Question 27": "C. single-trial R 2",
+            "Question 28": "B. 5-fold cross-validation",
+            "Question 29": "A. 24%",
+            "Question 30": "C. 4-11%",
+            "Question 31": "D. 83%",
+            "Question 32": "A. 11-37%",
+            "Question 33": "B. Multi-task-masking approach",
+            "Question 34": "C. A UMAP projection color-coded by distinct brain regions",
+            "Question 35": "D. Predicted trial-averaged firing rates against ground truth",
+            "Question 36": "A. they are highly predictive of the brain regions in each recording",
+            "Question 37": "A. NEDS achieves superior performance compared to these approaches",
+            "Question 38": "A. decoding",
+            "Question 39": "B. encoding",
+            "Question 40": "A. standard linear regression",
+            "Question 41": "C. a foundation model of the brain",
+            "Question 42": "A. single-cell, single-spike resolution",
+            "Question 43": "B. neural activity and behavior",
+            "Question 44": "C. a promising direction",
+            "Question 45": "D. we rely exclusively on trial-aligned data",
+            "Question 46": "B. unable to conduct extensive hyperparameter tuning",
+            "Question 47": "B. specific brain regions",
+            "Question 48": "C. its generalizability",
+            "Question 49": "A. neural activity from behavior",
+            "Question 50": "B. behavior from neural activity"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "B",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "C",
+            "Question 10": "C",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "D",
+            "Question 14": "D",
+            "Question 15": "D",
+            "Question 16": "D",
+            "Question 17": "E",
+            "Question 18": "E",
+            "Question 19": "E",
+            "Question 20": "E",
+            "Question 21": "F",
+            "Question 22": "F",
+            "Question 23": "F",
+            "Question 24": "F",
+            "Question 25": "G",
+            "Question 26": "G",
+            "Question 27": "G",
+            "Question 28": "G",
+            "Question 29": "H",
+            "Question 30": "H",
+            "Question 31": "H",
+            "Question 32": "H",
+            "Question 33": "I",
+            "Question 34": "I",
+            "Question 35": "I",
+            "Question 36": "I",
+            "Question 37": "J",
+            "Question 38": "J",
+            "Question 39": "J",
+            "Question 40": "J",
+            "Question 41": "K",
+            "Question 42": "K",
+            "Question 43": "K",
+            "Question 44": "K",
+            "Question 45": "L",
+            "Question 46": "L",
+            "Question 47": "L",
+            "Question 48": "L",
+            "Question 49": "M",
+            "Question 50": "M"
+        }
+    },
+    "understanding": {
+        "questions": {
+            "Question 1": {
+                "question": "What field has experienced a revolution in data acquisition according to the text?",
+                "options": [
+                    "A. Systems neuroscience",
+                    "B. Genomic sequencing",
+                    "C. Computational linguistics",
+                    "D. Quantum physics"
+                ]
+            },
+            "Question 2": {
+                "question": "What type of probes are mentioned for brain-wide recordings in the introduction?",
+                "options": [
+                    "A. Neuropixels probes",
+                    "B. fMRI scanners",
+                    "C. Calcium imaging sensors",
+                    "D. EEG electrodes"
+                ]
+            },
+            "Question 3": {
+                "question": "Which dataset is used for pretraining the NEDS method?",
+                "options": [
+                    "A. The Human Connectome Project",
+                    "B. The Allen Brain Atlas",
+                    "C. The MC-RTT primate dataset",
+                    "D. The International Brain Laboratory repeated site dataset"
+                ]
+            },
+            "Question 4": {
+                "question": "What type of animals were used in the IBL dataset described in the paper?",
+                "options": [
+                    "A. Humans",
+                    "B. Monkeys",
+                    "C. Rats",
+                    "D. Mice"
+                ]
+            },
+            "Question 5": {
+                "question": "What recent advancements facilitated the collection of massive neurobehavioral datasets?",
+                "options": [
+                    "A. Virtual reality and simulation",
+                    "B. Genetic editing and cloning",
+                    "C. Large-scale electrophysiology and video tracking",
+                    "D. Cloud computing and storage"
+                ]
+            },
+            "Question 6": {
+                "question": "What limitation do current large-scale approaches have regarding neural activity and behavior?",
+                "options": [
+                    "A. They require human subjects only",
+                    "B. They ignore temporal dynamics",
+                    "C. They focus exclusively on either encoding or decoding",
+                    "D. They cannot process video data"
+                ]
+            },
+            "Question 7": {
+                "question": "What does the task-specific nature of existing models limit?",
+                "options": [
+                    "A. The ability to capture the bidirectional relationship",
+                    "B. The ability to train on multiple sessions",
+                    "C. The ability to use transformer architectures",
+                    "D. The ability to process large datasets"
+                ]
+            },
+            "Question 8": {
+                "question": "What paradigm do traditional analyses of neural data often neglect?",
+                "options": [
+                    "A. Behavioral task variables",
+                    "B. Shared information between animals",
+                    "C. Individual neuron variability",
+                    "D. Temporal resolution of spikes"
+                ]
+            },
+            "Question 9": {
+                "question": "What is a limitation of the M-VAE approach mentioned in the related work?",
+                "options": [
+                    "A. Sequential VAE architecture poses scaling challenges",
+                    "B. It requires supervised labels for training",
+                    "C. It only works with human data",
+                    "D. It cannot handle discrete behaviors"
+                ]
+            },
+            "Question 10": {
+                "question": "What constraint do POYO+ and NDT2 share regarding tasks?",
+                "options": [
+                    "A. They require unaligned data",
+                    "B. They are task-specific",
+                    "C. They do not support fine-tuning",
+                    "D. They cannot use transformer encoders"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the primary goal of the NEDS method introduced in the paper?",
+                "options": [
+                    "A. To replace Neuropixels probes",
+                    "B. Simultaneous Neural Encoding and Decoding at Scale",
+                    "C. To predict protein structures",
+                    "D. To classify brain regions only"
+                ]
+            },
+            "Question 12": {
+                "question": "What relationship does NEDS aim to capture between neural activity and behavior?",
+                "options": [
+                    "A. The unidirectional relationship",
+                    "B. The bidirectional relationship",
+                    "C. The causal relationship only",
+                    "D. The genetic relationship"
+                ]
+            },
+            "Question 13": {
+                "question": "What does the study aim to bridge regarding neural activity and behavior?",
+                "options": [
+                    "A. The gap between theory and experiment",
+                    "B. The gap between encoding and decoding",
+                    "C. The gap between hardware and software",
+                    "D. The gap between mice and humans"
+                ]
+            },
+            "Question 14": {
+                "question": "What is the research question regarding latent representations in NEDS?",
+                "options": [
+                    "A. Whether they can replace video tracking",
+                    "B. Whether they reduce computational cost",
+                    "C. Whether they can predict animal weight",
+                    "D. Whether they exhibit emergent properties like predicting brain regions"
+                ]
+            },
+            "Question 15": {
+                "question": "What does the approach aim to enable regarding modalities?",
+                "options": [
+                    "A. Seamless translation between neural activity and behavior",
+                    "B. Separation of neural and behavioral data",
+                    "C. Reduction of data storage requirements",
+                    "D. Elimination of behavioral variables"
+                ]
+            },
+            "Question 16": {
+                "question": "What is the key innovation of the NEDS approach described in the methods?",
+                "options": [
+                    "A. Removal of session embeddings",
+                    "B. Use of linear regression models",
+                    "C. Novel multitask-masking strategy",
+                    "D. Exclusive use of decoding tasks"
+                ]
+            },
+            "Question 17": {
+                "question": "What does NEDS achieve compared to other large-scale models?",
+                "options": [
+                    "A. Lower computational cost",
+                    "B. State-of-the-art performance for both encoding and decoding",
+                    "C. Faster data acquisition",
+                    "D. Reduced need for pretraining"
+                ]
+            },
+            "Question 18": {
+                "question": "What emergent property do NEDS's learned embeddings exhibit?",
+                "options": [
+                    "A. They determine the task difficulty",
+                    "B. They identify the laboratory location",
+                    "C. They are highly predictive of brain regions",
+                    "D. They predict the animal's age"
+                ]
+            },
+            "Question 19": {
+                "question": "What does the work demonstrate regarding model capacity and data?",
+                "options": [
+                    "A. Performance scales with pretraining data and capacity",
+                    "B. Performance is independent of model size",
+                    "C. Capacity limits generalization",
+                    "D. Performance decreases with more data"
+                ]
+            },
+            "Question 20": {
+                "question": "What paradigm does NEDS represent for neurobehavioral modeling?",
+                "options": [
+                    "A. A new paradigm for large-scale modeling",
+                    "B. A restrictive paradigm for single sessions",
+                    "C. A obsolete paradigm for neural analysis",
+                    "D. A traditional paradigm for linear models"
+                ]
+            },
+            "Question 21": {
+                "question": "What strategy does NEDS use during training to learn conditional expectations?",
+                "options": [
+                    "A. Alternates between neural, behavioral, within-modality, and cross-modality masking",
+                    "B. Uses only neural masking for all tasks",
+                    "C. Relies on supervised labels for all tokens",
+                    "D. Trains encoding and decoding models separately"
+                ]
+            },
+            "Question 22": {
+                "question": "What architecture implements the NEDS model?",
+                "options": [
+                    "A. Convolutional Neural Network",
+                    "B. Recurrent Neural Network",
+                    "C. Multimodal transformer",
+                    "D. Support Vector Machine"
+                ]
+            },
+            "Question 23": {
+                "question": "How are neural and behavioral data mapped to token sequences in NEDS?",
+                "options": [
+                    "A. Using random projection matrices",
+                    "B. Using modality-specific tokenizers",
+                    "C. Using a shared tokenizer for all data",
+                    "D. Using manual feature engineering"
+                ]
+            },
+            "Question 24": {
+                "question": "What mechanism enables the model to capture dependencies within and across modalities?",
+                "options": [
+                    "A. Pooling operations",
+                    "B. Convolutional layers",
+                    "C. Dropout layers",
+                    "D. Self-attention mechanism"
+                ]
+            },
+            "Question 25": {
+                "question": "How does NEDS handle session-specific variations in the data?",
+                "options": [
+                    "A. By adding session embeddings to each token",
+                    "B. By training separate models for each session",
+                    "C. By ignoring session information",
+                    "D. By normalizing all data to zero mean"
+                ]
+            },
+            "Question 26": {
+                "question": "How does multi-session NEDS compare to single-session NEDS in performance?",
+                "options": [
+                    "A. It performs similarly on all tasks",
+                    "B. It performs worse on all tasks",
+                    "C. It consistently outperforms across all tasks",
+                    "D. It only outperforms on encoding tasks"
+                ]
+            },
+            "Question 27": {
+                "question": "What improvement does multi-session NEDS show in encoding compared to single-session?",
+                "options": [
+                    "A. Improves by 10%",
+                    "B. Improves by 5%",
+                    "C. Improves by 24%",
+                    "D. Improves by 50%"
+                ]
+            },
+            "Question 28": {
+                "question": "How does NEDS compare to POYO+ and NDT2 in decoding tasks?",
+                "options": [
+                    "A. It performs similarly to both",
+                    "B. It performs worse than both",
+                    "C. It outperforms them across all decoding tasks",
+                    "D. It only outperforms NDT2"
+                ]
+            },
+            "Question 29": {
+                "question": "What classification accuracy did multi-session NEDS achieve for brain regions?",
+                "options": [
+                    "A. 75%",
+                    "B. 50%",
+                    "C. 83%",
+                    "D. 65%"
+                ]
+            },
+            "Question 30": {
+                "question": "Which task variables explain a larger proportion of neural variance according to the results?",
+                "options": [
+                    "A. Movement-related variables like wheel speed",
+                    "B. Session-specific variables",
+                    "C. Cognition-related variables like choice",
+                    "D. Temporal variables only"
+                ]
+            },
+            "Question 31": {
+                "question": "What does Figure 2C compare regarding firing rates?",
+                "options": [
+                    "A. Firing rates across different laboratories",
+                    "B. Firing rates before and after surgery",
+                    "C. Different animal species firing rates",
+                    "D. Predicted trial-averaged firing rates against ground truth"
+                ]
+            },
+            "Question 32": {
+                "question": "What does the UMAP projection in Figure 4A show?",
+                "options": [
+                    "A. Neural activity over time",
+                    "B. Neuron embeddings color-coded by distinct brain regions",
+                    "C. Behavioral trajectories",
+                    "D. Model loss over epochs"
+                ]
+            },
+            "Question 33": {
+                "question": "What qualitative improvement is shown in Figure 2D?",
+                "options": [
+                    "A. Behavioral choice accuracy",
+                    "B. Single-trial variability predictions against ground truth",
+                    "C. Model parameter counts",
+                    "D. Average firing rates across sessions"
+                ]
+            },
+            "Question 34": {
+                "question": "What does the confusion matrix in Figure 4C reveal?",
+                "options": [
+                    "A. Differences between animal sexes",
+                    "B. Variability in task performance",
+                    "C. Errors in behavioral prediction",
+                    "D. Potential similarities between specific brain regions"
+                ]
+            },
+            "Question 35": {
+                "question": "What behavioral variables are predicted in the decoding task examples shown?",
+                "options": [
+                    "A. Sound production and vibration",
+                    "B. Wheel speed and whisker motion energy",
+                    "C. Eye movement and pupil dilation",
+                    "D. Heart rate and breathing"
+                ]
+            },
+            "Question 36": {
+                "question": "What does the work contribute to building regarding future models?",
+                "options": [
+                    "A. Foundation models for climate science",
+                    "B. Foundation models for language processing",
+                    "C. Foundation models that could drive innovations in brain-computer interfaces",
+                    "D. Foundation models for protein folding"
+                ]
+            },
+            "Question 37": {
+                "question": "What potential applications are mentioned for this work in the impact statement?",
+                "options": [
+                    "A. Transportation and logistics",
+                    "B. Finance and economics",
+                    "C. Agriculture and farming",
+                    "D. Neuroscience and neurotechnology"
+                ]
+            },
+            "Question 38": {
+                "question": "What does the approach bring us closer to regarding the brain?",
+                "options": [
+                    "A. A cure for neurological diseases",
+                    "B. A replacement for animal testing",
+                    "C. A complete map of all synapses",
+                    "D. A foundation model of the brain at single-cell, single-spike resolution"
+                ]
+            },
+            "Question 39": {
+                "question": "What future extension is suggested regarding modalities in the discussion?",
+                "options": [
+                    "A. Incorporating environmental temperature data",
+                    "B. Incorporating audio and speech data",
+                    "C. Incorporating local field potentials and electrophysiological features",
+                    "D. Incorporating genetic sequencing data"
+                ]
+            },
+            "Question 40": {
+                "question": "What does the work advance regarding neural activity and behavior?",
+                "options": [
+                    "A. Manual analysis techniques for small datasets",
+                    "B. Unimodal models for single animal analysis",
+                    "C. Linear models for static data",
+                    "D. Scalable, multimodal models improving understanding of their bidirectional relationship"
+                ]
+            },
+            "Question 41": {
+                "question": "What is a primary limitation regarding the data used for pretraining and evaluation?",
+                "options": [
+                    "A. Excessive model complexity",
+                    "B. Reliance exclusively on trial-aligned data",
+                    "C. Lack of behavioral variables",
+                    "D. Use of too many animal species"
+                ]
+            },
+            "Question 42": {
+                "question": "What constraint affected hyperparameter tuning for pretraining on all animals?",
+                "options": [
+                    "A. Lack of software tools",
+                    "B. Computational constraints",
+                    "C. Data privacy issues",
+                    "D. Limited animal availability"
+                ]
+            },
+            "Question 43": {
+                "question": "What is an exciting direction for future work regarding data alignment?",
+                "options": [
+                    "A. Pretraining NEDS with unaligned data",
+                    "B. Reducing data resolution",
+                    "C. Removing temporal information",
+                    "D. Using only aligned data"
+                ]
+            },
+            "Question 44": {
+                "question": "What future work could investigate regarding brain regions like LP and DG?",
+                "options": [
+                    "A. Their blood supply requirements",
+                    "B. Their physical distance in the brain",
+                    "C. Their evolutionary history",
+                    "D. Nature of similarities and their implications for multimodal sensory processing"
+                ]
+            },
+            "Question 45": {
+                "question": "What consideration is required for future extensions to human data?",
+                "options": [
+                    "A. Privacy, consent, and responsible use",
+                    "B. Increased model size only",
+                    "C. Faster hardware only",
+                    "D. Reduced data collection"
+                ]
+            },
+            "Question 46": {
+                "question": "What is the main conclusion about the multi-task-masking strategy?",
+                "options": [
+                    "A. It reduces model performance significantly",
+                    "B. It complicates the training process unnecessarily",
+                    "C. It is only useful for decoding tasks",
+                    "D. It enables NEDS to accurately perform both encoding and decoding"
+                ]
+            },
+            "Question 47": {
+                "question": "What does the study conclude about pretraining across animals?",
+                "options": [
+                    "A. It only helps with encoding tasks",
+                    "B. It has no effect on performance",
+                    "C. It degrades performance on heldout animals",
+                    "D. It improves both encoding and decoding performance on heldout animals"
+                ]
+            },
+            "Question 48": {
+                "question": "What is the take-home message regarding neuron embeddings?",
+                "options": [
+                    "A. They are random and uninformative",
+                    "B. They only work for single-session models",
+                    "C. They are highly predictive of brain regions without explicit training",
+                    "D. They require explicit brain region labels to be useful"
+                ]
+            },
+            "Question 49": {
+                "question": "What does NEDS introduce for modeling neural activity and behavior?",
+                "options": [
+                    "A. A single-modality paradigm",
+                    "B. A flexible and scalable paradigm",
+                    "C. A manual and labor-intensive paradigm",
+                    "D. A rigid and small-scale paradigm"
+                ]
+            },
+            "Question 50": {
+                "question": "What does the work demonstrate about task variables combined vs individual?",
+                "options": [
+                    "A. Combined variables cause overfitting",
+                    "B. There is no difference in performance",
+                    "C. Individual variables perform better",
+                    "D. Combined variables capture distinct information leading to higher performance"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "A. Systems neuroscience",
+            "Question 2": "A. Neuropixels probes",
+            "Question 3": "D. The International Brain Laboratory repeated site dataset",
+            "Question 4": "D. Mice",
+            "Question 5": "C. Large-scale electrophysiology and video tracking",
+            "Question 6": "D. They cannot process video data",
+            "Question 7": "C. The ability to use transformer architectures",
+            "Question 8": "A. Behavioral task variables",
+            "Question 9": "A. Sequential VAE architecture poses scaling challenges",
+            "Question 10": "D. They cannot use transformer encoders",
+            "Question 11": "B. Simultaneous Neural Encoding and Decoding at Scale",
+            "Question 12": "D. The genetic relationship",
+            "Question 13": "B. The gap between encoding and decoding",
+            "Question 14": "D. Whether they exhibit emergent properties like predicting brain regions",
+            "Question 15": "A. Seamless translation between neural activity and behavior",
+            "Question 16": "A. Removal of session embeddings",
+            "Question 17": "A. Lower computational cost",
+            "Question 18": "C. They are highly predictive of brain regions",
+            "Question 19": "A. Performance scales with pretraining data and capacity",
+            "Question 20": "C. A obsolete paradigm for neural analysis",
+            "Question 21": "A. Alternates between neural, behavioral, within-modality, and cross-modality masking",
+            "Question 22": "B. Recurrent Neural Network",
+            "Question 23": "A. Using random projection matrices",
+            "Question 24": "C. Dropout layers",
+            "Question 25": "C. By ignoring session information",
+            "Question 26": "D. It only outperforms on encoding tasks",
+            "Question 27": "C. Improves by 24%",
+            "Question 28": "D. It only outperforms NDT2",
+            "Question 29": "B. 50%",
+            "Question 30": "A. Movement-related variables like wheel speed",
+            "Question 31": "A. Firing rates across different laboratories",
+            "Question 32": "D. Model loss over epochs",
+            "Question 33": "B. Single-trial variability predictions against ground truth",
+            "Question 34": "D. Potential similarities between specific brain regions",
+            "Question 35": "C. Eye movement and pupil dilation",
+            "Question 36": "A. Foundation models for climate science",
+            "Question 37": "C. Agriculture and farming",
+            "Question 38": "D. A foundation model of the brain at single-cell, single-spike resolution",
+            "Question 39": "D. Incorporating genetic sequencing data",
+            "Question 40": "A. Manual analysis techniques for small datasets",
+            "Question 41": "B. Reliance exclusively on trial-aligned data",
+            "Question 42": "B. Computational constraints",
+            "Question 43": "C. Removing temporal information",
+            "Question 44": "A. Their blood supply requirements",
+            "Question 45": "A. Privacy, consent, and responsible use",
+            "Question 46": "D. It enables NEDS to accurately perform both encoding and decoding",
+            "Question 47": "D. It improves both encoding and decoding performance on heldout animals",
+            "Question 48": "B. They only work for single-session models",
+            "Question 49": "B. A flexible and scalable paradigm",
+            "Question 50": "D. Combined variables capture distinct information leading to higher performance"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "A",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "B",
+            "Question 10": "B",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "C",
+            "Question 14": "C",
+            "Question 15": "C",
+            "Question 16": "D",
+            "Question 17": "D",
+            "Question 18": "D",
+            "Question 19": "D",
+            "Question 20": "D",
+            "Question 21": "E",
+            "Question 22": "E",
+            "Question 23": "E",
+            "Question 24": "E",
+            "Question 25": "E",
+            "Question 26": "F",
+            "Question 27": "F",
+            "Question 28": "F",
+            "Question 29": "F",
+            "Question 30": "F",
+            "Question 31": "G",
+            "Question 32": "G",
+            "Question 33": "G",
+            "Question 34": "G",
+            "Question 35": "G",
+            "Question 36": "H",
+            "Question 37": "H",
+            "Question 38": "H",
+            "Question 39": "H",
+            "Question 40": "H",
+            "Question 41": "I",
+            "Question 42": "I",
+            "Question 43": "I",
+            "Question 44": "I",
+            "Question 45": "I",
+            "Question 46": "J",
+            "Question 47": "J",
+            "Question 48": "J",
+            "Question 49": "J",
+            "Question 50": "J"
+        }
+    }
+}

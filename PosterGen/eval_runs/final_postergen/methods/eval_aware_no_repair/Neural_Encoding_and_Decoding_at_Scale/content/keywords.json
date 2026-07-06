@@ -1,0 +1,65 @@
+{
+  "section_keywords": {
+    "introduction": {
+      "bold_contrast": [
+        "NEDS"
+      ],
+      "bold": [
+        "Neuropixels",
+        "large-scale models",
+        "self-supervised learning"
+      ],
+      "italic": [
+        "multimodal"
+      ]
+    },
+    "related_work": {
+      "bold_contrast": [],
+      "bold": [
+        "Neural encoding",
+        "Neural decoding",
+        "latent variable modeling"
+      ],
+      "italic": [
+        "complimentary"
+      ]
+    },
+    "methods": {
+      "bold_contrast": [
+        "NEDS",
+        "multi-task-masking"
+      ],
+      "bold": [
+        "IBL repeated site dataset",
+        "Neuropixels"
+      ],
+      "italic": [
+        "multimodal"
+      ]
+    },
+    "key_results": {
+      "bold_contrast": [],
+      "bold": [
+        "key results",
+        "evidence"
+      ],
+      "italic": []
+    },
+    "experiments_and_results": {
+      "bold_contrast": [],
+      "bold": [
+        "bits per spike",
+        "classification accuracy",
+        "single-trial R\u00b2"
+      ],
+      "italic": []
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 3,
+    "total_bold": 12,
+    "total_italic": 3,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

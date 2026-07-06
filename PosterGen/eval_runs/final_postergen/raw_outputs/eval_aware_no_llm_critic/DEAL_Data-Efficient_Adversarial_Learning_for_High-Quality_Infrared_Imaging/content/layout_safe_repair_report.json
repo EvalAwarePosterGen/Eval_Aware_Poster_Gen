@@ -1,0 +1,54 @@
+{
+  "status": "complete",
+  "proposal_count": 1,
+  "accepted": [],
+  "rejected": [
+    {
+      "action": "move_section",
+      "section_id": "dual_network",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.7192,
+        "layout_health": 0.0,
+        "overflow_count": 4,
+        "column_utilization": {
+          "left": 1.2411,
+          "middle": 0.5358,
+          "right": 0.9902
+        }
+      }
+    }
+  ],
+  "rescue_actions": [
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "dual_network",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    },
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "dual_network",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    }
+  ],
+  "pre_repair": {
+    "overall_score": 0.7531,
+    "layout_health": 0.1694,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 0.5997,
+      "middle": 1.1772,
+      "right": 0.9902
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.8722,
+    "layout_health": 0.7612,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.5997,
+      "middle": 1.0116,
+      "right": 0.9902
+    }
+  }
+}

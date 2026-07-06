@@ -1,0 +1,92 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Neural Data Revolution:** Systems neuroscience now captures brain-wide recordings via Neuropixels probes and automated behavior tracking from video data, enabling multi-animal, multimodal datasets.",
+          "\u2022 **NEDS Solution:** We propose Neural Encoding and Decoding at Scale (NEDS), a transformer-based model using multi-task-masking to jointly capture neural-behavior relationships for both encoding and decoding."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "\u2022 **Task-Specific Limitation:** Existing large-scale models (POYO+, NDT2) focus exclusively on either encoding or decoding, limiting bidirectional neural-behavior modeling capabilities."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "discussion",
+        "section_title": "Discussion",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **State-of-the-Art Performance:** NEDS surpasses POYO+ and NDT2 on IBL dataset with 73-animal pretraining, achieving superior encoding and decoding performance.",
+          "\u2022 **Emergent Properties:** Learned neuron embeddings predict brain regions without explicit training, advancing toward foundation models at single-cell resolution."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "methods",
+        "section_title": "Methods",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Multi-Task-Masking Innovation:** NEDS alternates between neural, behavioral, within-modality, and cross-modal masking during training, unifying encoding and decoding in one framework.",
+          "\u2022 **Dataset:** IBL repeated site dataset with Neuropixels recordings from 83 mice across 5 brain regions. Training on 73 animals, holding out 10 for evaluation with 27,380 neurons.",
+          "\u2022 **Architecture:** Modality-specific tokenization maps neural (20ms bins) and behavioral data (whisker motion, wheel speed, choice, block prior) to tokens for shared transformer encoder.",
+          "\u2022 **Training:** Poisson loss for neural activity, MSE for continuous behavior, cross-entropy for discrete behaviors with random masking schemes sampled per sequence."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "experiments_and_results",
+        "section_title": "Experiments and Results",
+        "column_assignment": "right",
+        "vertical_priority": "middle",
+        "importance_level": 1,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Evaluation Setup:** NEDS evaluated on 10 held-out animals with trials split into training (70%), validation (10%), and test (20%) sets using co-bps and R\u00b2 metrics.",
+          "\u2022 **Multi-session Gains:** Pretraining on 73 sessions improves encoding by 24% and decoding by 4-11% compared to single-session NEDS across all tasks.",
+          "\u2022 **Baseline Comparison:** NEDS outperforms NDT2 by 11-37% and POYO+ by 1-13% on decoding tasks, while uniquely supporting both encoding and decoding.",
+          "\u2022 **Brain Region Classification:** Multi-session NEDS embeddings achieve 83% accuracy predicting brain regions without explicit training, showing clear separability in UMAP projections."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {
+      "optimization_approach": "conservative_within_column",
+      "left_column_action": "aggressive_text_reduction",
+      "middle_column_action": "minimal_text_expansion",
+      "right_column_action": "minimal_text_expansion",
+      "target_utilization": "80-90%"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "1": {
+    "caption": "Figure 1. An example of ELO score. The error bar represents\nthe standard deviation and the error line represents the difference\nbetween the maximum or minimum value and the mean value. The\nline chart represents the ELO scores estimated from the records of\nthe specific annotator.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/assets/figure-1.png",
+    "width": 617,
+    "height": 408,
+    "aspect": 1.5122549019607843
+  },
+  "2": {
+    "caption": "Figure 2. The traditional iterative ELO method and our proposed\nam-ELO method based on MLE.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/assets/figure-2.png",
+    "width": 617,
+    "height": 359,
+    "aspect": 1.7186629526462396
+  },
+  "3": {
+    "caption": "Figure 3. The result of each LLMs on different evaluation method. Specifically, the line chart represents the normalized ELO scores\u2191\n(ranging from 0 to 1) of each LLM under different evaluation methods. The bar chart represents the Loss\u2193 (log-likelihood function) of\neach LLM's match records under different evaluation methods.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/assets/figure-3.png",
+    "width": 1277,
+    "height": 536,
+    "aspect": 2.3824626865671643
+  },
+  "4": {
+    "caption": "Figure 5. The Loss and Consistency of the evaluation method at\neach epoch on the Chatbot dataset.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/assets/figure-4.png",
+    "width": 619,
+    "height": 297,
+    "aspect": 2.0841750841750843
+  },
+  "5": {
+    "caption": "Figure 6. This figure contains four line charts and four scatter plots, corresponding to the ELO score consistency under the four types of\nperturbation, as well as the changes in annotator abilities obtained from am-ELO as the level of perturbation increases.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/assets/figure-5.png",
+    "width": 1289,
+    "height": 530,
+    "aspect": 2.4320754716981132
+  },
+  "6": {
+    "caption": "Figure 7. The line chart of F1-score for outlier detection at different\nthresholds under the four types of perturbation.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/postergen_original/am-ELO_A_Stable_Framework_for_Arena-based_LLM_Evaluation/assets/figure-6.png",
+    "width": 557,
+    "height": 482,
+    "aspect": 1.1556016597510372
+  }
+}

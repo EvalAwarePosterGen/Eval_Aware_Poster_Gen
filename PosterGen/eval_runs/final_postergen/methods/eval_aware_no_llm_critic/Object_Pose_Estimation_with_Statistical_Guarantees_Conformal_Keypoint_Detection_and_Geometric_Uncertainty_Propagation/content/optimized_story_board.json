@@ -1,0 +1,599 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem motivation (left) \u2192 Core methodology with PURSE framework (middle) \u2192 Experimental validation with error bounds (right)",
+      "space_utilization_approach": "Distribute 3 available visuals strategically across columns with text-heavy sections compensating for visual-light areas. Figure_1 anchors middle column, Figure_2 supports theory on left, Figure_3 validates results on right.",
+      "column_balance_rationale": "Left column builds theoretical foundation (2 sections), middle column presents core innovation (2 sections with key visual), right column demonstrates empirical validation (2 sections). Height distribution: 15% + 47% + 33% = 95% of available visual space utilized efficiently."
+    },
+    "sections": [
+      {
+        "section_id": "problem_motivation",
+        "section_title": "Problem & Motivation",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Safety-Critical Gap:** Object pose estimation lacks provable guarantees",
+          "- \u25e6 Keypoints can be arbitrarily wrong (outliers)",
+          "- \u25e6 Nonconvex optimization fails without notice"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Opens left column with problem context, establishes motivation before technical content. No visual needed as text effectively communicates the research gap.",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Problem & Motivation establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision with applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. The two-stage pipeline detects semantic keypoints first, then computes object pose by solving Perspective-n-Points (PnP) optimization. Safety-critical applications call for provably",
+            "match_score": 0.737
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.316
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Image-based Object Pose Estimation: - Single-stage: Template matching, deep learning (PoseNet, PoseCNN) directly regress poses. Challenges include nonlinearity of 3D rotations, addressed via classification or better rotation representations. - Two-stage: Establish 2D-3D correspondences then solve PnP. Early methods used handcrafted features; learned correspondences now predominant",
+            "match_score": 0.211
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Safety-Critical Gap:** Object pose estimation lacks provable guarantees",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+              "match_score": 0.316
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Keypoints can be arbitrarily wrong (outliers)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision with applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. The two-stage pipeline detects semantic keypoints first, then computes object pose by solving Perspective-n-Points (PnP) optimization. Safety-critical applications call for provably",
+              "match_score": 0.737
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Nonconvex optimization fails without notice",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_2",
+              "section_name": "Introduction",
+              "section_type": "foundation",
+              "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision with applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. The two-stage pipeline detects semantic keypoints first, then computes object pose by solving Perspective-n-Points (PnP) optimization. Safety-critical applications call for provably",
+              "match_score": 0.737
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0
+      },
+      {
+        "section_id": "conformal_theory",
+        "section_title": "Conformal Prediction Theory",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Inductive Conformal Prediction (ICP):** Provides set predictions with guaranteed coverage",
+          "- \u25e6 P[y \u2208 F^\u03b5(x)] \u2265 1-\u03b5 without distribution assumptions",
+          "- \u25e6 Requires only exchangeability condition (weaker than independence)"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates Beta distribution of conditional coverage converging to 1-\u03b5 as calibration set size increases",
+            "placement_rationale": "Supports theoretical foundation in left column, demonstrates statistical validity of ICP framework before applying to keypoints"
+          }
+        ],
+        "spatial_rationale": "Completes left column with theoretical background. Figure_2 (47% height) provides visual anchor for statistical guarantees that underpin the entire method.",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Conformal Prediction Theory establish?",
+        "visual_role": "supporting",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Image-based Object Pose Estimation: - Single-stage: Template matching, deep learning (PoseNet, PoseCNN) directly regress poses. Challenges include nonlinearity of 3D rotations, addressed via classification or better rotation representations. - Two-stage: Establish 2D-3D correspondences then solve PnP. Early methods used handcrafted features; learned correspondences now predominant",
+            "match_score": 0.474
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Inductive Conformal Prediction",
+            "section_type": "method",
+            "evidence_text": "Given dataset {zi = (xi, yi)} with observations and labels drawn i.i.d. from unknown distribution, inductive conformal prediction (ICP) provides set prediction F^\u03b5(x) parameterized by error rate 0 < \u03b5 < 1, such that: P[y_{l+1} \u2208 F^\u03b5(x_{l+1})] \u2265 1-\u03b5 The prediction set guarantees to contain",
+            "match_score": 0.421
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_8",
+            "section_name": "Conclusions",
+            "section_type": "foundation",
+            "evidence_text": "Applied inductive conformal prediction to conformalize heatmap predictions as circular or elliptical prediction sets guaranteeing probabilistic coverage of groundtruth keypoints. Propagated uncertainty in keypoints to object pose to form PURSE. Designed RANSAG to sample from PURSE and compute average pose. Used SDP relaxations to bound",
+            "match_score": 0.368
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "supporting",
+            "evidence_text": "Figure 2. Beta distribution of the conditional coverage in (5) with\n\u270f = 0.1 and different n. Notice how the conditional probability\nbecomes more concentrated around 1  \u270f when n increases.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Inductive Conformal Prediction (ICP):** Provides set predictions with guaranteed coverage",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Inductive Conformal Prediction",
+              "section_type": "method",
+              "evidence_text": "Given dataset {zi = (xi, yi)} with observations and labels drawn i.i.d. from unknown distribution, inductive conformal prediction (ICP) provides set prediction F^\u03b5(x) parameterized by error rate 0 < \u03b5 < 1, such that: P[y_{l+1} \u2208 F^\u03b5(x_{l+1})] \u2265 1-\u03b5 The prediction set guarantees to contain",
+              "match_score": 0.421
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 P[y \u2208 F^\u03b5(x)] \u2265 1-\u03b5 without distribution assumptions",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Inductive Conformal Prediction",
+              "section_type": "method",
+              "evidence_text": "Given dataset {zi = (xi, yi)} with observations and labels drawn i.i.d. from unknown distribution, inductive conformal prediction (ICP) provides set prediction F^\u03b5(x) parameterized by error rate 0 < \u03b5 < 1, such that: P[y_{l+1} \u2208 F^\u03b5(x_{l+1})] \u2265 1-\u03b5 The prediction set guarantees to contain",
+              "match_score": 0.421
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Requires only exchangeability condition (weaker than independence)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Related Work",
+              "section_type": "foundation",
+              "evidence_text": "Image-based Object Pose Estimation: - Single-stage: Template matching, deep learning (PoseNet, PoseCNN) directly regress poses. Challenges include nonlinearity of 3D rotations, addressed via classification or better rotation representations. - Two-stage: Establish 2D-3D correspondences then solve PnP. Early methods used handcrafted features; learned correspondences now predominant",
+              "match_score": 0.474
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1
+      },
+      {
+        "section_id": "core_method",
+        "section_title": "Core Method: PURSE",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Pose UnceRtainty SEt (PURSE):** Propagates keypoint uncertainty to 6D object pose",
+          "- \u25e6 Groundtruth pose belongs to PURSE iff keypoints belong to ICP set",
+          "- \u25e6 Nonconvex set with guaranteed probabilistic coverage"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Complete workflow: heatmap detections \u2192 prediction sets \u2192 PURSE \u2192 average pose \u2192 error bounds",
+            "placement_rationale": "MANDATORY key visual placement. Anchors entire poster in middle column top, shows complete pipeline from input to uncertainty quantification",
+            "is_key_visual": true
+          }
+        ],
+        "spatial_rationale": "CRITICAL section with importance_level=1. Contains mandatory key_visual (figure_1) at middle column top priority. This is the poster's central contribution.",
+        "design_role": "method",
+        "reader_question": "How does Core Method: PURSE explain the core technical idea?",
+        "visual_role": "key_visual",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Geometric Uncertainty Propagation",
+            "section_type": "method",
+            "evidence_text": "Unify prediction sets as: F^\u03b5(x) = {y \u2208 Y | (yk - \u03bck)^T \u039bk (yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE): Proposition 3: Groundtruth pose s_gt belongs to PURSE if and only if groundtruth keypoints belong to ICP set: S^\u03b5 = {s",
+            "match_score": 0.626
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.526
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_8",
+            "section_name": "Conclusions",
+            "section_type": "foundation",
+            "evidence_text": "Applied inductive conformal prediction to conformalize heatmap predictions as circular or elliptical prediction sets guaranteeing probabilistic coverage of groundtruth keypoints. Propagated uncertainty in keypoints to object pose to form PURSE. Designed RANSAG to sample from PURSE and compute average pose. Used SDP relaxations to bound",
+            "match_score": 0.526
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "key_visual",
+            "evidence_text": "Figure 1. Probabilistically correct object pose estimation. Given (a) an input image and heatmap detections of the object semantic\nkeypoints, our method first conformalizes the heatmaps into (b) circular or elliptical prediction sets that guarantee probabilistic coverage\nof the groundtruth keypoints (e.g., 90%). Our method then propagates the uncertainty in the keypoints to the object pose, forming (c) a\nPose UnceRtainty SEt (PURSE) that contains the groundtruth pose with the same probability. We develop RANdom SAmple averaGing\n(RANSAG) to sample from PURSE and generate (d) an average pose, and apply semidefinite relaxation to compute (e) worst-case error\nbounds: the blue duck attains the worst rotation error w.r.t. the (average pose) yellow duck; the red duck attains the worst translation error.\nCode available: https://github.com/NVlabs/ConformalKeypoint.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Pose UnceRtainty SEt (PURSE):** Propagates keypoint uncertainty to 6D object pose",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_1",
+              "visual_role": "key_visual",
+              "evidence_text": "Figure 1. Probabilistically correct object pose estimation. Given (a) an input image and heatmap detections of the object semantic\nkeypoints, our method first conformalizes the heatmaps into (b) circular or elliptical prediction sets that guarantee probabilistic coverage\nof the groundtruth keypoints (e.g., 90%). Our method then propagates the uncertainty in the keypoints to the object pose, forming (c) a\nPose UnceRtainty SEt (PURSE) that contains the groundtruth pose with the same probability. We develop RANdom SAmple averaGing\n(RANSAG) to sample from PURSE and generate (d) an average pose, and apply semidefinite relaxation to compute (e) worst-case error\nbounds: the blue duck attains the worst rotation error w.r.t. the (average pose) yellow duck; the red duck attains the worst translation error.\nCode available: https://github.com/NVlabs/ConformalKeypoint.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Groundtruth pose belongs to PURSE iff keypoints belong to ICP set",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Unify prediction sets as: F^\u03b5(x) = {y \u2208 Y | (yk - \u03bck)^T \u039bk (yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE): Proposition 3: Groundtruth pose s_gt belongs to PURSE if and only if groundtruth keypoints belong to ICP set: S^\u03b5 = {s",
+              "match_score": 0.626
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Nonconvex set with guaranteed probabilistic coverage",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_1",
+              "visual_role": "key_visual",
+              "evidence_text": "Figure 1. Probabilistically correct object pose estimation. Given (a) an input image and heatmap detections of the object semantic\nkeypoints, our method first conformalizes the heatmaps into (b) circular or elliptical prediction sets that guarantee probabilistic coverage\nof the groundtruth keypoints (e.g., 90%). Our method then propagates the uncertainty in the keypoints to the object pose, forming (c) a\nPose UnceRtainty SEt (PURSE) that contains the groundtruth pose with the same probability. We develop RANdom SAmple averaGing\n(RANSAG) to sample from PURSE and generate (d) an average pose, and apply semidefinite relaxation to compute (e) worst-case error\nbounds: the blue duck attains the worst rotation error w.r.t. the (average pose) yellow duck; the red duck attains the worst translation error.\nCode available: https://github.com/NVlabs/ConformalKeypoint.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 2
+      },
+      {
+        "section_id": "ransag_algorithm",
+        "section_title": "RANSAG Algorithm",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **RANdom SAmple averaGing:** Samples from PURSE efficiently",
+          "- \u25e6 Analogous to RANSAC, leverages P3P minimal solver",
+          "- \u25e6 Typically returns ~100 valid samples with T=1000 trials"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes middle column with algorithmic details. Text-heavy to balance figure_1 above. Explains how PURSE is sampled and bounds are computed.",
+        "design_role": "method",
+        "reader_question": "How does RANSAG Algorithm explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.73,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Geometric Uncertainty Propagation",
+            "section_type": "method",
+            "evidence_text": "Unify prediction sets as: F^\u03b5(x) = {y \u2208 Y | (yk - \u03bck)^T \u039bk (yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE): Proposition 3: Groundtruth pose s_gt belongs to PURSE if and only if groundtruth keypoints belong to ICP set: S^\u03b5 = {s",
+            "match_score": 0.889
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.333
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision with applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. The two-stage pipeline detects semantic keypoints first, then computes object pose by solving Perspective-n-Points (PnP) optimization. Safety-critical applications call for provably",
+            "match_score": 0.167
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **RANdom SAmple averaGing:** Samples from PURSE efficiently",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Unify prediction sets as: F^\u03b5(x) = {y \u2208 Y | (yk - \u03bck)^T \u039bk (yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE): Proposition 3: Groundtruth pose s_gt belongs to PURSE if and only if groundtruth keypoints belong to ICP set: S^\u03b5 = {s",
+              "match_score": 0.889
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Analogous to RANSAC, leverages P3P minimal solver",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Unify prediction sets as: F^\u03b5(x) = {y \u2208 Y | (yk - \u03bck)^T \u039bk (yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE): Proposition 3: Groundtruth pose s_gt belongs to PURSE if and only if groundtruth keypoints belong to ICP set: S^\u03b5 = {s",
+              "match_score": 0.889
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Typically returns ~100 valid samples with T=1000 trials",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_6",
+              "section_name": "Geometric Uncertainty Propagation",
+              "section_type": "method",
+              "evidence_text": "Unify prediction sets as: F^\u03b5(x) = {y \u2208 Y | (yk - \u03bck)^T \u039bk (yk - \u03bck) \u2264 1, \u2200k} Pose UnceRtainty SEt (PURSE): Proposition 3: Groundtruth pose s_gt belongs to PURSE if and only if groundtruth keypoints belong to ICP set: S^\u03b5 = {s",
+              "match_score": 0.889
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3
+      },
+      {
+        "section_id": "experimental_results",
+        "section_title": "Experimental Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Dataset:** LineMOD Occlusion with 1214 test images (8 objects), 200 for calibration",
+          "- \u2022 **Empirical Coverage:** ~90% at \u03b5=0.1, ~60% at \u03b5=0.4 (within \u00b15% of theoretical 1-\u03b5)",
+          "- \u2022 **Coverage Validation:** PURSE contains groundtruth according to user-specified probability"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Shows empirical coverage (left) and worst-case error bounds for rotation/translation (middle/right)",
+            "placement_rationale": "Primary results visual for right column. Demonstrates both coverage guarantees and bound correctness in single comprehensive figure"
+          }
+        ],
+        "spatial_rationale": "Opens right column with main experimental validation. Figure_3 (33% height) provides critical evidence that theoretical guarantees hold in practice.",
+        "design_role": "result",
+        "reader_question": "What evidence in Experimental Results proves the method works?",
+        "visual_role": "main_results",
+        "importance_score": 0.89,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Experiments",
+            "section_type": "evaluation",
+            "evidence_text": "Tested on LineMOD Occlusion (LM-O) dataset with 1214 test images (8 objects), 200 for calibration. Implementation: T=1000 in RANSAG; OpenGV for P3P/PnP; SDP relaxations in Matlab. RANSAG runtime <1 second; SDP computation ~8 seconds. Exchangeability: LM-O dataset collection ensures uniform pose space sampling (at most",
+            "match_score": 0.6
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision with applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. The two-stage pipeline detects semantic keypoints first, then computes object pose by solving Perspective-n-Points (PnP) optimization. Safety-critical applications call for provably",
+            "match_score": 0.55
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.4
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_3",
+            "visual_role": "main_results",
+            "evidence_text": "Figure 3. Empirical coverage (left) and worst-case error bounds (middle: rotation, right: translation). Top: \u270f = 0.1, bottom: \u270f = 0.4. For\nmiddle and right columns, x-axis represents the worst-case error bounds computed from (12), y-axis represents the actual error between\naverage pose and groundtruth pose. The area below the diagonal y = x indicates correctness of the bounds (i.e., bound  error), and points\nthat are closer to the diagonal from below indicate tighter bounds (perfect if precisely lie on the diagonal). Blue circles plot cases where\nthe PURSE covers the groundtruth pose and red squares plot cases were the PURSE does not cover the groundtruth. Notice that blue circles\nnever cross the diagonal and our bounds are correct when the PURSE contains the pose (which holds with 1  \u270f marginal probability).\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Dataset:** LineMOD Occlusion with 1214 test images (8 objects), 200 for calibration",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Experiments",
+              "section_type": "evaluation",
+              "evidence_text": "Tested on LineMOD Occlusion (LM-O) dataset with 1214 test images (8 objects), 200 for calibration. Implementation: T=1000 in RANSAG; OpenGV for P3P/PnP; SDP relaxations in Matlab. RANSAG runtime <1 second; SDP computation ~8 seconds. Exchangeability: LM-O dataset collection ensures uniform pose space sampling (at most",
+              "match_score": 0.6
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 **Empirical Coverage:** ~90% at \u03b5=0.1, ~60% at \u03b5=0.4 (within \u00b15% of theoretical 1-\u03b5)",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_3",
+              "visual_role": "main_results",
+              "evidence_text": "Figure 3. Empirical coverage (left) and worst-case error bounds (middle: rotation, right: translation). Top: \u270f = 0.1, bottom: \u270f = 0.4. For\nmiddle and right columns, x-axis represents the worst-case error bounds computed from (12), y-axis represents the actual error between\naverage pose and groundtruth pose. The area below the diagonal y = x indicates correctness of the bounds (i.e., bound  error), and points\nthat are closer to the diagonal from below indicate tighter bounds (perfect if precisely lie on the diagonal). Blue circles plot cases where\nthe PURSE covers the groundtruth pose and red squares plot cases were the PURSE does not cover the groundtruth. Notice that blue circles\nnever cross the diagonal and our bounds are correct when the PURSE contains the pose (which holds with 1  \u270f marginal probability).\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u2022 **Coverage Validation:** PURSE contains groundtruth according to user-specified probability",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_3",
+              "visual_role": "main_results",
+              "evidence_text": "Figure 3. Empirical coverage (left) and worst-case error bounds (middle: rotation, right: translation). Top: \u270f = 0.1, bottom: \u270f = 0.4. For\nmiddle and right columns, x-axis represents the worst-case error bounds computed from (12), y-axis represents the actual error between\naverage pose and groundtruth pose. The area below the diagonal y = x indicates correctness of the bounds (i.e., bound  error), and points\nthat are closer to the diagonal from below indicate tighter bounds (perfect if precisely lie on the diagonal). Blue circles plot cases where\nthe PURSE covers the groundtruth pose and red squares plot cases were the PURSE does not cover the groundtruth. Notice that blue circles\nnever cross the diagonal and our bounds are correct when the PURSE contains the pose (which holds with 1  \u270f marginal probability).\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4
+      },
+      {
+        "section_id": "error_bound_validation",
+        "section_title": "Error Bound Validation",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Bound Correctness:** When PURSE covers groundtruth, bounds always larger than actual errors",
+          "- \u25e6 Never cross y=x diagonal (never underestimate)",
+          "- \u25e6 Blue circles never violate correctness guarantee"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes right column with detailed bound analysis. Text-heavy to complement figure_3 above. Emphasizes correctness guarantee and practical implications.",
+        "design_role": "result",
+        "reader_question": "What evidence in Error Bound Validation proves the method works?",
+        "visual_role": "none",
+        "importance_score": 0.73,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Experiments",
+            "section_type": "evaluation",
+            "evidence_text": "Tested on LineMOD Occlusion (LM-O) dataset with 1214 test images (8 objects), 200 for calibration. Implementation: T=1000 in RANSAG; OpenGV for P3P/PnP; SDP relaxations in Matlab. RANSAG runtime <1 second; SDP computation ~8 seconds. Exchangeability: LM-O dataset collection ensures uniform pose space sampling (at most",
+            "match_score": 0.619
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+            "match_score": 0.333
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Estimating object poses from images is a fundamental problem in computer vision with applications in augmented reality, autonomous driving, robotic manipulation, and space robotics. The two-stage pipeline detects semantic keypoints first, then computes object pose by solving Perspective-n-Points (PnP) optimization. Safety-critical applications call for provably",
+            "match_score": 0.333
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Bound Correctness:** When PURSE covers groundtruth, bounds always larger than actual errors",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "The two-stage object pose estimation paradigm first detects semantic keypoints on the image and then estimates the 6D pose by minimizing reprojection errors. Despite performing well on standard benchmarks, existing techniques offer no provable guarantees on the quality and uncertainty of the estimation. In this",
+              "match_score": 0.333
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Never cross y=x diagonal (never underestimate)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Experiments",
+              "section_type": "evaluation",
+              "evidence_text": "Tested on LineMOD Occlusion (LM-O) dataset with 1214 test images (8 objects), 200 for calibration. Implementation: T=1000 in RANSAG; OpenGV for P3P/PnP; SDP relaxations in Matlab. RANSAG runtime <1 second; SDP computation ~8 seconds. Exchangeability: LM-O dataset collection ensures uniform pose space sampling (at most",
+              "match_score": 0.619
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Blue circles never violate correctness guarantee",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Experiments",
+              "section_type": "evaluation",
+              "evidence_text": "Tested on LineMOD Occlusion (LM-O) dataset with 1214 test images (8 objects), 200 for calibration. Implementation: T=1000 in RANSAG; OpenGV for P3P/PnP; SDP relaxations in Matlab. RANSAG runtime <1 second; SDP computation ~8 seconds. Exchangeability: LM-O dataset collection ensures uniform pose space sampling (at most",
+              "match_score": 0.619
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "right",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 5
+      }
+    ]
+  }
+}

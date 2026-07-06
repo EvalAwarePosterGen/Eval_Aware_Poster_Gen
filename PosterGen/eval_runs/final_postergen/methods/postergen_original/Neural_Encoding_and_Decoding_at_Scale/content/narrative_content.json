@@ -1,0 +1,11 @@
+{
+  "and": "Recent advances allow large-scale modeling of neural activity and behavior across many animals. Current approaches successfully predict neural activity from behavior or behavior from neural activity.",
+  "but": "However, these models focus exclusively on one direction, either encoding or decoding. This limits their ability to capture the full bidirectional relationship between brain and behavior.",
+  "therefore": "We introduce NEDS, a multimodal model enabling simultaneous Neural Encoding and Decoding at Scale. NEDS achieves state-of-the-art performance on 83 animals and reveals emergent brain region mappings without explicit training.",
+  "poster_hook": "NEDS: A Unified Foundation Model for Neural Encoding and Decoding at Scale.",
+  "key_impact": "Enables seamless translation between brain and behavior, accelerating brain-computer interfaces and foundational neuroscience discovery.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

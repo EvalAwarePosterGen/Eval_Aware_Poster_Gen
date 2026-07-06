@@ -1,0 +1,82 @@
+{
+    "2": {
+        "caption": "Table 1: Dataset statistics for grammar book subsets, in lines and space-separated tokens.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-2.png",
+        "width": 813,
+        "height": 456,
+        "figure_size": 370728,
+        "figure_aspect": 1.7828947368421053
+    },
+    "3": {
+        "caption": "Table 2: Translation results for eng \u21cc kgv with Gemini , Llama-Instruct ( L-I ) and fine-tuned ( L-ft ), and prompt tokens counted with NLTK's tokenizer (Bird et al., 2009). Highest BOOKpara scores are underlined, highest overall are bolded . Grey rows indicate settings with data other than the book's parallel data; - indicates tests ruled out by context length. *W4W tests are not run with Gemini but are included for comparison. The subset of the book's parallel sentences almost matches or outperforms the whole grammar book, while its grammatical explanations perform poorly.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-3.png",
+        "width": 1723,
+        "height": 1488,
+        "figure_size": 2563824,
+        "figure_aspect": 1.1579301075268817
+    },
+    "4": {
+        "caption": "Table 3: Translation results for eng \u21cc npi and eng \u21cc gug with Gemini and Llama-I . Best BOOKpara (white rows) scores are underlined, best overall are bolded ; - indicates tests ruled out by context length. While BOOKall and BOOKnon-para decrease performance from 0-SHOT, BOOKpara has a neutral or positive effect into and from npi respectively, with a similar trend seen for gug .",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-4.png",
+        "width": 1824,
+        "height": 636,
+        "figure_size": 1160064,
+        "figure_aspect": 2.8679245283018866
+    },
+    "5": {
+        "caption": "Table 4: Translation results for eng \u21cc kgv with NLLB , an MT model, fine-tuned on PARAbook data; equivalent in-context learning results with Gemini are shown for comparison. Fine-tuned NLLB achieves competitive results with an LLM given the same parallel data, especially into kgv .",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-5.png",
+        "width": 1098,
+        "height": 438,
+        "figure_size": 480924,
+        "figure_aspect": 2.506849315068493
+    },
+    "6": {
+        "caption": "Table 5: IGT prediction results in kgv for supervised baselines and Gemini settings. Our TYP + BOOKpara prompt achieves the highest morpheme accuracy and high scores on other metrics, while BOOKall performs poorly overall.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-6.png",
+        "width": 1831,
+        "height": 652,
+        "figure_size": 1193812,
+        "figure_aspect": 2.808282208588957
+    },
+    "10": {
+        "caption": "Table 6: CHRF++ and BLEU scores of Gemini zero-shot tests on the translated 100-example kgv test set, plus our best kgv results.Table 7: An extract of our typological feature prompt TYP constructed from Grambank data, specifying features and descriptions for both source ( kgv ) and target ( eng ) languages where available.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-10.png",
+        "width": 1542,
+        "height": 356,
+        "figure_size": 548952,
+        "figure_aspect": 4.331460674157303
+    },
+    "11": {
+        "caption": "Table 8: Excerpts from various prompt settings for kgv -eng translation. All prompts also include the text from the 0-SHOT setting.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-11.png",
+        "width": 1916,
+        "height": 2948,
+        "figure_size": 5648368,
+        "figure_aspect": 0.649932157394844
+    },
+    "12": {
+        "caption": "Table 9: Test set OOV type counts and type coverage, plus token counts, for all prompt settings in eng \u21cc kgv translation.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-12.png",
+        "width": 1716,
+        "height": 1242,
+        "figure_size": 2131272,
+        "figure_aspect": 1.3816425120772946
+    },
+    "13": {
+        "caption": "Table 10: Translation results for eng \u21cc kgv with Gemini , Llama base, and NLLB , fine-tuned on the preprocessed PARAbook data. We observe tuning a translation model is more effective than tuning an LLM (whether pretrained or already instruction-tuned) in this setting.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-13.png",
+        "width": 1594,
+        "height": 339,
+        "figure_size": 540366,
+        "figure_aspect": 4.702064896755163
+    },
+    "14": {
+        "caption": "Table 11: Examples of source, target, and predicted outputs for 0-SHOT, 5*-SHOT, BOOK { all/p/ \u00ac p } settings, in kgv -eng translation with Gemini .",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book/Can_LLMs_Really_Learn_to_Translate_a_Low-Resource_Language_from_One_Grammar_Book-table-14.png",
+        "width": 1964,
+        "height": 2997,
+        "figure_size": 5886108,
+        "figure_aspect": 0.655321988655322
+    }
+}

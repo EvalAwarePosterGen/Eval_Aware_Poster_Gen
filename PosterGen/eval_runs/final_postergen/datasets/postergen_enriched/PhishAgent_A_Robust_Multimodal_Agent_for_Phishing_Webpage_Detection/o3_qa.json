@@ -1,0 +1,1118 @@
+{
+    "detail": {
+        "questions": {
+            "Question 1": {
+                "question": "What is the title of the research paper presented in the document?",
+                "options": [
+                    "A. PhishAgent: A Robust Unimodal Agent for Phishing Webpage Detection",
+                    "B. PhishAgent: A Robust Multimodal Agent for Spam Email Detection",
+                    "C. PhishAgent: A Robust Multimodal Agent for Phishing Webpage Detection",
+                    "D. PhishAgent: A Single Modal Agent for Phishing Webpage Detection"
+                ]
+            },
+            "Question 2": {
+                "question": "Who is listed as the Corresponding Author in the document?",
+                "options": [
+                    "A. Yuexin Li",
+                    "B. Chengyu Huang",
+                    "C. Tri Cao",
+                    "D. Bryan Hooi"
+                ]
+            },
+            "Question 3": {
+                "question": "Which institution is listed as affiliation number 1 for the authors?",
+                "options": [
+                    "A. NCS Cyber Special Ops-R&D",
+                    "B. Stanford University",
+                    "C. National University of Singapore",
+                    "D. Massachusetts Institute of Technology"
+                ]
+            },
+            "Question 4": {
+                "question": "How many authors are listed on the title of the paper?",
+                "options": [
+                    "A. 5 authors",
+                    "B. 8 authors",
+                    "C. 6 authors",
+                    "D. 7 authors"
+                ]
+            },
+            "Question 5": {
+                "question": "According to the Anti-Phishing Working Group, how many phishing attacks were reported in the fourth quarter of 2023?",
+                "options": [
+                    "A. 1,500,000",
+                    "B. 1,000,000",
+                    "C. 1,077,501",
+                    "D. 900,000"
+                ]
+            },
+            "Question 6": {
+                "question": "What amount of losses did U.S. businesses suffer due to phishing in 2023 according to the FBI?",
+                "options": [
+                    "A. $12.5 billion",
+                    "B. $10.3 billion",
+                    "C. $8.5 billion",
+                    "D. $15.2 billion"
+                ]
+            },
+            "Question 7": {
+                "question": "What is a notable limitation of conventional heuristic-based methods mentioned in the text?",
+                "options": [
+                    "A. They require too much GPU memory",
+                    "B. They are too expensive to run",
+                    "C. They are often static and not up-to-date",
+                    "D. They cannot process images"
+                ]
+            },
+            "Question 8": {
+                "question": "What significant limitation did GEPAgent exhibit regarding execution time?",
+                "options": [
+                    "A. Taking over 10 seconds per sample",
+                    "B. Taking over 1 minute per sample",
+                    "C. Taking over 20 seconds per sample",
+                    "D. Taking over 5 seconds per sample"
+                ]
+            },
+            "Question 9": {
+                "question": "What is the first main contribution listed in the summary of the work?",
+                "options": [
+                    "A. PhishAgent",
+                    "B. Empirical Results",
+                    "C. Threat Model",
+                    "D. Multi-modal Retriever"
+                ]
+            },
+            "Question 10": {
+                "question": "What is the second main contribution listed in the summary of the work?",
+                "options": [
+                    "A. PhishAgent",
+                    "B. Multi-modal Retriever",
+                    "C. Empirical Results",
+                    "D. Agent Core"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the third main contribution listed in the summary of the work?",
+                "options": [
+                    "A. PhishAgent",
+                    "B. Empirical Results",
+                    "C. Multi-modal Retriever",
+                    "D. Dataset Collection"
+                ]
+            },
+            "Question 12": {
+                "question": "What is the goal of the Offline Knowledge-Based Module?",
+                "options": [
+                    "A. To extract logos from the webpage",
+                    "B. To retrieve brands from the Brand Knowledge Base",
+                    "C. To make the final phishing decision",
+                    "D. To query search engines for domain popularity"
+                ]
+            },
+            "Question 13": {
+                "question": "How many datasets are utilized for the main phishing detection experiments?",
+                "options": [
+                    "A. Four datasets",
+                    "B. Three datasets",
+                    "C. Five datasets",
+                    "D. Two datasets"
+                ]
+            },
+            "Question 14": {
+                "question": "How many samples does the TR-OP dataset contain?",
+                "options": [
+                    "A. 6,000 samples",
+                    "B. 1,000 samples",
+                    "C. 10,000 samples",
+                    "D. 4,000 samples"
+                ]
+            },
+            "Question 15": {
+                "question": "How many webpages does the SG-SCAN-1k dataset contain?",
+                "options": [
+                    "A. 2,000 webpages",
+                    "B. 4,000 webpages",
+                    "C. 1,000 webpages",
+                    "D. 500 webpages"
+                ]
+            },
+            "Question 16": {
+                "question": "How many samples does the TR-AP dataset contain?",
+                "options": [
+                    "A. 3,000 samples",
+                    "B. 4,000 samples",
+                    "C. 6,000 samples",
+                    "D. 5,000 samples"
+                ]
+            },
+            "Question 17": {
+                "question": "How many main modules does PhishAgent consist of?",
+                "options": [
+                    "A. Two main modules",
+                    "B. Five main modules",
+                    "C. Three main modules",
+                    "D. Four main modules"
+                ]
+            },
+            "Question 18": {
+                "question": "Which module functions as the central module responsible for making decisions?",
+                "options": [
+                    "A. Preprocessing Module",
+                    "B. Agent Core",
+                    "C. Online Knowledge-Based Module",
+                    "D. Offline Knowledge-Based Module"
+                ]
+            },
+            "Question 19": {
+                "question": "Which encoders are used to produce the combined webpage encoding?",
+                "options": [
+                    "A. CLIP text encoder and CLIP image encoder",
+                    "B. LSTM text encoder and CNN image encoder",
+                    "C. BERT text encoder and ResNet image encoder",
+                    "D. Transformer text encoder and VGG image encoder"
+                ]
+            },
+            "Question 20": {
+                "question": "What are the two distinct query types used in the Online Knowledge-Based Module?",
+                "options": [
+                    "A. Domain-based query and brand name-based query",
+                    "B. URL-based query and IP-based query",
+                    "C. Text-based query and image-based query",
+                    "D. Keyword-based query and domain-based query"
+                ]
+            },
+            "Question 21": {
+                "question": "How many main components does the Agent Core consist of?",
+                "options": [
+                    "A. Five main components",
+                    "B. Four main components",
+                    "C. Three main components",
+                    "D. Two main components"
+                ]
+            },
+            "Question 22": {
+                "question": "How much GPU memory does the retriever require?",
+                "options": [
+                    "A. 2.4GB",
+                    "B. 0.8GB",
+                    "C. 1.6GB",
+                    "D. 3.2GB"
+                ]
+            },
+            "Question 23": {
+                "question": "How many iterations of interaction does PhishAgent designed to use?",
+                "options": [
+                    "A. Zero iterations",
+                    "B. Two iterations",
+                    "C. Multiple iterations",
+                    "D. Only one such iteration"
+                ]
+            },
+            "Question 24": {
+                "question": "How many potential phishing brands does KnowPhish include?",
+                "options": [
+                    "A. Around 20,000",
+                    "B. Around 15,000",
+                    "C. Around 25,000",
+                    "D. Around 10,000"
+                ]
+            },
+            "Question 25": {
+                "question": "Which metrics are presented in Table 1 for performance comparison?",
+                "options": [
+                    "A. Accuracy, F1, Precision, Recall, Energy",
+                    "B. Accuracy, F1, Precision, Recall, Memory",
+                    "C. Accuracy, F1, Precision, Recall, Cost",
+                    "D. Accuracy, F1, Precision, Recall, Time"
+                ]
+            },
+            "Question 26": {
+                "question": "Which metrics are reported in Table 2 for the field study?",
+                "options": [
+                    "A. #P, #TP, Accuracy, Time",
+                    "B. #P, #TP, Precision, Time",
+                    "C. #P, #TP, F1, Time",
+                    "D. #P, #TP, Recall, Time"
+                ]
+            },
+            "Question 27": {
+                "question": "Which metric is primarily shown in Table 3 for adversarial robustness?",
+                "options": [
+                    "A. Accuracy",
+                    "B. Recall",
+                    "C. F1 Score",
+                    "D. Precision"
+                ]
+            },
+            "Question 28": {
+                "question": "What accuracy did PhishAgent achieve on the TR-OP dataset?",
+                "options": [
+                    "A. 96.1",
+                    "B. 94.87%",
+                    "C. 92.95%",
+                    "D. 95.3%"
+                ]
+            },
+            "Question 29": {
+                "question": "What was the average inference time for PhishAgent on the TR-OP dataset?",
+                "options": [
+                    "A. 12.35s",
+                    "B. 2.25s",
+                    "C. 2.54s",
+                    "D. 2.43s"
+                ]
+            },
+            "Question 30": {
+                "question": "What accuracy did PhishAgent attain on the TR-AP dataset?",
+                "options": [
+                    "A. 92.05%",
+                    "B. 96.1%",
+                    "C. 94.12%",
+                    "D. 94.87%"
+                ]
+            },
+            "Question 31": {
+                "question": "What precision did PhishAgent demonstrate on the SG-SCAN-1k dataset?",
+                "options": [
+                    "A. 97.3%",
+                    "B. 95.3",
+                    "C. 93.2%",
+                    "D. 94.12%"
+                ]
+            },
+            "Question 32": {
+                "question": "How many phishing webpages did PhishAgent detect in the field study?",
+                "options": [
+                    "A. 4,139",
+                    "B. 681",
+                    "C. 5,236",
+                    "D. 3,936"
+                ]
+            },
+            "Question 33": {
+                "question": "What does Figure 1 provide an overview of?",
+                "options": [
+                    "A. Our phishing detector, PhishAgent",
+                    "B. Our multimodal retriever",
+                    "C. Our training process",
+                    "D. Our threat model"
+                ]
+            },
+            "Question 34": {
+                "question": "What does Figure 2 illustrate?",
+                "options": [
+                    "A. Our threat model",
+                    "B. Our multimodal retriever",
+                    "C. Our phishing detector, PhishAgent",
+                    "D. Our ablation study"
+                ]
+            },
+            "Question 35": {
+                "question": "What is the input to the Image-based Brand Extractor (IBE)?",
+                "options": [
+                    "A. Solely the screenshot",
+                    "B. The processed HTML",
+                    "C. The domain name",
+                    "D. The top k brands"
+                ]
+            },
+            "Question 36": {
+                "question": "What was the execution time for GEPAgent on the TR-OP dataset in Table 1?",
+                "options": [
+                    "A. 12.35s",
+                    "B. 10.63s",
+                    "C. 2.25s",
+                    "D. 6.93s"
+                ]
+            },
+            "Question 37": {
+                "question": "What was the accuracy when removing the Online Knowledge-based Module in the ablation study?",
+                "options": [
+                    "A. 96.1%",
+                    "B. 95.95%",
+                    "C. 81.58%",
+                    "D. 94.83%"
+                ]
+            },
+            "Question 38": {
+                "question": "What was the accuracy when removing the Image-based Brand Extractor in the ablation study?",
+                "options": [
+                    "A. 96.1%",
+                    "B. 94.83%",
+                    "C. 95.5%",
+                    "D. 85.88%"
+                ]
+            },
+            "Question 39": {
+                "question": "How many phishing webpages were detected by KnowPhish in the field study?",
+                "options": [
+                    "A. 54",
+                    "B. 699",
+                    "C. 4,139",
+                    "D. 681"
+                ]
+            },
+            "Question 40": {
+                "question": "What does the Recheck Procedure enhance according to experimental results?",
+                "options": [
+                    "A. The offline knowledge base size",
+                    "B. The PhishAgent's robustness against adversarial attacks",
+                    "C. The model efficiency significantly",
+                    "D. The brand coverage extensively"
+                ]
+            },
+            "Question 41": {
+                "question": "What does PhishAgent exhibit against adversarial attacks according to the conclusion?",
+                "options": [
+                    "A. Vulnerability to a wide range of adversarial attacks",
+                    "B. Robustness against a wide range of adversarial attacks",
+                    "C. Sensitivity to a wide range of adversarial attacks",
+                    "D. Immunity to a wide range of adversarial attacks"
+                ]
+            },
+            "Question 42": {
+                "question": "How is PhishAgent described in terms of performance in the conclusion?",
+                "options": [
+                    "A. Effective and efficient",
+                    "B. Ineffective and inefficient",
+                    "C. Effective but inefficient",
+                    "D. Ineffective but efficient"
+                ]
+            },
+            "Question 43": {
+                "question": "What does PhishAgent do regarding various approaches according to the conclusion?",
+                "options": [
+                    "A. Ignores their strengths and weaknesses",
+                    "B. Maximizing their strengths while minimizing their weaknesses",
+                    "C. Combines only their weaknesses",
+                    "D. Replaces all previous approaches entirely"
+                ]
+            },
+            "Question 44": {
+                "question": "What potential does PhishAgent indicate for use according to the conclusion?",
+                "options": [
+                    "A. Potential for effective use in laboratory scenarios",
+                    "B. Potential for effective use in real-world scenarios",
+                    "C. Potential for effective use in theoretical scenarios",
+                    "D. Potential for effective use in simulated scenarios"
+                ]
+            },
+            "Question 45": {
+                "question": "What is a limitation of MLLMs mentioned in the Introduction?",
+                "options": [
+                    "A. They cannot process text information",
+                    "B. They are too slow for real-time use",
+                    "C. They require too much memory",
+                    "D. They are susceptible to adversarial attacks"
+                ]
+            },
+            "Question 46": {
+                "question": "What is a limitation of Reference-based Approaches mentioned in Related Works?",
+                "options": [
+                    "A. They are too fast for accurate detection",
+                    "B. They are prone to false negatives only",
+                    "C. They cannot use search engines",
+                    "D. They become outdated and struggle to cover all possible brands"
+                ]
+            },
+            "Question 47": {
+                "question": "What is a limitation of Search Engine-based Approaches mentioned in Related Works?",
+                "options": [
+                    "A. They require manual rule updates",
+                    "B. They can lead to false positives",
+                    "C. They are too expensive to run",
+                    "D. They cannot access online knowledge"
+                ]
+            },
+            "Question 48": {
+                "question": "How is a phishing attack defined in the Threat Model section?",
+                "options": [
+                    "A. An attack that slows down the webpage loading speed",
+                    "B. An attack that encrypts user files for ransom",
+                    "C. An attack that deceives users into thinking that the webpage is affiliated with a legitimate brand",
+                    "D. An attack that deletes user data permanently"
+                ]
+            },
+            "Question 49": {
+                "question": "What are Brand Knowledge Bases (BKBs) defined as in the document?",
+                "options": [
+                    "A. Collections of brands and their authentic information",
+                    "B. Databases of user passwords",
+                    "C. Lists of known phishing URLs only",
+                    "D. Collections of search engine queries"
+                ]
+            },
+            "Question 50": {
+                "question": "How are Multimodal Retrievers defined in the Related Works section?",
+                "options": [
+                    "A. Retrievers that only use image modalities",
+                    "B. Retrievers that use only numerical data",
+                    "C. Retrievers that only use text modalities",
+                    "D. Retrievers where the query and retrieved content can span across multiple modalities"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "C. PhishAgent: A Robust Multimodal Agent for Phishing Webpage Detection",
+            "Question 2": "C. Tri Cao",
+            "Question 3": "C. National University of Singapore",
+            "Question 4": "D. 7 authors",
+            "Question 5": "C. 1,077,501",
+            "Question 6": "A. $12.5 billion",
+            "Question 7": "C. They are often static and not up-to-date",
+            "Question 8": "A. Taking over 10 seconds per sample",
+            "Question 9": "A. PhishAgent",
+            "Question 10": "B. Multi-modal Retriever",
+            "Question 11": "B. Empirical Results",
+            "Question 12": "C. To make the final phishing decision",
+            "Question 13": "B. Three datasets",
+            "Question 14": "D. 4,000 samples",
+            "Question 15": "C. 1,000 webpages",
+            "Question 16": "C. 6,000 samples",
+            "Question 17": "D. Four main modules",
+            "Question 18": "B. Agent Core",
+            "Question 19": "D. Transformer text encoder and VGG image encoder",
+            "Question 20": "D. Keyword-based query and domain-based query",
+            "Question 21": "C. Three main components",
+            "Question 22": "C. 1.6GB",
+            "Question 23": "D. Only one such iteration",
+            "Question 24": "A. Around 20,000",
+            "Question 25": "D. Accuracy, F1, Precision, Recall, Time",
+            "Question 26": "D. #P, #TP, Recall, Time",
+            "Question 27": "B. Recall",
+            "Question 28": "A. 96.1",
+            "Question 29": "B. 2.25s",
+            "Question 30": "D. 94.87%",
+            "Question 31": "B. 95.3",
+            "Question 32": "C. 5,236",
+            "Question 33": "B. Our multimodal retriever",
+            "Question 34": "A. Our threat model",
+            "Question 35": "A. Solely the screenshot",
+            "Question 36": "A. 12.35s",
+            "Question 37": "C. 81.58%",
+            "Question 38": "D. 85.88%",
+            "Question 39": "D. 681",
+            "Question 40": "A. The offline knowledge base size",
+            "Question 41": "B. Robustness against a wide range of adversarial attacks",
+            "Question 42": "B. Ineffective and inefficient",
+            "Question 43": "D. Replaces all previous approaches entirely",
+            "Question 44": "C. Potential for effective use in theoretical scenarios",
+            "Question 45": "D. They are susceptible to adversarial attacks",
+            "Question 46": "D. They become outdated and struggle to cover all possible brands",
+            "Question 47": "C. They are too expensive to run",
+            "Question 48": "B. An attack that encrypts user files for ransom",
+            "Question 49": "A. Collections of brands and their authentic information",
+            "Question 50": "C. Retrievers that only use text modalities"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "B",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "C",
+            "Question 10": "C",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "D",
+            "Question 14": "D",
+            "Question 15": "D",
+            "Question 16": "D",
+            "Question 17": "E",
+            "Question 18": "E",
+            "Question 19": "E",
+            "Question 20": "E",
+            "Question 21": "E",
+            "Question 22": "F",
+            "Question 23": "F",
+            "Question 24": "F",
+            "Question 25": "G",
+            "Question 26": "G",
+            "Question 27": "G",
+            "Question 28": "H",
+            "Question 29": "H",
+            "Question 30": "H",
+            "Question 31": "H",
+            "Question 32": "H",
+            "Question 33": "I",
+            "Question 34": "I",
+            "Question 35": "I",
+            "Question 36": "J",
+            "Question 37": "J",
+            "Question 38": "J",
+            "Question 39": "J",
+            "Question 40": "J",
+            "Question 41": "K",
+            "Question 42": "K",
+            "Question 43": "K",
+            "Question 44": "K",
+            "Question 45": "L",
+            "Question 46": "L",
+            "Question 47": "L",
+            "Question 48": "M",
+            "Question 49": "M",
+            "Question 50": "M"
+        }
+    },
+    "understanding": {
+        "questions": {
+            "Question 1": {
+                "question": "What major threat to online security does the study address?",
+                "options": [
+                    "A. Phishing attacks",
+                    "B. Data breaches",
+                    "C. Network outages",
+                    "D. Malware infections"
+                ]
+            },
+            "Question 2": {
+                "question": "According to the Anti-Phishing Working Group, how many phishing attacks were reported in the fourth quarter of 2023?",
+                "options": [
+                    "A. 1,077,501",
+                    "B. 2,000,000",
+                    "C. 900,000",
+                    "D. 1,500,000"
+                ]
+            },
+            "Question 3": {
+                "question": "What financial loss did the FBI report U.S. businesses suffered due to phishing in 2023?",
+                "options": [
+                    "A. Exceeding $10.3 billion",
+                    "B. Exceeding $15.0 billion",
+                    "C. Exceeding $5.0 billion",
+                    "D. Exceeding $12.5 billion"
+                ]
+            },
+            "Question 4": {
+                "question": "Which organization reported the highest number of phishing attacks ever recorded in 2023?",
+                "options": [
+                    "A. Anti-Phishing Working Group",
+                    "B. Massachusetts Institute of Technology",
+                    "C. National University of Singapore",
+                    "D. Federal Bureau of Investigation"
+                ]
+            },
+            "Question 5": {
+                "question": "What is the primary goal of attackers in a phishing attack as described in the threat model?",
+                "options": [
+                    "A. Steal hardware components",
+                    "B. Disrupt network services",
+                    "C. Deceive users into disclosing sensitive information",
+                    "D. Encrypt user files for ransom"
+                ]
+            },
+            "Question 6": {
+                "question": "What is a key limitation of conventional heuristic-based methods mentioned in the introduction?",
+                "options": [
+                    "A. They are often static and not up-to-date",
+                    "B. They cannot process images",
+                    "C. They are too expensive to deploy",
+                    "D. They require excessive GPU memory"
+                ]
+            },
+            "Question 7": {
+                "question": "Why do MLLM-based approaches struggle with local brands according to the text?",
+                "options": [
+                    "A. They are too slow for real-time detection",
+                    "B. Information about these brands is limited and unfamiliar",
+                    "C. They lack image processing capabilities",
+                    "D. They cannot access the internet"
+                ]
+            },
+            "Question 8": {
+                "question": "What significant limitation did GEPAgent exhibit regarding execution time?",
+                "options": [
+                    "A. Taking over 1 minute per sample",
+                    "B. Taking over 5 seconds per sample",
+                    "C. Taking over 10 seconds per sample",
+                    "D. Taking over 30 seconds per sample"
+                ]
+            },
+            "Question 9": {
+                "question": "What challenge do reference-based approaches face regarding knowledge bases?",
+                "options": [
+                    "A. Detecting adversarial attacks",
+                    "B. Processing HTML structures efficiently",
+                    "C. Maintaining a comprehensive and current knowledge base",
+                    "D. Generating query strings automatically"
+                ]
+            },
+            "Question 10": {
+                "question": "Why are search engine-based methods prone to false positives?",
+                "options": [
+                    "A. They rely on static blacklists",
+                    "B. Not all legitimate webpages are indexed or ranked highly",
+                    "C. They cannot analyze screenshots",
+                    "D. They require manual rule updates"
+                ]
+            },
+            "Question 11": {
+                "question": "What is the primary design goal of PhishAgent regarding latency?",
+                "options": [
+                    "A. Low-latency phishing webpage detection",
+                    "B. High-latency detailed analysis",
+                    "C. Manual verification support",
+                    "D. Offline-only processing"
+                ]
+            },
+            "Question 12": {
+                "question": "What is Research Question 1 (RQ1) focused on?",
+                "options": [
+                    "A. Adversarial robustness evaluation",
+                    "B. Ablation study of components",
+                    "C. Field study in real-world scenarios",
+                    "D. Effectiveness and Efficiency compared to state-of-the-art"
+                ]
+            },
+            "Question 13": {
+                "question": "What is the purpose of Research Question 3 (RQ3)?",
+                "options": [
+                    "A. Comparing knowledge bases",
+                    "B. Evaluating adversarial robustness",
+                    "C. Measuring inference time",
+                    "D. Analyzing dataset balance"
+                ]
+            },
+            "Question 14": {
+                "question": "What does Research Question 2 (RQ2) aim to assess?",
+                "options": [
+                    "A. Accuracy of the logo extractor",
+                    "B. Speed of the multimodal retriever",
+                    "C. Performance on synthetic datasets",
+                    "D. Effectiveness in identifying phishing attempts in real-world scenarios"
+                ]
+            },
+            "Question 15": {
+                "question": "What is the goal of the Recheck Procedure within the Agent Core?",
+                "options": [
+                    "A. Simplify the preprocessing steps",
+                    "B. Increase the number of online queries",
+                    "C. Reduce false negatives and enhance robustness against HTML-based adversarial attacks",
+                    "D. Replace the Offline Knowledge-Based Module"
+                ]
+            },
+            "Question 16": {
+                "question": "What is the first main contribution listed in the summary?",
+                "options": [
+                    "A. PhishAgent: A multi-modal agent tailored for low-latency phishing webpage detection",
+                    "B. A faster search engine algorithm",
+                    "C. A new dataset for phishing detection",
+                    "D. A improved blacklist system"
+                ]
+            },
+            "Question 17": {
+                "question": "What is the second main contribution regarding retrieval?",
+                "options": [
+                    "A. Single-modal Text Retriever",
+                    "B. Multi-modal Retriever using logos and HTML",
+                    "C. URL-based Retriever only",
+                    "D. Domain-based Retriever only"
+                ]
+            },
+            "Question 18": {
+                "question": "What does the third contribution highlight about empirical results?",
+                "options": [
+                    "A. Focuses solely on visual similarity",
+                    "B. Reduces model size significantly",
+                    "C. Eliminates the need for knowledge bases",
+                    "D. Enhances detection accuracy while preserving model efficiency"
+                ]
+            },
+            "Question 19": {
+                "question": "How does PhishAgent differ from GEPAgent in terms of iterations?",
+                "options": [
+                    "A. PhishAgent uses multiple iterations",
+                    "B. PhishAgent uses no iterations",
+                    "C. PhishAgent uses only one iteration",
+                    "D. PhishAgent uses ten iterations"
+                ]
+            },
+            "Question 20": {
+                "question": "What combination leads to broader brand coverage in PhishAgent?",
+                "options": [
+                    "A. Relying on internal MLLM knowledge",
+                    "B. Using only online search engines",
+                    "C. Integrating both online and offline knowledge bases",
+                    "D. Using only offline blacklists"
+                ]
+            },
+            "Question 21": {
+                "question": "What are the four main modules of PhishAgent?",
+                "options": [
+                    "A. Text, Image, Audio, Video",
+                    "B. Preprocessing, Online Knowledge-Based, Offline Knowledge-Based, Agent Core",
+                    "C. Login, Search, Detect, Report",
+                    "D. Input, Processing, Output, Storage"
+                ]
+            },
+            "Question 22": {
+                "question": "What function does the Agent Core serve?",
+                "options": [
+                    "A. Only preprocesses the input image",
+                    "B. Only stores the knowledge base",
+                    "C. Central module integrating others and making decisions",
+                    "D. Only queries the search engine"
+                ]
+            },
+            "Question 23": {
+                "question": "What does the Preprocessing Module extract from a webpage?",
+                "options": [
+                    "A. Logo image, processed HTML, and domain",
+                    "B. User passwords and cookies",
+                    "C. Server IP address and location",
+                    "D. Email content and attachments"
+                ]
+            },
+            "Question 24": {
+                "question": "What knowledge base is utilized in the Offline Knowledge-Based Module?",
+                "options": [
+                    "A. KnowPhish",
+                    "B. Google Search",
+                    "C. PhishTank",
+                    "D. OpenPhish"
+                ]
+            },
+            "Question 25": {
+                "question": "What two types of queries does the Online Knowledge-Based Module utilize?",
+                "options": [
+                    "A. Domain-based query and brand name-based query",
+                    "B. User-based query and admin-based query",
+                    "C. URL-based query and IP-based query",
+                    "D. Image-based query and text-based query"
+                ]
+            },
+            "Question 26": {
+                "question": "What accuracy did PhishAgent achieve on the TR-OP dataset?",
+                "options": [
+                    "A. 92.95%",
+                    "B. 85.15%",
+                    "C. 96.10%",
+                    "D. 76.45%"
+                ]
+            },
+            "Question 27": {
+                "question": "How does PhishAgent's inference time compare to GEPAgent on TR-OP?",
+                "options": [
+                    "A. 1.0s vs 20.0s",
+                    "B. 10.0s vs 2.0s",
+                    "C. 2.25s vs 12.35s",
+                    "D. 5.0s vs 5.0s"
+                ]
+            },
+            "Question 28": {
+                "question": "What metric did PhishAgent improve by more than 10% over SOTA on SG-SCAN-1k?",
+                "options": [
+                    "A. Accuracy",
+                    "B. Model Size",
+                    "C. Memory Usage",
+                    "D. Training Time"
+                ]
+            },
+            "Question 29": {
+                "question": "How many phishing webpages did PhishAgent detect in the field study (SG-SCAN-unl)?",
+                "options": [
+                    "A. 4,139",
+                    "B. 1,000",
+                    "C. 10,000",
+                    "D. 681"
+                ]
+            },
+            "Question 30": {
+                "question": "What is the average inference time of PhishAgent on the TR-AP dataset?",
+                "options": [
+                    "A. 2.43 seconds",
+                    "B. 0.27 seconds",
+                    "C. 6.89 seconds",
+                    "D. 14.88 seconds"
+                ]
+            },
+            "Question 31": {
+                "question": "What specific adversarial attack involves injecting prompts into HTML or screenshots?",
+                "options": [
+                    "A. SQL injection",
+                    "B. Brand spoofing",
+                    "C. Cross-site scripting",
+                    "D. Domain hijacking"
+                ]
+            },
+            "Question 32": {
+                "question": "What phrase might a model output during a brand obfuscation attack?",
+                "options": [
+                    "A. 'Not identifiable'",
+                    "B. 'Safe to proceed'",
+                    "C. 'Phishing detected'",
+                    "D. 'Login successful'"
+                ]
+            },
+            "Question 33": {
+                "question": "What dataset is used to evaluate phishing detection in the local context?",
+                "options": [
+                    "A. ImageNet",
+                    "B. TR-OP",
+                    "C. TR-AP",
+                    "D. SG-SCAN"
+                ]
+            },
+            "Question 34": {
+                "question": "What visual element is used by the Image-based Brand Extractor (IBE)?",
+                "options": [
+                    "A. Server logo",
+                    "B. Browser icon",
+                    "C. Webpage screenshot",
+                    "D. User profile picture"
+                ]
+            },
+            "Question 35": {
+                "question": "What happens if the logo extractor does not identify any logo?",
+                "options": [
+                    "A. The text encoding is discarded",
+                    "B. A default logo is used",
+                    "C. The process stops immediately",
+                    "D. The image embedding is excluded from the webpage encoding"
+                ]
+            },
+            "Question 36": {
+                "question": "What does the combination of online and offline knowledge bases increase?",
+                "options": [
+                    "A. Server load and latency",
+                    "B. Model complexity and size",
+                    "C. Brand recognition and recall",
+                    "D. User interaction steps"
+                ]
+            },
+            "Question 37": {
+                "question": "Why is PhishAgent suitable for low-resource environments?",
+                "options": [
+                    "A. Needs large local storage",
+                    "B. Operates without internet connection",
+                    "C. Requires high-end GPUs only",
+                    "D. Relies on external APIs minimizing local computation"
+                ]
+            },
+            "Question 38": {
+                "question": "What does the robustness against adversarial attacks indicate?",
+                "options": [
+                    "A. Potential for effective use in real-world scenarios",
+                    "B. Need for manual verification",
+                    "C. Inability to detect new threats",
+                    "D. Dependence on static rules"
+                ]
+            },
+            "Question 39": {
+                "question": "What is the benefit of using text and visual information separately in MBE?",
+                "options": [
+                    "A. Increases the model size",
+                    "B. Reduces the need for knowledge bases",
+                    "C. Enhances robustness against adversarial attacks",
+                    "D. Slows down the inference time"
+                ]
+            },
+            "Question 40": {
+                "question": "How does PhishAgent maximize strengths of various approaches?",
+                "options": [
+                    "A. By using only one type of data",
+                    "B. By ignoring previous methods",
+                    "C. By effectively synthesizing various approaches",
+                    "D. By relying on human analysts"
+                ]
+            },
+            "Question 41": {
+                "question": "What vulnerability do MLLMs face according to the introduction?",
+                "options": [
+                    "A. Too fast for detection",
+                    "B. Unable to process text",
+                    "C. Susceptible to adversarial attacks",
+                    "D. Cannot access URLs"
+                ]
+            },
+            "Question 42": {
+                "question": "What is a drawback of heuristic methods regarding new variations?",
+                "options": [
+                    "A. Detecting all variations automatically",
+                    "B. Requiring no updates ever",
+                    "C. Being too flexible with rules",
+                    "D. Missing new variations until rules are manually updated"
+                ]
+            },
+            "Question 43": {
+                "question": "What limitation do search engine-based methods face regarding algorithms?",
+                "options": [
+                    "A. Independent of search engines",
+                    "B. Faster than algorithm changes",
+                    "C. Sensitive to changes in search engine algorithms",
+                    "D. Immune to algorithm changes"
+                ]
+            },
+            "Question 44": {
+                "question": "What constraint does the retriever have regarding GPU memory?",
+                "options": [
+                    "A. Requires only 1.6GB of GPU memory",
+                    "B. Requires 10GB of GPU memory",
+                    "C. Requires 100GB of GPU memory",
+                    "D. Requires no GPU memory"
+                ]
+            },
+            "Question 45": {
+                "question": "What limitation do reference-based approaches have regarding knowledge bases?",
+                "options": [
+                    "A. Never become outdated",
+                    "B. Do not use knowledge bases",
+                    "C. Can become outdated and struggle to cover all possible brands",
+                    "D. Always cover all brands perfectly"
+                ]
+            },
+            "Question 46": {
+                "question": "What is the overall conclusion regarding PhishAgent's performance?",
+                "options": [
+                    "A. Ineffective and slow",
+                    "B. Effective and efficient across various settings",
+                    "C. Only effective on synthetic data",
+                    "D. Efficient but inaccurate"
+                ]
+            },
+            "Question 47": {
+                "question": "What does the study conclude about PhishAgent's robustness?",
+                "options": [
+                    "A. Is not tested against adversarial attacks",
+                    "B. Is only robust against text attacks",
+                    "C. Exhibits robustness against a wide range of adversarial attacks",
+                    "D. Fails against all adversarial attacks"
+                ]
+            },
+            "Question 48": {
+                "question": "What does PhishAgent leverage to make decisions?",
+                "options": [
+                    "A. Random guessing",
+                    "B. User feedback only",
+                    "C. Information queried from the knowledge base rather than solely internal knowledge",
+                    "D. Only internal knowledge of the MLLM"
+                ]
+            },
+            "Question 49": {
+                "question": "What is the main takeaway regarding the Recheck Procedure's contribution?",
+                "options": [
+                    "A. Unnecessary for detection",
+                    "B. Only works on benign webpages",
+                    "C. Highly effective in adversarial attack scenarios",
+                    "D. Slows down the system significantly"
+                ]
+            },
+            "Question 50": {
+                "question": "What does the work introduce to counteract phishing limitations?",
+                "options": [
+                    "A. A static blacklist",
+                    "B. A new firewall system",
+                    "C. A manual reporting tool",
+                    "D. PhishAgent, a multimodal agent"
+                ]
+            }
+        },
+        "answers": {
+            "Question 1": "A. Phishing attacks",
+            "Question 2": "A. 1,077,501",
+            "Question 3": "D. Exceeding $12.5 billion",
+            "Question 4": "A. Anti-Phishing Working Group",
+            "Question 5": "C. Deceive users into disclosing sensitive information",
+            "Question 6": "A. They are often static and not up-to-date",
+            "Question 7": "B. Information about these brands is limited and unfamiliar",
+            "Question 8": "C. Taking over 10 seconds per sample",
+            "Question 9": "C. Maintaining a comprehensive and current knowledge base",
+            "Question 10": "B. Not all legitimate webpages are indexed or ranked highly",
+            "Question 11": "A. Low-latency phishing webpage detection",
+            "Question 12": "D. Effectiveness and Efficiency compared to state-of-the-art",
+            "Question 13": "B. Evaluating adversarial robustness",
+            "Question 14": "D. Effectiveness in identifying phishing attempts in real-world scenarios",
+            "Question 15": "C. Reduce false negatives and enhance robustness against HTML-based adversarial attacks",
+            "Question 16": "A. PhishAgent: A multi-modal agent tailored for low-latency phishing webpage detection",
+            "Question 17": "B. Multi-modal Retriever using logos and HTML",
+            "Question 18": "D. Enhances detection accuracy while preserving model efficiency",
+            "Question 19": "C. PhishAgent uses only one iteration",
+            "Question 20": "C. Integrating both online and offline knowledge bases",
+            "Question 21": "B. Preprocessing, Online Knowledge-Based, Offline Knowledge-Based, Agent Core",
+            "Question 22": "C. Central module integrating others and making decisions",
+            "Question 23": "A. Logo image, processed HTML, and domain",
+            "Question 24": "A. KnowPhish",
+            "Question 25": "A. Domain-based query and brand name-based query",
+            "Question 26": "C. 96.10%",
+            "Question 27": "C. 2.25s vs 12.35s",
+            "Question 28": "A. Accuracy",
+            "Question 29": "A. 4,139",
+            "Question 30": "A. 2.43 seconds",
+            "Question 31": "B. Brand spoofing",
+            "Question 32": "A. 'Not identifiable'",
+            "Question 33": "D. SG-SCAN",
+            "Question 34": "C. Webpage screenshot",
+            "Question 35": "D. The image embedding is excluded from the webpage encoding",
+            "Question 36": "C. Brand recognition and recall",
+            "Question 37": "D. Relies on external APIs minimizing local computation",
+            "Question 38": "A. Potential for effective use in real-world scenarios",
+            "Question 39": "C. Enhances robustness against adversarial attacks",
+            "Question 40": "C. By effectively synthesizing various approaches",
+            "Question 41": "C. Susceptible to adversarial attacks",
+            "Question 42": "D. Missing new variations until rules are manually updated",
+            "Question 43": "C. Sensitive to changes in search engine algorithms",
+            "Question 44": "A. Requires only 1.6GB of GPU memory",
+            "Question 45": "C. Can become outdated and struggle to cover all possible brands",
+            "Question 46": "B. Effective and efficient across various settings",
+            "Question 47": "C. Exhibits robustness against a wide range of adversarial attacks",
+            "Question 48": "C. Information queried from the knowledge base rather than solely internal knowledge",
+            "Question 49": "C. Highly effective in adversarial attack scenarios",
+            "Question 50": "D. PhishAgent, a multimodal agent"
+        },
+        "aspects": {
+            "Question 1": "A",
+            "Question 2": "A",
+            "Question 3": "A",
+            "Question 4": "A",
+            "Question 5": "A",
+            "Question 6": "B",
+            "Question 7": "B",
+            "Question 8": "B",
+            "Question 9": "B",
+            "Question 10": "B",
+            "Question 11": "C",
+            "Question 12": "C",
+            "Question 13": "C",
+            "Question 14": "C",
+            "Question 15": "C",
+            "Question 16": "D",
+            "Question 17": "D",
+            "Question 18": "D",
+            "Question 19": "D",
+            "Question 20": "D",
+            "Question 21": "E",
+            "Question 22": "E",
+            "Question 23": "E",
+            "Question 24": "E",
+            "Question 25": "E",
+            "Question 26": "F",
+            "Question 27": "F",
+            "Question 28": "F",
+            "Question 29": "F",
+            "Question 30": "F",
+            "Question 31": "G",
+            "Question 32": "G",
+            "Question 33": "G",
+            "Question 34": "G",
+            "Question 35": "G",
+            "Question 36": "H",
+            "Question 37": "H",
+            "Question 38": "H",
+            "Question 39": "H",
+            "Question 40": "H",
+            "Question 41": "I",
+            "Question 42": "I",
+            "Question 43": "I",
+            "Question 44": "I",
+            "Question 45": "I",
+            "Question 46": "J",
+            "Question 47": "J",
+            "Question 48": "J",
+            "Question 49": "J",
+            "Question 50": "J"
+        }
+    }
+}

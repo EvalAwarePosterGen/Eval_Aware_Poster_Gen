@@ -1,0 +1,42 @@
+{
+    "1": {
+        "caption": "Figure 1: A schematic illustration of DP-CutMixSL operations.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-1.png",
+        "width": 1984,
+        "height": 681,
+        "figure_size": 1351104,
+        "figure_aspect": 2.9133627019089574
+    },
+    "2": {
+        "caption": "Figure 2: Examples of data obtained by performing various interpolation schemes on (a) raw image and (b) smashed data.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-2.png",
+        "width": 1882,
+        "height": 497,
+        "figure_size": 935354,
+        "figure_aspect": 3.7867203219315897
+    },
+    "3": {
+        "caption": "Fig. 3a shows the effect of noise variance on accuracy and glyph[epsilon1] . In terms of accuracy, DP-CutMixSL is the best, except when the noise variance is 16 / 255 . Compared to DP-MixSL, DP-CutMixSL has superior performance in all cases. Looking at glyph[epsilon1] , however, DP-CutMixSL has a tighter RDP bound compared to DP-SL, but has a larger glyph[epsilon1] in comparison with DP-MixSL, showing the accuracy-privacy trade-off . In Fig. 3b, the size of a mixing group, a set of clients taking a mixup or CutMix, varies both in DP-CutMixSL and DP-MixSL. In both DP-CutMixSL and DP-MixSL, the accuracy and glyph[epsilon1] decrease as the mixing group size increases, also resulting in the accuracy-privacy trade-off. The decrease in glyph[epsilon1] according to the mixing group size can be explained by the \"Hiding in the crowd\" effect [38], and the decrease in accuracy is also explained in connection with the information loss mentioned above. Fig. 3c shows the curve of scalability, in terms of accuracy increase according to the number of clients. In Fig. 3c, all SL techniques including CutMixSL guarantee scalability when the client increases from 2 to 10, and the accuracy of CutMixSFL, which introduced SplitFed's weight averaging of lower model segment to CutMixSL, is further improved.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-3.png",
+        "width": 648,
+        "height": 411,
+        "figure_size": 266328,
+        "figure_aspect": 1.5766423357664234
+    },
+    "5": {
+        "caption": "Figure 3: Accuracy and glyph[epsilon1] under the CIFAR-10 dataset: (a) accuracy and glyph[epsilon1] of DP-SL, DP-MixSL, and DP-CutMixSL w.r.t noise variance; (b) accuracy and glyph[epsilon1] of DP-MixSL and DP-CutMixSL w.r.t the mixing group size; (c) accuracy of various SL-based techniques according to number of clients.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-5.png",
+        "width": 647,
+        "height": 463,
+        "figure_size": 299561,
+        "figure_aspect": 1.3974082073434124
+    },
+    "6": {
+        "caption": "Figure 4: Comparison between raw image and smashed data of ViT and CNN.",
+        "image_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer/Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer-picture-6.png",
+        "width": 459,
+        "height": 455,
+        "figure_size": 208845,
+        "figure_aspect": 1.0087912087912088
+    }
+}

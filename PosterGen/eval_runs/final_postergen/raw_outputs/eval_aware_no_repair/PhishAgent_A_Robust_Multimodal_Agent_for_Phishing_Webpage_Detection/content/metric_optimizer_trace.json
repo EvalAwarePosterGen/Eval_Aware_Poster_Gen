@@ -1,0 +1,128 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.5958,
+    "top_candidates": [
+      {
+        "name": "trim_dense_text",
+        "action": {
+          "type": "compress_sections",
+          "section_ids": [
+            "abstract",
+            "introduction",
+            "related_works",
+            "multimodal_agent_architecture"
+          ]
+        },
+        "score": 0.6123,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.725,
+          "layout_health": 0.0048,
+          "readability": 0.6997,
+          "aesthetic_proxy": 0.5007
+        }
+      },
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "introduction",
+          "from": "left",
+          "to": "right"
+        },
+        "score": 0.5958,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.725,
+          "layout_health": 0.0048,
+          "readability": 0.5897,
+          "aesthetic_proxy": 0.5007
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "abstract",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "related_works",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "experiments_and_results",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.5958,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.725,
+          "layout_health": 0.0048,
+          "readability": 0.5897,
+          "aesthetic_proxy": 0.5007
+        }
+      }
+    ],
+    "selected": "trim_dense_text",
+    "improvement": 0.0165
+  },
+  {
+    "round": 2,
+    "current_score": 0.6123,
+    "top_candidates": [
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "introduction",
+          "from": "left",
+          "to": "right"
+        },
+        "score": 0.6123,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.725,
+          "layout_health": 0.0048,
+          "readability": 0.6997,
+          "aesthetic_proxy": 0.5007
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "abstract",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "related_works",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "experiments_and_results",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.6123,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.725,
+          "layout_health": 0.0048,
+          "readability": 0.6997,
+          "aesthetic_proxy": 0.5007
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": 0.0
+  }
+]

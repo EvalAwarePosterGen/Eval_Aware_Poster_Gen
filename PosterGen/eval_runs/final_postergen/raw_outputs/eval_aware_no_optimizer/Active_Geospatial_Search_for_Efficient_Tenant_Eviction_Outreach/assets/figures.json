@@ -1,0 +1,16 @@
+{
+  "1": {
+    "caption": "Figure 1: Policy network architecture.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_optimizer/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/assets/figure-1.png",
+    "width": 637,
+    "height": 244,
+    "aspect": 2.610655737704918
+  },
+  "2": {
+    "caption": "Figure 2: HAGS policy network architecture.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_optimizer/Active_Geospatial_Search_for_Efficient_Tenant_Eviction_Outreach/assets/figure-2.png",
+    "width": 1155,
+    "height": 394,
+    "aspect": 2.931472081218274
+  }
+}

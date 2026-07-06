@@ -1,0 +1,80 @@
+{
+  "section_keywords": {
+    "discussion": {
+      "bold_contrast": [
+        "NEDS",
+        "multi-task-masking"
+      ],
+      "bold": [
+        "73 animals",
+        "encoding",
+        "decoding"
+      ],
+      "italic": [
+        "accurately"
+      ]
+    },
+    "abstract": {
+      "bold_contrast": [
+        "NEDS"
+      ],
+      "bold": [
+        "state-of-the-art performance",
+        "multi-animal",
+        "multimodal"
+      ],
+      "italic": [
+        "simultaneous",
+        "novel"
+      ]
+    },
+    "methods": {
+      "bold_contrast": [
+        "NEDS",
+        "multi-task-masking"
+      ],
+      "bold": [
+        "IBL repeated site dataset",
+        "Neuropixels recordings",
+        "83 adult mice"
+      ],
+      "italic": [
+        "cross-modal"
+      ]
+    },
+    "experiments_and_results": {
+      "bold_contrast": [
+        "NEDS"
+      ],
+      "bold": [
+        "10 held-out animals",
+        "70%",
+        "co-bps metric"
+      ],
+      "italic": [
+        "Neural encoding"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "NEDS"
+      ],
+      "bold": [
+        "Neuropixels probes",
+        "multi-animal",
+        "transformer-based model"
+      ],
+      "italic": [
+        "self-supervised",
+        "multimodal"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 6,
+    "total_bold": 15,
+    "total_italic": 7,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with NEDS and multi-task-masking prioritized for contrast color as core methodological contributions"
+  }
+}

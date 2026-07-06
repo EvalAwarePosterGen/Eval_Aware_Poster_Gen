@@ -1,0 +1,601 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem foundation (left) \u2192 Core method innovation (middle) \u2192 Experimental validation (right). Readers follow natural left-to-right progression from understanding the scale-equivariance challenge through the Fourier-based solution to empirical proof.",
+      "space_utilization_approach": "Distribute 3 figures strategically across columns (1 per column) with text content balanced to fill remaining space. Middle column emphasized with key_visual at top priority. Right column contains dense results content to compensate for single visual.",
+      "column_balance_rationale": "Left column builds theoretical foundation with 2 sections. Middle column focuses on method with 2 sections (key_visual in top). Right column validates with 2 sections containing experimental data. Each column reaches ~85-95% utilization through text-visual balance."
+    },
+    "sections": [
+      {
+        "section_id": "problem_foundation",
+        "section_title": "Scale-Equivariance Challenge",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Problem:** Existing scale-equivariant networks ignore anti-aliasing in discrete domain",
+          "- \u25e6 Prior works use continuous domain down-scaling without Nyquist consideration",
+          "- \u25e6 Results in non-negligible equivariance error in practice"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Opens left column with problem statement to establish research motivation before technical details",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Scale-Equivariance Challenge establish?",
+        "visual_role": "none",
+        "importance_score": 0.69,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+            "match_score": 0.542
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then its corresponding mask should also be scaled accordingly, i.e.,",
+            "match_score": 0.542
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+            "match_score": 0.417
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Critical Problem:** Existing scale-equivariant networks ignore anti-aliasing in discrete domain",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.417
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Prior works use continuous domain down-scaling without Nyquist consideration",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.417
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Results in non-negligible equivariance error in practice",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.417
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 0
+      },
+      {
+        "section_id": "theoretical_background",
+        "section_title": "Discrete Domain Theory",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- Ideal Downsampling:** Anti-aliasing filter zeros high frequencies before subsampling",
+          "- Scale-Equivariance Definition:** g(D_R(x)) = D_R(g(x)) for all scales R",
+          "- Frequency Constraint:** Output frequencies depend only on equal or lower input frequencies"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates ideal low-pass filter and frequency dependency structure from Claim 1",
+            "placement_rationale": "Supports theoretical foundation in left column, showing frequency domain concepts before method details"
+          }
+        ],
+        "spatial_rationale": "Completes left column with theoretical prerequisites needed to understand the method innovation",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Discrete Domain Theory establish?",
+        "visual_role": "supporting",
+        "importance_score": 0.45,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_3",
+            "section_name": "Preliminaries",
+            "section_type": "foundation",
+            "evidence_text": "Discrete Fourier Transform (DFT): Given an input vector x \u2208 R^N, we consider F: R^N \u2192 C^N be the discrete Fourier Transform (DFT) which has the form: X = F(x) such that X[k] \u225c (1/N) \u03a3(n=0 to N-1) x[n]e^(-j(2\u03c0/N)kn) where j denotes the unit imaginary",
+            "match_score": 0.48
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Approach",
+            "section_type": "method",
+            "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. From a frequency perspective, the ideal downsampling operation results in the loss of higher frequency terms of the signal. If a feature's",
+            "match_score": 0.48
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+            "match_score": 0.48
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_2",
+            "visual_role": "supporting",
+            "evidence_text": "Figure 2. In (a), we illustrate an ideal low-pass filter showing that it zeros out the high frequencies. In (b), we\nillustrate the structure described in Claim 1 for a linear G\u02dc. The gray regions correspond to the value being zero.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Ideal Downsampling:** Anti-aliasing filter zeros high frequencies before subsampling",
+            "source_evidence": {
+              "source_type": "figure",
+              "visual_id": "figure_2",
+              "visual_role": "supporting",
+              "evidence_text": "Figure 2. In (a), we illustrate an ideal low-pass filter showing that it zeros out the high frequencies. In (b), we\nillustrate the structure described in Claim 1 for a linear G\u02dc. The gray regions correspond to the value being zero.\n",
+              "match_score": 1.0
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Scale-Equivariance Definition:** g(D_R(x)) = D_R(g(x)) for all scales R",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.48
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Frequency Constraint:** Output frequencies depend only on equal or lower input frequencies",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_3",
+              "section_name": "Preliminaries",
+              "section_type": "foundation",
+              "evidence_text": "Discrete Fourier Transform (DFT): Given an input vector x \u2208 R^N, we consider F: R^N \u2192 C^N be the discrete Fourier Transform (DFT) which has the form: X = F(x) such that X[k] \u225c (1/N) \u03a3(n=0 to N-1) x[n]e^(-j(2\u03c0/N)kn) where j denotes the unit imaginary",
+              "match_score": 0.48
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 1
+      },
+      {
+        "section_id": "core_method",
+        "section_title": "Fourier Layer Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Key Innovation:** Spatially local Fourier layers enforce frequency dependency constraints",
+          "- \u25e6 Kernel localization maintains spatial feature learning capability",
+          "- \u25e6 Guarantees scale-equivariance by Claim 2 construction"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Demonstrates scale-equivariance: regular CNNs fail (a) vs. our model succeeds (b)",
+            "placement_rationale": "KEY_VISUAL mandatory placement in middle column top - anchors entire poster around core contribution"
+          }
+        ],
+        "spatial_rationale": "CRITICAL: Contains key_visual at middle column top with importance_level=1 as required by validation rules",
+        "design_role": "method",
+        "reader_question": "How does Fourier Layer Architecture explain the core technical idea?",
+        "visual_role": "supporting",
+        "importance_score": 1.0,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Approach",
+            "section_type": "method",
+            "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. From a frequency perspective, the ideal downsampling operation results in the loss of higher frequency terms of the signal. If a feature's",
+            "match_score": 0.609
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_1",
+            "section_name": "Abstract",
+            "section_type": "foundation",
+            "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+            "match_score": 0.261
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_6",
+            "section_name": "Related Work",
+            "section_type": "foundation",
+            "evidence_text": "Scale-equivariance and invariance: The notation of scale-equivariance is deeply rooted in image processing and computer vision. Classic hand-designed scale-invariant features such as SIFT have made tremendous contributions. Earlier works propose to use image or spatial pyramid to capture multi-resolution aspect. More recently, there have been",
+            "match_score": 0.261
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_1",
+            "visual_role": "supporting",
+            "evidence_text": "(a) Illustration that regular CNNs are not scale-equivariant.\n(b) Illustration that our model is scale-equivaraint.\n",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **Key Innovation:** Spatially local Fourier layers enforce frequency dependency constraints",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Approach",
+              "section_type": "method",
+              "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. From a frequency perspective, the ideal downsampling operation results in the loss of higher frequency terms of the signal. If a feature's",
+              "match_score": 0.609
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Kernel localization maintains spatial feature learning capability",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Approach",
+              "section_type": "method",
+              "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. From a frequency perspective, the ideal downsampling operation results in the loss of higher frequency terms of the signal. If a feature's",
+              "match_score": 0.609
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Guarantees scale-equivariance by Claim 2 construction",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_1",
+              "section_name": "Abstract",
+              "section_type": "foundation",
+              "evidence_text": "In computer vision, models must be able to adapt to changes in image resolution to effectively carry out tasks such as image segmentation; This is known as scale-equivariance. Recent works have made progress in developing scale-equivariant convolutional neural networks, e.g., through weight-sharing and kernel resizing.",
+              "match_score": 0.261
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": false
+        },
+        "read_order_index": 2
+      },
+      {
+        "section_id": "method_components",
+        "section_title": "Equivariant Module Design",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Scale-Equivariant Non-linearity:** \u03c3_s satisfies Claim 1 in spatial domain",
+          "- Scale-Equivariant Pooling:** Pool^s_w constructed to maintain equivariance across scales",
+          "- Shared MLP Classifier:** Fourier padding ensures identical input sizes with cross-entropy and consistency losses"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes middle column with technical implementation details supporting the core architecture",
+        "design_role": "method",
+        "reader_question": "How does Equivariant Module Design explain the core technical idea?",
+        "visual_role": "none",
+        "importance_score": 0.73,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Approach",
+            "section_type": "method",
+            "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. From a frequency perspective, the ideal downsampling operation results in the loss of higher frequency terms of the signal. If a feature's",
+            "match_score": 0.828
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+            "match_score": 0.345
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_2",
+            "section_name": "Introduction",
+            "section_type": "foundation",
+            "evidence_text": "Consider the task of image classification; if an object in the image is scaled (resized), then its corresponding object label should remain the same, i.e., scale-invariant. Similarly, for semantic segmentation, if an object is scaled, then its corresponding mask should also be scaled accordingly, i.e.,",
+            "match_score": 0.172
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Scale-Equivariant Non-linearity:** \u03c3_s satisfies Claim 1 in spatial domain",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.345
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Scale-Equivariant Pooling:** Pool^s_w constructed to maintain equivariance across scales",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_4",
+              "section_name": "Approach",
+              "section_type": "method",
+              "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. From a frequency perspective, the ideal downsampling operation results in the loss of higher frequency terms of the signal. If a feature's",
+              "match_score": 0.828
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Shared MLP Classifier:** Fourier padding ensures identical input sizes with cross-entropy and consistency losses",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.345
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 3
+      },
+      {
+        "section_id": "main_results",
+        "section_title": "Zero Equivariance Error",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **MNIST-Scale:** Zero equivariance-error with 0.9889 accuracy (highest among baselines)",
+          "- \u25e6 Scale-consistency rate: 0.9716 vs 0.66 for baseline methods",
+          "- \u25e6 Guarantees zero error even on unseen scales"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Shows experimental results comparing equivariance error and accuracy across methods",
+            "placement_rationale": "Primary results visual in right column top validates core claims with empirical evidence"
+          }
+        ],
+        "spatial_rationale": "Opens right column with strongest experimental validation demonstrating zero equivariance-error achievement",
+        "design_role": "method",
+        "reader_question": "How does Zero Equivariance Error explain the core technical idea?",
+        "visual_role": "supporting",
+        "importance_score": 0.77,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Experiments",
+            "section_type": "evaluation",
+            "evidence_text": "We conduct experiments on two benchmark datasets: MNIST-scale and STL-10, following our theoretical setup using ideal downsampling. Evaluation metrics: - Classification accuracy for task performance - Scale-consistency rate: percentage where high-res loss \u2264 low-res loss - Equivariance-error: measures end-to-end equivariance error over trained models MNIST-scale",
+            "match_score": 0.882
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+            "match_score": 0.471
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Approach",
+            "section_type": "method",
+            "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. From a frequency perspective, the ideal downsampling operation results in the loss of higher frequency terms of the signal. If a feature's",
+            "match_score": 0.335
+          },
+          {
+            "source_type": "figure",
+            "visual_id": "figure_3",
+            "visual_role": "supporting",
+            "evidence_text": "",
+            "match_score": 1.0
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- \u2022 **MNIST-Scale:** Zero equivariance-error with 0.9889 accuracy (highest among baselines)",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments",
+              "section_type": "evaluation",
+              "evidence_text": "We conduct experiments on two benchmark datasets: MNIST-scale and STL-10, following our theoretical setup using ideal downsampling. Evaluation metrics: - Classification accuracy for task performance - Scale-consistency rate: percentage where high-res loss \u2264 low-res loss - Equivariance-error: measures end-to-end equivariance error over trained models MNIST-scale",
+              "match_score": 0.882
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Scale-consistency rate: 0.9716 vs 0.66 for baseline methods",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments",
+              "section_type": "evaluation",
+              "evidence_text": "We conduct experiments on two benchmark datasets: MNIST-scale and STL-10, following our theoretical setup using ideal downsampling. Evaluation metrics: - Classification accuracy for task performance - Scale-consistency rate: percentage where high-res loss \u2264 low-res loss - Equivariance-error: measures end-to-end equivariance error over trained models MNIST-scale",
+              "match_score": 0.882
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- \u25e6 Guarantees zero error even on unseen scales",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_7",
+              "section_name": "Conclusion",
+              "section_type": "foundation",
+              "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+              "match_score": 0.471
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "middle",
+          "max_bullets": 5,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 4
+      },
+      {
+        "section_id": "validation_analysis",
+        "section_title": "Data Efficiency & Robustness",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Data Efficiency:** 0.9606 accuracy with only 1k samples vs 0.8577 for standard CNN",
+          "- Non-Ideal Downsampling:** Maintains low equivariance-error (0.05) with Gaussian blur despite theory-practice gap",
+          "- Ablation Study:** Consistency loss improves both accuracy and scale-consistency across training set sizes"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes right column with additional validations showing robustness and practical applicability",
+        "design_role": "problem",
+        "reader_question": "What research gap or challenge does Data Efficiency & Robustness establish?",
+        "visual_role": "none",
+        "importance_score": 0.65,
+        "source_evidence": [
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_5",
+            "section_name": "Experiments",
+            "section_type": "evaluation",
+            "evidence_text": "We conduct experiments on two benchmark datasets: MNIST-scale and STL-10, following our theoretical setup using ideal downsampling. Evaluation metrics: - Classification accuracy for task performance - Scale-consistency rate: percentage where high-res loss \u2264 low-res loss - Equivariance-error: measures end-to-end equivariance error over trained models MNIST-scale",
+            "match_score": 0.828
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_4",
+            "section_name": "Approach",
+            "section_type": "method",
+            "evidence_text": "Our goal is to design truly scale-equivariant deep nets. We propose scale-equivariant versions of CNN modules, including convolution layer, non-linearities, and pooling layers. From a frequency perspective, the ideal downsampling operation results in the loss of higher frequency terms of the signal. If a feature's",
+            "match_score": 0.379
+          },
+          {
+            "source_type": "paper_section",
+            "evidence_id": "paper_section_7",
+            "section_name": "Conclusion",
+            "section_type": "foundation",
+            "evidence_text": "We propose a family of scale-equivariant deep nets that achieve zero equivariance error measured from end to end. We formulate down-scaling in the discrete domain with proper consideration of anti-aliasing. To achieve scale-equivariance, we design novel modules based on Fourier layers, enforcing that the lower",
+            "match_score": 0.138
+          }
+        ],
+        "bullet_evidence": [
+          {
+            "bullet": "- Data Efficiency:** 0.9606 accuracy with only 1k samples vs 0.8577 for standard CNN",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments",
+              "section_type": "evaluation",
+              "evidence_text": "We conduct experiments on two benchmark datasets: MNIST-scale and STL-10, following our theoretical setup using ideal downsampling. Evaluation metrics: - Classification accuracy for task performance - Scale-consistency rate: percentage where high-res loss \u2264 low-res loss - Equivariance-error: measures end-to-end equivariance error over trained models MNIST-scale",
+              "match_score": 0.828
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Non-Ideal Downsampling:** Maintains low equivariance-error (0.05) with Gaussian blur despite theory-practice gap",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments",
+              "section_type": "evaluation",
+              "evidence_text": "We conduct experiments on two benchmark datasets: MNIST-scale and STL-10, following our theoretical setup using ideal downsampling. Evaluation metrics: - Classification accuracy for task performance - Scale-consistency rate: percentage where high-res loss \u2264 low-res loss - Equivariance-error: measures end-to-end equivariance error over trained models MNIST-scale",
+              "match_score": 0.828
+            },
+            "traceability": "direct"
+          },
+          {
+            "bullet": "- Ablation Study:** Consistency loss improves both accuracy and scale-consistency across training set sizes",
+            "source_evidence": {
+              "source_type": "paper_section",
+              "evidence_id": "paper_section_5",
+              "section_name": "Experiments",
+              "section_type": "evaluation",
+              "evidence_text": "We conduct experiments on two benchmark datasets: MNIST-scale and STL-10, following our theoretical setup using ideal downsampling. Evaluation metrics: - Classification accuracy for task performance - Scale-consistency rate: percentage where high-res loss \u2264 low-res loss - Equivariance-error: measures end-to-end equivariance error over trained models MNIST-scale",
+              "match_score": 0.828
+            },
+            "traceability": "direct"
+          }
+        ],
+        "layout_budget": {
+          "target_column": "left",
+          "max_bullets": 4,
+          "max_words_per_bullet": 25,
+          "target_utilization": "85-95%",
+          "allow_cross_column_move": true
+        },
+        "read_order_index": 5
+      }
+    ]
+  }
+}

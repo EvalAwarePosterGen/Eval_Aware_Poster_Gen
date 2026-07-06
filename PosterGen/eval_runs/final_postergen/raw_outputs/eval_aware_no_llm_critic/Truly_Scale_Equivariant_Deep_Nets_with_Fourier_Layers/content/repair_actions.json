@@ -1,0 +1,18 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "additional_validations",
+    "rationale": "Column balance gap is high; move a low-risk section from right to left.",
+    "layout_health": 0.6448,
+    "overflow_count": 0,
+    "from": "right",
+    "to": "left"
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "core_method",
+    "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+    "layout_health": 0.6448,
+    "overflow_count": 0
+  }
+]

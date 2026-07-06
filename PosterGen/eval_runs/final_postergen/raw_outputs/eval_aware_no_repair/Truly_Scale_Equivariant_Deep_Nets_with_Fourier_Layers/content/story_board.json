@@ -1,0 +1,125 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Problem foundation (left) \u2192 Core method innovation (middle) \u2192 Experimental validation (right). Readers follow natural left-to-right progression from understanding the scale-equivariance challenge through the Fourier-based solution to empirical proof.",
+      "space_utilization_approach": "Distribute 3 figures strategically across columns (1 per column) with text content balanced to fill remaining space. Middle column emphasized with key_visual at top priority. Right column contains dense results content to compensate for single visual.",
+      "column_balance_rationale": "Left column builds theoretical foundation with 2 sections. Middle column focuses on method with 2 sections (key_visual in top). Right column validates with 2 sections containing experimental data. Each column reaches ~85-95% utilization through text-visual balance."
+    },
+    "sections": [
+      {
+        "section_id": "problem_foundation",
+        "section_title": "Scale-Equivariance Challenge",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Problem:** Existing scale-equivariant networks ignore anti-aliasing in discrete domain",
+          "- \u25e6 Prior works use continuous domain down-scaling without Nyquist consideration",
+          "- \u25e6 Results in non-negligible equivariance error in practice"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Opens left column with problem statement to establish research motivation before technical details"
+      },
+      {
+        "section_id": "theoretical_background",
+        "section_title": "Discrete Domain Theory",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "high",
+        "text_content": [
+          "- Ideal Downsampling:** Anti-aliasing filter zeros high frequencies before subsampling",
+          "- Scale-Equivariance Definition:** g(D_R(x)) = D_R(g(x)) for all scales R",
+          "- Frequency Constraint:** Output frequencies depend only on equal or lower input frequencies"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates ideal low-pass filter and frequency dependency structure from Claim 1",
+            "placement_rationale": "Supports theoretical foundation in left column, showing frequency domain concepts before method details"
+          }
+        ],
+        "spatial_rationale": "Completes left column with theoretical prerequisites needed to understand the method innovation"
+      },
+      {
+        "section_id": "core_method",
+        "section_title": "Fourier Layer Architecture",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Key Innovation:** Spatially local Fourier layers enforce frequency dependency constraints",
+          "- \u25e6 Kernel localization maintains spatial feature learning capability",
+          "- \u25e6 Guarantees scale-equivariance by Claim 2 construction"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Demonstrates scale-equivariance: regular CNNs fail (a) vs. our model succeeds (b)",
+            "placement_rationale": "KEY_VISUAL mandatory placement in middle column top - anchors entire poster around core contribution"
+          }
+        ],
+        "spatial_rationale": "CRITICAL: Contains key_visual at middle column top with importance_level=1 as required by validation rules"
+      },
+      {
+        "section_id": "method_components",
+        "section_title": "Equivariant Module Design",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Scale-Equivariant Non-linearity:** \u03c3_s satisfies Claim 1 in spatial domain",
+          "- Scale-Equivariant Pooling:** Pool^s_w constructed to maintain equivariance across scales",
+          "- Shared MLP Classifier:** Fourier padding ensures identical input sizes with cross-entropy and consistency losses"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes middle column with technical implementation details supporting the core architecture"
+      },
+      {
+        "section_id": "main_results",
+        "section_title": "Zero Equivariance Error",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **MNIST-Scale:** Zero equivariance-error with 0.9889 accuracy (highest among baselines)",
+          "- \u25e6 Scale-consistency rate: 0.9716 vs 0.66 for baseline methods",
+          "- \u25e6 Guarantees zero error even on unseen scales"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Shows experimental results comparing equivariance error and accuracy across methods",
+            "placement_rationale": "Primary results visual in right column top validates core claims with empirical evidence"
+          }
+        ],
+        "spatial_rationale": "Opens right column with strongest experimental validation demonstrating zero equivariance-error achievement"
+      },
+      {
+        "section_id": "validation_analysis",
+        "section_title": "Data Efficiency & Robustness",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Data Efficiency:** 0.9606 accuracy with only 1k samples vs 0.8577 for standard CNN",
+          "- Non-Ideal Downsampling:** Maintains low equivariance-error (0.05) with Gaussian blur despite theory-practice gap",
+          "- Ablation Study:** Consistency loss improves both accuracy and scale-consistency across training set sizes"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Completes right column with additional validations showing robustness and practical applicability"
+      }
+    ]
+  }
+}

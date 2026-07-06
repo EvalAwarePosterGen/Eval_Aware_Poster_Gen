@@ -1,0 +1,157 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.4,
+      "strengths": [
+        "Clear section headers establish logical flow",
+        "Problem statement visible in top-left"
+      ],
+      "failures": [
+        "No visual anchor identified to attract attention",
+        "Right column appears underutilized and empty",
+        "Text density overwhelms immediate scanning"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.5,
+      "strengths": [
+        "Problem-Method structure follows standard left-to-middle flow",
+        "Core method (Water-Probe) centrally located"
+      ],
+      "failures": [
+        "Results section lists algorithms tested but lacks outcome data",
+        "Method pipeline described in text only, hard to visualize quickly",
+        "Key contribution (Water-Bag) competes for space in middle column"
+      ]
+    },
+    "deep_read": {
+      "score": 0.5,
+      "strengths": [
+        "High fidelity to source paper definitions and claims",
+        "Traceability of bullets to source evidence is direct"
+      ],
+      "failures": [
+        "8 long bullets exceed readability budget causing cognitive load",
+        "No visual evidence supports effectiveness claims",
+        "Mathematical definitions in preliminaries crowd out whitespace"
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.53,
+    "content_fidelity": 1.0,
+    "visual_hierarchy": 0.3,
+    "readability": 0.66
+  },
+  "repair_suggestions": [
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "target_column": "left",
+      "priority": 1,
+      "rationale": "Reduce text density to improve skimability and free space for visual elements."
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "water_probe_methodology",
+      "target_column": "middle",
+      "priority": 2,
+      "rationale": "Convert text pipeline description into a visual diagram to anchor the method column."
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "experimental_results",
+      "target_column": "right",
+      "priority": 3,
+      "rationale": "Right column utilization is 0.18; add key finding charts to balance layout and prove claims."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    },
+    {
+      "action": "compress_section",
+      "section_id": "preliminaries_and_problem_definition",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    },
+    {
+      "action": "move_section",
+      "section_id": "preliminaries_and_problem_definition",
+      "target_column": "right",
+      "priority": 2,
+      "rationale": "Column balance gap is high; move a low-risk section from left to right."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.6559,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.525,
+      "layout_health": 0.6166,
+      "readability": 0.663,
+      "aesthetic_proxy": 0.3458
+    },
+    "layout": {
+      "layout_health": 0.6166,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.746,
+        "middle": 0.603,
+        "right": 0.1814
+      },
+      "column_balance_gap": 0.5645,
+      "target_utilization_error": 0.3899
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 8,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.525,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": false
+    },
+    "design": {
+      "aesthetic_proxy": 0.3458,
+      "readability_proxy": 0.663,
+      "text_area_ratio": 0.4043,
+      "visual_area_ratio": 0.029,
+      "whitespace_ratio": 0.5668,
+      "visual_balance": 0.0,
+      "visual_text_proximity": 0.0,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  }
+}

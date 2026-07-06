@@ -1,0 +1,73 @@
+{
+  "section_keywords": {
+    "abstract": {
+      "bold_contrast": [
+        "stable arena framework"
+      ],
+      "bold": [
+        "Arena-based evaluation",
+        "ELO rating system",
+        "LLMs"
+      ],
+      "italic": [
+        "fundamental"
+      ]
+    },
+    "background_and_related_work": {
+      "bold_contrast": [],
+      "bold": [
+        "Arena-based evaluation",
+        "LLM evaluation",
+        "Chatbot Arena"
+      ],
+      "italic": [
+        "traditional"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "instability"
+      ],
+      "bold": [
+        "large language models",
+        "model arenas",
+        "ELO method"
+      ],
+      "italic": [
+        "significant"
+      ]
+    },
+    "preliminary_elo_rating_system": {
+      "bold_contrast": [],
+      "bold": [
+        "ELO Rating System",
+        "P(Ri, Rj)",
+        "comparative dataset"
+      ],
+      "italic": [
+        "head-to-head"
+      ]
+    },
+    "methodology_m_elo_and_am_elo": {
+      "bold_contrast": [
+        "m-ELO",
+        "am-ELO"
+      ],
+      "bold": [
+        "MLE",
+        "log-likelihood function",
+        "iterative algorithm"
+      ],
+      "italic": [
+        "Traditional"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 15,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

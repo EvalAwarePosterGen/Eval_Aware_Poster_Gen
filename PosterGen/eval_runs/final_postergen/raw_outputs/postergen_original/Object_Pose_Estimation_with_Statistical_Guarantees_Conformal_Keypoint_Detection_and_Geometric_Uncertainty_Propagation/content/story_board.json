@@ -1,0 +1,125 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes the safety-critical problem and challenges in pose estimation. Middle column presents the core conformal prediction methodology with the key workflow visual. Right column validates through empirical coverage and error bound experiments.",
+      "space_utilization_approach": "Three visuals strategically distributed: Figure 2 (47%) anchors left column foundation, Figure 1 (15%) dominates middle column top as key visual, Figure 3 (33%) validates right column results. Text content balanced to fill remaining vertical space without overflow.",
+      "column_balance_rationale": "Left column uses larger Figure 2 with moderate text (2 sections). Middle column prioritizes key visual Figure 1 with detailed method content (2 sections). Right column pairs Figure 3 with comprehensive results text (2 sections). All columns target 85-95% utilization."
+    },
+    "sections": [
+      {
+        "section_id": "motivation_problem",
+        "section_title": "Why Safety Guarantees Matter",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Critical Gap:** Two-stage pose estimation lacks provable guarantees for safety-critical applications",
+          "- \u25e6 Challenge 1: Neural networks output arbitrarily wrong keypoints (outliers)",
+          "- \u25e6 Challenge 2: RANSAC heuristics cannot guarantee global optimality"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "Illustrates conformal prediction coverage concentration as calibration set grows, establishing statistical foundation",
+            "placement_rationale": "Large visual (47%) anchors left column top, demonstrates theoretical validity before method details"
+          }
+        ],
+        "spatial_rationale": "Top-left position follows human reading pattern (Z-pattern), establishes problem urgency before technical content"
+      },
+      {
+        "section_id": "background_context",
+        "section_title": "Existing Approaches Fall Short",
+        "column_assignment": "left",
+        "vertical_priority": "bottom",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "- Single-stage methods:** PoseNet, PoseCNN directly regress poses but lack uncertainty quantification",
+          "- Two-stage methods:** PnP solvers with RANSAC provide no formal error bounds w.r.t. groundtruth",
+          "- Conformal prediction:** Previously applied to classification and low-dimensional regression only"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Bottom-left completes foundation column, provides context for why new approach is needed"
+      },
+      {
+        "section_id": "core_methodology",
+        "section_title": "Our Conformal Framework",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Stage 1 - Conformal Keypoint Detection:** Heatmaps converted to circular/elliptical prediction sets with 90% coverage guarantee",
+          "- \u25e6 Peak nonconformity: scales error by network confidence",
+          "- \u25e6 Covariance nonconformity: Mahalanobis distance from expected location"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "Complete workflow visualization: input image \u2192 heatmap \u2192 prediction sets \u2192 PURSE \u2192 average pose \u2192 error bounds",
+            "placement_rationale": "MANDATORY key visual placement: middle column top with importance_level=1 anchors entire poster around core contribution"
+          }
+        ],
+        "spatial_rationale": "Middle-top is prime real estate for key visual, follows natural reading flow from problem (left) to solution (middle)"
+      },
+      {
+        "section_id": "technical_details",
+        "section_title": "RANSAG and Error Bounds",
+        "column_assignment": "middle",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- RANSAG Algorithm:** Samples 1000 trials from PURSE, accepts valid poses, computes rotation/translation averaging",
+          "- Worst-case Bounds:** SDP relaxation maximizes pose-to-PURSE distance for rotation (\u03bb=1) and translation (\u03bb=0)",
+          "- Guarantee:** Bounds hold with 1-\u03b5 probability when PURSE contains groundtruth pose"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Middle-bottom provides technical depth after key visual, completes methodology column before results"
+      },
+      {
+        "section_id": "empirical_validation",
+        "section_title": "Coverage and Accuracy Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "- \u2022 **Empirical Coverage:** LM-O dataset shows ~90% coverage at \u03b5=0.1, ~60% at \u03b5=0.4 (within \u00b15% of theoretical 1-\u03b5)",
+          "- \u25e6 Exchangeability validated through uniform hemisphere sampling",
+          "- \u25e6 Calibration set size n=200 provides reliable concentration"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "Three-panel results: empirical coverage (left), rotation bounds (middle), translation bounds (right)",
+            "placement_rationale": "Right column top showcases primary experimental validation, blue circles never cross diagonal proving bound correctness"
+          }
+        ],
+        "spatial_rationale": "Top-right position presents most critical results first, follows methodology logically"
+      },
+      {
+        "section_id": "bound_analysis",
+        "section_title": "Worst-case Error Bound Quality",
+        "column_assignment": "right",
+        "vertical_priority": "bottom",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Bound Correctness:** When PURSE covers groundtruth, rotation error bound always exceeds actual error (never violates)",
+          "- Bound Tightness:** Bounds tighten as \u03b5 increases from 0.1 to 0.4, points approach diagonal y=x",
+          "- Runtime:** RANSAG <1 second (comparable to RANSAC), SDP computation ~8 seconds on AMD CPU"
+        ],
+        "visual_assets": [],
+        "spatial_rationale": "Bottom-right completes results column with detailed bound analysis and practical runtime information"
+      }
+    ]
+  }
+}

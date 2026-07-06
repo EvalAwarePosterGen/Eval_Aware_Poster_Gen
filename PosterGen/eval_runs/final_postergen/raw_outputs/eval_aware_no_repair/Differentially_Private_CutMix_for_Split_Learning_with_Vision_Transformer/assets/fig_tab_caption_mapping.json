@@ -1,0 +1,50 @@
+{
+  "_page_1_Figure_0.jpeg": {
+    "block_id": "/page/1/Figure/0",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 1: A schematic illustration of DP-CutMixSL operations.\n"
+    ],
+    "page": 1
+  },
+  "_page_2_Figure_2.jpeg": {
+    "block_id": "/page/2/Figure/2",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 2: Examples of data obtained by performing various interpolation schemes on (a) raw image\nand (b) smashed data.\n"
+    ],
+    "page": 2
+  },
+  "_page_4_Table_0.jpeg": {
+    "block_id": "/page/4/Table/0",
+    "block_type": "Table",
+    "captions": [
+      "Table 1: Top-1 accuracy of SL-based techniques w.r.t various model types and datasets.\n"
+    ],
+    "page": 4
+  },
+  "_page_4_Figure_2.jpeg": {
+    "block_id": "/page/4/Figure/2",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 3: Accuracy and  under the CIFAR-10 dataset: (a) accuracy and  of DP-SL, DP-MixSL, and\nDP-CutMixSL w.r.t noise variance; (b) accuracy and  of DP-MixSL and DP-CutMixSL w.r.t the\nmixing group size; (c) accuracy of various SL-based techniques according to number of clients.\n"
+    ],
+    "page": 4
+  },
+  "_page_7_Picture_1.jpeg": {
+    "block_id": "/page/7/Picture/1",
+    "block_type": "Picture",
+    "captions": [
+      "Figure 4: Comparison between raw image and smashed data of ViT and CNN.\n"
+    ],
+    "page": 7
+  },
+  "_page_9_Table_0.jpeg": {
+    "block_id": "/page/9/Table/0",
+    "block_type": "Table",
+    "captions": [
+      "Table 2: Privacy leakage measured by the reconstruction loss (MSE).\n"
+    ],
+    "page": 9
+  }
+}

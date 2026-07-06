@@ -1,0 +1,36 @@
+[
+  {
+    "action": "compress_section",
+    "section_id": "introduction",
+    "priority": 1,
+    "rationale": "Bullet text exceeds the target word budget.",
+    "layout_safe_status": "pending",
+    "target_text_content": [
+      "- Recently, vision transformer (ViT) has started to outpace conventional CNN in computer vision tasks. Considering privacy-preserving distributed learning with ViT, federated learning (FL) communicates models",
+      "- Motivation: Privacy-Preserving Distributed ML for ViT",
+      "- Edge devices generate sheer amounts of fresh data. To exploit user data for ML without violating privacy, FL keeps raw data locally stored while exchanging"
+    ],
+    "before_bullets": 3,
+    "after_bullets": 3
+  },
+  {
+    "action": "move_section",
+    "section_id": "privacy_challenges",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+    "layout_safe_status": "pending",
+    "from": "left",
+    "to": "right",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "core_method",
+    "priority": 2,
+    "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 1.0
+  }
+]

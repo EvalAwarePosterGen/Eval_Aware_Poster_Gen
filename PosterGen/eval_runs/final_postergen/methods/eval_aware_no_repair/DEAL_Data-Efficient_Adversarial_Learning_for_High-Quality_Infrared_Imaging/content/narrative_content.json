@@ -1,0 +1,11 @@
+{
+  "and": "Infrared imaging is essential for visual perception in adverse conditions, yet it is frequently compromised by complex hardware and environmental degradations. Recovering details is particularly difficult due to the severe scarcity of high-quality thermal training data.",
+  "but": "Existing methods rely on visible-light models ill-suited for thermal characteristics and require large datasets to function effectively. Consequently, they fail to handle dynamic corruptions like stripe noise and low contrast in data-scarce environments.",
+  "therefore": "We present DEAL, a data-efficient adversarial framework that dynamically simulates degradations to train robust models using only fifty images. Our approach delivers superior visual quality and accuracy across diverse corruption types while maintaining compact model parameters.",
+  "poster_hook": "Restore High-Quality Thermal Vision Using Only 50 Training Images",
+  "key_impact": "Enables reliable thermal perception for critical tasks like object detection and depth estimation in data-scarce, extreme environments.",
+  "meta": {
+    "poster_title": "DEAL: Data-Efficient Adversarial Learning for High-Quality Infrared Imaging",
+    "authors": "Z. Liu, Z. Wang, J. Liu, F. Meng, L. Ma, R. Liu"
+  }
+}

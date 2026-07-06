@@ -1,0 +1,22 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "additional_validations",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from right to left.",
+    "layout_safe_status": "pending",
+    "from": "right",
+    "to": "left",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "core_method",
+    "priority": 2,
+    "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 1.0
+  }
+]

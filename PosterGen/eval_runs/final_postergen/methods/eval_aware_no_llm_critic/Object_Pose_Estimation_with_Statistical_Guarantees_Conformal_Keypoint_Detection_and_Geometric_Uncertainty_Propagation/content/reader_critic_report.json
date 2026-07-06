@@ -1,0 +1,92 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.875,
+      "strengths": [
+        "Key visual is present in the reading path.",
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": []
+    },
+    "understand_30s": {
+      "score": 0.903,
+      "strengths": [
+        "Key visual is present in the reading path.",
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": []
+    },
+    "deep_read": {
+      "score": 0.735,
+      "strengths": [
+        "Key visual is present in the reading path.",
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": []
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.8625,
+    "content_fidelity": 1.0,
+    "visual_hierarchy": 0.7374,
+    "readability": 0.9564
+  },
+  "repair_suggestions": [],
+  "deterministic_metrics": {
+    "overall_score": 0.8887,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.8451,
+      "readability": 0.9564,
+      "aesthetic_proxy": 0.7374
+    },
+    "layout": {
+      "layout_health": 0.8451,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.8303,
+        "middle": 0.5959,
+        "right": 0.8248
+      },
+      "column_balance_gap": 0.2344,
+      "target_utilization_error": 0.1496
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 0,
+      "total_bullet_count": 18,
+      "sections_with_evidence": 6
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.7374,
+      "readability_proxy": 0.9564,
+      "text_area_ratio": 0.3522,
+      "visual_area_ratio": 0.2122,
+      "whitespace_ratio": 0.4356,
+      "visual_balance": 1.0,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": []
+  }
+}

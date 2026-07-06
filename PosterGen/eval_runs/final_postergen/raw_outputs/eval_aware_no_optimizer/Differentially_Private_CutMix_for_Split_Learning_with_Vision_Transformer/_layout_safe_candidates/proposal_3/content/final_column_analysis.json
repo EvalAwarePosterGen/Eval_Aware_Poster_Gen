@@ -1,0 +1,26 @@
+{
+  "available_height": 27.88,
+  "columns": {
+    "left": {
+      "utilization_rate": 0.7414483317964201,
+      "total_height": 20.67157949048419,
+      "status": "balanced",
+      "available_space": 7.208420509515808,
+      "excess_height": 0
+    },
+    "middle": {
+      "utilization_rate": 0.63990745117455,
+      "total_height": 17.84061973874645,
+      "status": "underutilized",
+      "available_space": 10.039380261253548,
+      "excess_height": 0
+    },
+    "right": {
+      "utilization_rate": 0.1595279152990433,
+      "total_height": 4.447638278537327,
+      "status": "underutilized",
+      "available_space": 23.432361721462673,
+      "excess_height": 0
+    }
+  }
+}

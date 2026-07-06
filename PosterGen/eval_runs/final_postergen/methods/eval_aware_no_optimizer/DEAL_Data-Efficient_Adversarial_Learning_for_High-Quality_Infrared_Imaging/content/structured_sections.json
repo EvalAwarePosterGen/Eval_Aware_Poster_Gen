@@ -1,0 +1,159 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Abstract",
+      "section_type": "foundation",
+      "content": "Thermal imaging is often compromised by dynamic, complex degradations caused by hardware limitations and unpredictable environmental factors. The scarcity of high-quality infrared data, coupled with the challenges of dynamic, intricate degradations, makes it difficult to recover details using existing methods.\n\nThis paper introduces DEAL (Data-Efficient Adversarial Learning), which integrates thermal degradation simulation into the training process via mini-max optimization by modeling degraded factors as adversarial attacks on thermal images. The simulation is dynamic to maximize objective functions, capturing a broad spectrum of degraded data distributions, enabling training with limited data.\n\nAdditionally, a dual-interaction network combines spiking neural networks with scale transformation to capture degraded features with sharp spike signal intensities. This architecture ensures compact model parameters while preserving efficient feature representation.\n\nExtensive experiments demonstrate superior visual quality under diverse single and composited degradation, with significant reduction in processing when trained on only fifty clear images, outperforming existing techniques in efficiency and accuracy.",
+      "key_points": [
+        "Dynamic adversarial degradation simulation via mini-max optimization",
+        "Dual-interaction network with spiking neural networks and scale transformation",
+        "Training effective with only 50 images",
+        "Superior performance on single and composited degradations"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Infrared imaging plays a significant role in visual perception tasks including multi-modality image fusion, small target detection, and semantic segmentation. Due to its ability to capture temperature information, infrared imagery demonstrates reliability in adverse conditions.\n\nHowever, infrared modality is characterized by complex degradation factors in real-world dynamic and extreme imaging conditions. These corruptions are detrimental to visual observation and downstream semantic perception tasks.\n\nTwo major obstacles hinder infrared enhancement research:\n1. Scarcity of high-quality thermal data: Infrared imaging is affected by dynamic changes due to temperature-driven thermal radiation and inherent hardware limitations.\n2. Lack of effective mechanisms tailored for thermal degradation: Existing methods mostly depend on models designed for visible imaging, not optimized for unique thermal characteristics.\n\nOur contributions are four-fold:\n- Address various degradations simultaneously in infrared images with dynamic generation applicable to limited high-quality training data\n- Design a dynamic adversarial solution strengthening enhancement network performance\n- Introduce dual interaction network capturing degradation with spiking characteristics, nimble parameters, and efficient inference\n- Extensive experiments on various degraded scenarios including single and composited degradation factors, using only fifty images for training",
+      "key_points": [
+        "Infrared imaging faces complex degradation from hardware and environmental factors",
+        "Two main challenges: data scarcity and lack of thermal-specific mechanisms",
+        "Four key contributions: unified degradation handling, adversarial solution, dual-interaction network, extensive validation",
+        "Only 50 training images required"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Proposed Method - Problem Formulation",
+      "section_type": "method",
+      "content": "In real-world thermal imaging, multiple degradations may occur simultaneously. Dynamically generating various thermal-specific degradations to train an all-in-one model is crucial.\n\nAdversarial formulation uses hierarchical mini-max optimization:\n\nmin_\u03c9 L(N_E(x\u0302;\u03c9), y)\ns.t. x\u0302 = N_G(x;\u03b8*), \u03b8* = argmax_\u03b8 L(N_E(N_G(x;\u03b8);\u03c9), y)\n\nwhere N_G and N_E represent degradation generation (parameters \u03b8) and enhancement network (parameters \u03c9). x, x\u0302, and y denote original infrared images, corrupted inputs, and ground truths. L denotes loss functions.\n\nThe lower-level maximization generates changeable combinations of thermal degradation to impair enhancement network performance. The upper-level optimization restores images from various degradation conditions with high robustness.\n\nDegradation generation incorporates a classifier producing differentiable weight matrix \u03b1 to control various degrees of degradation:\nx\u0302^(i+1) = \u03a3(j=1 to N) \u03b1_ij D_j(x\u0302^i), x\u0302^0 = x\n\nThree major degradations considered: stripe streaks, low-resolution, and low contrast.\n\nDynamic Adversarial Solution (DAS) uses warm-starting followed by single-loop alternative optimization updating generation and enhancement networks alternately.",
+      "key_points": [
+        "Hierarchical mini-max optimization framework",
+        "Degradation generation network N_G with learnable weights",
+        "Enhancement network N_E for image restoration",
+        "Three degradation types: stripe noise, low-resolution, low contrast",
+        "Dynamic Adversarial Solution with warm-start and alternating optimization"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Proposed Method - Dual Interaction Network",
+      "section_type": "method",
+      "content": "The dual interaction network comprises paired operations: scale transform and spiking-guided separation.\n\nScale Transform Module (STM): Leverages up-sampling and down-sampling with convolution operations to scale features with dense connections, enhancing spatial structure and removing noise/artifacts at feature level.\n\nSpiking-guided Separation Module (SSM): Observes that pixel intensity of degradation (e.g., infrared stripe noise) is typically higher than other regions. In Spiking Neural Networks (SNNs), information is encoded as discrete spikes (binary signals), leveraging thermal-specific noise patterns by causing more neurons to fire.\n\nSSM comprises three components:\n1. Leaky Integrate-and-Fire (LIF) neurons converting spatial features into spike sequences\n2. Standard convolution\n3. Threshold-dependent batch normalization\n\nThese paired operations ensure compact parameters, low energy consumption, and effective analysis of thermal degradation. The architecture balances model performance and computational efficiency with only two paired operations total.\n\nLoss function: L(\u0177; y) = \u03b1L_pixel(\u0177; y) + \u03b2L_SSIM(\u0177; y), with \u03b1=0.75 and \u03b2=1.1",
+      "key_points": [
+        "Scale Transform Module for spatial structure enhancement",
+        "Spiking-guided Separation Module for degradation feature isolation",
+        "LIF neurons convert features to spike sequences",
+        "Compact architecture with efficient inference",
+        "Combined pixel and SSIM loss with trade-off parameters"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_2",
+        "figure_7"
+      ],
+      "contains_tables": [
+        "table_6"
+      ]
+    },
+    {
+      "section_name": "Experiments - Single Degradation",
+      "section_type": "evaluation",
+      "content": "Experimental settings: PyTorch framework on single V100 GPU. Degradation model optimized with SGD, enhancement model with Adam. Learning rates \u03b3e=1e-4, \u03b3g=2e-4. Trained on 50 images from M3FD for 840 epochs.\n\nStripe Noise Restoration: Compared with seven methods (MaskedDN, GF, SEID, WDNN, WFAF, UTV, LRSID). Results show:\n- Highest MI indicating effective restoration of inherent infrared characteristics\n- Higher VIF and QAB/F for visual-appealing results consistent with human perception\n- Highest SD and SCD indicating high contrast effects\n\nImage Super-Resolution: Compared with nine state-of-the-art methods (LINF, CRAFT, HAT, ETDS, BTC, KXNet, SwinIR, SR-LUT, FeMaSR) at \u00d72 and \u00d74 resolution. Consistently superior performance across five metrics. MI and EN underscore ability to preserve textural details. Highest SD indicates substantial contrast enhancement.\n\nLow-Contrast Enhancement: Compared with AirNet, DALE, IAT, MBLLEN. Method consistently demonstrates improvements, effectively preserving edge information and textural details for high-contrast observations.",
+      "key_points": [
+        "Trained on only 50 images for 840 epochs",
+        "Outperforms 7 competitors on stripe noise restoration",
+        "Superior to 9 SOTA methods on super-resolution (\u00d72 and \u00d74)",
+        "Best performance on low-contrast enhancement",
+        "Higher MI, VIF, SD, SCD, EN metrics across tasks"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_3",
+        "figure_4",
+        "figure_5"
+      ],
+      "contains_tables": [
+        "table_1",
+        "table_2",
+        "table_4"
+      ]
+    },
+    {
+      "section_name": "Experiments - Composited Degradation & Ablation",
+      "section_type": "evaluation",
+      "content": "Composited Degradation: Tested on TNO and RoadScene benchmarks with diverse composited degradation factors. Compared with UTV, SEID, LINF, KXNet uniformly enhanced by IAT and fused by ReCo.\n\nResults show optimal MI and EN values highlighting thermal information in fusion schemes. Highest SD enhances contrast for human observation. Highest QAB/F demonstrates remarkable ability to extract textural details and edge information.\n\nAblation Studies:\n1. Data Usage: Excellent performance even with limited training data (20-50 images show high VIF and QAB/F values)\n2. Paired Operations: Two cascades effectively balance performance and efficiency (0.572M params, 455.6G FLOPs) vs competitors (BTC: 22.4M, KXNet: 6.51M)\n3. Training Strategy: Dynamic degradation generation outperforms averaged aggregation and joint training with random selection\n4. Architecture Validation: SSM effectively identifies stripe streaks and highlights structures for restoration\n\nObject Detection: Compared with four representative combinations on M3FD dataset. Achieves 0.660 mAP, ~8% improvement over second-best method. Successfully detects small dense objects and low-contrast targets where existing methods fail.",
+      "key_points": [
+        "Validated on TNO and RoadScene composited degradation benchmarks",
+        "Effective with 20-50 training images",
+        "Compact model: 0.572M parameters, 455.6G FLOPs",
+        "Dynamic degradation generation superior to static approaches",
+        "8% mAP improvement in object detection tasks"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_6",
+        "figure_9"
+      ],
+      "contains_tables": [
+        "table_3",
+        "table_5",
+        "table_6",
+        "table_7",
+        "table_8"
+      ]
+    },
+    {
+      "section_name": "Applications",
+      "section_type": "evaluation",
+      "content": "Depth Estimation: Demonstrated effectiveness using low-resolution infrared images with DepthAnything model under three scenarios. Existing enhancement techniques fail to accurately predict depth for distant objects (pedestrian and car shapes). Our approach effectively highlights salient objects, significantly improving depth estimation accuracy.\n\nObject Detection: Compatibility demonstrated for object detection task based on YOLOv5. Numerical results compared with various combined schemes show consistently optimal precision across all categories (People, Car, Bus, Lamp, Motor, Truck).\n\nKey achievements:\n- 0.660 mAP vs 0.612 second-best (S+K+I combination)\n- ~8% accuracy improvement over competitors\n- Successfully detects tiny dense targets in challenging scenes\n- Effectively handles low-contrast scenarios where existing methods fail\n- Detects all targets including pedestrians and traffic lamps in difficult conditions\n\nTwo challenging scenes tested: one with small dense objects combined with degradation factors, another with low-contrast scenario. Existing methods unable to accurately detect due to blurred structures or failure to highlight targets.",
+      "key_points": [
+        "Improved depth estimation accuracy for distant objects",
+        "0.660 mAP in object detection (8% improvement)",
+        "Successful detection of small dense targets",
+        "Effective in low-contrast detection scenarios",
+        "Compatible with YOLOv5 and DepthAnything models"
+      ],
+      "importance": "medium",
+      "contains_figures": [
+        "figure_8",
+        "figure_9"
+      ],
+      "contains_tables": [
+        "table_8"
+      ]
+    },
+    {
+      "section_name": "Conclusion",
+      "section_type": "foundation",
+      "content": "This paper proposed DEAL, a data-efficient adversarial learning scheme to address dynamic complex corruptions in high-quality thermal imaging.\n\nKey achievements:\n1. Dynamic adversarial solution enables degradation generation module to effectively simulate thermal-specific corruption, addressing scarcity of high-quality thermal data\n2. Dual interaction architecture integrates scale transform and spiking network for thermal-specific features\n3. Extensive experiments illustrated superiority across various degraded scenarios\n4. Effective training with only 50 images\n5. Compact model parameters with efficient inference\n6. Superior performance on single and composited degradations\n7. Significant improvements in downstream tasks (depth estimation, object detection)\n\nThe method represents a comprehensive solution for complex degraded scenes in infrared imaging, effectively utilizing limited training data while outperforming existing techniques in efficiency and accuracy.",
+      "key_points": [
+        "Data-efficient adversarial learning for thermal imaging",
+        "Dynamic degradation simulation addresses data scarcity",
+        "Dual-interaction network with spiking characteristics",
+        "50 images sufficient for effective training",
+        "Superior performance on multiple degradation types and downstream tasks"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 8,
+    "foundation_sections": 3,
+    "method_sections": 2,
+    "evaluation_sections": 3
+  }
+}

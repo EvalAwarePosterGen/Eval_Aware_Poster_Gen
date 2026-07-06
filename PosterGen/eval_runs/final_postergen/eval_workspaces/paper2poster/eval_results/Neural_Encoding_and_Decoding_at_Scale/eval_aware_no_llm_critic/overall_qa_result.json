@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.7,
+    "avg_understanding_accuracy": 0.34,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.7,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 2,
+                    "accuracy": 1.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "NEDS Architecture section (NEDS stands for Neural Encoding and Decoding at Scale)"
+                },
+                "Question 2": {
+                    "answer": "C",
+                    "reference": "Top right logo (Columbia University)"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "The Bidirectional Gap section (Current Limitation: focus exclusively on encoding OR decoding)"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "The Bidirectional Gap section (focus exclusively on encoding OR decoding)"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "NEDS Architecture / Multi-Task Masking sections (Unified Framework: Single model performs both)"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "NEDS Architecture section header"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "NEDS Architecture section (multi-task-masking strategy)"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "State-of-the-Art Performance section (Outperforms baselines)"
+                },
+                "Question 12": {
+                    "answer": "A",
+                    "reference": "Emergent Brain Representations section (Brain Region Classification: 83% accuracy)"
+                },
+                "Question 13": {
+                    "answer": "D",
+                    "reference": "Training & Evaluation section (Dataset: IBL repeated site dataset)"
+                },
+                "Question 14": {
+                    "answer": "C",
+                    "reference": "Training & Evaluation section (73 animals for pretraining, 10 held-out)"
+                },
+                "Question 15": {
+                    "answer": "C",
+                    "reference": "Training & Evaluation section (20ms temporal binning)"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Multi-Task Masking section (Wheel, Whisker, Choice, Block plots)"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "NEDS Architecture section (Core Innovation: multi-task-masking strategy)"
+                },
+                "Question 18": {
+                    "answer": "B",
+                    "reference": "NEDS Architecture section (Alternates between neural, behavioral, within-modality, and cross-modal masking)"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "NEDS Architecture section (Multimodal transformer)"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "NEDS Architecture diagram (Tokenization shows Spike, Continuous Behavior, Discrete Behavior tokenizers)"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Training & Evaluation section (2-second trial windows)"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "B",
+                    "reference": "Emergent Brain Representations section (Generalization: R2 = 0.72)"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Multi-Task Masking section (Choice/Block plots imply classification)"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "Emergent Brain Representations section (Generalization: R2 = 0.72)"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "A",
+                    "reference": "State-of-the-Art Performance section (Encoding improves 24%)"
+                },
+                "Question 30": {
+                    "answer": "C",
+                    "reference": "State-of-the-Art Performance section (decoding improves 4-11%)"
+                },
+                "Question 31": {
+                    "answer": "D",
+                    "reference": "Emergent Brain Representations section (83% accuracy)"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "State-of-the-Art Performance section (Outperforms NDT2 by 11-37%)"
+                },
+                "Question 33": {
+                    "answer": "B",
+                    "reference": "NEDS Architecture section (Panel A shows Masking schemes)"
+                },
+                "Question 34": {
+                    "answer": "C",
+                    "reference": "State-of-the-Art Performance section (Panel A shows UMAP)"
+                },
+                "Question 35": {
+                    "answer": "B",
+                    "reference": "Multi-Task Masking section (Wheel/Whisker plots)"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "Emergent Brain Representations section (Embeddings naturally separate posterior thalamus regions)"
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "State-of-the-Art Performance section (Outperforms NDT2... POYO+)"
+                },
+                "Question 38": {
+                    "answer": "A",
+                    "reference": "Multi-Task Masking section (POYO+ compared on decoding tasks)"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "Emergent Brain Representations section (Panel A labels 'Linear')"
+                },
+                "Question 41": {
+                    "answer": "C",
+                    "reference": "The Bidirectional Gap section (Large-scale models context)"
+                },
+                "Question 42": {
+                    "answer": "A",
+                    "reference": "NEDS Architecture section (Spike Tokenizer)"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "NEDS Architecture section (Enables conditional expectation learning E[X|Y] and E[Y|X])"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "The Bidirectional Gap section (Encoding: predicts neural activity from behavior)"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "The Bidirectional Gap section (Decoding: predicts behavior from neural activity)"
+                }
+            },
+            "understanding_accuracy": 0.34,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Training & Evaluation section: 'Dataset: IBL repeated site dataset'"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "NEDS Architecture section mouse icon and 'Validated on primate motor task' implying main dataset is not primate"
+                },
+                "Question 5": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "The Bidirectional Gap section: 'Large-scale models focus exclusively on encoding OR decoding'"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "The Bidirectional Gap section title and NEDS Architecture 'Unified Framework: Single model performs both'"
+                },
+                "Question 8": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "The Bidirectional Gap section implying baselines focus on one or the other (task-specific)"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "NEDS Architecture section: 'Unified Framework: Single model performs both encoding and decoding'"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "The Bidirectional Gap section title and NEDS Architecture 'E[X|Y] and E[Y|X] simultaneously'"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "The Bidirectional Gap section title"
+                },
+                "Question 14": {
+                    "answer": "D",
+                    "reference": "Emergent Brain Representations section: 'Brain Region Classification: 83% accuracy without explicit training'"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "NEDS Architecture section: 'Unified Framework: Single model performs both encoding and decoding'"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "NEDS Architecture section: 'Core Innovation: Multimodal transformer with multi-task-masking strategy'"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "State-of-the-Art Performance section: 'Outperforms NDT2..., POYO+...'"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Emergent Brain Representations section: 'Brain Region Classification: 83% accuracy without explicit training'"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "State-of-the-Art Performance section showing Multi-session (more data) improvements"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "NEDS Architecture section: 'Core Innovation' and bottom right text 'A foundation model'"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "NEDS Architecture section: 'Alternates between neural, behavioral, within-modality, and cross-modal masking'"
+                },
+                "Question 22": {
+                    "answer": "C",
+                    "reference": "NEDS Architecture section: 'Multimodal transformer'"
+                },
+                "Question 23": {
+                    "answer": "B",
+                    "reference": "NEDS Architecture diagram showing separate Tokenizer blocks for Spike, Continuous Behavior, Discrete Behavior"
+                },
+                "Question 24": {
+                    "answer": "D",
+                    "reference": "NEDS Architecture section: 'Multimodal transformer' (implies self-attention)"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "State-of-the-Art Performance section: 'Encoding improves 24%, decoding improves 4-11%'"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "State-of-the-Art Performance section: 'Encoding improves 24%'"
+                },
+                "Question 28": {
+                    "answer": "C",
+                    "reference": "State-of-the-Art Performance section: 'Outperforms NDT2 by 11-37%, POYO+ by 1-13%'"
+                },
+                "Question 29": {
+                    "answer": "C",
+                    "reference": "Emergent Brain Representations section: 'Brain Region Classification: 83% accuracy'"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Emergent Brain Representations Figure Panel B showing higher bars for Wheel Decoding (movement) than Choice Decoding"
+                },
+                "Question 31": {
+                    "answer": "D",
+                    "reference": "Emergent Brain Representations Figure Panel C showing Ground Truth vs Predictions traces"
+                },
+                "Question 32": {
+                    "answer": "B",
+                    "reference": "State-of-the-Art Performance Figure Panel A showing scatter plot with Brain Region legend"
+                },
+                "Question 33": {
+                    "answer": "B",
+                    "reference": "Emergent Brain Representations Figure Panel D showing Ground Truth vs Prediction traces"
+                },
+                "Question 34": {
+                    "answer": "D",
+                    "reference": "State-of-the-Art Performance Figure Panel C confusion matrix showing off-diagonal values"
+                },
+                "Question 35": {
+                    "answer": "B",
+                    "reference": "Multi-Task Masking and Emergent Brain Representations graphs labeling 'Wheel' and 'Whisker'"
+                },
+                "Question 36": {
+                    "answer": "C",
+                    "reference": "Bottom right text: 'A foundation model of the brain...'"
+                },
+                "Question 37": {
+                    "answer": "D",
+                    "reference": "Overall poster content regarding neural activity and behavior"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Bottom right text: 'A foundation model of the brain at single-cell, single-spike resolution'"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "NEDS Architecture section: 'Multimodal transformer' and 'Bidirectional Gap'"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "NEDS Architecture section: 'Unified Framework: Single model performs both encoding and decoding'"
+                },
+                "Question 47": {
+                    "answer": "D",
+                    "reference": "Training & Evaluation section '73 animals for pretraining, 10 held-out' and State-of-the-Art Performance improvements"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Emergent Brain Representations section: '83% accuracy without explicit training'"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "NEDS Architecture section: 'Multimodal transformer' and 'Core Innovation'"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            }
+        }
+    }
+}

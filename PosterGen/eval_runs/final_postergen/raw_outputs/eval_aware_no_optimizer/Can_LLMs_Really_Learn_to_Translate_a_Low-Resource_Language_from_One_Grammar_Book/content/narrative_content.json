@@ -1,0 +1,11 @@
+{
+  "and": "AI struggles to translate extremely low-resource languages due to scarce data, yet grammar books exist for over half of them. Recent claims suggest Large Language Models can learn translation from these books using only in-context learning.",
+  "but": "However, we find translation improvements stem almost entirely from parallel examples within the books, not grammatical explanations. Long-context models fail to effectively exploit linguistic rules, making grammar books token-inefficient for this task.",
+  "therefore": "Therefore, fine-tuning small models on parallel data matches costly long-context LLMs while being far more efficient. We recommend prioritizing parallel data collection for translation, reserving grammatical knowledge for specific linguistic tasks.",
+  "poster_hook": "Do LLMs really learn grammar from books, or just memorize examples?",
+  "key_impact": "This shifts data collection strategy for endangered languages: prioritize parallel sentences for translation efficiency over linguistic descriptions. Enables cheaper, accessible AI tools for language preservation without relying on massive compute.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

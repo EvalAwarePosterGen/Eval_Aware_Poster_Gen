@@ -1,0 +1,11 @@
+{
+  "and": "Arena platforms currently use ELO rating systems to rank large language models based on human preferences.",
+  "but": "However, existing systems yield unstable scores depending on data order and treat all human annotators as equally reliable.",
+  "therefore": "We introduce a Stable Arena Framework that replaces unstable iterative updates with consistent statistical estimation, reducing score inconsistency by 30% while filtering unreliable judges.",
+  "poster_hook": "Make LLM Rankings Trustworthy Again.",
+  "key_impact": "Enables confident model deployment decisions through credible, consistent evaluation metrics immune to data noise and annotator bias.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.5,
+      "strengths": [
+        "Problem (tenant evictions) identifiable in Abstract top-left",
+        "Method (AGS framework) mentioned in Abstract",
+        "Figure 2 present as key visual anchor in middle column"
+      ],
+      "failures": [
+        "Right column completely empty - no visual hierarchy across poster width",
+        "Left column overloaded with 4 sections competing for attention",
+        "No clear visual distinction between problem and method sections"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.4,
+      "strengths": [
+        "Problem-method connection traceable through Abstract to Proposed Approach",
+        "AGS and HAGS scalability approach explained in Proposed Approach",
+        "MDP formulation provides technical grounding"
+      ],
+      "failures": [
+        "No results section visible - story incomplete without outcomes",
+        "12 of 15 bullets exceed word budget, slowing comprehension",
+        "Introduction and Problem Formulation redundancy in left column",
+        "Related Work in middle column competes with Proposed Approach for method space"
+      ]
+    },
+    "deep_read": {
+      "score": 0.3,
+      "strengths": [
+        "Figure 2 (HAGS policy network) provides method visualization",
+        "Bullet traceability to source evidence is complete (1.0)",
+        "Technical claims grounded in paper sections"
+      ],
+      "failures": [
+        "6 overflow elements indicate severe layout congestion",
+        "Visual area ratio only 0.0693 - insufficient evidence density",
+        "Right column 0% utilization wastes poster real estate",
+        "No result metrics or comparison visuals to validate claims"
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.55,
+    "content_fidelity": 1.0,
+    "visual_hierarchy": 0.35,
+    "readability": 0.45
+  },
+  "repair_suggestions": [
+    {
+      "action": "move_section",
+      "section_id": "related_work",
+      "target_column": "right",
+      "priority": 1,
+      "rationale": "Left column utilization 1.5482 exceeds target; right column at 0.0 - relocate Related Work to balance columns and free middle for method visuals"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "target_column": "left",
+      "priority": 1,
+      "rationale": "12 of 15 bullets exceed word budget; Introduction has 3 long bullets causing overflow (bottom: 38.531)"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "problem_formulation",
+      "target_column": "left",
+      "priority": 2,
+      "rationale": "Problem Formulation overflows (bottom: 50.284); compress formal notation bullets to reduce text density"
+    },
+    {
+      "action": "add_takeaway",
+      "section_id": "proposed_approach",
+      "target_column": "middle",
+      "priority": 2,
+      "rationale": "PaperQuiz coverage 0.725 indicates missing result story; add key performance takeaway box near Figure 2"
+    },
+    {
+      "action": "reduce_visual",
+      "section_id": "related_work",
+      "target_column": "right",
+      "priority": 3,
+      "rationale": "Visual balance 0.3333 requires redistributing content; Related Work has lower importance (0.77) than method sections"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "priority": 1,
+      "rationale": "Bullet text exceeds the target word budget."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.5836,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.725,
+      "layout_health": 0.0,
+      "readability": 0.5164,
+      "aesthetic_proxy": 0.4993
+    },
+    "layout": {
+      "layout_health": 0.0,
+      "overflow_count": 6,
+      "overlap_count": 0,
+      "overflow_elements": [
+        {
+          "id": "introduction",
+          "type": "section_container",
+          "right": 17.667,
+          "bottom": 38.531
+        },
+        {
+          "id": "introduction_text",
+          "type": "text",
+          "right": 17.367,
+          "bottom": 38.531
+        },
+        {
+          "id": "problem_formulation",
+          "type": "section_container",
+          "right": 17.667,
+          "bottom": 50.284
+        },
+        {
+          "id": "title_accent_block",
+          "type": "title_accent_block",
+          "right": 1.849,
+          "bottom": 40.559
+        },
+        {
+          "id": "section_title",
+          "type": "section_title",
+          "right": 18.256,
+          "bottom": 40.42
+        },
+        {
+          "id": "problem_formulation_text",
+          "type": "text",
+          "right": 17.367,
+          "bottom": 50.284
+        }
+      ],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 1.5482,
+        "middle": 0.6135,
+        "right": 0.0
+      },
+      "column_balance_gap": 1.5482,
+      "target_utilization_error": 0.6116
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 12,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.725,
+      "role_coverage": 0.5,
+      "covered_roles": [
+        "method",
+        "problem"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.4993,
+      "readability_proxy": 0.5164,
+      "text_area_ratio": 0.4937,
+      "visual_area_ratio": 0.0693,
+      "whitespace_ratio": 0.437,
+      "visual_balance": 0.3333,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "overflow",
+        "severity": "high",
+        "message": "One or more elements overflow poster bounds."
+      },
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  }
+}

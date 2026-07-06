@@ -1,0 +1,111 @@
+{
+  "model": "postergen_original",
+  "file_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster completely fails to meet the 'Authorship and Title Accuracy' criterion. Instead of displaying the correct paper title 'Differentially Private CutMix for Split Learning with Vision Transformer', it uses the placeholder 'Untitled'. Furthermore, it does not list any of the actual authors (Seungeun Oh, Jihong Park, etc.), displaying 'Authors not found' instead. Both the title and author information are missing entirely.",
+      "score": 0,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster fails to meet the 'Image Uniqueness' requirement of the evaluation criteria. Specifically, the three charts (bar chart and two line graphs) appearing under the 'DP-CutMixSL Methodology' section are exact duplicates of the charts found in the 'Numerical Evaluation' section. This redundancy is a significant design flaw. While the visual clarity of the images themselves is acceptable (they are legible), the duplication of content violates the criterion that images should be free from duplication. Furthermore, the layout places these duplicate images in close proximity, making the repetition obvious and reducing the overall professional quality of the presentation.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster maintains a standard landscape aspect ratio consistent with the official ground truth poster, which is typical for academic conference presentations (likely around 16:9 or 3:2). The dimensions are appropriate for the scope of content, ensuring that the text and figures are legible without the poster appearing excessively wide or tall. There are no extreme length/width proportions that would hinder display or readability, meeting the criterion for dimension appropriateness effectively.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster demonstrates poor balance in white space distribution. Firstly, there is excessive emptiness in the top-left header area due to the placeholder text 'Untitled' and 'Authors not found', which creates a visual imbalance against the logo-filled right side. Secondly, the content areas suffer from visual overcrowding. The text blocks in the 'Abstract', 'Introduction', and 'Conclusion' sections are densely packed with minimal line spacing. Furthermore, the 'DP-CutMixSL Methodology' section uses a grey background box that significantly reduces the perception of white space, making that column appear much heavier and more cluttered than the corresponding section in the official poster. The overall layout feels cramped compared to the ground truth, failing to provide adequate breathing room between elements.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster demonstrates a suboptimal visual-to-text ratio compared to the ground truth. While it includes numerical charts and reconstruction images, it critically lacks the large, central schematic diagram present in the official poster that visually explains the 'DP-CutMixSL' methodology. Instead, the generated poster relies heavily on dense text blocks (Abstract, Introduction, Conclusion, and text-heavy methodology descriptions) to convey complex processes that are better suited for visual representation. The criterion states that higher image content is preferable when contextually appropriate; in this research context, a system architecture or flow diagram is highly appropriate and its absence significantly reduces the visual coverage proportion, making the poster feel like a text document rather than a visual presentation.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster fails to meet the criteria for contextual relevance. In the 'DP-CutMixSL Methodology' section, the images provided are numerical result charts (Accuracy vs. Noise, etc.) rather than a schematic or flowchart that would logically illustrate the text describing the algorithm's steps. This disconnects the visual aid from the explanatory content. Furthermore, the images depicting the input data and smashed data (cat and heatmaps), which serve to explain the core problem in the ground truth's 'Motivation' section, are misplaced at the very bottom under 'Reconstruction Attack Robustness'. This placement separates the visual context from the introductory text where it is needed to establish understanding, thereby hindering comprehension.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster fails to maintain an intuitive information flow logic compared to the official poster. The most significant issue is the placement of the 'Conclusion' section in the first column, immediately following the 'Introduction'. In a standard research narrative, the conclusion should appear at the end, after the methodology, analysis, and results have been presented to support the claims. By placing it early, the poster reveals the outcome before the evidence, breaking the logical progression. Additionally, the 'Methodology' section incorrectly includes result graphs (e.g., Accuracy vs. noise variance) which are duplicated in the 'Numerical Evaluation' section, creating redundancy and confusion. The official poster follows a clear linear path (Motivation -> Method -> Theory -> Results), while the generated poster scatters these elements illogically.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster maintains a high level of internal visual consistency and adheres to academic standards. It utilizes a professional color scheme (blue, white, and black) and legible sans-serif typography that closely mirrors the ground truth's palette. The three-column layout is structured and logical. However, the poster fails to maintain cohesive branding with the specific ground truth provided. The most significant deduction is for the header, which reads 'Untitled' and 'Authors not found' instead of the specific paper title and author list found in the official poster. Additionally, while the design is clean, it uses specific elements like blue vertical bars next to headers that differ from the ground truth's simpler header style, indicating a template-based generation rather than a faithful visual reproduction.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster fails to meet the 'Self-Contained Explanation' criterion primarily due to critical missing metadata and illegible visual elements. Firstly, the poster is labeled 'Untitled' with 'Authors not found', which prevents immediate identification of the work's subject and creators, a fundamental requirement for a standalone document. Secondly, while the text sections (Abstract, Introduction, Methodology) provide a comprehensive narrative, the visual components are insufficient for independent understanding. The graphs in the 'Methodology' and 'Numerical Evaluation' sections are too small to read axis labels or legends, necessitating verbal explanation to interpret the data. Additionally, the images in the 'Reconstruction Attack Robustness' section lack specific captions (e.g., distinguishing between original and reconstructed images), and the 'Differential Privacy Analysis' section describes Theorem 1 textually rather than displaying the mathematical formula, reducing technical clarity. Although the text content is detailed, the poor presentation of visuals and missing title make it difficult to fully understand without a presenter.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster demonstrates a significant lack of Content Fidelity compared to the official ground truth poster. \n\n1. **Metadata Failure**: The generated poster is titled 'Untitled' with 'Authors not found', whereas the official poster has a specific title and author list. The logos are also incorrect (Nanjing University vs. IIIT/Deakin/NeurIPS).\n2. **Formula Inaccuracy**: The criterion requires formulas to be identical. The official poster displays specific, complex RDP bound formulas (involving alpha, Delta, D_s, etc.). The generated poster replaces these with a simplified text inequality ($\\epsilon_{Mix} \\leq \\epsilon_{CutMix} \\leq \\epsilon_{DP}$), which is not mathematically identical to the source.\n3. **Data Representation**: The official poster includes a detailed table of accuracy results for various methods and datasets. The generated poster omits this table entirely, summarizing the findings in text instead. This violates the requirement for identical data representations.\n4. **Terminology and Findings**: While the general terminology (DP-CutMixSL, ViT, Split Learning) and high-level findings are consistent, the lack of specific data points and mathematical rigor prevents a higher score. The generated poster acts more as a summary abstract than a faithful reproduction of the specific content.",
+      "score": 2,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "Poster header clearly displays the paper title and author affiliations.": {
+      "reason": "The evaluation criterion requires the poster header to clearly display the paper title and author affiliations. The official ground truth poster prominently features the title 'Differentially Private CutMix for Split Learning with Vision Transformer' and lists the authors' names along with affiliation logos. In contrast, the generated poster fails completely in this regard, displaying 'Untitled' as the title and 'Authors not found' in place of the author list. Consequently, the generated poster does not meet the specified criterion.",
+      "score": 0,
+      "max_score": 5
+    },
+    "A schematic diagram illustrates the DP-CutMixSL workflow involving Mixer, Clients, and Server roles.": {
+      "reason": "The evaluation criterion requires a schematic diagram illustrating the DP-CutMixSL workflow involving Mixer, Clients, and Server roles. The official poster clearly displays a flowchart in the 'Proposed: DP-CutMixSL' section that visualizes these interactions. However, the generated poster lacks any such schematic diagram. While it contains text descriptions of the methodology and various charts for numerical evaluation and reconstruction attacks, it does not provide a visual workflow diagram depicting the system architecture or the roles of the specific entities mentioned in the criterion.",
+      "score": 0,
+      "max_score": 5
+    },
+    "Privacy analysis section includes the Rényi DP bound inequality or explicitly states the privacy ranking among methods.": {
+      "reason": "The generated poster includes a specific section titled 'Differential Privacy Analysis'. Within this section, it satisfies the criteria in two ways: 1) It presents 'Theorem 1' which includes an inequality regarding RDP privacy budgets ($\\epsilon_{Mix}(q) \\leq \\epsilon_{CutMix}(q)$), fulfilling the requirement for a Rényi DP bound inequality. 2) It explicitly includes a bullet point labeled 'Privacy Ranking' that compares the privacy performance of DP-MixSL, DP-CutMixSL, and DP-SL. Therefore, the poster fully meets the evaluation criteria.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The patch-level CutMix mechanism and Gaussian noise injection process are visually or textually explained.": {
+      "reason": "The generated poster meets the evaluation criteria primarily through textual explanation. In the 'Introduction' section, it states that 'DP-CutMixSL injects Gaussian noise then applies patch-level CutMix'. Furthermore, the 'DP-CutMixSL Methodology' section explicitly details the 'DP Mechanism' as 'Gaussian noise injected before patch masking' and describes 'Patch CutMix' where 'clients acquire Cutout smashed data by masking'. While the poster lacks a specific flowchart diagram visually depicting the step-by-step process found in the ground truth, the textual descriptions clearly explain both the noise injection and the CutMix mechanism, satisfying the 'visually or textually' requirement.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Graphs depict the accuracy-privacy trade-off regarding noise variance or mixing group size.": {
+      "reason": "The evaluation criterion requires the poster to include graphs that depict the accuracy-privacy trade-off regarding either noise variance or mixing group size. The official poster features a 'Privacy-Accuracy trade-off' graph with noise variance on the x-axis and a 'Mixing vs. Group Size vs. Accuracy' graph. The generated poster includes a graph titled '(a) Acc. vs per noise variance' within the 'Numerical Evaluation' section (and duplicated in the 'Methodology' section). This graph visually represents the trade-off between accuracy and noise variance (a proxy for privacy), thereby satisfying the criterion. Although the layout and specific titles vary, the essential data visualization required by the criterion is present.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual layout uses columns or numbering to guide the reader logically from problem to method to results.": {
+      "reason": "The generated poster employs a three-column layout that effectively structures the content logically from problem to method to results. The first column houses the 'Introduction' (problem definition), the middle column covers 'DP-CutMixSL Methodology' and 'Differential Privacy Analysis' (method), and the right column displays 'Numerical Evaluation' (results). This aligns well with the criterion of using columns to guide the reader. However, the inclusion of the 'Abstract' and 'Conclusion' in the first column creates a slight deviation from a pure linear flow, as readers typically expect the conclusion at the end of the presentation (bottom right). The ground truth achieves a slightly cleaner separation with Motivation (Left), Proposed Method (Middle), and Analysis/Results (Right). While the generated poster meets the core requirement, the section placement is slightly less optimal than the ground truth.",
+      "score": 4,
+      "max_score": 5
+    },
+    "Conclusion section summarizes the main contribution regarding higher accuracy and privacy guarantees.": {
+      "reason": "The generated poster includes a dedicated 'Conclusion' section, which is a positive structural element. In terms of content, the section explicitly mentions 'theoretical DP analysis', which adequately addresses the 'privacy guarantees' part of the criterion. However, regarding the 'higher accuracy' contribution, the Conclusion section only states 'numerical validation' without explicitly summarizing that the method achieves higher accuracy or outperforms baselines (a key finding in the ground truth: 'CutMix SL achieves highest accuracy'). While the 'Introduction' section of the generated poster mentions 'highest accuracy', the specific 'Conclusion' section required by the evaluation criteria fails to explicitly summarize this specific contribution, making it incomplete relative to the criteria.",
+      "score": 3,
+      "max_score": 5
+    },
+    "Experimental results include a table or chart comparing top-1 accuracy against baselines like DP-SL and DP-MixSL.": {
+      "reason": "The generated poster includes a 'Numerical Evaluation' section with text summarizing accuracy results and charts showing accuracy trends (noise variance, mixing methods, scalability). However, it fails to meet the specific criterion of including a 'table or chart comparing top-1 accuracy against baselines like DP-SL and DP-MixSL'. The ground truth features a detailed table explicitly comparing Standard, SL, DP-SL, DP-MixSL, and DP-CutMixSL accuracy values. The generated poster replaces this with text summaries and charts that appear to focus on ablation studies (noise, scalability) rather than a direct baseline comparison table or bar chart. Therefore, the specific visual evidence required is missing.",
+      "score": 2,
+      "max_score": 5
+    },
+    "Scalability results showing accuracy improvement as the number of clients increases are included.": {
+      "reason": "The generated poster explicitly includes a 'Scalability' bullet point under the 'Numerical Evaluation' section which states: 'All SL techniques guarantee scalability from 2 to 10 clients; CutMixSL with weight averaging further improves accuracy.' Additionally, there are graphs labeled '(c) Scalability' in both the 'DP-CutMixSL Methodology' and 'Numerical Evaluation' sections that depict an upward trend in accuracy as the number of clients (or similar metric) increases. This directly satisfies the evaluation criterion requiring scalability results showing accuracy improvement as the number of clients increases.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Introduction section explicitly states the privacy leakage and communication cost problems of ViT in Split Learning.": {
+      "reason": "The generated poster includes an 'Introduction' section. Within this section, the 'Motivation' bullet point explicitly mentions 'large model communication costs' associated with ViT (noting FL is ill-suited due to this, implying the cost challenge in distributed learning). The 'Challenge' bullet point explicitly states that ViT in Split Learning (SL) causes 'privacy leakage' due to lacking pooling layers. Thus, the Introduction section successfully states both the privacy leakage and communication cost problems/context of ViT in the Split Learning domain, meeting the evaluation criteria.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "common_score": 0.44,
+  "specific_score": 0.68,
+  "duration_seconds": 186.761
+}

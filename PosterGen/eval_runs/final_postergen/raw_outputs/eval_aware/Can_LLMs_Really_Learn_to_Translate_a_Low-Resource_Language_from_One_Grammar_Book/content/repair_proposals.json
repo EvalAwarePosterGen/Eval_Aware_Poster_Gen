@@ -1,0 +1,37 @@
+[
+  {
+    "action": "add_takeaway",
+    "section_id": "results_analysis",
+    "priority": 1,
+    "rationale": "Results section references Tables 2, 3, 4 but has no visual assets - visual_area_ratio 0.0721 is too low for evidence-based claims",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** Parallel examples drive translation success, while structured grammatical data better serves specific linguistic analysis tasks.",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "Parallel examples drive translation success, while structured grammatical data better serves specific linguistic analysis tasks.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "results_analysis",
+    "priority": 2,
+    "rationale": "Reader coverage shows missing results role - design_role incorrectly set to 'method' instead of 'results'",
+    "layout_safe_status": "pending",
+    "target_vertical_priority": "top",
+    "target_importance_level": 1,
+    "target_importance_score": 0.85
+  },
+  {
+    "action": "move_section",
+    "section_id": "experimental_setup",
+    "priority": 3,
+    "rationale": "Column balance gap 0.1771 - left column at 0.7051 utilization can absorb setup details to free right column for results visuals",
+    "layout_safe_status": "pending",
+    "from": "right",
+    "to": "left",
+    "requires_layout_validation": true
+  }
+]

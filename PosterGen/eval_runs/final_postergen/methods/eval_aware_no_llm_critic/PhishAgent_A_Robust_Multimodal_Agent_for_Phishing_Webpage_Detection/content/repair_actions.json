@@ -1,0 +1,18 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "introduction",
+    "rationale": "Column balance gap is high; move a low-risk section from left to right.",
+    "layout_health": 0.7683,
+    "overflow_count": 0,
+    "from": "left",
+    "to": "right"
+  },
+  {
+    "action": "emphasize_section",
+    "section_id": "multimodal_agent_architecture",
+    "rationale": "Reader simulation predicts weak problem-method-result recovery.",
+    "layout_health": 0.7683,
+    "overflow_count": 0
+  }
+]

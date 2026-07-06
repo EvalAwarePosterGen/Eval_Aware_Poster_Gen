@@ -1,0 +1,11 @@
+{
+  "and": "LLM evaluation relies on arena-based platforms using ELO ratings to rank model performance based on human preferences.",
+  "but": "However, current methods yield unstable results due to data ordering sensitivities and treat all human annotators as equally reliable.",
+  "therefore": "Therefore, our Stable Arena Framework ensures consistent rankings via advanced estimation and annotator modeling, cutting inconsistency by 30% and flagging unreliable voters.",
+  "poster_hook": "Make LLM Evaluation Stable Again: A Robust Framework for Trustworthy Rankings.",
+  "key_impact": "Enables confident model deployment decisions by eliminating evaluation bias and instability.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

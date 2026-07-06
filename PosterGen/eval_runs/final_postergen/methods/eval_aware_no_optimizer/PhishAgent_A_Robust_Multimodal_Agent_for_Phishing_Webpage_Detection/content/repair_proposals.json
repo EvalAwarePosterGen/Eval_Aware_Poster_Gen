@@ -1,0 +1,37 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "core_components",
+    "priority": 2,
+    "rationale": "Column balance gap is high; move a low-risk section from middle to left.",
+    "layout_safe_status": "pending",
+    "from": "middle",
+    "to": "left",
+    "requires_layout_validation": true
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "detection_gaps",
+    "priority": 3,
+    "rationale": "Left column lacks visual evidence (0.2223 utilization); add small infographic or icon set to balance visual weight and improve engagement",
+    "layout_safe_status": "pending",
+    "takeaway_text": "\u9225?**Takeaway:** Therefore, we developed PhishAgent, a multimodal agent combining online and offline knowledge bases to deliver 96% accuracy in just 2.25 seconds.",
+    "source_evidence": {
+      "source_type": "narrative_abt",
+      "evidence_id": "narrative_therefore",
+      "evidence_text": "Therefore, we developed PhishAgent, a multimodal agent combining online and offline knowledge bases to deliver 96% accuracy in just 2.25 seconds.",
+      "match_score": 1.0
+    },
+    "requires_layout_validation": true
+  },
+  {
+    "action": "move_section",
+    "section_id": "core_components",
+    "priority": 4,
+    "rationale": "If compression insufficient, relocate lower-priority method details to underutilized left column to reduce middle column load from 143.96% to target 85-95%",
+    "layout_safe_status": "pending",
+    "from": "middle",
+    "to": "left",
+    "requires_layout_validation": true
+  }
+]

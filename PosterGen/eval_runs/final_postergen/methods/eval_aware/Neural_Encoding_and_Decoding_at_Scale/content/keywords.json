@@ -1,0 +1,75 @@
+{
+  "section_keywords": {
+    "related_work": {
+      "bold_contrast": [],
+      "bold": [
+        "Neural encoding",
+        "decoding",
+        "multimodal"
+      ],
+      "italic": [
+        "complementary"
+      ]
+    },
+    "abstract": {
+      "bold_contrast": [
+        "NEDS"
+      ],
+      "bold": [
+        "large-scale",
+        "multi-animal models",
+        "neural activity"
+      ],
+      "italic": [
+        "simultaneous"
+      ]
+    },
+    "methods": {
+      "bold_contrast": [
+        "NEDS",
+        "multi-task-masking"
+      ],
+      "bold": [
+        "IBL",
+        "Neuropixels",
+        "10 labs"
+      ],
+      "italic": [
+        "four"
+      ]
+    },
+    "experiments": {
+      "bold_contrast": [
+        "NEDS"
+      ],
+      "bold": [
+        "co-bps",
+        "classification accuracy",
+        "single-trial R\u00b2"
+      ],
+      "italic": [
+        "supervised"
+      ]
+    },
+    "introduction": {
+      "bold_contrast": [
+        "NEDS"
+      ],
+      "bold": [
+        "Neuropixels probes",
+        "self-supervised learning",
+        "transformer-based"
+      ],
+      "italic": [
+        "revolution"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 5,
+    "total_bold": 15,
+    "total_italic": 5,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with NEDS as primary contribution highlighted in contrast color across key sections, technical metrics and dataset names in bold, conceptual terms in italic"
+  }
+}

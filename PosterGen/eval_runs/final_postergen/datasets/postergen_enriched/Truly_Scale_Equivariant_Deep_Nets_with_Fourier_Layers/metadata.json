@@ -1,0 +1,21 @@
+{
+  "paper_id": "Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers",
+  "title": "Truly Scale Equivariant Deep Nets with Fourier Layers",
+  "dataset": "postergen_enriched",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/paper.pdf",
+  "logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/logo.png",
+  "aff_logo_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/aff.png",
+  "reference_poster_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/poster.png",
+  "qa_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/o3_qa.json",
+  "checklist_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/checklist.yaml",
+  "poster_pdf_path": null,
+  "meta_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/Truly_Scale_Equivariant_Deep_Nets_with_Fourier_Layers/meta.json",
+  "qa_source": "generated_from_paper",
+  "reference_poster_source": "neurips_2023_virtual_poster_page:image",
+  "reference_poster_is_official": true,
+  "checklist_source": "llm_generated_diagnostic",
+  "paper2poster_eval_available": true,
+  "gt_dependent_eval_available": true,
+  "p2p_eval_available": true,
+  "diagnostic_checklist": true
+}

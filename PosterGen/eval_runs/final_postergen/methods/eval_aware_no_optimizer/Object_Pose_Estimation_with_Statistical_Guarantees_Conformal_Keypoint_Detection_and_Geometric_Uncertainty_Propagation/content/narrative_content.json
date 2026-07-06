@@ -1,0 +1,11 @@
+{
+  "and": "Object pose estimation enables robots and AR systems to interact with the 3D world using standard two-stage pipelines. Currently, these methods operate as black boxes without knowing how wrong they might be.",
+  "but": "Safety-critical applications demand provable guarantees, yet existing techniques offer no formal uncertainty quantification or worst-case error bounds.",
+  "therefore": "We inject Conformal Keypoint Detection and Geometric Uncertainty Propagation into the standard pipeline to create a Pose Uncertainty Set with statistical guarantees. This framework computes average poses with computable worst-case error bounds, achieving competitive accuracy while ensuring safety.",
+  "poster_hook": "Know Your Risk: The First Pose Estimator with Provable Safety Guarantees.",
+  "key_impact": "Transforms computer vision from heuristic guessing to certifiable safety for autonomous systems.",
+  "meta": {
+    "poster_title": "Object Pose Estimation with Statistical Guarantees: Conformal Keypoint Detection and Geometric Uncertainty Propagation",
+    "authors": "H. Yang, M. Pavone"
+  }
+}

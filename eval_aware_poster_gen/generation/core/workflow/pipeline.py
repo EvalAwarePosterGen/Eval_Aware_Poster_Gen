@@ -15,6 +15,10 @@ from langgraph.graph import StateGraph, START, END
 
 from eval_aware_poster_gen.generation.core.state.poster_state import create_state, PosterState
 from eval_aware_poster_gen.generation.core.agents.parser import parser_node
+from eval_aware_poster_gen.generation.core.agents.reader_goal_planner import (
+    goal_coverage_evaluator_node,
+    reader_goal_planner_node,
+)
 from eval_aware_poster_gen.generation.core.agents.curator import curator_node
 from eval_aware_poster_gen.generation.core.agents.eval_aware_layout import eval_aware_layout_node
 from eval_aware_poster_gen.generation.core.agents.section_title_designer import section_title_designer_node
@@ -44,8 +48,12 @@ def create_timing_wrapper(node_func: Callable, component_name: str) -> Callable:
 
         if component_name == "parser":
             result["timing_metrics"].parser_time = elapsed
+        elif component_name == "reader_goal_planner":
+            result["timing_metrics"].reader_goal_planner_time = elapsed
         elif component_name == "curator":
             result["timing_metrics"].curator_time = elapsed
+        elif component_name == "goal_coverage_evaluator":
+            result["timing_metrics"].goal_coverage_evaluator_time = elapsed
         elif component_name == "layout_optimizer":
             result["timing_metrics"].layout_optimizer_time = elapsed
         elif component_name == "color_agent":
@@ -65,7 +73,9 @@ def create_workflow_graph(enable_post_render_vlm: bool = True) -> StateGraph:
     graph = StateGraph(PosterState)
 
     graph.add_node("parser", create_timing_wrapper(parser_node, "parser"))
+    graph.add_node("reader_goal_planner", create_timing_wrapper(reader_goal_planner_node, "reader_goal_planner"))
     graph.add_node("curator", create_timing_wrapper(curator_node, "curator"))
+    graph.add_node("goal_coverage_evaluator", create_timing_wrapper(goal_coverage_evaluator_node, "goal_coverage_evaluator"))
     graph.add_node("color_agent", create_timing_wrapper(color_agent_node, "color_agent"))
     graph.add_node("section_title_designer", create_timing_wrapper(section_title_designer_node, "section_title_designer"))
     graph.add_node("layout_optimizer", create_timing_wrapper(eval_aware_layout_node, "layout_optimizer"))
@@ -75,8 +85,10 @@ def create_workflow_graph(enable_post_render_vlm: bool = True) -> StateGraph:
         graph.add_node("post_render_vlm_critic", post_render_vlm_critic_node)
 
     graph.add_edge(START, "parser")
-    graph.add_edge("parser", "curator")
-    graph.add_edge("curator", "color_agent")
+    graph.add_edge("parser", "reader_goal_planner")
+    graph.add_edge("reader_goal_planner", "curator")
+    graph.add_edge("curator", "goal_coverage_evaluator")
+    graph.add_edge("goal_coverage_evaluator", "color_agent")
     graph.add_edge("color_agent", "section_title_designer")
     graph.add_edge("section_title_designer", "layout_optimizer")
     graph.add_edge("layout_optimizer", "font_agent")
@@ -136,9 +148,17 @@ def save_timing_log(state: PosterState):
                 "time_seconds": round(metrics.parser_time, 2),
                 "percentage": metrics.get_component_percentage(metrics.parser_time)
             },
+            "reader_goal_planner": {
+                "time_seconds": round(metrics.reader_goal_planner_time, 2),
+                "percentage": metrics.get_component_percentage(metrics.reader_goal_planner_time)
+            },
             "curator": {
                 "time_seconds": round(metrics.curator_time, 2),
                 "percentage": metrics.get_component_percentage(metrics.curator_time)
+            },
+            "goal_coverage_evaluator": {
+                "time_seconds": round(metrics.goal_coverage_evaluator_time, 2),
+                "percentage": metrics.get_component_percentage(metrics.goal_coverage_evaluator_time)
             },
             "layout_optimizer": {
                 "time_seconds": round(metrics.layout_optimizer_time, 2),
@@ -207,6 +227,10 @@ def save_method_meta(state: PosterState, args: argparse.Namespace, timing_log: D
         "total_tokens": timing_log.get("overall", {}).get("total_tokens"),
         "eval_aware_options": state.get("eval_aware_options") or {},
         "post_render_vlm_enabled": not args.disable_post_render_vlm,
+        "reader_goals_enabled": bool(state.get("reader_goals")),
+        "reader_goal_count": len((state.get("reader_goals") or {}).get("reader_goals", [])),
+        "goal_coverage_score": (state.get("goal_coverage_report") or {}).get("overall_score"),
+        "must_goal_coverage": (state.get("goal_coverage_report") or {}).get("must_goal_coverage"),
     }
 
     with open(meta_path, "w", encoding="utf-8") as f:

@@ -1,0 +1,27 @@
+{
+  "method": "eval_aware_no_repair",
+  "dataset": "postergen_enriched",
+  "paper_id": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection",
+  "paper_path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/datasets/postergen_enriched/PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection/paper.pdf",
+  "poster_name": "PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection",
+  "output_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection",
+  "poster_png": null,
+  "poster_pptx": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection/PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection.pptx",
+  "content_dir": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware_no_repair/PhishAgent_A_Robust_Multimodal_Agent_for_Phishing_Webpage_Detection/content",
+  "poster_width": 54.0,
+  "poster_height": 36.0,
+  "use_eval_aware": true,
+  "text_model": "Alibaba/qwen3.5-plus",
+  "vision_model": "Alibaba/qwen3.5-plus",
+  "runtime_seconds": 733.13,
+  "total_api_calls": 8,
+  "total_tokens": 51089,
+  "eval_aware_options": {
+    "disable_metric_optimizer": false,
+    "disable_repair": true,
+    "use_old_repair": false,
+    "disable_llm_reader_critic": false,
+    "disable_reader_critic": false
+  },
+  "post_render_vlm_enabled": false
+}

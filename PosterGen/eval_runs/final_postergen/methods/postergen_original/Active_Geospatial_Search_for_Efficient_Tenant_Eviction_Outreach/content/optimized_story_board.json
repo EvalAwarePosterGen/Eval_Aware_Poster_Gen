@@ -1,0 +1,100 @@
+{
+  "spatial_content_plan": {
+    "sections": [
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Eviction Crisis:** Tenant evictions threaten housing stability and are a major concern for many cities. Evictions can have a profound impact on tenants, causing instability in the rental market and exacerbating the affordable housing and homelessness crisis.",
+          "\u2022 **Canvassing Approach:** While policy can mitigate eviction risks, a complementary approach canvasses households at risk to provide resources. Providing information about legal representation, utility payment subsidies, and low-income housing programs can significantly mitigate eviction risk.",
+          "\u2022 **AGS Framework:** We introduce a novel active geospatial search (AGS) framework to model this problem. In AGS, an agent has a limited budget C to query locations embedded in a geographical area. Each query returns whether the location has a target property.",
+          "\u2022 **HAGS Solution:** We propose hierarchical reinforcement learning approach HAGS for scalable AGS. The area is divided into regions with shared prediction module and high-level policy to select which region to query within budget constraints."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "related_work",
+        "section_title": "Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "low",
+        "text_content": [
+          "\u2022 **Geospatial AI Applications:** Our work extends geospatial applications of optimization and AI in nonprofit and humanitarian domains. Prior work includes collaborative recycling, sequential food donation redistribution, disaster relief routing, and anti-poaching measures.",
+          "\u2022 **Eviction Prediction Gap:** Existing eviction prediction operates at census tract level covering 4,000 people on average. Our approach differs by operating at parcel-level with sequential search policies combining visual and tabular data."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "active_geospatial_search_framework",
+        "section_title": "Active Geospatial Search Framework",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "\u2022 **Problem Definition:** AGS involves sequential exploration with goal of identifying as many locations with target property as possible given time and resource limits. Each parcel has visual and tabular features with binary eviction risk label.",
+          "\u2022 **MDP Formulation:** Framework formulated as budget-constrained MDP. State includes aggregated feature vectors, outcomes of past queries, and remaining budget. Actions are parcel choices restricting to unqueried parcels.",
+          "\u2022 **Policy Architecture:** Search policy comprises prediction module outputting eviction probabilities and search module selecting queries. Training uses combined RL loss for search and supervised loss for prediction adaptation.",
+          "\u2022 **Optimization Objective:** Maximize targets identified within budget constraint. Policy updates using binary cross-entropy loss as labels are observed during episode execution."
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_2",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      },
+      {
+        "section_id": "hierarchical_ags_hags",
+        "section_title": "Hierarchical AGS (HAGS)",
+        "column_assignment": "middle",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "method",
+        "expected_content_density": "low",
+        "text_content": [
+          "\u2022 **Scalability Solution:** HAGS divides search space into N regions with K parcels each for scalability to large geographical areas with tens of thousands of parcels.",
+          "\u2022 **Two-Level Hierarchy:** Level-1 policy selects region, level-2 policy selects parcel within region. Shared prediction module and level-2 policy across all regions reduces parameters.",
+          "\u2022 **Joint Training:** Training uses combined RL losses for both hierarchy levels plus supervised prediction loss for eviction probability estimation."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "experiments_and_results",
+        "section_title": "Experiments and Results",
+        "column_assignment": "right",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "results",
+        "expected_content_density": "high",
+        "text_content": [
+          "\u2022 **Dataset:** We evaluate AGS and HAGS using observed eviction filings in St. Louis City and County with 26,700 properties. Evaluation metric is Average Number of Targets found within budget.",
+          "\u2022 **Data Features:** Tabular features include eviction court filings, owner information, property attributes, and neighborhood features from ACS. Satellite imagery from NAIP with 60cm resolution from June 2022.",
+          "\u2022 **Baseline Methods:** Six baselines compared: Random selection, Greedy classifier, Greedy by unit count, Greedy adaptive, Conventional active search, and Small-area AGS.",
+          "\u2022 **Uniform-Cost Performance:** HAGS outperforms all baselines by 3-17% across budgets 15-400 with 5% and 10% eviction rates. Greatest improvement at lower budgets with 7% average improvement at 5% target rate.",
+          "\u2022 **Distance-Based Costs:** HAGS shows 42-70% improvement over baselines when costs proportional to Manhattan distance between parcels. Greedy baselines struggle at low positive rates within available budget.",
+          "\u2022 **Ablation Study:** Multi-modal data combining visual and tabular features outperforms either modality alone. Tabular features more informative individually but combined approach achieves best performance across all budgets.",
+          "\u2022 **Key Findings:** Hierarchical architecture crucial for large-area scalability with 16,000 parcels evaluated. HAGS advantage greatest at lower budgets and lower target availability settings.",
+          "\u2022 **Impact:** Framework increases eviction case discovery by 5-50% over baselines. Methods can increase effectiveness of social service agency outreach programs connecting tenants with legal aid and financial assistance."
+        ],
+        "visual_assets": []
+      }
+    ],
+    "poster_strategy": {
+      "optimization_approach": "within-column adjustments only",
+      "left_column_action": "minimal text expansion to reach 85% target",
+      "middle_column_action": "aggressive text reduction to eliminate 101.5% overflow",
+      "right_column_action": "significant text expansion to address 34.5% underutilization",
+      "constraints_maintained": "no cross-column moves, section IDs preserved, importance levels respected"
+    }
+  }
+}

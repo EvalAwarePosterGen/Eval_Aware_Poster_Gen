@@ -1,0 +1,114 @@
+{
+  "paper_sections": [
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Motivation: Privacy-Preserving Distributed ML for ViT. Edge devices generate vast amounts of fresh data. Federated learning (FL) keeps raw data locally while exchanging model parameters, but ViT's large model size imposes excessive energy and communication burdens. Split learning (SL) addresses this via model partitioning, where devices exchange cut-layer forward activations (smashed data) with a server. However, ViT lacks pooling and convolutional layers, making smashed data similar to raw data, entailing privacy leakage and high communication costs.\n\nContributions: DP-CutMixSL is a differentially private SL framework with ViT via patch-level randomized CutMix. Each device injects random Gaussian noise into smashed data, followed by punching randomly selected patches, yielding Cutout smashed data. These are aggregated by the server into DP-CutMix smashed data. Theoretically, the randomized CutMix operation amplifies the DP guarantee of smashed data, upper-bounded by DP-MixSL (Mixup baseline). Experimentally, DP-CutMixSL achieves highest accuracy, followed by DP-MixSL and DP-SL. Unlike existing works applying Cutout/CutMix at pixel levels for intra-dataset interpolations, this work utilizes patch levels for privacy-preserving inter-dataset interpolations across devices.",
+      "key_points": [
+        "ViT outpaces CNN but creates privacy and communication challenges in distributed learning",
+        "Split learning communicates smashed data but ViT's smashed data resembles raw input data",
+        "DP-CutMixSL proposes patch-level randomized CutMix for privacy-preserving inter-client interpolation",
+        "Achieves higher accuracy than Vanilla SL while boosting privacy guarantees and communication efficiency"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "DP-CutMixSL Methodology",
+      "section_type": "method",
+      "content": "Major differences between ViT and CNN: (i) ViT has less feature distortion for hidden representation due to absence of pooling layer, (ii) ViT captures global spatial information via self-attention while CNN focuses on local information, (iii) ViT operations run at patch-level.\n\nPatch-Level Randomized CutMix Operations: A mixer generates random sequences Mi with mixing ratio \u03bbi \u2208 [0,1] following Dirichlet multinomial distribution. For smashed data si with N patches, Mi is a random binary sequence of length N controlling patch on-off. The i-th client acquires Cutout smashed data s\u0304i by masking smashed data (s\u0304i = Mi \u2299 si) via random sequence from mixer.\n\nDP-Cutout smashed data with Gaussian noise: s\u0304'i = s\u0304i + Ns = Mi \u2299 si + Ns, where Ns ~ N(0, \u03c3\u00b2s IDs). Server aggregates DP-Cutout smashed data generating DP-CutMix smashed data: s\u0303'i,j = s\u0304'i + s\u0304'j for j\u2260i.\n\nAlgorithm 1 details the complete DP-CutMixSL workflow: mixer generates pseudo-random binary masks, clients produce Cutout smashed data with Gaussian mechanism, server aggregates into DP-CutMix smashed data, then performs forward/backward propagation with model segment updates. Random sequences for masking are mutually exclusive and collectively exhaustive at patch-level, ensuring no blank patches in DP-CutMix smashed data.",
+      "key_points": [
+        "ViT's patch-level operations enable patch-scale regularization unlike CNN",
+        "Mixer generates random binary sequences controlling patch masking per client",
+        "Gaussian mechanism applied to Cutout smashed data before server aggregation",
+        "DP-CutMix smashed data created by aggregating masked data from multiple clients",
+        "No blank patches remain due to mutually exclusive and collectively exhaustive masking"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_1",
+        "figure_2"
+      ],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Differential Privacy Analysis",
+      "section_type": "method",
+      "content": "R\u00e9nyi Differential Privacy (RDP) Analysis: Let D = {(s1,y1),...,(sn,yn)} be n clients' smashed data pairs where si \u2208 R^(N\u00d7P\u00b2\u00d7C) and yi \u2208 R^L (one-hot encoding). Each element bounded as si \u2208 [0,\u0394]Ds and yi \u2208 [0,1]Dy. \u03bbi is mixing ratio, Ns and Ny are white Gaussian noise with dimensions Ds and Dy.\n\nTheorem 1: For order \u03b1, RDP privacy budgets satisfy Mix(\u03b1) \u2264 CutMix(\u03b1) \u2264 o(\u03b1) where:\n- \u03b5o(\u03b1) = \u03b1/2(\u0394\u00b2Ds/\u03c3\u00b2s + Dy/\u03c3\u00b2y) for DP-SL\n- \u03b5Mix(\u03b1) = \u03b1(max \u03bbi)\u00b2/2(\u0394\u00b2Ds/\u03c3\u00b2s + Dy/\u03c3\u00b2y) for DP-MixSL\n- \u03b5CutMix(\u03b1) = \u03b1(max \u03bbi)/2(\u0394\u00b2Ds/\u03c3\u00b2s + Dy(max \u03bbi)/\u03c3\u00b2y) for DP-CutMixSL\n\nProof sketch: Derive output representation for each technique, calculate RDP bound using R\u00e9nyi divergence formula for multivariate Gaussian distribution, apply to smashed data and labels, combine via sequential composition rule.\n\nSince \u03bbi \u2208 [0,1], DP-MixSL achieves highest RDP guarantee (tightest bound) compared to DP-CutMixSL and DP-SL due to inherent distortion property of interpolations. Equality conditions hold only for single client scenario (|C|=1). Focus is on RDP guarantees of smashed data, which are vulnerable to reconstruction attacks.",
+      "key_points": [
+        "Theoretical proof that DP-CutMix amplifies DP guarantee upper-bounded by DP-MixSL",
+        "RDP bounds derived for DP-SL, DP-MixSL, and DP-CutMixSL",
+        "DP-MixSL achieves tightest RDP bound due to interpolation distortion",
+        "Privacy-accuracy trade-off exists between methods",
+        "Smashed data vulnerable to reconstruction attacks requiring additional protection"
+      ],
+      "importance": "high",
+      "contains_figures": [],
+      "contains_tables": [
+        "table_2"
+      ]
+    },
+    {
+      "section_name": "Numerical Evaluation",
+      "section_type": "evaluation",
+      "content": "Experimental Setup: CIFAR-10 and Fashion-MNIST datasets tested with ViT-tiny, PiT-tiny, and VGG-16 models. Cut-layer located after embedding process. Parameters: patch size N=64, Ds=20, Dy=10, \u0394=0.2, \u03bbi=1/n (uniform), RDP parameter \u03b1=2.\n\nAccuracy Results (Table 1): CutMixSL outperforms other SL algorithms in top-1 accuracy except one case (SL w. Mixup with CIFAR-10/VGG-16). ViT focuses on globality via self-attention while CNN focuses on locality, making patch CutMix suitable for ViT but causing information loss in CNN. Patch-level random punching more efficient than bounding box-based Vanilla CutMix as it's well-suited to ViT's patch-level operations. Random punching method similar to dropout, leading to accuracy gains.\n\nPrivacy-Accuracy Trade-off (Fig. 3a): DP-CutMixSL achieves best accuracy except at noise variance 16/255. Has tighter RDP bound than DP-SL but larger than DP-MixSL, demonstrating accuracy-privacy trade-off.\n\nMixing Group Size (Fig. 3b): Accuracy and privacy decrease as mixing group size increases due to 'Hiding in the crowd' effect and information loss.\n\nScalability (Fig. 3c): All SL techniques guarantee scalability when clients increase from 2 to 10. CutMixSFL (with SplitFed's weight averaging) shows further accuracy improvement.",
+      "key_points": [
+        "CutMixSL achieves highest top-1 accuracy across most model/dataset combinations",
+        "Patch-level random punching outperforms bounding box-based Vanilla CutMix for ViT",
+        "DP-CutMixSL demonstrates accuracy-privacy trade-off with tighter RDP than DP-SL",
+        "Mixing group size affects both accuracy and privacy via 'Hiding in the crowd' effect",
+        "All SL techniques scale well with increasing number of clients (2 to 10)"
+      ],
+      "importance": "high",
+      "contains_figures": [
+        "figure_3"
+      ],
+      "contains_tables": [
+        "table_1"
+      ]
+    },
+    {
+      "section_name": "Conclusion and Future Work",
+      "section_type": "foundation",
+      "content": "Summary: DP-CutMixSL proposed for privacy-preserving distributed ML for ViT by exploiting CutMix for inter-dataset interpolations. Theoretical DP guarantee analyzed, numerically demonstrated highest accuracy compared to DP-SL and DP-MixSL baselines.\n\nKey Achievements: (1) Novel patch-level randomized CutMix for privacy-preserving inter-client interpolation, (2) Theoretical proof that DP-CutMix amplifies RDP upper-bounded by Mixup counterpart, (3) Experimental validation showing superior accuracy with enhanced privacy guarantees and communication efficiency.\n\nFuture Directions: Currently generates single CutMix output for two or more inputs. Possible to generate multiple outputs by changing mixing ratio for finer resolution interpolations. Simulation results show effectiveness even with pooling and convolutional layers, warranting investigation of other patchified architectures in different domains. Label privacy in backward propagation can be enhanced via methods like GradPerturb for comprehensive privacy protection.",
+      "key_points": [
+        "DP-CutMixSL successfully addresses ViT privacy challenges in split learning",
+        "Achieves highest accuracy among DP-SL, DP-MixSL, and DP-CutMixSL",
+        "Future work includes multi-output generation with finer interpolation resolution",
+        "Other patchified architectures in different domains\u503c\u5f97 investigation",
+        "Backward propagation label privacy protection can be integrated"
+      ],
+      "importance": "medium",
+      "contains_figures": [],
+      "contains_tables": []
+    },
+    {
+      "section_name": "Reconstruction Attack Robustness",
+      "section_type": "evaluation",
+      "content": "Privacy Leakage Measurement: Table 2 shows reconstruction loss (MSE) between raw data and reconstructed data from different mixing methods. Decoder model with two convolutional layers and adaptive interpolation trained on 10% and 100% of training dataset.\n\nResults: Reconstruction loss ranked (largest to smallest): Cutout > Patch CutMix > Mixup > Smashed data. This indicates robustness against reconstruction attacks in that order. Mixup most vulnerable (except smashed data) as information leakage occurs over entire area despite linear interpolation. Patch CutMix relatively robust due to inherent masking injecting large-size noise into local information necessary for reconstruction, but upper-bounded by Cutout which discards masked image parts. Larger training dataset size improves decoder model training, reducing overall reconstruction loss.\n\nImplications: DP-CutMixSL provides meaningful protection against reconstruction attacks while maintaining utility for model training. The patch-level masking strategy effectively balances privacy protection with information preservation needed for accurate learning.",
+      "key_points": [
+        "Reconstruction loss measured via MSE between raw and reconstructed data",
+        "Cutout shows highest robustness, followed by Patch CutMix, Mixup, then Smashed data",
+        "Patch CutMix injects large-size noise into local information via masking",
+        "Larger training datasets improve decoder model, reducing reconstruction loss",
+        "DP-CutMixSL balances privacy protection with training utility"
+      ],
+      "importance": "medium",
+      "contains_figures": [
+        "figure_4"
+      ],
+      "contains_tables": [
+        "table_2"
+      ]
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 6,
+    "foundation_sections": 2,
+    "method_sections": 2,
+    "evaluation_sections": 2
+  }
+}

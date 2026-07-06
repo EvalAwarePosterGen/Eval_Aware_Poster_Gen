@@ -1,0 +1,111 @@
+{
+  "model": "gt_reference",
+  "file_id": "Differentially_Private_CutMix_for_Split_Learning_with_Vision_Transformer",
+  "common": {
+    "Authorship and Title Accuracy - Does the poster clearly display the complete paper title and full author names without errors?": {
+      "reason": "The generated poster accurately displays the complete paper title 'Differentially Private CutMix for Split Learning with Vision Transformer' and lists all author names (Seungeun Oh, Jihong Park, Sihun Baek, Hyelin Nam, Praneeth Vepakomma, Ramesh Raskar, Medhi Bennani, and Seong-Lyun Kim) exactly as they appear in the official ground truth poster. There are no spelling errors or omissions regarding the title or authorship.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Image Uniqueness and Quality - Are images free from duplication, with sufficient visual clarity for presentation?": {
+      "reason": "The generated poster is an exact replica of the official ground truth poster. It features distinct images (such as the input cat image, heatmaps, and system diagrams) without any internal duplication. The visual clarity is excellent, with sharp text, clear charts, and high-resolution graphics suitable for presentation. Therefore, it fully meets the criteria for image uniqueness and quality.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Dimension Appropriateness - Is the poster size suitable for both display environment and content scope, avoiding extreme length/width proportions?": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. It adheres to a standard landscape aspect ratio commonly used for academic conference posters. The dimensions are appropriate for the content scope, allowing for a balanced three-column layout without extreme length or width proportions. Consequently, it fully satisfies the dimension appropriateness criteria.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Contextual Relevance - Do images align logically with adjacent text content through placement and thematic connection to enhance comprehension?": {
+      "reason": "The generated poster is identical to the official ground truth poster. Consequently, all images align perfectly with the adjacent text content. The motivation images (raw image, smashed data) are placed directly above the motivation text, the method flowchart is situated within the 'Proposed' section to illustrate the process, and the evaluation graphs are positioned next to the 'Numerical Evaluation' text. This placement ensures strong thematic connections and enhances comprehension, fully meeting the criteria for contextual relevance.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Balanced White Space - Is the white space proportionally distributed to avoid visual overcrowding or excessive emptiness?": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. It employs a standard three-column layout that effectively organizes content. The white space is proportionally distributed: there are clear margins around the edges, distinct separation between the three main columns, and adequate spacing between different sections (Motivation, Proposed Method, Analysis, Evaluation) and elements (text, images, tables, graphs). While the poster is information-dense, which is typical for academic research, the use of headers, bullet points, and visual elements prevents visual overcrowding. There is no excessive emptiness, as the space is utilized efficiently to present the research without compromising readability. Therefore, it fully meets the criterion for balanced white space.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual Consistency - Do color schemes, typography, and design elements maintain cohesive branding while adhering to academic standards?": {
+      "reason": "The generated poster is visually identical to the official ground truth poster. It maintains perfect consistency in typography, with matching font styles, sizes, and weights for titles, headings, and body text. The color scheme is preserved exactly, featuring the same white background, black text, and specific color accents. All design elements, including the header logos, three-column layout, figures, tables, and mathematical formulas, are cohesive and adhere strictly to academic standards. There are no deviations in branding or visual presentation.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Content Fidelity - Are data representations, formulas, terminology, and findings identical to those in the original paper?": {
+      "reason": "The generated poster is an exact replica of the official ground truth poster. All textual content, including the title, author list, section headers, bullet points, and references, matches perfectly. The mathematical formulas in the 'Differential Privacy Analysis' section are identical. The data presented in the 'Numerical Evaluation' table (accuracy scores for various methods and models) corresponds exactly to the original. Furthermore, the visual elements, such as the motivation images, the proposed method diagram, and the evaluation charts, are identical. There are no discrepancies in terminology, data representations, or findings.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Information Flow Logic - Is content organized in an intuitive sequence that guides viewers through the research narrative?": {
+      "reason": "The generated poster is identical to the official ground truth poster. The content is organized in a highly intuitive sequence that effectively guides the viewer through the research narrative. It begins with 'Motivation' on the left to establish the problem and objective, moves to the 'Proposed: DP-CutMixSL' section in the center to explain the methodology and algorithm, and concludes with 'Differential Privacy Analysis' and 'Numerical Evaluation' on the right to provide theoretical backing and empirical results. This left-to-right flow is standard for academic posters and ensures a logical progression from problem statement to solution and validation.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Optimal Visual-to-Text Ratio - Does the image coverage proportion effectively convey research content? (Higher image content is preferable when contextually appropriate)": {
+      "reason": "The generated poster is identical to the official ground truth poster. It maintains the exact same layout, text density, and image placement. The visual elements, including the input image examples, the system architecture diagram, and the numerical evaluation charts, are strategically placed to support the textual content. This balance ensures that the research content is conveyed effectively, with images illustrating key concepts (like the CutMix process and privacy-accuracy trade-offs) that would be difficult to explain with text alone. Since it perfectly matches the ground truth which serves as the standard, the visual-to-text ratio is considered optimal for this context.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Self-Contained Explanation - Can the poster be understood without verbal explanation from the presenter?": {
+      "reason": "The generated poster is identical to the official ground truth poster. It effectively meets the 'Self-Contained Explanation' criterion by providing a comprehensive logical flow: it starts with a clear 'Motivation' section explaining the problem and objective, follows with a 'Proposed' section containing a visual workflow and algorithm, details the 'Operation' in three distinct steps, presents the 'Differential Privacy Analysis' with theorems and interpretations, and concludes with 'Numerical Evaluation' including tables and graphs with clear captions. The text is sufficiently descriptive (e.g., explaining specific mechanisms like Gaussian noise and Random Cutout) to allow a viewer to understand the research contribution and results without needing verbal clarification from the presenter.",
+      "score": 5,
+      "max_score": 5
+    }
+  },
+  "specific": {
+    "Poster header clearly displays the paper title and author affiliations.": {
+      "reason": "The generated poster perfectly matches the official poster in the header section. It clearly displays the paper title 'Differentially Private CutMix for Split Learning with Vision Transformer' at the top left. Immediately below the title, the list of authors is provided. Additionally, the top right corner features the logos of the affiliated institutions (IIIT, Deakin University, NeurIPS). All elements required by the criterion are present and clearly visible.",
+      "score": 5,
+      "max_score": 5
+    },
+    "The patch-level CutMix mechanism and Gaussian noise injection process are visually or textually explained.": {
+      "reason": "The generated poster (which is identical to the ground truth) fully meets the criteria. It provides a clear textual explanation under the section 'DP-CutMixSL's Operation', where point 1 describes the 'Gaussian noise mechanism' (injecting random Gaussian noise) and points 2 & 3 describe the 'Random Cutout' and 'Random Mixup' processes that form the patch-level CutMix mechanism. Furthermore, the 'Proposed: DP-CutMixSL' diagram visually illustrates these steps, showing the flow from Gaussian noise injection to Cutout and finally DP-CutMix smashed data. The 'Motivation' section also textually reinforces the concept of 'patch-level randomized CutMix'.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Privacy analysis section includes the Rényi DP bound inequality or explicitly states the privacy ranking among methods.": {
+      "reason": "The generated poster includes a 'Differential Privacy Analysis' section in the top right corner. This section explicitly presents the Rényi DP bound inequalities (labeled as Theorem 1) and also provides a textual analysis that states the privacy ranking among methods (e.g., 'Mixup is the best for privacy... CutMix is a good compromise'). Since the poster meets both conditions of the 'OR' criterion (inequalities and ranking statement), it fully satisfies the requirement.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Experimental results include a table or chart comparing top-1 accuracy against baselines like DP-SL and DP-MixSL.": {
+      "reason": "The generated poster includes a 'Numerical Evaluation' section that features a comprehensive table. This table explicitly lists baseline methods such as 'DP-SL' and the proposed 'DP-MixSL', providing accuracy metrics (top-1 accuracy) across different models and datasets (CIFAR-10, Fashion-MNIST). This directly satisfies the criterion requiring experimental results to compare top-1 accuracy against specified baselines.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Visual layout uses columns or numbering to guide the reader logically from problem to method to results.": {
+      "reason": "The generated poster is identical to the official ground truth poster. It perfectly meets the criterion by utilizing a clear three-column layout that logically guides the reader from the 'Motivation' (Problem) on the left, to the 'Proposed: DP-CutMixSL' (Method) in the center, and finally to the 'Differential Privacy Analysis' and 'Numerical Evaluation' (Results) on the right. Additionally, the poster effectively uses numbering within the text sections (e.g., numbered points in Motivation, Operation steps, and Analysis points) to further structure the information and guide the reading flow.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Graphs depict the accuracy-privacy trade-off regarding noise variance or mixing group size.": {
+      "reason": "The generated poster contains a 'Numerical Evaluation' section in the bottom right corner. This section includes a line graph plotting 'Accuracy' against 'Mixing group size'. The text below the graphs explicitly states 'Privacy-Accuracy trade-off, in terms of ... Mixing Group Size vs. Accuracy (Right)'. This directly satisfies the evaluation criterion which requires graphs to depict the accuracy-privacy trade-off regarding noise variance or mixing group size. As the generated poster is identical to the ground truth in this aspect, it fully meets the requirement.",
+      "score": 5,
+      "max_score": 5
+    },
+    "A schematic diagram illustrates the DP-CutMixSL workflow involving Mixer, Clients, and Server roles.": {
+      "reason": "The generated poster is identical to the official poster provided as ground truth. It contains a schematic diagram in the center column under the heading 'Proposed: DP-CutMixSL'. This diagram clearly illustrates the workflow of the proposed method, depicting the 'Server' at the top and the 'Clients' at the bottom, with arrows indicating the flow of 'Smashed data' and 'DP-CutMix mixed data'. The mixing process (Cutout and Mixup) is visually represented within the server's processing block. Thus, the poster fully meets the criterion of illustrating the workflow involving the relevant roles.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Conclusion section summarizes the main contribution regarding higher accuracy and privacy guarantees.": {
+      "reason": "The generated poster is identical to the official ground truth poster. While there is no section explicitly titled 'Conclusion', the bottom right section under 'Numerical Evaluation' serves this purpose functionally. It contains summary points stating 'CutMix SL achieves highest accuracy' and discusses the 'Privacy-Accuracy trade-off', which effectively summarizes the main contributions regarding higher accuracy and privacy guarantees as required by the criteria.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Introduction section explicitly states the privacy leakage and communication cost problems of ViT in Split Learning.": {
+      "reason": "The generated poster is identical to the official ground truth poster. In the 'Motivation' section (serving as the introduction), it explicitly states the privacy problem: 'ViT often omits pooling: Efficient regularization on smashed data, but privacy leak.' It also addresses the cost problems motivating the use of Split Learning: 'Split learning (SL) [2] with model partitioning is suitable for its large memory size and computing cost.' While the text specifies 'computing cost' rather than 'communication cost', the poster clearly articulates the resource and privacy challenges of ViT in Split Learning, satisfying the core intent of the evaluation criterion.",
+      "score": 5,
+      "max_score": 5
+    },
+    "Scalability results showing accuracy improvement as the number of clients increases are included.": {
+      "reason": "The evaluation criterion requires the inclusion of scalability results showing accuracy improvement as the number of clients increases. Upon analyzing the poster content (both the official ground truth and the generated version which appears identical), there is a section on 'Numerical Evaluation' that includes a graph for 'Mixing Group Size vs. Accuracy'. However, this graph typically illustrates a trade-off where accuracy may decrease or stabilize as the group size increases, rather than showing an 'accuracy improvement'. Furthermore, the text mentions 'Hide in the crowd: Many clients inherently preserve privacy', which refers to privacy benefits, not accuracy improvement. There is no specific plot or text demonstrating that accuracy improves as the total number of clients in the system increases. Therefore, the specific requirement for scalability results showing accuracy improvement is not met.",
+      "score": 0,
+      "max_score": 5
+    }
+  },
+  "common_score": 1.0,
+  "specific_score": 0.9,
+  "duration_seconds": 118.426
+}

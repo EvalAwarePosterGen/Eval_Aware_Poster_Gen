@@ -1,0 +1,66 @@
+{
+  "section_keywords": {
+    "introduction": {
+      "bold_contrast": [],
+      "bold": [
+        "Large Language Models",
+        "watermarking",
+        "copyright protection"
+      ],
+      "italic": [
+        "imperceptibility"
+      ]
+    },
+    "preliminaries": {
+      "bold_contrast": [],
+      "bold": [
+        "Large Language Model",
+        "Watermark Rule",
+        "probability distribution"
+      ],
+      "italic": [
+        "function"
+      ]
+    },
+    "water_bag": {
+      "bold_contrast": [
+        "Water-Bag"
+      ],
+      "bold": [
+        "N-gram",
+        "master keys"
+      ],
+      "italic": [
+        "imperceptibility"
+      ]
+    },
+    "water_probe": {
+      "bold_contrast": [
+        "Water-Probe"
+      ],
+      "bold": [
+        "unified method",
+        "Core Insight"
+      ],
+      "italic": [
+        "bias"
+      ]
+    },
+    "experimental_results": {
+      "bold_contrast": [],
+      "bold": [
+        "N-Gram based",
+        "Fixed-Key-List based",
+        "KGW"
+      ],
+      "italic": []
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 2,
+    "total_bold": 12,
+    "total_italic": 4,
+    "sections_processed": 5,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

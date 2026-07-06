@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.38,
+    "avg_understanding_accuracy": 0.2,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.38,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 2,
+                    "accuracy": 1.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Title at the top of the poster and Introduction section"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Related Work section ('limited to single-animal, single-session models')"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Introduction section ('brain-wide recordings using Neuropixels probes')"
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "Methods section ('NEDS is a ... multi-task model')"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Introduction section ('multimodal masked modeling')"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Introduction section ('Neural Encoding and Decoding at Scale (NEDS)')"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "Introduction section ('multimodal masked modeling')"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Methods section (graphs showing NEDS outperforming others)"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "D",
+                    "reference": "Methods section ('Dataset: We use the IBL repeated site dataset')"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Experiments and Results section ('choice, block prior, wheel speed, whisker motion')"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Methods section ('The key innovation lies in multi-task-masking')"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section ('Metric: bits per spike (bps)')"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Experiments and Results section ('classification accuracy for choice/block')"
+                },
+                "Question 27": {
+                    "answer": "C",
+                    "reference": "Experiments and Results section ('single-trial R\u00b2 for wheel speed/motion energy')"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Methods section (graphs showing 11%, 12%, 29%, 37%)"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "Methods section (graphs showing 11%, 12%, 29%, 37%)"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "Methods section (graphs showing NEDS points above diagonal)"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "A",
+                    "reference": "Introduction section ('Neuropixels probes')"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "Title and Experiments and Results section"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Experiments and Results section ('Predicting spiking activity from behavioral variables')"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Experiments and Results section ('Predicting behavioral variables from spiking activity')"
+                }
+            },
+            "understanding_accuracy": 0.2,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Introduction section, first bullet point: 'Systems neuroscience has experienced a revolution...'"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Introduction section, first bullet point: '...using Neuropixels probes...'"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Methods section, under 'Dataset': 'We use the IBL repeated site dataset...'"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Related Work section: '...advancements in large-scale electrophysiology and video tracking.'"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Related Work/Methods: 'Neural encoding and decoding models are complimentary analyses...' and NEDS is a 'multi-task model for Neural Encoding and Decoding'."
+                },
+                "Question 7": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Related Work section: '...neglects shared information between animals performing similar'"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Title and Introduction: 'Neural Encoding and Decoding at Scale (NEDS)'"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "Title and Methods: 'Neural Encoding and Decoding' implies bidirectional relationship."
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Title: 'Neural Encoding and Decoding at Scale' implies bridging the two."
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Methods: 'multimodal masked modeling' and 'Encoding and Decoding' imply translation between modalities."
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Methods section: 'The key innovation lies in multi-task-masking...'"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Methods section graphs show NEDS outperforming POYO+ and NDT2."
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "Introduction: 'To address this need, we propose Neural Encoding and Decoding at Scale (NEDS).'"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Methods section: '...multi-task-masking where NEDS alternates between neural, behavioral'"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "C",
+                    "reference": "Methods section graphs show NEDS points above the diagonal compared to POYO+ and NDT2."
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "B",
+                    "reference": "Methods section graphs labels: 'Wheel', 'Whisker'. Experiments section: 'wheel speed/motion energy'."
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Title and Methods: 'Neural Encoding and Decoding at Scale', 'multimodal'."
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Methods section: 'key innovation lies in multi-task-masking... for Neural Encoding and Decoding'."
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Title and Methods: 'at Scale', 'multimodal, multi-task model'."
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            }
+        }
+    }
+}

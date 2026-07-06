@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.38,
+    "avg_understanding_accuracy": 0.22,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.38,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "E": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "H": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "L": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 2,
+                    "correct": 2,
+                    "accuracy": 1.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Abstract section, last bullet point ('Neural Encoding and Decoding at Scale (NEDS)')"
+                },
+                "Question 2": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "B",
+                    "reference": "Abstract section, second bullet point ('limiting their ability to capture the bidirectional relationship...')"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Introduction section, first bullet point ('from brain-wide recordings using Neuropixels probes...')"
+                },
+                "Question 7": {
+                    "answer": "D",
+                    "reference": "Abstract section, second bullet point ('focus exclusively on either... encoding or... decoding')"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Abstract section, third bullet point ('simultaneous Neural Encoding and Decoding')"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Abstract section, last bullet point ('(NEDS)')"
+                },
+                "Question 10": {
+                    "answer": "C",
+                    "reference": "Methods section ('key innovation lies in the use of multi-task-masking')"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Experiments section, Takeaway bullet ('achieves state-of-the-art performance')"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "D",
+                    "reference": "Methods section, Dataset bullet ('IBL repeated site dataset')"
+                },
+                "Question 14": {
+                    "answer": "C",
+                    "reference": "Experiments section, Takeaway bullet ('Pretrained on 83 animals')"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "D",
+                    "reference": "Experiments section, bullet 1 ('choice, block prior, wheel speed, and whisker motion energy')"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Methods section ('key innovation lies in the use of multi-task-masking')"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "A",
+                    "reference": "Experiments section, bullet 1 ('We use the co-bps')"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Experiments section, bullet 2 ('we use classification accuracy')"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Methods section graphs (bottom row percentages: 11%, 12%, 29%, 37%)"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "Methods section graphs (bottom row percentages: 11%, 12%, 29%, 37%)"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "A",
+                    "reference": "Methods section graphs (NEDS on Y-axis, others on X-axis, points above diagonal with green improvement percentages)"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "Abstract section ('relationship between neural activity and behavior')"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Experiments section, bullet 1 ('Predicting spiking activity from behavioral...')"
+                },
+                "Question 50": {
+                    "answer": "B",
+                    "reference": "Experiments section, bullet 2 ('Predicting behavioral... from spiking activity')"
+                }
+            },
+            "understanding_accuracy": 0.22,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Introduction section, first bullet point: 'Systems neuroscience has experienced a revolution...'"
+                },
+                "Question 2": {
+                    "answer": "A",
+                    "reference": "Introduction section, first bullet point: '...from brain-wide recordings using Neuropixels probes...'"
+                },
+                "Question 3": {
+                    "answer": "D",
+                    "reference": "Methods section, 'Dataset' bullet point: 'We use the IBL repeated site dataset...'"
+                },
+                "Question 4": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Related Work section, second bullet point: 'Recent advancements in large-scale electrophysiology and video tracking...'"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Abstract section, second bullet point: 'Current large-scale approaches focus exclusively on either... encoding... or... decoding'"
+                },
+                "Question 7": {
+                    "answer": "A",
+                    "reference": "Abstract section, second and third bullet points: 'limiting their ability to capture... To bridge this gap... simultaneous Neural Encoding and Decoding'"
+                },
+                "Question 8": {
+                    "answer": "B",
+                    "reference": "Related Work section, third bullet point: 'Traditional analyses... have been limited to single-animal, single-session models.'"
+                },
+                "Question 9": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 10": {
+                    "answer": "B",
+                    "reference": "Methods section, first bullet point: 'The key innovation lies in the use of multi-task-masking' (implies others are not multi-task)"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Abstract section, third bullet point: '...enables simultaneous Neural Encoding and Decoding at Scale (NEDS).'"
+                },
+                "Question 12": {
+                    "answer": "B",
+                    "reference": "Abstract section, third bullet point: 'simultaneous Neural Encoding and Decoding'"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Abstract section, third bullet point: 'To bridge this gap...'"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Abstract section, third bullet point: 'simultaneous Neural Encoding and Decoding'"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Methods section, first bullet point: 'The key innovation lies in the use of multi-task-masking'"
+                },
+                "Question 17": {
+                    "answer": "B",
+                    "reference": "Experiments section, Takeaway bullet point: 'NEDS achieves state-of-the-art performance'"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "A",
+                    "reference": "Introduction section, second bullet point: '...with increasing scale of neural data comes'"
+                },
+                "Question 20": {
+                    "answer": "A",
+                    "reference": "Abstract section, third bullet point: 'introduce a multimodal, multi-task model'"
+                },
+                "Question 21": {
+                    "answer": "A",
+                    "reference": "Methods section, 'Multi-task-masking' bullet point: 'We define four masking schemes'"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 28": {
+                    "answer": "C",
+                    "reference": "Methods section, scatter plots show NEDS points above diagonal compared to POYO+ and NDT2"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "B",
+                    "reference": "Experiments section, bullet 1: '...wheel speed, and whisker motion energy.'"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 40": {
+                    "answer": "D",
+                    "reference": "Abstract section, third bullet point: 'multimodal, multi-task model that enables simultaneous...'"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Experiments section, Takeaway: 'enabling simultaneous neural encoding and decoding at scale'"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Abstract section, third bullet point: 'multimodal, multi-task model... at Scale'"
+                },
+                "Question 50": {
+                    "answer": "NA",
+                    "reference": "NA"
+                }
+            }
+        }
+    }
+}

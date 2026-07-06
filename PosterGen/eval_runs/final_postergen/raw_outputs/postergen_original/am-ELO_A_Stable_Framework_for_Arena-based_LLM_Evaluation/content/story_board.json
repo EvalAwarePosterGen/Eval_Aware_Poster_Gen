@@ -1,0 +1,92 @@
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "Left column establishes ELO instability problem; Middle column presents the Stable Arena Framework solution with key performance visual; Right column validates robustness and anomaly detection capabilities.",
+      "space_utilization_approach": "Balanced visual distribution (1-2-2) ensures no column overflow. Large visuals paired with concise text; smaller visuals supported by detailed explanations.",
+      "column_balance_rationale": "Middle column anchored by mandatory key visual (figure_3) plus method diagram. Left and Right columns balanced with single problem visual and dual result visuals respectively to maintain ~60% visual density across poster."
+    },
+    "sections": [
+      {
+        "section_id": "left_problem",
+        "section_title": "Evaluation Instability",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- \u2022 **Core Challenge:** Traditional ELO ratings suffer from ranking inconsistency",
+          "- \u25e6 Scores vary significantly based on data presentation order",
+          "- \u25e6 Annotator variability"
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "abstract",
+        "section_title": "Abstract",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Arena-based evaluation is a fundamental yet significant evaluation paradigm for modern AI models, especially large language models (LLMs).",
+          "- Existing framework based on ELO rating system suffers from the inevitable instability problem due to ranking inconsistency and the lack of attention to the varying abilities of annotators.",
+          "- In this paper, we introduce a novel stable arena framework to address these issues by enhancing the ELO Rating System."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "introduction",
+        "section_title": "Introduction",
+        "column_assignment": "left",
+        "vertical_priority": "top",
+        "importance_level": 2,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- The rapid advancement of large language models (LLMs) has led to the proliferation of 'model arenas'\u2014platforms designed to compare and evaluate multiple models, identifying their relative strengths and weaknesses. The ELO rating system.",
+          "- A significant issue with the current ELO method is its instability, attributed to two main factors:",
+          "1) Algorithmic perspective: The existing ELO method treats data as dynamic, making results highly sensitive to the order in which data is presented. When the same records are shuffled and re-evaluated, the ELO method often yields."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "background_and_related_work",
+        "section_title": "Background and Related Work",
+        "column_assignment": "left",
+        "vertical_priority": "middle",
+        "importance_level": 3,
+        "content_type": "foundation",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- Arena-based evaluation is an important subfield within the broader domain of LLM evaluation. Unlike traditional evaluation paradigms which typically assess a model's performance against predefined benchmarks, arena-based evaluation.",
+          "- Battle Scenarios: The classic battle scenario is exemplified by the Chatbot Arena, in which models respond to the same question and annotators compare their outputs. However, this approach is susceptible to the inherent biases of the.",
+          "- Annotators: In arena-based evaluation, the comparison of results typically involves human annotators or highly capable LLMs, such as GPT-4 and Claude. Some researchers have explored the use of specialized referee models designed to enhance."
+        ],
+        "visual_assets": []
+      },
+      {
+        "section_id": "methodology_m_elo_and_am_elo",
+        "section_title": "Methodology: m-ELO and am-ELO",
+        "column_assignment": "middle",
+        "vertical_priority": "top",
+        "importance_level": 1,
+        "content_type": "method",
+        "expected_content_density": "medium",
+        "text_content": [
+          "- The traditional ELO rating estimation method is based on an iterative algorithm, and results are highly dependent on the order of samples. Inspired by the insensitivity of maximum likelihood estimation (MLE) to sample order, we propose an.",
+          "- For the record dataset S, the log-likelihood function is:",
+          "- ln L = \u03a3(i,j,Wij)\u2208S [Wij ln P(Ri, Rj) + Wji ln P(Rj, Ri)]"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_3",
+            "visual_purpose": "key visual",
+            "placement_rationale": "mandatory key visual placement in middle top section"
+          }
+        ]
+      }
+    ]
+  }
+}

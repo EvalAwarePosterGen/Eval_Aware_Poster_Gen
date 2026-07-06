@@ -1,0 +1,11 @@
+{
+  "and": "Thousands of endangered languages lack training data, yet often possess existing grammar books.",
+  "but": "Recent claims suggest LLMs can learn translation from these books, but we find grammatical explanations add no value over example sentences.",
+  "therefore": "Parallel examples drive translation success, while structured grammatical data better serves specific linguistic analysis tasks.",
+  "poster_hook": "Can AI Really Learn to Translate from a Single Grammar Book?",
+  "key_impact": "Focusing resources on parallel data reduces computational costs and accelerates tool development for endangered language communities.",
+  "meta": {
+    "poster_title": "Can LLMs Really Learn to Translate a Low-Resource Language from One Grammar Book?",
+    "authors": "S. Aycock, D. Stap, D. Wu, C. Monz, K. Sima'an"
+  }
+}

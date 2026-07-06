@@ -1,0 +1,66 @@
+{
+    "1": {
+        "caption": "Table 1. Numerical comparisons of the enhancement on stripe noise with seven advanced competitors.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-1.png",
+        "width": 2448,
+        "height": 584,
+        "figure_size": 1429632,
+        "figure_aspect": 4.191780821917808
+    },
+    "2": {
+        "caption": "Table 2. Numerical comparisons of image super-resolution task with nine state-of-the art methods.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-2.png",
+        "width": 2429,
+        "height": 585,
+        "figure_size": 1420965,
+        "figure_aspect": 4.1521367521367525
+    },
+    "3": {
+        "caption": "Table 3. Numerical comparisons of joint enhancement under two general benchmarks.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-3.png",
+        "width": 2369,
+        "height": 388,
+        "figure_size": 919172,
+        "figure_aspect": 6.105670103092783
+    },
+    "4": {
+        "caption": "Table 4. Numerical results of low contrast enhancement tasks.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-4.png",
+        "width": 1234,
+        "height": 587,
+        "figure_size": 724358,
+        "figure_aspect": 2.10221465076661
+    },
+    "5": {
+        "caption": "Table 5. Stripe denoising performance under diverse data usage.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-5.png",
+        "width": 1179,
+        "height": 332,
+        "figure_size": 391428,
+        "figure_aspect": 3.5512048192771086
+    },
+    "6": {
+        "caption": "Table 6. Effectiveness of the paired operation.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-6.png",
+        "width": 1202,
+        "height": 276,
+        "figure_size": 331752,
+        "figure_aspect": 4.355072463768116
+    },
+    "7": {
+        "caption": "Table 7. Numerical verification for training strategies.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-7.png",
+        "width": 1229,
+        "height": 487,
+        "figure_size": 598523,
+        "figure_aspect": 2.5236139630390144
+    },
+    "8": {
+        "caption": "Table 8. Numerical results of object detection compared with four representative combinations on the M3FD dataset.",
+        "table_path": "<qwen3.5-plus_qwen3.5-plus>_images_and_tables/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging/DEAL_Data-Efficient_Adversarial_Learning_for_High-Quality_Infrared_Imaging-table-8.png",
+        "width": 1203,
+        "height": 440,
+        "figure_size": 529320,
+        "figure_aspect": 2.734090909090909
+    }
+}

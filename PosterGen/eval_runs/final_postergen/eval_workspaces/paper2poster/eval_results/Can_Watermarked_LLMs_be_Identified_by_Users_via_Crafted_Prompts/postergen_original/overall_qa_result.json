@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.52,
+    "avg_understanding_accuracy": 0.9,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.52,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 2,
+                    "accuracy": 0.5
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Top-left title of the poster"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Tsinghua University logo at top-right and author list context"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Hidden Watermark Problem section text"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Hidden Watermark Problem section text ('No existing method allows detection')"
+                },
+                "Question 6": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Title and Hidden Watermark Problem section"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "Water-Probe Method section header"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Water-Bag Countermeasure section header"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Probe Variants & Theory section ('Key Innovation')"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Water-Bag Countermeasure section ('imperceptibility', 'Trade-off')"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 14": {
+                    "answer": "C",
+                    "reference": "Detection Performance section ('9 LLMs (Qwen, Llama, OPT, Mixtral)')"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Water-Probe Method section ('Analyze cross-prompt watermark consistency')"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Water-Probe Method section ('Three-Step Pipeline')"
+                },
+                "Question 18": {
+                    "answer": "C",
+                    "reference": "Probe Variants & Theory section ('Theorem 1')"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "Probe Variants & Theory section ('Water-Probe-v1')"
+                },
+                "Question 20": {
+                    "answer": "D",
+                    "reference": "Probe Variants & Theory section ('Water-Probe-v2')"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "D",
+                    "reference": "Detection Performance section ('Water-Probe-v1 stable with 1,000 samples')"
+                },
+                "Question 23": {
+                    "answer": "B",
+                    "reference": "Detection Performance section ('v2 requires at least 10^4 samples')"
+                },
+                "Question 24": {
+                    "answer": "A",
+                    "reference": "Water-Probe Method section ('z-score 4-10 moderate confidence')"
+                },
+                "Question 25": {
+                    "answer": "B",
+                    "reference": "Watermarking Background section ('Fixed-Key-List')"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Water-Probe Method section ('Z-test determines presence')"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "B",
+                    "reference": "Water-Probe Method section ('above 10 high confidence')"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "Top-left graph title and axes"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Probe Variants & Theory section (V1 for N-gram, V2 for fixed-key)"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "Water-Bag Countermeasure section ('Water-Bag more challenging to identify')"
+                },
+                "Question 41": {
+                    "answer": "D",
+                    "reference": "Water-Probe Method section ('rank transformation for stability')"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "D",
+                    "reference": "Water-Bag Countermeasure section ('Random key selection')"
+                },
+                "Question 44": {
+                    "answer": "B",
+                    "reference": "Probe Variants & Theory section ('Key Innovation')"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Probe Variants & Theory section ('First unified method detecting')"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Watermarking Background section ('N-Gram Based: Key determined by previous n tokens')"
+                }
+            },
+            "understanding_accuracy": 0.9,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title and section headers like 'Watermarking Background'"
+                },
+                "Question 2": {
+                    "answer": "C",
+                    "reference": "Hidden Watermark Problem section (implies tracking/monitoring related to misuse)"
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "Watermarking Background section"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "Probe Variants & Theory section, Key Innovation bullet"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "Water-Bag Countermeasure section (imperceptibility) and Detection Performance (detectability)"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "Hidden Watermark Problem section, Critical Gap"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "Hidden Watermark Problem section, last bullet point"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "Water-Probe Method section, Theorem 1"
+                },
+                "Question 9": {
+                    "answer": "D",
+                    "reference": "Title of the poster"
+                },
+                "Question 10": {
+                    "answer": "A",
+                    "reference": "Probe Variants & Theory section, Key Innovation"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Title of the poster"
+                },
+                "Question 12": {
+                    "answer": "A",
+                    "reference": "Title and Water-Probe Method section (black-box interaction)"
+                },
+                "Question 13": {
+                    "answer": "D",
+                    "reference": "Probe Variants & Theory section, Key Innovation"
+                },
+                "Question 14": {
+                    "answer": "A",
+                    "reference": "Water-Probe Method section, Theorem 1"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "Water-Bag Countermeasure section, Core Principle"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "Water-Probe Method section title"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "Water-Bag Countermeasure section title"
+                },
+                "Question 18": {
+                    "answer": "D",
+                    "reference": "Probe Variants & Theory section, Key Innovation"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "Water-Bag Countermeasure section, bottom text"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "Detection Performance section, Tested Scale and Key Finding"
+                },
+                "Question 21": {
+                    "answer": "D",
+                    "reference": "Water-Probe Method section, Three-Step Pipeline"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "Water-Probe Method section, Three-Step Pipeline, step 2"
+                },
+                "Question 23": {
+                    "answer": "B",
+                    "reference": "Water-Probe Method section, Three-Step Pipeline, step 3"
+                },
+                "Question 24": {
+                    "answer": "C",
+                    "reference": "Water-Probe Method section, Three-Step Pipeline, step 3"
+                },
+                "Question 25": {
+                    "answer": "B",
+                    "reference": "Probe Variants & Theory section, Water-Probe-v1"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "Detection Performance section, Key Finding"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Detection Performance section, Key Finding"
+                },
+                "Question 28": {
+                    "answer": "B",
+                    "reference": "Detection Performance section"
+                },
+                "Question 29": {
+                    "answer": "B",
+                    "reference": "Probe Variants & Theory section (v1 for N-gram, v2 for fixed-key-list)"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "Water-Bag Countermeasure section, Detection Results"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "Detection Performance section, Prompt 1 example"
+                },
+                "Question 32": {
+                    "answer": "A",
+                    "reference": "Probe Variants & Theory section, Water-Probe-v2"
+                },
+                "Question 33": {
+                    "answer": "C",
+                    "reference": "Water-Probe Method section diagram (Assumed Figure 1)"
+                },
+                "Question 34": {
+                    "answer": "B",
+                    "reference": "Top-left graph (Assumed Figure 2) X-axis label"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "Water-Probe Method section diagram (Prompt 1 and Prompt 2)"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "Hidden Watermark Problem and Water-Bag Countermeasure sections"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "Hidden Watermark Problem section (reduce service vulnerability)"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "Water-Bag Countermeasure section, bottom text"
+                },
+                "Question 39": {
+                    "answer": "B",
+                    "reference": "Water-Bag Countermeasure section (imperceptibility focus)"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "Water-Bag Countermeasure section, Core Principle"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "C",
+                    "reference": "Water-Bag Countermeasure section (Trade-off discussion)"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "Water-Bag Countermeasure section, bottom text"
+                },
+                "Question 44": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 45": {
+                    "answer": "D",
+                    "reference": "Detection Performance section, Temperature Impact"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "Detection Performance section, Key Finding"
+                },
+                "Question 47": {
+                    "answer": "B",
+                    "reference": "Water-Bag Countermeasure section, Core Principle"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Title and Hidden Watermark Problem section"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "Water-Bag Countermeasure section, bottom text"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "Water-Bag Countermeasure section (Trade-off implies ongoing research)"
+                }
+            }
+        }
+    }
+}

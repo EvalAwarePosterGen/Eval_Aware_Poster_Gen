@@ -53,7 +53,7 @@ class ReaderSimulationStateAgent:
             section["layout_budget"] = self._layout_budget(section, role, importance_score)
             section["read_order_index"] = read_index
 
-        reader_state = self._summarize_reader_state(enriched_story, evidence_index)
+        reader_state = self._summarize_reader_state(enriched_story, evidence_index, state.get("reader_goals") or {})
         state["story_board"] = enriched_story
         state["reader_simulation_state"] = reader_state
         state["source_evidence_graph"] = {
@@ -260,9 +260,43 @@ class ReaderSimulationStateAgent:
             "allow_cross_column_move": importance_score < 0.9,
         }
 
-    def _summarize_reader_state(self, story_board: Dict[str, Any], evidence_index: List[Dict[str, Any]]) -> Dict[str, Any]:
+    def _summarize_reader_state(
+        self,
+        story_board: Dict[str, Any],
+        evidence_index: List[Dict[str, Any]],
+        reader_goals: Dict[str, Any],
+    ) -> Dict[str, Any]:
         sections = story_board.get("spatial_content_plan", {}).get("sections", [])
         roles = sorted({section.get("design_role", "unknown") for section in sections})
+        goals = reader_goals.get("reader_goals", []) if isinstance(reader_goals, dict) else []
+        goal_ids = {str(goal.get("goal_id")) for goal in goals if goal.get("goal_id")}
+        covered_goal_ids = set()
+        stage_counts: Dict[str, Dict[str, int]] = {}
+
+        for goal in goals:
+            stage = goal.get("stage", "understand_30s")
+            stage_counts.setdefault(stage, {"covered": 0, "total": 0})
+            stage_counts[stage]["total"] += 1
+
+        for section in sections:
+            answers = section.get("answers_reader_goals") or []
+            if isinstance(answers, str):
+                answers = [answers]
+            for goal_id in answers:
+                goal_id = str(goal_id)
+                if goal_id in goal_ids:
+                    covered_goal_ids.add(goal_id)
+
+        goal_stage_lookup = {
+            str(goal.get("goal_id")): goal.get("stage", "understand_30s")
+            for goal in goals
+            if goal.get("goal_id")
+        }
+        for goal_id in covered_goal_ids:
+            stage = goal_stage_lookup.get(goal_id)
+            if stage in stage_counts:
+                stage_counts[stage]["covered"] += 1
+
         return {
             "reader_passes": [
                 {
@@ -282,6 +316,14 @@ class ReaderSimulationStateAgent:
             "section_count": len(sections),
             "evidence_source_count": len(evidence_index),
             "traceable_section_count": sum(1 for section in sections if section.get("source_evidence")),
+            "reader_goal_count": len(goal_ids),
+            "covered_reader_goal_count": len(covered_goal_ids),
+            "goal_coverage_ratio": round(len(covered_goal_ids) / max(len(goal_ids), 1), 4),
+            "missing_reader_goals": sorted(goal_ids - covered_goal_ids),
+            "stage_goal_coverage": {
+                stage: round(counts["covered"] / max(counts["total"], 1), 4)
+                for stage, counts in stage_counts.items()
+            },
         }
 
     def _keywords(self, text: str) -> set:

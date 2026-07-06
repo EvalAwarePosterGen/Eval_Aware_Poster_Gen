@@ -1,0 +1,134 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.75,
+      "strengths": [
+        "Clear left-to-right narrative flow (Problem \u2192 Method \u2192 Result)",
+        "High readability score (0.95) facilitates quick text scanning"
+      ],
+      "failures": [
+        "Metric indicates key visual (Figure 1) is not immediately visible during skim",
+        "Left column underutilization (0.54) makes the opening look weak compared to right (0.78)"
+      ]
+    },
+    "understand_30s": {
+      "score": 0.8,
+      "strengths": [
+        "Traceability is perfect (1.0) allowing easy claim verification",
+        "Core roles (method, problem, result) are covered in correct columns"
+      ],
+      "failures": [
+        "PaperQuiz coverage proxy is low (0.66), suggesting key contributions might be missed",
+        "Column balance gap (0.24) disrupts visual equilibrium during story recovery"
+      ]
+    },
+    "deep_read": {
+      "score": 0.85,
+      "strengths": [
+        "Content fidelity is perfect (1.0) with no invented claims",
+        "Result visuals (Fig 3, Fig 4) properly anchored in right column",
+        "No layout overflow or overlap errors"
+      ],
+      "failures": [
+        "Visual-text proximity score (0.25) suggests visuals could be tighter to supporting text",
+        "Middle column density might obscure the method pipeline details"
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.65,
+    "content_fidelity": 0.95,
+    "visual_hierarchy": 0.7,
+    "readability": 0.95
+  },
+  "repair_suggestions": [
+    {
+      "action": "emphasize_section",
+      "section_id": "water_probe_method",
+      "target_column": "middle",
+      "priority": 1,
+      "rationale": "Metric reports key_visual_visible is false; Figure 1 must anchor the skim pass"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "problem_statement",
+      "target_column": "left",
+      "priority": 2,
+      "rationale": "Left column utilization (0.54) is significantly lower than right (0.78); enlarge Figure 2 to balance"
+    },
+    {
+      "action": "compress_section",
+      "section_id": "detection_results",
+      "target_column": "right",
+      "priority": 3,
+      "rationale": "Right column is most dense (0.78); compressing text improves balance and whitespace ratio"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "water_probe_method",
+      "target_column": "middle",
+      "priority": 2,
+      "rationale": "Reader simulation predicts weak problem-method-result recovery."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.83,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.6625,
+      "layout_health": 0.8169,
+      "readability": 0.9564,
+      "aesthetic_proxy": 0.717
+    },
+    "layout": {
+      "layout_health": 0.8169,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.5424,
+        "middle": 0.705,
+        "right": 0.7822
+      },
+      "column_balance_gap": 0.2398,
+      "target_utilization_error": 0.2235
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 0,
+      "total_bullet_count": 17,
+      "sections_with_evidence": 6
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.6625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": false
+    },
+    "design": {
+      "aesthetic_proxy": 0.717,
+      "readability_proxy": 0.9564,
+      "text_area_ratio": 0.3519,
+      "visual_area_ratio": 0.1713,
+      "whitespace_ratio": 0.4768,
+      "visual_balance": 1.0,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      }
+    ]
+  }
+}

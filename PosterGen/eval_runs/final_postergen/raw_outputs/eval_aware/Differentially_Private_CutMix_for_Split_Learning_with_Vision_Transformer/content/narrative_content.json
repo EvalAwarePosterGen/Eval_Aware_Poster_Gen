@@ -1,0 +1,11 @@
+{
+  "and": "Vision Transformers (ViT) are rapidly replacing CNNs as the standard for computer vision tasks. Split Learning allows distributed training on edge devices by sharing intermediate representations instead of raw data.",
+  "but": "However, ViT models are too large for Federated Learning, and their intermediate data leaks privacy because it closely resembles the original input images.",
+  "therefore": "We introduce DP-CutMixSL, which masks and mixes intermediate data patches with noise to protect privacy. This approach boosts security and communication efficiency while achieving higher accuracy than existing Split Learning methods.",
+  "poster_hook": "Unlock Secure High-Accuracy Vision Transformer Training for Edge Devices",
+  "key_impact": "Enables practical, privacy-preserving AI deployment on phones and wearables without sacrificing model performance.",
+  "meta": {
+    "poster_title": "Differentially Private CutMix for Split Learning with Vision Transformer",
+    "authors": "S. Oh, S. Baek, H. Nam, S.-L. Kim, J. Park, P. Vepakomma, R. Raskar, M. Bennis"
+  }
+}

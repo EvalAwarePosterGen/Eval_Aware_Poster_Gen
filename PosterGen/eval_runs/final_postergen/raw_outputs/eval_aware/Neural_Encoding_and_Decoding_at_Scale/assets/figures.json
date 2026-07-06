@@ -1,0 +1,30 @@
+{
+  "1": {
+    "caption": "Figure 1. Schematic illustration of NEDS . (A) Neural encoding and decoding can be interpreted as modeling the conditional probability\ndistributions between neural activity and behavior (Schulz et al., 2025). In NEDS, we utilize a multi-task-masking approach (Tay\net al., 2022; Zhang et al., 2024a) to model the conditional expectations of these distributions as well as to encourage cross-modal and\nwithin-modality representation learning. This is achieved by alternating between neural, behavioral, within-modality, and cross-modal\nmasking during training. (B) We implement NEDS using a multimodal transformer-based architecture. We utilize modality-specific\ntokenizers that convert spike counts and continuous behaviors into 20ms temporal tokens and discrete behaviors into sequences of repeated\ntokens, aligning with the temporal resolution of the continuous data. We then add temporal, modality, and session embeddings to the\ntokens. We train NEDS by masking out tokens according to the masking schemes from (A) and then predicting them with modality-specific\ndecoders. Our multimodal architecture builds on work from other domains (He et al., 2022; Mizrahi et al., 2023; Fang et al., 2024).\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware/Neural_Encoding_and_Decoding_at_Scale/assets/figure-1.png",
+    "width": 1290,
+    "height": 569,
+    "aspect": 2.26713532513181
+  },
+  "2": {
+    "caption": "Neural Encoding and Decoding at Scale\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware/Neural_Encoding_and_Decoding_at_Scale/assets/figure-2.png",
+    "width": 1301,
+    "height": 906,
+    "aspect": 1.4359823399558498
+  },
+  "3": {
+    "caption": "Figure 3. Comparing NEDS to POYO+ and NDT2. We compare multi-session NEDS to POYO+ and NDT2 after pretraining on 74\nsessions, evaluating all models on neural decoding tasks across 10 held-out sessions. We measure the performance of choice and block\ndecoding with accuracy and the wheel speed and whisker motion energy using single-trial R\n2\n. Each dot corresponds to an individual\nsession. The green value in the bottom right of each subplot displays the relative improvement of NEDS over POYO+ and NDT2.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware/Neural_Encoding_and_Decoding_at_Scale/assets/figure-3.png",
+    "width": 983,
+    "height": 445,
+    "aspect": 2.208988764044944
+  },
+  "4": {
+    "caption": "Figure 4. Brain region classification with neuron embeddings from NEDS. (A) a UMAP projection of NEDS neuron embeddings (detailed\nin Section 5.3), color-coded by distinct brain regions. (B) Classification accuracy of brain regions using neuron embeddings obtained\nfrom single-session unimodal, multimodal NEDs, and multi-session, mulit-modal NEDS. (C) Confusion matrix showing the brain region\nclassification performance of the neuron embeddings from multi-session NEDS.\n",
+    "path": "/mnt/a/ljz/CG/Eval_Aware_Poster_Gen/PosterGen/eval_runs/final_postergen/raw_outputs/eval_aware/Neural_Encoding_and_Decoding_at_Scale/assets/figure-4.png",
+    "width": 1163,
+    "height": 415,
+    "aspect": 2.802409638554217
+  }
+}

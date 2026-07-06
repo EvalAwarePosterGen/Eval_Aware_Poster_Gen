@@ -1,0 +1,18 @@
+{
+    "parser_time": 450.43205404281616,
+    "parser_in_t": 14128,
+    "parser_out_t": 8437,
+    "filter_time": 115.79600954055786,
+    "filter_in_t": 4446,
+    "filter_out_t": 6329,
+    "outline_time": 86.72862577438354,
+    "outline_in_t": 3609,
+    "outline_out_t": 4743,
+    "layout_time": 0.34248852729797363,
+    "content_time": 631.4158003330231,
+    "content_in_t": 15331,
+    "content_out_t": 31066,
+    "content_in_v": 32284,
+    "content_out_v": 45376,
+    "render_time": 8.571736335754395
+}

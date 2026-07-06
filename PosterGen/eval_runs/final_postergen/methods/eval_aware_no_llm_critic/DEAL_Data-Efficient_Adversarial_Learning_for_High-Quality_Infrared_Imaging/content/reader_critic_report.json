@@ -1,0 +1,125 @@
+{
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.875,
+      "strengths": [
+        "Key visual is present in the reading path.",
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": [
+        "Layout overflow may hide content."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.677,
+      "strengths": [
+        "Key visual is present in the reading path.",
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": [
+        "Layout overflow may hide content."
+      ]
+    },
+    "deep_read": {
+      "score": 0.735,
+      "strengths": [
+        "Key visual is present in the reading path.",
+        "Most sections are grounded in source evidence.",
+        "Typography hierarchy is readable."
+      ],
+      "failures": [
+        "Layout overflow may hide content."
+      ]
+    }
+  },
+  "overall_scores": {
+    "paperquiz_readiness": 0.8625,
+    "content_fidelity": 1.0,
+    "visual_hierarchy": 0.7342,
+    "readability": 0.9564
+  },
+  "repair_suggestions": [
+    {
+      "action": "move_section",
+      "section_id": "dual_network",
+      "target_column": "left",
+      "priority": 2,
+      "rationale": "Column balance gap is high; move a low-risk section from middle to left."
+    }
+  ],
+  "deterministic_metrics": {
+    "overall_score": 0.7531,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.8625,
+      "layout_health": 0.1694,
+      "readability": 0.9564,
+      "aesthetic_proxy": 0.7342
+    },
+    "layout": {
+      "layout_health": 0.1694,
+      "overflow_count": 2,
+      "overlap_count": 0,
+      "overflow_elements": [
+        {
+          "id": "dual_network",
+          "type": "section_container",
+          "right": 35.333,
+          "bottom": 39.94
+        },
+        {
+          "id": "dual_network_text",
+          "type": "text",
+          "right": 35.033,
+          "bottom": 39.94
+        }
+      ],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.5997,
+        "middle": 1.1772,
+        "right": 0.9902
+      },
+      "column_balance_gap": 0.5775,
+      "target_utilization_error": 0.2226
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 0,
+      "total_bullet_count": 17,
+      "sections_with_evidence": 6
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.8625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": true
+    },
+    "design": {
+      "aesthetic_proxy": 0.7342,
+      "readability_proxy": 0.9564,
+      "text_area_ratio": 0.3942,
+      "visual_area_ratio": 0.2846,
+      "whitespace_ratio": 0.3212,
+      "visual_balance": 1.0,
+      "visual_text_proximity": 0.25,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 1.0
+    },
+    "issues": [
+      {
+        "type": "overflow",
+        "severity": "high",
+        "message": "One or more elements overflow poster bounds."
+      }
+    ]
+  }
+}

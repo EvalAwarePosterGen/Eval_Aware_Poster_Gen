@@ -1,0 +1,11 @@
+{
+  "and": "Evictions threaten housing stability for millions, disproportionately impacting marginalized communities. Outreach programs aim to mitigate this risk, but canvassing thousands of properties is labor-intensive and inefficient.",
+  "but": "However, existing methods cannot efficiently identify at-risk households across large urban areas while balancing exploration and travel costs. Predictive models quickly become stale without real-time adaptation.",
+  "therefore": "Therefore, we developed Hierarchical Active Geospatial Search (HAGS), using reinforcement learning to optimize outreach routes. Our framework outperforms baseline methods by up to 70%, significantly increasing successful tenant connections.",
+  "poster_hook": "AI-Driven Outreach: Finding At-Risk Tenants Before Eviction Strikes",
+  "key_impact": "Enables social service agencies to maximize limited budgets and connect more tenants to legal and financial aid.",
+  "meta": {
+    "poster_title": "Untitled",
+    "authors": "Authors not found"
+  }
+}

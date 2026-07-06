@@ -1,0 +1,53 @@
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": [
+        "DP-CutMixSL"
+      ],
+      "bold": [
+        "ViT",
+        "Split learning",
+        "smashed data",
+        "Federated learning",
+        "reconstruction attacks"
+      ],
+      "italic": [
+        "privacy"
+      ]
+    },
+    "method": {
+      "bold_contrast": [
+        "DP-CutMixSL",
+        "Patch-Level Mixing"
+      ],
+      "bold": [
+        "Gaussian noise",
+        "Cutout",
+        "DP-MixSL",
+        "DP-SL"
+      ],
+      "italic": [
+        "interpolation"
+      ]
+    },
+    "results": {
+      "bold_contrast": [
+        "DP-CutMix"
+      ],
+      "bold": [
+        "R\u00e9nyi Differential Privacy",
+        "DP-MixSL"
+      ],
+      "italic": [
+        "theoretical"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 11,
+    "total_italic": 3,
+    "sections_processed": 3,
+    "formatting_strategy": "Semantic-based highlighting with method names prioritized for contrast color"
+  }
+}

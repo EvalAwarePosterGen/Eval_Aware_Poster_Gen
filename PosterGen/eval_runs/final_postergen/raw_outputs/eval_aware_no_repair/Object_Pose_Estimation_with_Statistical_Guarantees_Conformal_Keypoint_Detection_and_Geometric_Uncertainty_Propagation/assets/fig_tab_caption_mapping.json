@@ -1,0 +1,34 @@
+{
+  "_page_0_Figure_3.jpeg": {
+    "block_id": "/page/0/Figure/3",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 1. Probabilistically correct object pose estimation. Given (a) an input image and heatmap detections of the object semantic\nkeypoints, our method first conformalizes the heatmaps into (b) circular or elliptical prediction sets that guarantee probabilistic coverage\nof the groundtruth keypoints (e.g., 90%). Our method then propagates the uncertainty in the keypoints to the object pose, forming (c) a\nPose UnceRtainty SEt (PURSE) that contains the groundtruth pose with the same probability. We develop RANdom SAmple averaGing\n(RANSAG) to sample from PURSE and generate (d) an average pose, and apply semidefinite relaxation to compute (e) worst-case error\nbounds: the blue duck attains the worst rotation error w.r.t. the (average pose) yellow duck; the red duck attains the worst translation error.\nCode available: https://github.com/NVlabs/ConformalKeypoint.\n"
+    ],
+    "page": 0
+  },
+  "_page_3_Figure_0.jpeg": {
+    "block_id": "/page/3/Figure/0",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 2. Beta distribution of the conditional coverage in (5) with\n✏ = 0.1 and different n. Notice how the conditional probability\nbecomes more concentrated around 1  ✏ when n increases.\n"
+    ],
+    "page": 3
+  },
+  "_page_7_Figure_0.jpeg": {
+    "block_id": "/page/7/Figure/0",
+    "block_type": "Figure",
+    "captions": [
+      "Figure 3. Empirical coverage (left) and worst-case error bounds (middle: rotation, right: translation). Top: ✏ = 0.1, bottom: ✏ = 0.4. For\nmiddle and right columns, x-axis represents the worst-case error bounds computed from (12), y-axis represents the actual error between\naverage pose and groundtruth pose. The area below the diagonal y = x indicates correctness of the bounds (i.e., bound  error), and points\nthat are closer to the diagonal from below indicate tighter bounds (perfect if precisely lie on the diagonal). Blue circles plot cases where\nthe PURSE covers the groundtruth pose and red squares plot cases were the PURSE does not cover the groundtruth. Notice that blue circles\nnever cross the diagonal and our bounds are correct when the PURSE contains the pose (which holds with 1  ✏ marginal probability).\n"
+    ],
+    "page": 7
+  },
+  "_page_7_Table_2.jpeg": {
+    "block_id": "/page/7/Table/2",
+    "block_type": "Table",
+    "captions": [
+      "Table 1. Success rates of baseline methods and our conformalized heatmap (using the average pose) based on the 2D projection metric\n(i.e., a pose estimation is considered successful if the average 2D reprojection error is below 5 pixels).\n"
+    ],
+    "page": 7
+  }
+}

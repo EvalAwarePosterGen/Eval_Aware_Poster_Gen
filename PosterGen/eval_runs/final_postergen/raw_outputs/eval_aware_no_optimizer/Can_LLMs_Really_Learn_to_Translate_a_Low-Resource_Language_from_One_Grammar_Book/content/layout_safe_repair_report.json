@@ -1,0 +1,68 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "rationale": "Metric report indicates overflow in Introduction section; compressing text will fix layout health score of 0.0474.",
+      "layout_health": 0.0814,
+      "overflow_count": 2,
+      "before_bullets": 3,
+      "after_bullets": 3
+    },
+    {
+      "action": "compress_section",
+      "section_id": "abstract",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.1153,
+      "overflow_count": 2,
+      "before_bullets": 2,
+      "after_bullets": 2
+    }
+  ],
+  "rejected": [
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "reason": "layout_hard_gate_failed",
+      "candidate": {
+        "overall_score": 0.6022,
+        "layout_health": 0.1153,
+        "overflow_count": 2,
+        "column_utilization": {
+          "left": 1.0435,
+          "middle": 0.6301,
+          "right": 0.4061
+        }
+      }
+    }
+  ],
+  "rescue_actions": [
+    {
+      "action": "compress_section_for_layout_rescue",
+      "section_id": "introduction",
+      "rationale": "Compressed text and reduced visuals to resolve layout overflow."
+    }
+  ],
+  "pre_repair": {
+    "overall_score": 0.5768,
+    "layout_health": 0.0474,
+    "overflow_count": 2,
+    "column_utilization": {
+      "left": 1.166,
+      "middle": 0.6301,
+      "right": 0.4061
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.7232,
+    "layout_health": 0.684,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.9194,
+      "middle": 0.6301,
+      "right": 0.4061
+    }
+  }
+}

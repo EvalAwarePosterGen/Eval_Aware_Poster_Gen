@@ -1,0 +1,191 @@
+{
+  "metric_scores": {
+    "overall_score": 0.7096,
+    "subscores": {
+      "content_fidelity": 1.0,
+      "paperquiz_coverage": 0.6625,
+      "layout_health": 0.6672,
+      "readability": 0.7364,
+      "aesthetic_proxy": 0.3335
+    },
+    "layout": {
+      "layout_health": 0.6672,
+      "overflow_count": 0,
+      "overlap_count": 0,
+      "overflow_elements": [],
+      "overlap_pairs": [],
+      "column_utilization": {
+        "left": 0.6234,
+        "middle": 0.603,
+        "right": 0.2019
+      },
+      "column_balance_gap": 0.4215,
+      "target_utilization_error": 0.4239
+    },
+    "content": {
+      "source_fidelity_proxy": 1.0,
+      "bullet_traceability": 1.0,
+      "long_bullet_count": 6,
+      "total_bullet_count": 15,
+      "sections_with_evidence": 5
+    },
+    "reader": {
+      "paperquiz_coverage_proxy": 0.6625,
+      "role_coverage": 0.75,
+      "covered_roles": [
+        "method",
+        "problem",
+        "result"
+      ],
+      "high_importance_question_score": 1.0,
+      "key_visual_visible": false
+    },
+    "design": {
+      "aesthetic_proxy": 0.3335,
+      "readability_proxy": 0.7364,
+      "text_area_ratio": 0.3807,
+      "visual_area_ratio": 0.0298,
+      "whitespace_ratio": 0.5894,
+      "visual_balance": 0.0,
+      "visual_text_proximity": 0.0,
+      "typography_hierarchy": 0.8754,
+      "contrast_score": 0.873
+    },
+    "issues": [
+      {
+        "type": "text_density",
+        "severity": "medium",
+        "message": "Some bullets exceed the target word budget."
+      },
+      {
+        "type": "reader_coverage",
+        "severity": "medium",
+        "message": "Reader simulation predicts weak PaperQuiz coverage."
+      },
+      {
+        "type": "visual_balance",
+        "severity": "medium",
+        "message": "At least one column lacks visual evidence."
+      }
+    ]
+  },
+  "optimizer_rounds": 2,
+  "repair_count": 2,
+  "repair_proposal_count": 3,
+  "repair_actions": [
+    {
+      "action": "move_section",
+      "section_id": "preliminaries",
+      "rationale": "Moving math support to middle balances columns (gap 0.7205) and aligns with Approach.",
+      "layout_health": 0.6672,
+      "overflow_count": 0,
+      "from": "left",
+      "to": "middle"
+    },
+    {
+      "action": "emphasize_section",
+      "section_id": "experiments",
+      "rationale": "Right column utilization is 0.20; emphasizing results improves visual balance and evidence visibility.",
+      "layout_health": 0.6672,
+      "overflow_count": 0
+    }
+  ],
+  "layout_safe_repair_report": {
+    "status": "complete",
+    "proposal_count": 3,
+    "accepted": [
+      {
+        "action": "move_section",
+        "section_id": "preliminaries",
+        "rationale": "Moving math support to middle balances columns (gap 0.7205) and aligns with Approach.",
+        "layout_health": 0.6672,
+        "overflow_count": 0,
+        "from": "left",
+        "to": "middle"
+      },
+      {
+        "action": "emphasize_section",
+        "section_id": "experiments",
+        "rationale": "Right column utilization is 0.20; emphasizing results improves visual balance and evidence visibility.",
+        "layout_health": 0.6672,
+        "overflow_count": 0
+      }
+    ],
+    "rejected": [
+      {
+        "action": "add_takeaway",
+        "section_id": "approach",
+        "reason": "layout_hard_gate_failed",
+        "candidate": {
+          "overall_score": 0.7016,
+          "layout_health": 0.6429,
+          "overflow_count": 0,
+          "column_utilization": {
+            "left": 0.6234,
+            "middle": 0.7066,
+            "right": 0.2019
+          }
+        }
+      }
+    ],
+    "rescue_actions": [],
+    "pre_repair": {
+      "overall_score": 0.6824,
+      "layout_health": 0.5312,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.9224,
+        "middle": 0.304,
+        "right": 0.2019
+      }
+    },
+    "post_repair": {
+      "overall_score": 0.7096,
+      "layout_health": 0.6672,
+      "overflow_count": 0,
+      "column_utilization": {
+        "left": 0.6234,
+        "middle": 0.603,
+        "right": 0.2019
+      }
+    }
+  },
+  "reader_passes": {
+    "skim_5s": {
+      "score": 0.3,
+      "strengths": [
+        "Section titles are clear and follow logical order.",
+        "Content fidelity is high with direct traceability to source."
+      ],
+      "failures": [
+        "No visual anchor identified (visual_area_ratio 0.0298).",
+        "Left column overload (0.92 utilization) blocks quick scanning.",
+        "Key visual visible flag is false in metrics."
+      ]
+    },
+    "understand_30s": {
+      "score": 0.55,
+      "strengths": [
+        "Problem-method-result story is textually present.",
+        "Bullet traceability is 1.0 ensuring accurate recovery."
+      ],
+      "failures": [
+        "PaperQuiz coverage proxy is low (0.6625).",
+        "Heavy math in Preliminaries slows down narrative flow.",
+        "Column balance gap (0.7205) disrupts reading path."
+      ]
+    },
+    "deep_read": {
+      "score": 0.7,
+      "strengths": [
+        "Source fidelity proxy is 1.0.",
+        "All sections have evidence backing."
+      ],
+      "failures": [
+        "6 long bullets exceed target word budget.",
+        "Visual balance is 0.0; no charts to verify results.",
+        "Right column underutilized (0.20) for result evidence."
+      ]
+    }
+  }
+}

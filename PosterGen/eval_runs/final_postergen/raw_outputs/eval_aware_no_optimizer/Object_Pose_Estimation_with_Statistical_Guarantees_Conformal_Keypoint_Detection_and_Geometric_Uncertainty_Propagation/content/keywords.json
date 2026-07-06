@@ -1,0 +1,97 @@
+{
+  "section_keywords": {
+    "problem_motivation": {
+      "bold_contrast": [
+        "Two-stage pose estimation"
+      ],
+      "bold": [
+        "provable guarantees",
+        "safety-critical"
+      ],
+      "italic": [
+        "outliers"
+      ]
+    },
+    "conformal_foundation": {
+      "bold_contrast": [
+        "Inductive conformal prediction"
+      ],
+      "bold": [
+        "probabilistic coverage",
+        "1-\u03b5"
+      ],
+      "italic": [
+        "exchangeability"
+      ]
+    },
+    "core_method": {
+      "bold_contrast": [
+        "PURSE",
+        "Conformal keypoint detection"
+      ],
+      "bold": [
+        "90% coverage",
+        "6D pose"
+      ],
+      "italic": [
+        "heatmaps"
+      ]
+    },
+    "uncertainty_propagation": {
+      "bold_contrast": [
+        "PURSE"
+      ],
+      "bold": [
+        "SE(3)",
+        "groundtruth"
+      ],
+      "italic": [
+        "Nonconvex"
+      ]
+    },
+    "error_bounds": {
+      "bold_contrast": [
+        "SDP Relaxation"
+      ],
+      "bold": [
+        "rotation error",
+        "translation error"
+      ],
+      "italic": [
+        "semidefinite"
+      ]
+    },
+    "coverage_validation": {
+      "bold_contrast": [
+        "LineMOD Occlusion"
+      ],
+      "bold": [
+        "1214 test images",
+        "90% coverage",
+        "\u03b5=0.1"
+      ],
+      "italic": [
+        "Empirical"
+      ]
+    },
+    "error_bound_analysis": {
+      "bold_contrast": [
+        "Bound Correctness"
+      ],
+      "bold": [
+        "y=x diagonal",
+        "\u03b5 increases"
+      ],
+      "italic": [
+        "Conservative"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 8,
+    "total_bold": 15,
+    "total_italic": 7,
+    "sections_processed": 7,
+    "formatting_strategy": "Semantic-based highlighting with method names (PURSE, SDP Relaxation, Inductive conformal prediction) prioritized for contrast color, quantitative results in bold, and technical terminology in italic"
+  }
+}

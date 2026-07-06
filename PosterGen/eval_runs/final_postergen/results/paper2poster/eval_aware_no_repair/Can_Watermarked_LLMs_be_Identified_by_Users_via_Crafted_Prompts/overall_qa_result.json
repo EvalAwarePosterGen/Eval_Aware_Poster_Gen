@@ -1,0 +1,533 @@
+{
+    "avg_detail_accuracy": 0.44,
+    "avg_understanding_accuracy": 0.86,
+    "qa_result": {
+        "qwen3.5-plus": {
+            "detail_accuracy": 0.44,
+            "detail_aspect_accuracy": {
+                "A": {
+                    "total": 3,
+                    "correct": 2,
+                    "accuracy": 0.6666666666666666
+                },
+                "B": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "C": {
+                    "total": 4,
+                    "correct": 4,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "F": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "M": {
+                    "total": 3,
+                    "correct": 3,
+                    "accuracy": 1.0
+                },
+                "G": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 1,
+                    "accuracy": 0.2
+                },
+                "I": {
+                    "total": 4,
+                    "correct": 0,
+                    "accuracy": 0.0
+                },
+                "J": {
+                    "total": 4,
+                    "correct": 1,
+                    "accuracy": 0.25
+                },
+                "K": {
+                    "total": 4,
+                    "correct": 3,
+                    "accuracy": 0.75
+                },
+                "L": {
+                    "total": 2,
+                    "correct": 0,
+                    "accuracy": 0.0
+                }
+            },
+            "detail_agent_answers": {
+                "Question 1": {
+                    "answer": "A",
+                    "reference": "Top-left title section"
+                },
+                "Question 2": {
+                    "answer": "D",
+                    "reference": "Top-right logo (Tsinghua University)"
+                },
+                "Question 3": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 4": {
+                    "answer": "B",
+                    "reference": "Hidden Watermark Risk section, second bullet"
+                },
+                "Question 5": {
+                    "answer": "C",
+                    "reference": "Hidden Watermark Risk section, Critical Gap"
+                },
+                "Question 6": {
+                    "answer": "B",
+                    "reference": "Title and Watermark context"
+                },
+                "Question 7": {
+                    "answer": "B",
+                    "reference": "Title and Hidden Watermark Risk section"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "Water-Probe Detection section header"
+                },
+                "Question 9": {
+                    "answer": "B",
+                    "reference": "Water-Bag Enhancement section header"
+                },
+                "Question 10": {
+                    "answer": "D",
+                    "reference": "Detection Performance section, first bullet"
+                },
+                "Question 11": {
+                    "answer": "B",
+                    "reference": "Imperceptibility Validation and Water-Bag Enhancement sections"
+                },
+                "Question 12": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 13": {
+                    "answer": "B",
+                    "reference": "Imperceptibility Validation graph title"
+                },
+                "Question 14": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 15": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 16": {
+                    "answer": "C",
+                    "reference": "Water-Probe Detection diagram and Detection Performance text"
+                },
+                "Question 17": {
+                    "answer": "D",
+                    "reference": "Water-Probe Detection section, Three-Step Pipeline"
+                },
+                "Question 18": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "Detection Performance section, Prompt 1 example"
+                },
+                "Question 20": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 21": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 22": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 23": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 24": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 25": {
+                    "answer": "B",
+                    "reference": "Watermark Categories section"
+                },
+                "Question 26": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "Imperceptibility Validation graph label (Z-score)"
+                },
+                "Question 28": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 29": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 30": {
+                    "answer": "B",
+                    "reference": "Detection Performance section"
+                },
+                "Question 31": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 36": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 37": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 38": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 39": {
+                    "answer": "D",
+                    "reference": "Imperceptibility Validation section"
+                },
+                "Question 40": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 41": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 42": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 43": {
+                    "answer": "D",
+                    "reference": "Water-Bag Enhancement section"
+                },
+                "Question 44": {
+                    "answer": "B",
+                    "reference": "Detection Performance section"
+                },
+                "Question 45": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 46": {
+                    "answer": "C",
+                    "reference": "Title and Hidden Watermark Risk section"
+                },
+                "Question 47": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 48": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 49": {
+                    "answer": "A",
+                    "reference": "Water-Bag Enhancement section"
+                },
+                "Question 50": {
+                    "answer": "D",
+                    "reference": "Watermark Categories section"
+                }
+            },
+            "understanding_accuracy": 0.86,
+            "understanding_aspect_accuracy": {
+                "A": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "B": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "C": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "D": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "E": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                },
+                "F": {
+                    "total": 5,
+                    "correct": 3,
+                    "accuracy": 0.6
+                },
+                "G": {
+                    "total": 5,
+                    "correct": 2,
+                    "accuracy": 0.4
+                },
+                "H": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "I": {
+                    "total": 5,
+                    "correct": 5,
+                    "accuracy": 1.0
+                },
+                "J": {
+                    "total": 5,
+                    "correct": 4,
+                    "accuracy": 0.8
+                }
+            },
+            "understanding_agent_answers": {
+                "Question 1": {
+                    "answer": "B",
+                    "reference": "Title and 'Watermark Categories' section"
+                },
+                "Question 2": {
+                    "answer": "C",
+                    "reference": "'Hidden Watermark Risk' section (implies copyright/misuse context of watermarks)"
+                },
+                "Question 3": {
+                    "answer": "B",
+                    "reference": "'Watermark Categories' section"
+                },
+                "Question 4": {
+                    "answer": "D",
+                    "reference": "'Watermark Categories' section (N-Gram Based, Fixed-Key-List)"
+                },
+                "Question 5": {
+                    "answer": "A",
+                    "reference": "'Imperceptibility Validation' and 'Detection Performance' sections"
+                },
+                "Question 6": {
+                    "answer": "C",
+                    "reference": "'Hidden Watermark Risk' section ('Critical Gap: Users cannot detect...')"
+                },
+                "Question 7": {
+                    "answer": "C",
+                    "reference": "'Hidden Watermark Risk' section ('maintain service adoption')"
+                },
+                "Question 8": {
+                    "answer": "A",
+                    "reference": "'Water-Probe Detection' section (Diagram showing 'High Similarity Watermarked')"
+                },
+                "Question 9": {
+                    "answer": "D",
+                    "reference": "Title of the poster"
+                },
+                "Question 10": {
+                    "answer": "A",
+                    "reference": "'Imperceptibility Validation' section ('Water-Probe-v1: Fails against...')"
+                },
+                "Question 11": {
+                    "answer": "C",
+                    "reference": "Title of the poster"
+                },
+                "Question 12": {
+                    "answer": "A",
+                    "reference": "Title and 'Water-Probe Detection' section"
+                },
+                "Question 13": {
+                    "answer": "D",
+                    "reference": "'Detection Performance' section ('Detects all watermark types')"
+                },
+                "Question 14": {
+                    "answer": "A",
+                    "reference": "'Water-Probe Detection' section (Pipeline and Diagram)"
+                },
+                "Question 15": {
+                    "answer": "A",
+                    "reference": "'Water-Bag Enhancement' and 'Imperceptibility Validation' sections"
+                },
+                "Question 16": {
+                    "answer": "A",
+                    "reference": "'Water-Probe Detection' section header"
+                },
+                "Question 17": {
+                    "answer": "C",
+                    "reference": "'Water-Bag Enhancement' section header"
+                },
+                "Question 18": {
+                    "answer": "D",
+                    "reference": "'Detection Performance' section ('Detects all watermark types')"
+                },
+                "Question 19": {
+                    "answer": "C",
+                    "reference": "'Imperceptibility Validation' and 'Water-Bag Enhancement' sections"
+                },
+                "Question 20": {
+                    "answer": "B",
+                    "reference": "'Detection Performance' section ('Tested across 8 LLM architectures...')"
+                },
+                "Question 21": {
+                    "answer": "D",
+                    "reference": "'Water-Probe Detection' section (Step 1)"
+                },
+                "Question 22": {
+                    "answer": "B",
+                    "reference": "'Water-Probe Detection' section (Step 2)"
+                },
+                "Question 23": {
+                    "answer": "B",
+                    "reference": "'Water-Probe Detection' section (Diagram showing similarity comparison)"
+                },
+                "Question 24": {
+                    "answer": "D",
+                    "reference": "'Imperceptibility Validation' section (Graph titles 'Z-score Comparison')"
+                },
+                "Question 25": {
+                    "answer": "B",
+                    "reference": "'Detection Performance' section ('Please generate abcd...')"
+                },
+                "Question 26": {
+                    "answer": "C",
+                    "reference": "'Detection Performance' and 'Imperceptibility Validation' sections"
+                },
+                "Question 27": {
+                    "answer": "B",
+                    "reference": "'Detection Performance' section ('ensuring minimal false positives')"
+                },
+                "Question 28": {
+                    "answer": "D",
+                    "reference": "'Imperceptibility Validation' section (Graph legend)"
+                },
+                "Question 29": {
+                    "answer": "A",
+                    "reference": "'Imperceptibility Validation' section ('Fails against... Exp-Edit')"
+                },
+                "Question 30": {
+                    "answer": "A",
+                    "reference": "'Imperceptibility Validation' section ('Detection difficulty increases...')"
+                },
+                "Question 31": {
+                    "answer": "B",
+                    "reference": "'Detection Performance' section ('Prompt 1: Example Prompt...')"
+                },
+                "Question 32": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 33": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 34": {
+                    "answer": "NA",
+                    "reference": "NA"
+                },
+                "Question 35": {
+                    "answer": "A",
+                    "reference": "'Water-Probe Detection' section (Diagram)"
+                },
+                "Question 36": {
+                    "answer": "A",
+                    "reference": "'Hidden Watermark Risk' section"
+                },
+                "Question 37": {
+                    "answer": "C",
+                    "reference": "'Hidden Watermark Risk' section (Context of concealment)"
+                },
+                "Question 38": {
+                    "answer": "D",
+                    "reference": "'Water-Bag Enhancement' and 'Imperceptibility Validation' sections"
+                },
+                "Question 39": {
+                    "answer": "B",
+                    "reference": "'Imperceptibility Validation' and 'Water-Bag Enhancement' sections"
+                },
+                "Question 40": {
+                    "answer": "A",
+                    "reference": "'Imperceptibility Validation' section ('validates enhanced concealment')"
+                },
+                "Question 41": {
+                    "answer": "B",
+                    "reference": "'Imperceptibility Validation' section ('show no watermark evidence')"
+                },
+                "Question 42": {
+                    "answer": "C",
+                    "reference": "'Water-Bag Enhancement' section (Implied direction)"
+                },
+                "Question 43": {
+                    "answer": "B",
+                    "reference": "'Water-Bag Enhancement' section"
+                },
+                "Question 44": {
+                    "answer": "B",
+                    "reference": "'Imperceptibility Validation' section (v1 failure implies limitation)"
+                },
+                "Question 45": {
+                    "answer": "D",
+                    "reference": "'Imperceptibility Validation' section (Graph 'Sampling Number')"
+                },
+                "Question 46": {
+                    "answer": "D",
+                    "reference": "'Detection Performance' section"
+                },
+                "Question 47": {
+                    "answer": "B",
+                    "reference": "'Water-Bag Enhancement' section"
+                },
+                "Question 48": {
+                    "answer": "C",
+                    "reference": "Title of the poster"
+                },
+                "Question 49": {
+                    "answer": "B",
+                    "reference": "'Water-Bag Enhancement' and 'Imperceptibility Validation' sections"
+                },
+                "Question 50": {
+                    "answer": "C",
+                    "reference": "'Water-Bag Enhancement' section"
+                }
+            }
+        }
+    }
+}

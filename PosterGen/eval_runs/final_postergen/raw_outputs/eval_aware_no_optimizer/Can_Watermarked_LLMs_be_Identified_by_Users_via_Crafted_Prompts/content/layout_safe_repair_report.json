@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "proposal_count": 3,
+  "accepted": [
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "rationale": "Reduce text density to improve skimability and free space for visual elements.",
+      "layout_health": 0.6362,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    },
+    {
+      "action": "compress_section",
+      "section_id": "introduction",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.6362,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    },
+    {
+      "action": "compress_section",
+      "section_id": "preliminaries_and_problem_definition",
+      "rationale": "Bullet text exceeds the target word budget.",
+      "layout_health": 0.6493,
+      "overflow_count": 0,
+      "before_bullets": 3,
+      "after_bullets": 3
+    }
+  ],
+  "rejected": [],
+  "rescue_actions": [],
+  "pre_repair": {
+    "overall_score": 0.6559,
+    "layout_health": 0.6166,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.746,
+      "middle": 0.603,
+      "right": 0.1814
+    }
+  },
+  "post_repair": {
+    "overall_score": 0.6789,
+    "layout_health": 0.6493,
+    "overflow_count": 0,
+    "column_utilization": {
+      "left": 0.6438,
+      "middle": 0.603,
+      "right": 0.1814
+    }
+  }
+}

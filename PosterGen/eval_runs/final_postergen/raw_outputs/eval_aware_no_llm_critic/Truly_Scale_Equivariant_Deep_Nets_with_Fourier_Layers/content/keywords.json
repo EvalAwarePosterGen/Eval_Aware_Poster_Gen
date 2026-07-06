@@ -1,0 +1,90 @@
+{
+  "section_keywords": {
+    "additional_validations": {
+      "bold_contrast": [],
+      "bold": [
+        "0.9606 accuracy",
+        "Zero equivariance error",
+        "0.05 equivariance error"
+      ],
+      "italic": [
+        "limited"
+      ]
+    },
+    "problem_statement": {
+      "bold_contrast": [],
+      "bold": [
+        "scale-equivariant CNNs",
+        "anti-aliasing",
+        "equivariance errors"
+      ],
+      "italic": [
+        "consistently"
+      ]
+    },
+    "theoretical_foundation": {
+      "bold_contrast": [],
+      "bold": [
+        "Discrete Fourier Transform",
+        "anti-aliasing filter",
+        "Scale-equivariance"
+      ],
+      "italic": [
+        "lower"
+      ]
+    },
+    "core_method": {
+      "bold_contrast": [
+        "Fourier Architecture",
+        "Spatially local Fourier layers"
+      ],
+      "bold": [
+        "zero end-to-end scale-equivariance error",
+        "discrete domain",
+        "anti-aliasing"
+      ],
+      "italic": [
+        "absolute"
+      ]
+    },
+    "method_details": {
+      "bold_contrast": [],
+      "bold": [
+        "Fourier padding",
+        "cross-entropy loss",
+        "consistency loss"
+      ],
+      "italic": [
+        "shared"
+      ]
+    },
+    "main_results": {
+      "bold_contrast": [
+        "Zero Equivariance Error"
+      ],
+      "bold": [
+        "0.9889 accuracy",
+        "0.9716",
+        "MNIST-scale"
+      ],
+      "italic": [
+        "highest"
+      ]
+    },
+    "section_5": {
+      "bold_contrast": [],
+      "bold": [
+        "evidence",
+        "design choices"
+      ],
+      "italic": []
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 3,
+    "total_bold": 18,
+    "total_italic": 6,
+    "sections_processed": 7,
+    "formatting_strategy": "Semantic-based highlighting with Fourier Architecture and Zero Equivariance Error prioritized for contrast color as core contributions, quantitative metrics emphasized in bold, and selective italic for conceptual emphasis"
+  }
+}

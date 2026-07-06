@@ -1,0 +1,120 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.5181,
+    "top_candidates": [
+      {
+        "name": "trim_dense_text",
+        "action": {
+          "type": "compress_sections",
+          "section_ids": [
+            "introduction",
+            "related_work",
+            "methodology",
+            "experimental_setup"
+          ]
+        },
+        "score": 0.5346,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.0125,
+          "readability": 0.663,
+          "aesthetic_proxy": 0.3428
+        }
+      },
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "introduction",
+          "from": "left",
+          "to": "right"
+        },
+        "score": 0.5181,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.0125,
+          "readability": 0.553,
+          "aesthetic_proxy": 0.3428
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "abstract",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "related_work",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.5181,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.0125,
+          "readability": 0.553,
+          "aesthetic_proxy": 0.3428
+        }
+      }
+    ],
+    "selected": "trim_dense_text",
+    "improvement": 0.0165
+  },
+  {
+    "round": 2,
+    "current_score": 0.5346,
+    "top_candidates": [
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "introduction",
+          "from": "left",
+          "to": "right"
+        },
+        "score": 0.5346,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.0125,
+          "readability": 0.663,
+          "aesthetic_proxy": 0.3428
+        }
+      },
+      {
+        "name": "promote_reader_path",
+        "action": {
+          "type": "align_roles_to_reader_path",
+          "changes": [
+            {
+              "section_id": "abstract",
+              "target_column": "middle"
+            },
+            {
+              "section_id": "related_work",
+              "target_column": "middle"
+            }
+          ]
+        },
+        "score": 0.5346,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.525,
+          "layout_health": 0.0125,
+          "readability": 0.663,
+          "aesthetic_proxy": 0.3428
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": 0.0
+  }
+]

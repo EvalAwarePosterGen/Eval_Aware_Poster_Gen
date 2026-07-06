@@ -1,0 +1,90 @@
+{
+  "section_keywords": {
+    "problem_motivation": {
+      "bold_contrast": [],
+      "bold": [
+        "Critical Gap",
+        "Our Investigation"
+      ],
+      "italic": [
+        "watermarked"
+      ]
+    },
+    "watermark_background": {
+      "bold_contrast": [],
+      "bold": [
+        "N-Gram Based",
+        "Fixed-Key-List Based"
+      ],
+      "italic": [
+        "KGW",
+        "Exp-Edit"
+      ]
+    },
+    "waterprobe_core": {
+      "bold_contrast": [
+        "Water-Probe"
+      ],
+      "bold": [
+        "Three-Step Pipeline",
+        "z-test",
+        "z>10"
+      ],
+      "italic": [
+        "Takeaway"
+      ]
+    },
+    "sampling_strategy": {
+      "bold_contrast": [],
+      "bold": [
+        "Key Insight",
+        "Detection Formula"
+      ],
+      "italic": [
+        "consistency"
+      ]
+    },
+    "comparative_analysis": {
+      "bold_contrast": [],
+      "bold": [
+        "Unified detection",
+        "ALL watermarking-during-generation"
+      ],
+      "italic": [
+        "Gloaguen"
+      ]
+    },
+    "detection_results": {
+      "bold_contrast": [
+        "Water-Probe-v2"
+      ],
+      "bold": [
+        "9 LLMs",
+        "8 watermarking algorithms",
+        "~0.03"
+      ],
+      "italic": [
+        "effectively"
+      ]
+    },
+    "waterbag_enhancement": {
+      "bold_contrast": [
+        "Water-Bag"
+      ],
+      "bold": [
+        "Novel Defense",
+        "master keys"
+      ],
+      "italic": [
+        "inversion"
+      ]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 3,
+    "total_bold": 16,
+    "total_italic": 7,
+    "sections_processed": 7,
+    "formatting_strategy": "Semantic-based highlighting with method names (Water-Probe, Water-Probe-v2, Water-Bag) prioritized for contrast color as core contributions, quantitative results and technical terms in bold, definitional emphasis in italic"
+  }
+}

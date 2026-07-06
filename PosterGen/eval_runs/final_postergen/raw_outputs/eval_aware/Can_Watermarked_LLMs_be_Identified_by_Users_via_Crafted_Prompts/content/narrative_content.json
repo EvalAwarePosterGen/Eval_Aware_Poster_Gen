@@ -1,0 +1,11 @@
+{
+  "and": "AI providers increasingly embed watermarks in Large Language Models to track generated text and prevent misuse. Current techniques ensure watermarked text looks natural and survives editing.",
+  "but": "However, no method exists for users to detect if the AI service itself is watermarked through normal interaction. Providers may hide this presence to avoid user distrust or targeted attacks.",
+  "therefore": "We introduce Water-Probe, a unified tool that identifies watermarked models using crafted prompts with high accuracy. Our findings expose weak concealment in current systems and propose Water-Bag to improve security.",
+  "poster_hook": "Can You Spot the Hidden Watermark in Your AI?",
+  "key_impact": "Ensures transparency in AI services and defines the trade-off between watermark security and concealment.",
+  "meta": {
+    "poster_title": "Can Watermarked LLMs Be Identified by Users via Crafted Prompts?",
+    "authors": "A. Liu, S. Guan, Y. Liu, L. Pan, Y. Zhang, L. Fang, L. Wen, P.S. Yu, X. Hu"
+  }
+}

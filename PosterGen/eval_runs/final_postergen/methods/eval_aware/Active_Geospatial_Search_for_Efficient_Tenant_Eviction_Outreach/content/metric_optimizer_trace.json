@@ -1,0 +1,72 @@
+[
+  {
+    "round": 1,
+    "current_score": 0.6409,
+    "top_candidates": [
+      {
+        "name": "trim_dense_text",
+        "action": {
+          "type": "compress_sections",
+          "section_ids": [
+            "introduction",
+            "problem_formulation",
+            "proposed_approach",
+            "experiments_and_data"
+          ]
+        },
+        "score": 0.6519,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.0055,
+          "readability": 0.6264,
+          "aesthetic_proxy": 0.6081
+        }
+      },
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "introduction",
+          "from": "left",
+          "to": "right"
+        },
+        "score": 0.6409,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.0055,
+          "readability": 0.553,
+          "aesthetic_proxy": 0.6081
+        }
+      }
+    ],
+    "selected": "trim_dense_text",
+    "improvement": 0.011
+  },
+  {
+    "round": 2,
+    "current_score": 0.6519,
+    "top_candidates": [
+      {
+        "name": "balance_columns",
+        "action": {
+          "type": "move_section",
+          "section_id": "introduction",
+          "from": "left",
+          "to": "right"
+        },
+        "score": 0.6519,
+        "subscores": {
+          "content_fidelity": 1.0,
+          "paperquiz_coverage": 0.8625,
+          "layout_health": 0.0055,
+          "readability": 0.6264,
+          "aesthetic_proxy": 0.6081
+        }
+      }
+    ],
+    "selected": "no_change",
+    "improvement": 0.0
+  }
+]

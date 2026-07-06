@@ -1,0 +1,18 @@
+[
+  {
+    "action": "move_section",
+    "section_id": "related_work",
+    "rationale": "Right column utilization is 0.0%; moving Related Work balances layout (visual_balance 0.3333).",
+    "layout_health": 0.6852,
+    "overflow_count": 0,
+    "from": "left",
+    "to": "right"
+  },
+  {
+    "action": "add_takeaway",
+    "section_id": "abstract",
+    "rationale": "PaperQuiz coverage is 0.725; adding a takeaway compensates for missing Results section.",
+    "layout_health": 0.6949,
+    "overflow_count": 0
+  }
+]
