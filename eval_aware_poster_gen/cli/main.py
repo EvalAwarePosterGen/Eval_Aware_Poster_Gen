@@ -30,6 +30,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--skip_existing", action="store_true")
     p_eval.add_argument("--dry_run", action="store_true")
 
+    p_planner_eval = sub.add_parser("evaluate-planner", help="Evaluate ReaderGoalPlanner outputs only")
+    p_planner_eval.add_argument("--posters_dir", required=True)
+    p_planner_eval.add_argument("--output_dir", required=True)
+    p_planner_eval.add_argument("--paper_ids", default=None)
+    p_planner_eval.add_argument("--judge_model", default="gpt-4.1-2025-04-14")
+    p_planner_eval.add_argument("--disable_llm_judge", action="store_true")
+    p_planner_eval.add_argument("--skip_existing", action="store_true")
+    p_planner_eval.add_argument("--dry_run", action="store_true")
+
     p_import = sub.add_parser("import-posters", help="Import external poster artifacts")
     p_import.add_argument("--config", required=True)
 
@@ -58,6 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "evaluate":
         from eval_aware_poster_gen.evaluation.evaluate import evaluate
         return evaluate(args)
+    if args.command == "evaluate-planner":
+        from eval_aware_poster_gen.evaluation.planner_eval import evaluate_planner
+        return evaluate_planner(args)
     if args.command == "import-posters":
         from eval_aware_poster_gen.evaluation.import_posters import import_posters
         return import_posters(args)
