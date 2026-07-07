@@ -167,6 +167,7 @@ def eval_aware_layout_node(state: PosterState) -> Dict[str, Any]:
         "metric_scores": result.get("metric_scores"),
         "metric_optimizer_trace": result.get("metric_optimizer_trace"),
         "reader_critic_report": result.get("reader_critic_report"),
+        "qa_items": result.get("qa_items"),
         "repair_proposals": result.get("repair_proposals"),
         "repair_actions": result.get("repair_actions"),
         "layout_safe_repair_report": result.get("layout_safe_repair_report"),

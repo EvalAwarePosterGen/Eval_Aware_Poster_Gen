@@ -102,6 +102,7 @@ class PosterState(TypedDict):
     story_board: Optional[Dict[str, Any]]
     reader_simulation_state: Optional[Dict[str, Any]]
     source_evidence_graph: Optional[Dict[str, Any]]
+    qa_items: Optional[Dict[str, Any]]
     metric_scores: Optional[Dict[str, Any]]
     metric_optimizer_trace: Optional[List[Dict[str, Any]]]
     reader_critic_report: Optional[Dict[str, Any]]
@@ -171,6 +172,7 @@ def create_state(
         story_board=None,
         reader_simulation_state=None,
         source_evidence_graph=None,
+        qa_items=None,
         metric_scores=None,
         metric_optimizer_trace=None,
         reader_critic_report=None,

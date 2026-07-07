@@ -238,6 +238,19 @@ eval_aware:
     min_improvement: 0.01
   reader_critic:
     use_llm: True
+    # Multi-persona reader simulation. Each enabled persona runs the full
+    # skim/understand/deep-read pass; scores are weight-averaged and repair
+    # suggestions merged. Disable via --disable_reader_personas (falls back to
+    # the single generic reviewer prompt reader_critic.txt).
+    use_personas: True
+    personas:
+      - {id: domain_expert,          weight: 0.3, needs: "verify novelty, method rigor, and comparison to state-of-the-art baselines"}
+      - {id: cross_field_researcher, weight: 0.3, needs: "grasp the problem and the key takeaway quickly without domain-specific jargon"}
+      - {id: student,                weight: 0.2, needs: "follow the method step-by-step and learn the core definitions"}
+      - {id: conference_reviewer,    weight: 0.2, needs: "assess the contribution, evidence strength, and limitations at a glance"}
+    # QA (PaperQuiz) grounding: reader personas judge which paper questions the
+    # poster can answer. Disable via --disable_qa_grounding.
+    use_qa_grounding: True
   post_render_vlm:
     enabled: True
   repair:

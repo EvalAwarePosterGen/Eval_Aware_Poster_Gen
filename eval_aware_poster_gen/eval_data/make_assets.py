@@ -50,22 +50,9 @@ def _llm_json(prompt: str, model_name: str, agent_name: str) -> Dict[str, Any]:
 
 
 def _generate_qa(pdf_text: str, model_name: str) -> Dict[str, Any]:
-    prompt = f"""
-Create PaperQuiz-style evaluation questions for this scientific paper.
-Return strict JSON with:
-{{
-  "source": "generated_from_paper",
-  "questions": [
-    {{"id": "q1", "type": "understanding", "question": "...", "answer": "...", "evidence": "..."}},
-    {{"id": "q2", "type": "detail", "question": "...", "answer": "...", "evidence": "..."}}
-  ]
-}}
-Use 6-8 questions. Cover problem, method, evidence/results, and limitations.
+    from eval_aware_poster_gen.utils.qa_utils import generate_qa
 
-Paper text:
-{pdf_text}
-"""
-    return _llm_json(prompt, model_name, "eval_data_qa")
+    return generate_qa(pdf_text, model_name, "eval_data_qa")
 
 
 def _generate_checklist(pdf_text: str, model_name: str) -> Dict[str, Any]:

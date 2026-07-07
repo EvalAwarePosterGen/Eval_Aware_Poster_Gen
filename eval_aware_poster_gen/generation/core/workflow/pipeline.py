@@ -240,6 +240,9 @@ def main():
     parser.add_argument("--use_old_repair", action="store_true", help="Use legacy direct repair instead of layout-safe repair compiler")
     parser.add_argument("--disable_llm_reader_critic", action="store_true", help="Use deterministic reader critic only")
     parser.add_argument("--disable_reader_critic", action="store_true", help="Skip reader critic entirely")
+    parser.add_argument("--disable_reader_personas", action="store_true", help="Use single generic reviewer instead of multi-persona reader critic")
+    parser.add_argument("--disable_qa_grounding", action="store_true", help="Skip PaperQuiz QA grounding in the reader critic")
+    parser.add_argument("--qa_path", type=str, default=None, help="Path to a PaperQuiz qa.json to ground the reader critic (else generated on the fly)")
     parser.add_argument("--disable_post_render_vlm", action="store_true", help="Skip generation-time post-render VLM critic; use offline run_vlm_eval instead")
     
     args = parser.parse_args()
@@ -308,7 +311,18 @@ def main():
             "use_old_repair": args.use_old_repair,
             "disable_llm_reader_critic": args.disable_llm_reader_critic,
             "disable_reader_critic": args.disable_reader_critic,
+            "disable_reader_personas": args.disable_reader_personas,
+            "disable_qa_grounding": args.disable_qa_grounding,
         }
+
+        if args.qa_path:
+            qa_file = Path(args.qa_path)
+            if qa_file.exists():
+                with open(qa_file, "r", encoding="utf-8") as f:
+                    state["qa_items"] = json.load(f)
+                log_agent_info("pipeline", f"Loaded PaperQuiz QA from: {qa_file}")
+            else:
+                log_agent_error("pipeline", f"--qa_path not found, will generate QA on the fly: {qa_file}")
 
         state["timing_metrics"].pipeline_start = time.time()
 
