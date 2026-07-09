@@ -102,10 +102,18 @@ class PosterState(TypedDict):
     classified_visuals: Optional[Dict[str, Any]]
     structured_sections: Optional[Dict[str, Any]]
     reader_goals: Optional[Dict[str, Any]]
+    curator_reader_goals: Optional[Dict[str, Any]]
     goal_coverage_report: Optional[Dict[str, Any]]
+    raw_goal_coverage_report: Optional[Dict[str, Any]]
+    augmented_goal_coverage_report: Optional[Dict[str, Any]]
     story_board: Optional[Dict[str, Any]]
+    raw_story_board: Optional[Dict[str, Any]]
     reader_simulation_state: Optional[Dict[str, Any]]
     source_evidence_graph: Optional[Dict[str, Any]]
+    storyboard_validation_report: Optional[Dict[str, Any]]
+    goal_section_matrix: Optional[Dict[str, Any]]
+    layout_budget_report: Optional[Dict[str, Any]]
+    storyboard_self_critique: Optional[Dict[str, Any]]
     metric_scores: Optional[Dict[str, Any]]
     metric_optimizer_trace: Optional[List[Dict[str, Any]]]
     reader_critic_report: Optional[Dict[str, Any]]
@@ -173,10 +181,18 @@ def create_state(
         classified_visuals=None,
         structured_sections=None,
         reader_goals=None,
+        curator_reader_goals=None,
         goal_coverage_report=None,
+        raw_goal_coverage_report=None,
+        augmented_goal_coverage_report=None,
         story_board=None,
+        raw_story_board=None,
         reader_simulation_state=None,
         source_evidence_graph=None,
+        storyboard_validation_report=None,
+        goal_section_matrix=None,
+        layout_budget_report=None,
+        storyboard_self_critique=None,
         metric_scores=None,
         metric_optimizer_trace=None,
         reader_critic_report=None,

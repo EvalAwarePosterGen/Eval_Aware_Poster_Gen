@@ -29,6 +29,13 @@ class ReaderGoalPlanner:
         structured_sections = state.get("structured_sections") or {}
         narrative_content = state.get("narrative_content") or {}
         classified_visuals = state.get("classified_visuals") or {}
+        options = state.get("eval_aware_options") or {}
+
+        if state.get("reader_goals") and options.get("reader_goals_oracle_path"):
+            log_agent_info(self.name, "using preloaded reader goals oracle; skipping planner LLM")
+            state["current_agent"] = self.name
+            self._save_outputs(state)
+            return state
 
         if not structured_sections:
             log_agent_warning(self.name, "missing structured_sections; using fallback reader goals")
@@ -221,10 +228,12 @@ class GoalCoverageEvaluator:
         reader_goals = state.get("reader_goals") or {}
         story_board = state.get("story_board") or {}
         if not reader_goals or not story_board:
-            state["goal_coverage_report"] = {
+            report = {
                 "status": "skipped",
                 "reason": "missing reader_goals or story_board",
             }
+            state["goal_coverage_report"] = report
+            state["raw_goal_coverage_report"] = report
             self._save_outputs(state)
             return state
 
@@ -254,6 +263,7 @@ class GoalCoverageEvaluator:
         state["goal_coverage_report"] = report
         report["overall_score"] = round(self._as_float(report.get("overall_score"), 0.0), 4)
         report["must_goal_coverage"] = round(self._as_float(report.get("must_goal_coverage"), 0.0), 4)
+        state["raw_goal_coverage_report"] = report
         state["current_agent"] = self.name
         self._save_outputs(state)
         log_agent_success(self.name, f"goal coverage score={report.get('overall_score', 0):.3f}")
@@ -311,6 +321,25 @@ class GoalCoverageEvaluator:
             stage: round(v["covered"] / max(v["total"], 1), 4)
             for stage, v in stage_counts.items()
         }
+        goal_judgments = []
+        for goal in goals:
+            goal_id = str(goal.get("goal_id", ""))
+            if goal_id in covered:
+                status = "covered"
+                evidence_check = "grounded"
+            elif goal_id in weak:
+                status = "weakly_covered"
+                evidence_check = "weak"
+            else:
+                status = "missing"
+                evidence_check = "missing"
+            goal_judgments.append({
+                "goal_id": goal_id,
+                "status": status,
+                "supporting_sections": goal_map.get(goal_id, []),
+                "evidence_check": evidence_check,
+                "rationale": "Deterministic goal-id and keyword matching.",
+            })
         return {
             "status": "complete",
             "overall_score": round(overall_score, 4),
@@ -320,6 +349,7 @@ class GoalCoverageEvaluator:
             "weakly_covered_goals": weak,
             "missing_goals": missing,
             "section_goal_map": goal_map,
+            "goal_judgments": goal_judgments,
             "revision_suggestions": self._revision_suggestions(missing, goals),
             "source": "deterministic_goal_id_and_keyword_match",
         }
@@ -369,6 +399,7 @@ class GoalCoverageEvaluator:
             "weakly_covered_goals",
             "missing_goals",
             "section_goal_map",
+            "goal_judgments",
             "revision_suggestions",
         ):
             if key in parsed:
@@ -415,6 +446,8 @@ class GoalCoverageEvaluator:
         output_dir.mkdir(parents=True, exist_ok=True)
         with open(output_dir / "goal_coverage_report.json", "w", encoding="utf-8") as f:
             json.dump(state.get("goal_coverage_report") or {}, f, indent=2)
+        with open(output_dir / "goal_coverage_report_raw.json", "w", encoding="utf-8") as f:
+            json.dump(state.get("raw_goal_coverage_report") or state.get("goal_coverage_report") or {}, f, indent=2)
 
 
 def reader_goal_planner_node(state: PosterState) -> Dict[str, Any]:
@@ -433,6 +466,7 @@ def goal_coverage_evaluator_node(state: PosterState) -> Dict[str, Any]:
     return {
         **state,
         "goal_coverage_report": result.get("goal_coverage_report"),
+        "raw_goal_coverage_report": result.get("raw_goal_coverage_report"),
         "tokens": result.get("tokens"),
         "current_agent": result.get("current_agent"),
         "errors": result.get("errors", []),

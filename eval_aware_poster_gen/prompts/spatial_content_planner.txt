@@ -121,10 +121,13 @@ Create 5-8 poster sections with BOTH content organization AND strategic spatial 
 **Reader-Goal Awareness (MANDATORY):**
 - Use the Reader Goals / Q-A-E Graph as a global coverage contract for the storyboard.
 - Every priority="must" reader goal must be covered by at least one section whenever possible.
-- Every section must include `answers_reader_goals`, a list of exact goal_id values from the Reader Goals input. Use an empty list only when the section is purely structural support.
+- Every section must include `answers_reader_goals`, a list of exact goal_id values from the Reader Goals input. Only include a goal when the section directly helps answer that reader question through concrete text or visual evidence.
+- Do NOT attach a goal merely because the section is broadly related. If the section is background, spacing support, or a low-value detail that does not answer a reader question, use `answers_reader_goals: []`.
 - Every section must include `goal_coverage_role`: "primary", "supporting", or "none".
+- Use `goal_coverage_role="primary"` only when the section contains the main answer to the goal; use "supporting" for context/evidence; use "none" for structural or low-importance content.
 - If a reader goal requires a visual, place that visual in the same section as the answer or in an immediately adjacent section in the same column when feasible.
 - Use `reader_goal_rationale` to explain why this section helps a reader answer those goals.
+- Add `why_this_section_matters` to briefly state the section's reader-facing function and why it deserves poster space.
 - If any priority="must" goal cannot be covered because the source evidence or visual is unavailable, explain that explicitly in `poster_strategy.reader_goal_coverage_plan`.
 
 **MANDATORY KEY VISUAL PLACEMENT: The visual identified as "key_visual" in classified_visuals MUST be placed in a section that has:
@@ -230,6 +233,7 @@ This is non-negotiable and will cause validation failure if not followed.**
         "answers_reader_goals": ["g1", "g2"],
         "goal_coverage_role": "primary|supporting|none",
         "reader_goal_rationale": "Why this section answers or supports the listed reader goals",
+        "why_this_section_matters": "Reader-facing reason this section deserves poster space",
         "text_content": [
           "• **Key Innovation:** Core contribution with bold emphasis",
           "    ◦ Supporting technical detail",

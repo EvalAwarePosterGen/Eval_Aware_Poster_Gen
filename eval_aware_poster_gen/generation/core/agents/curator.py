@@ -29,7 +29,9 @@ class StoryBoardCurator:
             structured_sections = state.get("structured_sections")
             narrative_content = state.get("narrative_content")
             classified_visuals = state.get("classified_visuals")
-            reader_goals = state.get("reader_goals") or {}
+            reader_goals = state.get("curator_reader_goals")
+            if reader_goals is None:
+                reader_goals = state.get("reader_goals") or {}
 
             if not structured_sections:
                 log_agent_error(self.name, "missing structured_sections from parser")

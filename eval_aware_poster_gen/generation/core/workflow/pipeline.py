@@ -202,6 +202,16 @@ def save_method_meta(state: PosterState, args: argparse.Namespace, timing_log: D
     png_path = output_dir / f"{state['poster_name']}.png"
     content_dir = output_dir / "content"
     meta_path = output_dir / "method_meta.json"
+    raw_coverage = state.get("raw_goal_coverage_report") or {}
+    augmented_coverage = state.get("augmented_goal_coverage_report") or state.get("goal_coverage_report") or {}
+    raw_score = raw_coverage.get("overall_score")
+    augmented_score = augmented_coverage.get("overall_score")
+    coverage_delta = None
+    if raw_score is not None and augmented_score is not None:
+        try:
+            coverage_delta = round(float(augmented_score) - float(raw_score), 4)
+        except (TypeError, ValueError):
+            coverage_delta = None
 
     method_name = args.method_name
     if not method_name:
@@ -229,8 +239,19 @@ def save_method_meta(state: PosterState, args: argparse.Namespace, timing_log: D
         "post_render_vlm_enabled": not args.disable_post_render_vlm,
         "reader_goals_enabled": bool(state.get("reader_goals")),
         "reader_goal_count": len((state.get("reader_goals") or {}).get("reader_goals", [])),
+        "goal_conditioning_enabled": not args.disable_goal_conditioning,
+        "reader_goals_oracle_path": str(Path(args.reader_goals_oracle_path)) if args.reader_goals_oracle_path else None,
         "goal_coverage_score": (state.get("goal_coverage_report") or {}).get("overall_score"),
         "must_goal_coverage": (state.get("goal_coverage_report") or {}).get("must_goal_coverage"),
+        "raw_goal_coverage_score": raw_score,
+        "augmented_goal_coverage_score": augmented_score,
+        "goal_coverage_delta": coverage_delta,
+        "raw_missing_goals": raw_coverage.get("missing_goals"),
+        "augmented_missing_goals": augmented_coverage.get("missing_goals"),
+        "storyboard_self_critique_score": (state.get("storyboard_self_critique") or {}).get("overall_self_critique_score"),
+        "storyboard_schema_score": (state.get("storyboard_self_critique") or {}).get("schema_score"),
+        "storyboard_evidence_grounding_score": (state.get("storyboard_self_critique") or {}).get("evidence_grounding_score"),
+        "storyboard_layout_feasibility_score": (state.get("storyboard_self_critique") or {}).get("layout_feasibility_score"),
     }
 
     with open(meta_path, "w", encoding="utf-8") as f:
@@ -265,6 +286,8 @@ def main():
     parser.add_argument("--disable_llm_reader_critic", action="store_true", help="Use deterministic reader critic only")
     parser.add_argument("--disable_reader_critic", action="store_true", help="Skip reader critic entirely")
     parser.add_argument("--disable_post_render_vlm", action="store_true", help="Skip generation-time post-render VLM critic; use offline run_vlm_eval instead")
+    parser.add_argument("--reader_goals_oracle_path", type=str, default=None, help="Use an existing reader_goals.json as the coverage oracle and skip the planner LLM call")
+    parser.add_argument("--disable_goal_conditioning", action="store_true", help="Do not pass reader goals to Curator; coverage still uses reader_goals as oracle")
     
     args = parser.parse_args()
     
@@ -326,12 +349,27 @@ def main():
             output_dir=args.output_dir,
             output_suffix=args.output_suffix,
         )
+        if args.reader_goals_oracle_path:
+            oracle_path = Path(args.reader_goals_oracle_path)
+            if not oracle_path.exists():
+                log_agent_error("pipeline", f"Reader goals oracle not found: {oracle_path}")
+                return 1
+            with open(oracle_path, "r", encoding="utf-8") as f:
+                state["reader_goals"] = json.load(f)
+            log_agent_info("pipeline", f"Loaded reader goals oracle: {oracle_path}")
+
+        if args.disable_goal_conditioning:
+            state["curator_reader_goals"] = {}
+            log_agent_info("pipeline", "Goal conditioning disabled: Curator will not see reader_goals")
+
         state["eval_aware_options"] = {
             "disable_metric_optimizer": args.disable_metric_optimizer,
             "disable_repair": args.disable_repair,
             "use_old_repair": args.use_old_repair,
             "disable_llm_reader_critic": args.disable_llm_reader_critic,
             "disable_reader_critic": args.disable_reader_critic,
+            "disable_goal_conditioning": args.disable_goal_conditioning,
+            "reader_goals_oracle_path": str(Path(args.reader_goals_oracle_path)) if args.reader_goals_oracle_path else None,
         }
 
         state["timing_metrics"].pipeline_start = time.time()

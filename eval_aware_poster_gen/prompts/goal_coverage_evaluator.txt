@@ -11,12 +11,13 @@ Input Data:
 - Deterministic Coverage Baseline: {{ deterministic_coverage }}
 
 Evaluation Rules:
-1. A goal is covered only when a storyboard section explicitly answers it through text_content, visual_assets, or answers_reader_goals.
-2. A goal is weakly covered when related content exists but the answer would require inference or is missing evidence.
-3. A must goal should strongly affect must_goal_coverage and revision_suggestions.
+1. A goal is covered only when a storyboard section explicitly answers it through text_content, visual_assets, content_units, or answers_reader_goals AND the answer is supported by source_evidence, bullet_evidence, or a relevant visual.
+2. A goal is weakly covered when related content exists but the answer would require inference, is incomplete, or lacks evidence.
+3. A must goal should strongly affect must_goal_coverage and revision_suggestions. Do not count a must goal as fully covered when the storyboard claims the goal but provides no evidence-bearing content.
 4. If a goal requires a visual, check whether that visual or an equivalent visual is in a relevant section.
 5. Do not reward generic section titles unless the section content contains the expected answer.
-6. Use the deterministic baseline as a hint, but correct it when the storyboard content clearly supports a different judgment.
+6. Penalize over-annotation: if a low-importance/background section lists many goals without concrete answers, downgrade those goals to weakly_covered or missing.
+7. Use the deterministic baseline as a hint, but correct it when the storyboard content clearly supports a different judgment.
 
 Return only valid JSON:
 ```json
@@ -35,6 +36,15 @@ Return only valid JSON:
   "section_goal_map": {
     "g1": ["section_id"]
   },
+  "goal_judgments": [
+    {
+      "goal_id": "g1",
+      "status": "covered|weakly_covered|missing",
+      "supporting_sections": ["section_id"],
+      "evidence_check": "grounded|weak|missing",
+      "rationale": "Why this goal receives this status."
+    }
+  ],
   "revision_suggestions": [
     {
       "type": "add_or_strengthen_goal_coverage",
