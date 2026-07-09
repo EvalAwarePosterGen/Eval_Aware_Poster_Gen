@@ -1,0 +1,25 @@
+input_dataset: data/datasets/eapg_local_10
+output_dir: data/generated_posters/optimizer_compare_10_new
+method: eval_aware
+models:
+  text: gpt-4o-2024-08-06
+  vision: gpt-4o-2024-08-06
+poster:
+  width: 54
+  height: 36
+options:
+  disable_metric_optimizer: false
+  disable_reader_critic: false
+  disable_repair: false
+  disable_llm_reader_critic: false
+  disable_generation_vlm: false
+paper_ids:
+  - "001"
+  - "002"
+  - "003"
+  - "004"
+  - "005"
+  - "006"
+  - "007"
+  - "008"
+  - "009"
