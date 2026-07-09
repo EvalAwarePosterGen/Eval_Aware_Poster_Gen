@@ -25,32 +25,91 @@ class ColorAgent:
 
     def __call__(self, state: PosterState) -> PosterState:
         log_agent_info(self.name, "starting color analysis")
-        
+
         try:
-            aff_logo_path = state.get("aff_logo_path")
-            
-            if aff_logo_path and Path(aff_logo_path).exists():
-                log_agent_info(self.name, "extracting theme from affiliation logo")
-                theme_color = self._extract_theme_from_logo(aff_logo_path, state)
-            else:
-                log_agent_info(self.name, "no logo found, using visual fallback")
-                theme_color = self._extract_theme_from_visuals(state)
-            
+            theme_source = self.color_config.get("theme_source", "fused")
+
+            conf_color = self._extract_from_logo(state.get("logo_path"), state, "conference")
+            aff_color = self._extract_from_logo(state.get("aff_logo_path"), state, "affiliation")
+
+            if not conf_color and not aff_color:
+                log_agent_info(self.name, "no usable logo, using visual fallback")
+                fallback = self._extract_theme_from_visuals(state)
+                conf_color = conf_color or fallback
+                aff_color = aff_color or fallback
+
+            fused_color = self._fuse_colors(conf_color, aff_color)
+            theme_color = self._select_theme(theme_source, conf_color, aff_color, fused_color)
+
+            state["theme_colors"] = {
+                "conference": conf_color,
+                "affiliation": aff_color,
+                "fused": fused_color,
+                "selected": theme_color,
+                "theme_source": theme_source,
+            }
+
             color_scheme = self._generate_color_scheme(theme_color)
             color_scheme = self._add_contrast_color(color_scheme)
-            
+
             state["color_scheme"] = color_scheme
             state["current_agent"] = self.name
-            
+
             self._save_color_scheme(state)
-            
-            log_agent_success(self.name, f"theme: {theme_color}, {len(color_scheme)} colors")
+
+            log_agent_success(
+                self.name,
+                f"theme: {theme_color} (source={theme_source}, conf={conf_color}, aff={aff_color}), {len(color_scheme)} colors",
+            )
 
         except Exception as e:
             log_agent_error(self.name, f"failed: {e}")
             state["errors"].append(f"{self.name}: {e}")
-            
+
         return state
+
+    def _extract_from_logo(self, logo_path, state: PosterState, label: str):
+        """Extract a theme color from a logo if present; return None otherwise."""
+        if not logo_path or not Path(logo_path).exists():
+            return None
+        log_agent_info(self.name, f"extracting theme from {label} logo")
+        try:
+            return self._extract_theme_from_logo(logo_path, state)
+        except Exception as exc:
+            log_agent_warning(self.name, f"{label} logo extraction failed: {exc}")
+            return None
+
+    def _select_theme(self, theme_source: str, conf, aff, fused) -> str:
+        """Pick the primary theme color per config theme_source, with fallbacks."""
+        default = self.color_config["fallback_theme"]
+        if theme_source == "conference":
+            return conf or aff or default
+        if theme_source == "affiliation":
+            return aff or conf or default
+        # fused (default)
+        return fused or conf or aff or default
+
+    def _fuse_colors(self, conf, aff):
+        """Blend conference and affiliation hex colors in RGB by the config weight."""
+        if not conf and not aff:
+            return None
+        if not conf:
+            return aff
+        if not aff:
+            return conf
+        w = float(self.color_config.get("fusion_conference_weight", 0.6))
+        w = min(max(w, 0.0), 1.0)
+        c = conf.lstrip("#")
+        a = aff.lstrip("#")
+        try:
+            cr, cg, cb = int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
+            ar, ag, ab = int(a[0:2], 16), int(a[2:4], 16), int(a[4:6], 16)
+        except (ValueError, IndexError):
+            return conf
+        r = round(w * cr + (1 - w) * ar)
+        g = round(w * cg + (1 - w) * ag)
+        b = round(w * cb + (1 - w) * ab)
+        return f"#{r:02x}{g:02x}{b:02x}"
 
     def _extract_theme_from_logo(self, logo_path: str, state: PosterState) -> str:
         """extract theme color from affiliation logo using vision LLM"""
@@ -90,8 +149,8 @@ class ColorAgent:
             return extracted_color
             
         except Exception as e:
-            log_agent_warning(self.name, f"logo extraction failed: {e}, using fallback")
-            return self._extract_theme_from_visuals(state)
+            log_agent_warning(self.name, f"logo extraction failed: {e}")
+            return None
 
     def _extract_theme_from_visuals(self, state: PosterState) -> str:
         """fallback: extract theme from key visuals"""
@@ -347,6 +406,7 @@ def color_agent_node(state: PosterState) -> Dict[str, Any]:
     return {
         **state,
         "color_scheme": result["color_scheme"],
+        "theme_colors": result.get("theme_colors"),
         "tokens": result["tokens"],
         "current_agent": result["current_agent"],
         "errors": result["errors"]

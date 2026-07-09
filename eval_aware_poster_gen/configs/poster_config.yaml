@@ -37,7 +37,19 @@ typography:
     section_title: 64
     body_text: 44
     min_font_size: 36
-  
+
+  # Bounds (points) the StylistAgent must keep font sizes within. A style_spec
+  # value outside the range is clamped by resolve_typography().
+  size_bounds:
+    title: [60, 160]
+    authors: [40, 120]
+    section_title: [40, 100]
+    body_text: [36, 60]
+
+  # Section-title accent variants the StylistAgent may choose. All are realised
+  # with existing renderer primitives (title_accent_block / title_accent_line).
+  section_title_variants: [rectangle_left, underline, full_bar, boxed]
+
   line_spacing: 1.0
   paragraph_spacing: 0.0
 
@@ -46,6 +58,12 @@ colors:
   fallback_theme: "#1E3A8A"
   fallback_text: "#000000"
   fallback_background: "#FFFFFF"
+
+  # Where the primary theme color comes from: the conference/journal logo
+  # (--logo), the affiliation logo (--aff_logo), or a blend of both.
+  theme_source: fused            # conference | affiliation | fused
+  # When fusing, weight of the conference hue (0..1); affiliation gets 1 - w.
+  fusion_conference_weight: 0.6
   
   # color variants
   mono_light:
@@ -141,6 +159,19 @@ rendering:
   debug_borders: False
   slide_layout_index: 6           # blank slide
   default_shape_fill: "#FFFFFF"
+  # Logo placement in the title region. Both logos sit on the same side, the
+  # affiliation logo inboard of the conference logo. size_scale (0..1] shrinks
+  # both logos relative to their fitted height.
+  logo_layout:
+    side: top_right               # top_right | top_left
+    size_scale: 1.0
+
+# Stylist agent (LLM-driven high-level aesthetics; reuses deterministic tools)
+stylist:
+  enabled: True
+  # Whitelist of renderer-safe font families the StylistAgent may choose.
+  allowed_fonts: ["Helvetica Neue", "Arial", "Georgia", "Times New Roman", "Verdana", "Calibri", "Garamond"]
+  default_section_title_variant: rectangle_left
 
 # spacing presets
 spacing_presets:
@@ -238,6 +269,18 @@ eval_aware:
     min_improvement: 0.01
   reader_critic:
     use_llm: True
+    # Multi-persona reader simulation. Each enabled persona runs the full
+    # skim/understand/deep-read pass; scores are weight-averaged and repair
+    # suggestions merged. Disable via --disable_reader_personas.
+    use_personas: True
+    personas:
+      - {id: domain_expert, weight: 0.3, needs: "verify novelty, method rigor, and comparison to state-of-the-art baselines"}
+      - {id: cross_field_researcher, weight: 0.3, needs: "grasp the problem and the key takeaway quickly without domain-specific jargon"}
+      - {id: student, weight: 0.2, needs: "follow the method step-by-step and learn the core definitions"}
+      - {id: conference_reviewer, weight: 0.2, needs: "assess the contribution, evidence strength, and limitations at a glance"}
+    # QA (PaperQuiz) grounding: reader personas judge which paper questions the
+    # poster can answer. Disable via --disable_qa_grounding.
+    use_qa_grounding: True
   post_render_vlm:
     enabled: True
   repair:

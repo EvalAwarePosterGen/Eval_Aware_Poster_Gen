@@ -46,6 +46,7 @@ class TimingMetrics:
     curator_time: float = 0.0
     layout_optimizer_time: float = 0.0
     color_agent_time: float = 0.0
+    stylist_agent_time: float = 0.0
     font_agent_time: float = 0.0
     title_designer_time: float = 0.0
     renderer_time: float = 0.0
@@ -102,6 +103,7 @@ class PosterState(TypedDict):
     story_board: Optional[Dict[str, Any]]
     reader_simulation_state: Optional[Dict[str, Any]]
     source_evidence_graph: Optional[Dict[str, Any]]
+    qa_items: Optional[Dict[str, Any]]
     metric_scores: Optional[Dict[str, Any]]
     metric_optimizer_trace: Optional[List[Dict[str, Any]]]
     reader_critic_report: Optional[Dict[str, Any]]
@@ -114,6 +116,8 @@ class PosterState(TypedDict):
     design_layout: Optional[List[Dict[str, Any]]]
     section_title_design: Optional[Dict[str, Any]]
     color_scheme: Optional[Dict[str, str]]
+    theme_colors: Optional[Dict[str, str]]
+    style_spec: Optional[Dict[str, Any]]
     keywords: Optional[Dict[str, Any]]
     styled_layout: Optional[List[Dict[str, Any]]]
 
@@ -171,6 +175,7 @@ def create_state(
         story_board=None,
         reader_simulation_state=None,
         source_evidence_graph=None,
+        qa_items=None,
         metric_scores=None,
         metric_optimizer_trace=None,
         reader_critic_report=None,
@@ -183,6 +188,8 @@ def create_state(
         design_layout=None,
         section_title_design=None,
         color_scheme=None,
+        theme_colors=None,
+        style_spec=None,
         keywords=None,
         styled_layout=None,
         url=url,
@@ -221,4 +228,3 @@ def _get_model_config(model_id: str) -> ModelConfig:
         "qwen3-vl-plus": ModelConfig("qwen3-vl-plus", "Alibaba"),
     }
     return configs.get(model_id, configs["gpt-4.1-2025-04-14"])
-

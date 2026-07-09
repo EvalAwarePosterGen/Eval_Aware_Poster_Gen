@@ -10,7 +10,7 @@ from typing import Dict, Any, List
 from eval_aware_poster_gen.generation.core.state.poster_state import PosterState
 from eval_aware_poster_gen.utils.langgraph_utils import LangGraphAgent, extract_json, load_prompt
 from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success, log_agent_error, log_agent_warning
-from eval_aware_poster_gen.generation.core.config.poster_config import load_config
+from eval_aware_poster_gen.generation.core.config.poster_config import load_config, resolve_typography
 from jinja2 import Template
 
 
@@ -88,24 +88,28 @@ class FontAgent:
         """apply styling with proper bullet point and bold formatting"""
         styled_layout = []
         section_keywords = keywords.get("section_keywords", {})
-        
+
+        # resolve typography and emphasis from the stylist's style_spec (config fallback)
+        typo = resolve_typography(load_config(), state.get("style_spec"))
+        emphasis = (state.get("style_spec") or {}).get("emphasis", {})
+
         # process all elements with enhanced styling
         for element in layout:
             styled_element = element.copy()
-            
+
             # apply element-specific styling
             if element.get("type") == "title":
-                self._apply_title_styling(styled_element, colors)
-            
+                self._apply_title_styling(styled_element, colors, typo)
+
             elif element.get("type") in ["section_title", "title_accent_block", "title_accent_line"]:
                 # these are handled by the section title designer
                 pass
-            
+
             elif element.get("type") == "section_container":
                 self._apply_section_container_styling(styled_element, colors)
-                
+
             elif element.get("type") in ["text", "visual", "mixed"]:
-                self._apply_content_styling(styled_element, colors, section_keywords)
+                self._apply_content_styling(styled_element, colors, section_keywords, typo, emphasis)
             
             elif element.get("type") in ["conf_logo", "aff_logo"]:
                 # logos don't need text styling
@@ -118,12 +122,12 @@ class FontAgent:
         
         return styled_layout
 
-    def _apply_title_styling(self, element: Dict, colors: Dict):
+    def _apply_title_styling(self, element: Dict, colors: Dict, typo: Dict):
         """apply styling to title elements"""
-        element["font_family"] = "Helvetica Neue"
+        element["font_family"] = typo["fonts"].get("title", "Helvetica Neue")
         element["font_color"] = colors.get("text_on_theme", "#FFFFFF")
-        element["font_size"] = 100
-        element["author_font_size"] = 72
+        element["font_size"] = typo["sizes"].get("title", 100)
+        element["author_font_size"] = typo["sizes"].get("authors", 72)
         element["font_weight"] = "bold"
 
     def _apply_section_container_styling(self, element: Dict, colors: Dict):
@@ -132,21 +136,21 @@ class FontAgent:
         element["border_width"] = 1
         element["fill_color"] = "#FFFFFF"  # white background
 
-    def _apply_content_styling(self, element: Dict, colors: Dict, section_keywords: Dict):
+    def _apply_content_styling(self, element: Dict, colors: Dict, section_keywords: Dict, typo: Dict, emphasis: Dict = None):
         """apply styling to content elements with keyword highlighting"""
         # determine parent section for keyword lookup
         parent_section = self._extract_parent_section(element)
         keywords_for_section = section_keywords.get(parent_section, {})
-        
+
         # ensure proper bullet point formatting first (before keyword highlighting to preserve formatting)
         if element.get("content"):
             element["content"] = self._format_bullet_points(element["content"])
-        
+
         # apply keyword highlighting to content (after bullet formatting)
         if keywords_for_section and element.get("content"):
             content = element["content"]
             original_content = content
-            content = self._apply_keyword_highlighting(content, keywords_for_section, colors)
+            content = self._apply_keyword_highlighting(content, keywords_for_section, colors, emphasis)
             element["content"] = content
             
             # debug logging
@@ -158,9 +162,9 @@ class FontAgent:
                 log_agent_warning(self.name, f"Keywords found for {parent_section} ({total_keywords} total) but no highlighting applied")
         
         # apply base text styling
-        element["font_family"] = "Arial"
+        element["font_family"] = typo["fonts"].get("body_text", "Arial")
         element["font_color"] = colors.get("text", "#000000")
-        element["font_size"] = 44
+        element["font_size"] = typo["sizes"].get("body_text", 44)
 
     def _extract_parent_section(self, element: Dict) -> str:
         """extract parent section id from element"""
@@ -178,10 +182,11 @@ class FontAgent:
         
         return ""
 
-    def _apply_keyword_highlighting(self, content: str, keywords: Dict, colors: Dict) -> str:
+    def _apply_keyword_highlighting(self, content: str, keywords: Dict, colors: Dict, emphasis: Dict = None) -> str:
         """apply semantic-based keyword highlighting with three distinct styles"""
-        # use contrast color for highlighting
-        highlight_color = colors.get("contrast", colors.get("theme", "#1E3A8A"))
+        # highlight color role chosen by the stylist (contrast | theme | mono_dark)
+        role = (emphasis or {}).get("highlight_role", "contrast")
+        highlight_color = colors.get(role) or colors.get("contrast", colors.get("theme", "#1E3A8A"))
         
         # define highlighting styles based on semantic categories
         style_functions = {
@@ -282,11 +287,13 @@ class FontAgent:
 
         return '\n'.join(formatted_lines)
 
-    def get_styling_interfaces(self) -> Dict[str, Any]:
+    def get_styling_interfaces(self, style_spec: Dict = None) -> Dict[str, Any]:
         """return interfaces for renderer to properly handle styled content"""
         config = load_config()
         font_params = config["typography"]
-        
+        # renderer falls back to these font sizes; reflect the stylist's spec
+        sizes = resolve_typography(config, style_spec)["sizes"]
+
         return {
             "bullet_point_marker": "•",
             "bold_start_tag": "**",
@@ -298,10 +305,10 @@ class FontAgent:
             "line_spacing": font_params["line_spacing"],  # from config
             "paragraph_spacing": font_params["paragraph_spacing"],
             "font_sizes": {
-                "title": font_params["sizes"]["title"],
-                "authors": font_params["sizes"]["authors"],
-                "section_title": font_params["sizes"]["section_title"],
-                "body_text": font_params["sizes"]["body_text"]
+                "title": sizes["title"],
+                "authors": sizes["authors"],
+                "section_title": sizes["section_title"],
+                "body_text": sizes["body_text"]
             }
         }
 
@@ -320,7 +327,7 @@ class FontAgent:
         
         # styling interfaces
         with open(output_dir / "styling_interfaces.json", "w", encoding='utf-8') as f:
-            json.dump(self.get_styling_interfaces(), f, indent=2)
+            json.dump(self.get_styling_interfaces(state.get("style_spec")), f, indent=2)
 
 
 def font_agent_node(state: PosterState) -> Dict[str, Any]:

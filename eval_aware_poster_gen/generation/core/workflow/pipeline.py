@@ -19,6 +19,7 @@ from eval_aware_poster_gen.generation.core.agents.curator import curator_node
 from eval_aware_poster_gen.generation.core.agents.eval_aware_layout import eval_aware_layout_node
 from eval_aware_poster_gen.generation.core.agents.section_title_designer import section_title_designer_node
 from eval_aware_poster_gen.generation.core.agents.color_agent import color_agent_node
+from eval_aware_poster_gen.generation.core.agents.stylist_agent import stylist_agent_node
 from eval_aware_poster_gen.generation.core.agents.font_agent import font_agent_node
 from eval_aware_poster_gen.generation.core.agents.renderer import renderer_node
 from eval_aware_poster_gen.generation.core.agents.post_render_vlm_critic import post_render_vlm_critic_node
@@ -50,6 +51,8 @@ def create_timing_wrapper(node_func: Callable, component_name: str) -> Callable:
             result["timing_metrics"].layout_optimizer_time = elapsed
         elif component_name == "color_agent":
             result["timing_metrics"].color_agent_time = elapsed
+        elif component_name == "stylist_agent":
+            result["timing_metrics"].stylist_agent_time = elapsed
         elif component_name == "font_agent":
             result["timing_metrics"].font_agent_time = elapsed
         elif component_name == "section_title_designer":
@@ -67,6 +70,7 @@ def create_workflow_graph(enable_post_render_vlm: bool = True) -> StateGraph:
     graph.add_node("parser", create_timing_wrapper(parser_node, "parser"))
     graph.add_node("curator", create_timing_wrapper(curator_node, "curator"))
     graph.add_node("color_agent", create_timing_wrapper(color_agent_node, "color_agent"))
+    graph.add_node("stylist_agent", create_timing_wrapper(stylist_agent_node, "stylist_agent"))
     graph.add_node("section_title_designer", create_timing_wrapper(section_title_designer_node, "section_title_designer"))
     graph.add_node("layout_optimizer", create_timing_wrapper(eval_aware_layout_node, "layout_optimizer"))
     graph.add_node("font_agent", create_timing_wrapper(font_agent_node, "font_agent"))
@@ -77,7 +81,8 @@ def create_workflow_graph(enable_post_render_vlm: bool = True) -> StateGraph:
     graph.add_edge(START, "parser")
     graph.add_edge("parser", "curator")
     graph.add_edge("curator", "color_agent")
-    graph.add_edge("color_agent", "section_title_designer")
+    graph.add_edge("color_agent", "stylist_agent")
+    graph.add_edge("stylist_agent", "section_title_designer")
     graph.add_edge("section_title_designer", "layout_optimizer")
     graph.add_edge("layout_optimizer", "font_agent")
     graph.add_edge("font_agent", "renderer")
@@ -147,6 +152,10 @@ def save_timing_log(state: PosterState):
             "color_agent": {
                 "time_seconds": round(metrics.color_agent_time, 2),
                 "percentage": metrics.get_component_percentage(metrics.color_agent_time)
+            },
+            "stylist_agent": {
+                "time_seconds": round(metrics.stylist_agent_time, 2),
+                "percentage": metrics.get_component_percentage(metrics.stylist_agent_time)
             },
             "font_agent": {
                 "time_seconds": round(metrics.font_agent_time, 2),
@@ -240,6 +249,10 @@ def main():
     parser.add_argument("--use_old_repair", action="store_true", help="Use legacy direct repair instead of layout-safe repair compiler")
     parser.add_argument("--disable_llm_reader_critic", action="store_true", help="Use deterministic reader critic only")
     parser.add_argument("--disable_reader_critic", action="store_true", help="Skip reader critic entirely")
+    parser.add_argument("--disable_reader_personas", action="store_true", help="Use single generic reviewer instead of multi-persona reader critic")
+    parser.add_argument("--disable_qa_grounding", action="store_true", help="Skip PaperQuiz QA grounding in the reader critic")
+    parser.add_argument("--qa_path", type=str, default=None, help="Path to a PaperQuiz qa.json to ground the reader critic")
+    parser.add_argument("--disable_stylist", action="store_true", help="Skip LLM stylist; use config typography defaults")
     parser.add_argument("--disable_post_render_vlm", action="store_true", help="Skip generation-time post-render VLM critic; use offline run_vlm_eval instead")
     
     args = parser.parse_args()
@@ -308,7 +321,19 @@ def main():
             "use_old_repair": args.use_old_repair,
             "disable_llm_reader_critic": args.disable_llm_reader_critic,
             "disable_reader_critic": args.disable_reader_critic,
+            "disable_reader_personas": args.disable_reader_personas,
+            "disable_qa_grounding": args.disable_qa_grounding,
+            "disable_stylist": args.disable_stylist,
         }
+
+        if args.qa_path:
+            qa_file = Path(args.qa_path)
+            if qa_file.exists():
+                with open(qa_file, "r", encoding="utf-8") as f:
+                    state["qa_items"] = json.load(f)
+                log_agent_info("pipeline", f"Loaded PaperQuiz QA from: {qa_file}")
+            else:
+                log_agent_error("pipeline", f"--qa_path not found, will generate QA on the fly: {qa_file}")
 
         state["timing_metrics"].pipeline_start = time.time()
 
@@ -360,6 +385,5 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
 
 

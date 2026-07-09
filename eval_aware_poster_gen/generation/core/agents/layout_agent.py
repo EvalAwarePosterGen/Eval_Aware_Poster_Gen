@@ -10,7 +10,7 @@ from eval_aware_poster_gen.generation.core.state.poster_state import PosterState
 from eval_aware_poster_gen.utils.langgraph_utils import LangGraphAgent, extract_json, load_prompt
 from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success, log_agent_error, log_agent_warning
 from eval_aware_poster_gen.generation.core.layout.text_height_measurement import measure_text_height
-from eval_aware_poster_gen.generation.core.config.poster_config import load_config
+from eval_aware_poster_gen.generation.core.config.poster_config import load_config, resolve_typography
 
 class LayoutAgent:
     """creates optimized layouts using css box model"""
@@ -38,6 +38,10 @@ class LayoutAgent:
             return self._generate_initial_layout(state)
         else:
             return self._generate_final_layout(state)
+
+    def _typo(self, state: PosterState) -> Dict[str, Any]:
+        """Resolve typography (fonts, sizes, section-title variant) from style_spec ∪ config."""
+        return resolve_typography(self.config, state.get("style_spec"))
     
     def _generate_initial_layout(self, state: PosterState) -> PosterState:
         """generate initial layout without optimization - direct curator mapping"""
@@ -366,7 +370,8 @@ class LayoutAgent:
         meta = narrative.get("meta", {})
         poster_title = meta.get("poster_title", state.get('poster_name', 'Title'))
         authors = meta.get("authors", state.get('authors', 'Authors'))
-        
+
+        typo = self._typo(state)
         return {
             "type": "title",
             "x": self.poster_margin,
@@ -374,9 +379,9 @@ class LayoutAgent:
             "width": title_width,
             "height": title_height - 1.0,
             "content": f"{poster_title}\n{authors}",
-            "font_family": self.title_font_family,
-            "font_size": 100,
-            "author_font_size": 72,
+            "font_family": typo["fonts"].get("title", self.title_font_family),
+            "font_size": typo["sizes"].get("title", 100),
+            "author_font_size": typo["sizes"].get("authors", 72),
             "priority": 1.0
         }
     
@@ -401,13 +406,25 @@ class LayoutAgent:
         logo_height = (column_width - 1) / (conf_logo_aspect_ratio + aff_logo_aspect_ratio)
         max_logo_height = max(0.1, title_region_height - self.column_spacing)
         logo_height = min(logo_height, max_logo_height)
+        # optional shrink from config logo_layout.size_scale
+        logo_layout = self.config.get("rendering", {}).get("logo_layout", {})
+        size_scale = float(logo_layout.get("size_scale", 1.0))
+        size_scale = min(max(size_scale, 0.1), 1.0)
+        logo_height *= size_scale
         # widths based on aspect ratios
         conf_logo_width = logo_height * conf_logo_aspect_ratio
         aff_logo_width = logo_height * aff_logo_aspect_ratio
 
-        conf_logo_x = poster_width - self.poster_margin - conf_logo_width
-        aff_logo_x = conf_logo_x - 1.0 - aff_logo_width
-        
+        # place both logos on the configured side; conference logo outboard,
+        # affiliation logo inboard (next to it).
+        side = logo_layout.get("side", "top_right")
+        if side == "top_left":
+            conf_logo_x = self.poster_margin
+            aff_logo_x = conf_logo_x + conf_logo_width + 1.0
+        else:  # top_right (default)
+            conf_logo_x = poster_width - self.poster_margin - conf_logo_width
+            aff_logo_x = conf_logo_x - 1.0 - aff_logo_width
+
         if state.get("aff_logo_path"):
             elements.append({
                 "type": "aff_logo", 
@@ -435,7 +452,11 @@ class LayoutAgent:
         """create all elements for a section with precise positioning"""
         elements = []
         current_y = start_y
-        
+
+        typo = self._typo(state)
+        body_font = typo["fonts"].get("body_text", self.body_text_font_family)
+        body_size = typo["sizes"].get("body_text", 44)
+
         # enhanced section title with design styling
         section_title = section.get("section_title", "")
         if section_title:
@@ -481,9 +502,9 @@ class LayoutAgent:
                 "scale_factor": scale_factor,  # for renderer to apply proper scaling
                 "priority": 0.6,
                 "id": f"{section.get('section_id')}_{visual_id}",
-                "font_family": self.body_text_font_family,
+                "font_family": body_font,
                 "font_color": "#000000",
-                "font_size": 44,
+                "font_size": body_size,
                 "line_spacing": 1.0
             })
             # use the already-scaled height for positioning (no double scaling)
@@ -497,12 +518,12 @@ class LayoutAgent:
             text_measurement = measure_text_height(
                 text_content=combined_text,
                 width_inches=column_width - (2 * text_padding),
-                font_name=self.body_text_font_family,
-                font_size=44,
+                font_name=body_font,
+                font_size=body_size,
                 line_spacing=1.0
             )
             text_height = text_measurement["optimal_height"] + 0.1
-            
+
             # apply text padding to match measurement calculation
             elements.append({
                 "type": "text",
@@ -511,8 +532,8 @@ class LayoutAgent:
                 "width": column_width - (2 * text_padding),
                 "height": text_height,
                 "content": combined_text,
-                "font_family": self.body_text_font_family,
-                "font_size": 44,
+                "font_family": body_font,
+                "font_size": body_size,
                 "font_color": "#000000",
                 "priority": 0.5,
                 "id": f"{section.get('section_id')}_text",
@@ -523,76 +544,103 @@ class LayoutAgent:
         return elements
     
     def _create_section_title_design(self, section: Dict, column_x: float, start_y: float, column_width: float, state: PosterState) -> List[Dict]:
-        """create section title with colorblock styling"""
+        """create section title with the style_spec-selected accent variant.
+
+        Variants (all realised with existing renderer primitives):
+          - rectangle_left: small golden-ratio color block left of the title (default)
+          - underline: a thin accent rule beneath the title
+          - full_bar: light title text on a full-width color bar
+          - boxed: title inside a full-width color block (extra padding)
+        """
         elements = []
         section_title = section.get("section_title", "")
         section_id = section.get("section_id", "")
-        
+
         # get section title design from state
         title_design = state.get("section_title_design", {}).get("section_title_design", {})
-        
+
         # find specific section application
         section_app = None
         for app in title_design.get("section_applications", []):
             if app.get("section_id") == section_id:
                 section_app = app
                 break
-        
+        section_app = section_app or {}
+
         # extract styling information
         title_styling = section_app.get("title_styling", {})
         accent_styling = section_app.get("accent_styling", {})
-        
-        # create title textbox positioning
+        accent_color = accent_styling.get("color", "#335f91")
+
+        # resolve typography + selected variant from style_spec ∪ config
+        typo = self._typo(state)
+        section_title_font_size = typo["sizes"].get("section_title", 64)
+        section_title_font = title_styling.get("font_family") or typo["fonts"].get("section_title", self.section_title_font_family)
+        variant = typo.get("section_title_variant", "rectangle_left")
+        color_scheme = state.get("color_scheme", {}) or {}
+        text_on_theme = color_scheme.get("text_on_theme", "#FFFFFF")
+
+        # common geometry
         title_padding = self.layout_constants["title_padding"]
         title_width = column_width - (2 * title_padding)
         base_title_x = column_x + title_padding
-        
-        # use font size from styling_interfaces
-        styling_interfaces = state.get("styling_interfaces", {})
-        section_title_font_size = styling_interfaces.get("font_sizes", {}).get("section_title", 64)
-        
-        # calculate rectangle dimensions (same as before)
-        rect_height = section_title_font_size / 72  # convert pt to inches precisely
-        rect_width = rect_height * 0.618  # golden ratio width
-        
-        # apply user-requested coordinate modifications
-        rect_y_offset = 10 / 72  # 10pt converted to inches
-        title_x_offset = rect_height  # offset by rectangle height
-        
-        # create rectangle background element with y offset
-        rectangle_element = {
-            "type": "title_accent_block",
-            "x": base_title_x,
-            "y": start_y + rect_y_offset,  # user modification: y + 10pt
-            "width": rect_width,
-            "height": rect_height,
-            "color": accent_styling.get("color", "#335f91"),
-            "priority": 0.7
-        }
-        elements.append(rectangle_element)
-        
-        # adjust title content (add 4 spaces prefix for rectangle_left template)
-        display_title = "    " + section_title
-        
-        # create title element with x offset using precise font-based height
         precise_title_height = section_title_font_size / 72  # pt to inches
-        
-        title_element = {
-            "type": "section_title",
-            "x": base_title_x + title_x_offset,  # x + rectangle height
-            "y": start_y,
-            "width": title_width,
-            "height": precise_title_height,
-            "section_title": display_title,
-            "font_family": title_styling.get("font_family", self.section_title_font_family),
-            "font_size": section_title_font_size,
-            "font_weight": title_styling.get("font_weight", "bold"),
-            "font_color": title_styling.get("color", "#000000"),
-            "alignment": title_styling.get("alignment", "left"),
-            "priority": 0.8
-        }
-        elements.append(title_element)
-        
+
+        def _title(x, y, width, text, color, priority=0.8):
+            return {
+                "type": "section_title",
+                "x": x, "y": y, "width": width, "height": precise_title_height,
+                "section_title": text,
+                "font_family": section_title_font,
+                "font_size": section_title_font_size,
+                "font_weight": title_styling.get("font_weight", "bold"),
+                "font_color": color,
+                "alignment": title_styling.get("alignment", "left"),
+                "priority": priority,
+            }
+
+        if variant == "underline":
+            elements.append(_title(base_title_x, start_y, title_width, section_title, title_styling.get("color", "#000000")))
+            line_gap = precise_title_height * 0.15
+            elements.append({
+                "type": "title_accent_line",
+                "x": base_title_x,
+                "y": start_y + precise_title_height + line_gap,
+                "width": title_width,
+                "height": max(0.05, precise_title_height * 0.12),
+                "color": accent_color,
+                "priority": 0.7,
+            })
+        elif variant in ("full_bar", "boxed"):
+            pad_v = precise_title_height * (0.35 if variant == "boxed" else 0.2)
+            pad_h = precise_title_height * 0.5
+            elements.append({
+                "type": "title_accent_block",
+                "x": base_title_x,
+                "y": start_y,
+                "width": title_width,
+                "height": precise_title_height + 2 * pad_v,
+                "color": accent_color,
+                "priority": 0.7,
+            })
+            # title text sits on top of the bar (higher priority renders later)
+            elements.append(_title(base_title_x + pad_h, start_y + pad_v, title_width - 2 * pad_h, section_title, text_on_theme))
+        else:  # rectangle_left (default)
+            rect_height = precise_title_height
+            rect_width = rect_height * 0.618  # golden ratio width
+            rect_y_offset = 10 / 72  # 10pt converted to inches
+            title_x_offset = rect_height  # offset title by rectangle height
+            elements.append({
+                "type": "title_accent_block",
+                "x": base_title_x,
+                "y": start_y + rect_y_offset,
+                "width": rect_width,
+                "height": rect_height,
+                "color": accent_color,
+                "priority": 0.7,
+            })
+            elements.append(_title(base_title_x + title_x_offset, start_y, title_width, "    " + section_title, title_styling.get("color", "#000000")))
+
         return elements
     
     def _validate_precise_layout(self, layout_data: List[Dict], poster_width: float, 
@@ -689,7 +737,8 @@ class LayoutAgent:
         """calculate precise section height using css box model"""
         
         total_height = 0.0
-        
+        typo = self._typo(state)
+
         # section title height (if exists)
         title = section.get("section_title", "")
         if title:
@@ -697,25 +746,25 @@ class LayoutAgent:
             title_measurement = measure_text_height(
                 text_content=title,
                 width_inches=column_width - (2 * title_padding),  # account for padding
-                font_name="Helvetica Neue",
-                font_size=64,
+                font_name=typo["fonts"].get("section_title", self.section_title_font_family),
+                font_size=typo["sizes"].get("section_title", 64),
                 line_spacing=1.0
             )
             title_height = title_measurement["optimal_height"] + 0.3  # title margin
             total_height += title_height
-        
+
         # text content height with fixed line spacing
         text_content = section.get("text_content", [])
         if text_content:
             # join all bullet points with proper paragraph separation
             full_text = "\n\n".join(text_content)  # double newline between paragraphs
-            
+
             text_padding = self.config["layout"]["text_padding"]["left_right"]  # consistent with layout positioning
             text_measurement = measure_text_height(
                 text_content=full_text,
                 width_inches=column_width - (2 * text_padding),  # account for padding
-                font_name=self.body_text_font_family, 
-                font_size=44,
+                font_name=typo["fonts"].get("body_text", self.body_text_font_family),
+                font_size=typo["sizes"].get("body_text", 44),
                 line_spacing=1.0
             )
             text_height = text_measurement["optimal_height"] + 0.2  # text margin

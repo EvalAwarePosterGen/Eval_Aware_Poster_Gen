@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Dict, Any, List
 
 from eval_aware_poster_gen.generation.core.state.poster_state import PosterState
+from eval_aware_poster_gen.generation.core.config.poster_config import load_config, resolve_typography
 from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success, log_agent_error
 
 
@@ -30,7 +31,8 @@ class SectionTitleDesigner:
                 log_agent_error(self.name, "missing color_scheme")
                 raise ValueError("missing color_scheme from color agent")
             
-            title_design = self._generate_colorblock_design(story_board, color_scheme)
+            variant = resolve_typography(load_config(), state.get("style_spec"))["section_title_variant"]
+            title_design = self._generate_colorblock_design(story_board, color_scheme, variant)
             
             state["section_title_design"] = title_design
             state["current_agent"] = self.name
@@ -46,21 +48,23 @@ class SectionTitleDesigner:
             
         return state
 
-    def _generate_colorblock_design(self, story_board: Dict, color_scheme: Dict) -> Dict:
-        """Generate colorblock design"""
-        
+    def _generate_colorblock_design(self, story_board: Dict, color_scheme: Dict, variant: str = "rectangle_left") -> Dict:
+        """Generate colorblock design. The concrete geometry per ``variant`` is
+        realised downstream in layout_agent; here we supply the accent colors and
+        per-section title styling and record the selected variant."""
+
         sections = story_board.get("spatial_content_plan", {}).get("sections", [])
-        
-        # color mapping from color_scheme for rectangle_left template
+
+        # color mapping from color_scheme for the accent template
         colors = self._map_rectangle_colors(color_scheme)
-        
+
         # applications for all sections
         applications = self._generate_rectangle_applications(sections, colors)
-        
+
         return {
             "section_title_design": {
-                "selected_template": "rectangle_left",
-                "design_rationale": "Code-generated rectangle_left template for modern, design-forward appearance with color accent",
+                "selected_template": variant,
+                "design_rationale": f"Code-generated '{variant}' section-title template with palette-derived color accent",
                 "color_palette": colors,
                 "spacing_specifications": {
                     "title_left_padding": "4_spaces",

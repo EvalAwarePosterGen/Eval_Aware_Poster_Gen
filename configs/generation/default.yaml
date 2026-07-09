@@ -12,6 +12,9 @@ options:
   disable_reader_critic: false
   disable_repair: false
   disable_llm_reader_critic: false
+  disable_reader_personas: false
+  disable_qa_grounding: false
+  disable_stylist: false
   disable_generation_vlm: true
 # Omit or leave empty to process every paper in the dataset manifest.
 paper_ids: null

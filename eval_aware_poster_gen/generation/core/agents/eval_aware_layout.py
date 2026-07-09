@@ -149,6 +149,8 @@ class EvalAwareLayoutAgent:
             "repair_actions": state.get("repair_actions") or [],
             "layout_safe_repair_report": state.get("layout_safe_repair_report") or {},
             "reader_passes": (state.get("reader_critic_report") or {}).get("reader_passes", {}),
+            "qa_coverage": (state.get("reader_critic_report") or {}).get("qa_coverage", {}),
+            "reader_todos": (state.get("reader_critic_report") or {}).get("reader_todos", []),
         }
         with open(output_dir / "eval_aware_summary.json", "w", encoding="utf-8") as f:
             json.dump(summary, f, indent=2)
@@ -167,6 +169,7 @@ def eval_aware_layout_node(state: PosterState) -> Dict[str, Any]:
         "metric_scores": result.get("metric_scores"),
         "metric_optimizer_trace": result.get("metric_optimizer_trace"),
         "reader_critic_report": result.get("reader_critic_report"),
+        "qa_items": result.get("qa_items"),
         "repair_proposals": result.get("repair_proposals"),
         "repair_actions": result.get("repair_actions"),
         "layout_safe_repair_report": result.get("layout_safe_repair_report"),

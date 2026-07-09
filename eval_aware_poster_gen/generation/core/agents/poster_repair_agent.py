@@ -159,7 +159,7 @@ class PosterRepairAgent:
             therefore = narrative.get("therefore") or narrative.get("Therefore") or ""
             if not therefore:
                 return {}
-            takeaway = self._trim_bullet(f"閳?**Takeaway:** {therefore}", self.max_words_per_bullet)
+            takeaway = self._trim_bullet(f"• **Takeaway:** {therefore}", self.max_words_per_bullet)
             if takeaway in bullets:
                 return {}
             proposal.update({

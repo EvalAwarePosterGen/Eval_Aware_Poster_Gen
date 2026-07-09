@@ -17,6 +17,9 @@ METHOD_FLAGS = {
     "eval_aware_no_optimizer": ["--disable_metric_optimizer"],
     "eval_aware_no_repair": ["--disable_repair"],
     "eval_aware_no_llm_critic": ["--disable_llm_reader_critic"],
+    "eval_aware_single_reader": ["--disable_reader_personas"],
+    "eval_aware_no_qa": ["--disable_qa_grounding"],
+    "eval_aware_no_stylist": ["--disable_stylist"],
 }
 SUPPORTED_METHODS = {"eval_aware", *METHOD_FLAGS.keys()}
 
@@ -92,6 +95,9 @@ def build_generation_commands(config: Dict[str, Any], skip_existing: bool = Fals
             ("disable_reader_critic", "--disable_reader_critic"),
             ("disable_repair", "--disable_repair"),
             ("disable_llm_reader_critic", "--disable_llm_reader_critic"),
+            ("disable_reader_personas", "--disable_reader_personas"),
+            ("disable_qa_grounding", "--disable_qa_grounding"),
+            ("disable_stylist", "--disable_stylist"),
             ("use_old_repair", "--use_old_repair"),
         ]:
             if options.get(flag_name):

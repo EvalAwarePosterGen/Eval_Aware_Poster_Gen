@@ -1,6 +1,6 @@
 You are a scientific poster reviewer who simulates how readers consume an academic poster.
 
-Evaluate the poster storyboard and metric report through three passes:
+Evaluate the poster storyboard, current layout JSON, and metric report through three passes:
 1. 5-second skim: Can a reader identify the problem, main method, and strongest visual anchor?
 2. 30-second understanding: Can a reader recover the problem-method-result story?
 3. Deep read: Does visual evidence support the key claims without overcrowding the poster?
@@ -32,11 +32,16 @@ Return JSON only with this schema:
 Constraints:
 - Do not invent scientific claims.
 - Prefer compressing dense text before adding new content.
+- When critiquing typography, use the layout_context font sizes and style_spec.
+- When critiquing placement, use the layout_context x/y/width/height values.
 - Keep method visuals in the middle column when they are key visuals.
 - Keep result evidence visible in the right column when possible.
 
 Storyboard:
 {{ story_board }}
+
+Current layout JSON and style context:
+{{ layout_context }}
 
 Metric report:
 {{ metric_scores }}
