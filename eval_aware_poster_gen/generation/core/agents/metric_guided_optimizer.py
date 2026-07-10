@@ -28,20 +28,12 @@ class MetricGuidedLayoutOptimizer:
         self.beam_width = optimizer_config.get("beam_width", self.top_k)
         self.proxy_candidate_budget = optimizer_config.get("proxy_candidate_budget", 40)
         self.exact_candidate_budget = optimizer_config.get("exact_candidate_budget", max(self.top_k * 4, 8))
-        self.min_improvement = optimizer_config.get("min_improvement", 0.01)
-        self.layout_health_improvement = optimizer_config.get("layout_health_improvement", 0.005)
+        self.min_improvement = optimizer_config.get("min_improvement", 0.0005)
         self.max_words_per_bullet = self.eval_config.get("max_words_per_bullet", 25)
         self.max_content_drop = optimizer_config.get("max_content_drop", 0.02)
         self.max_reader_drop = optimizer_config.get("max_reader_drop", 0.03)
         self.allow_overflow_regression = optimizer_config.get("allow_overflow_regression", False)
         self.allow_overlap_regression = optimizer_config.get("allow_overlap_regression", False)
-        self.objective_weights = optimizer_config.get("objective_weights", {
-            "overall_score": 0.55,
-            "layout_health": 0.20,
-            "readability": 0.10,
-            "aesthetic_proxy": 0.10,
-            "paperquiz_coverage": 0.05,
-        })
         self.evaluator = PosterMetricEvaluator()
         self.layout_agent = LayoutAgent()
 
@@ -83,29 +75,30 @@ class MetricGuidedLayoutOptimizer:
                         **candidate,
                         "metrics": None,
                         "score": 0.0,
-                        "objective_delta": -999.0,
+                        "score_delta": -999.0,
                         "accepted_by_hard_gates": False,
                         "reject_reason": "layout_simulation_failed",
                     })
                     continue
 
                 gate_ok, reject_reason = self._passes_hard_gates(current_metrics, metrics)
-                objective_delta = self._objective_delta(current_metrics, metrics)
+                score_delta = metrics["overall_score"] - current_metrics["overall_score"]
                 exact_scored.append({
                     **candidate,
                     "candidate_state": candidate_state,
                     "metrics": metrics,
                     "score": metrics["overall_score"],
-                    "objective_delta": objective_delta,
+                    "score_delta": round(score_delta, 4),
                     "accepted_by_hard_gates": gate_ok,
                     "reject_reason": reject_reason,
                 })
 
             viable = [item for item in exact_scored if item["accepted_by_hard_gates"]]
-            viable.sort(key=lambda item: (item["objective_delta"], item["score"]), reverse=True)
+            viable.sort(key=lambda item: item["score"], reverse=True)
+            trace_candidates = sorted(exact_scored, key=lambda item: item["score"], reverse=True)
             best = viable[0] if viable else None
-            best_delta = best["objective_delta"] if best else -999.0
-            accept_best = self._should_accept_candidate(current_metrics, best, best_delta)
+            best_delta = best["score_delta"] if best else -999.0
+            accept_best = bool(best and best_delta >= self.min_improvement)
             selected_name = best["name"] if accept_best else "no_change"
 
             trace.append({
@@ -115,11 +108,10 @@ class MetricGuidedLayoutOptimizer:
                 "generated_candidates": len(raw_candidates),
                 "deduped_candidates": len(candidates),
                 "exact_evaluated": len(exact_scored),
-                "top_candidates": [self._trace_candidate(item) for item in exact_scored[: self.beam_width]],
+                "top_candidates": [self._trace_candidate(item) for item in trace_candidates[: self.beam_width]],
                 "selected": selected_name,
-                "accept_reason": self._accept_reason(current_metrics, best, best_delta) if accept_best else "below_threshold",
-                "objective_delta": round(best_delta, 4) if best else None,
-                "score_delta": round(best["score"] - current_metrics["overall_score"], 4) if best else None,
+                "accept_reason": "overall_score_improvement" if accept_best else "below_threshold",
+                "score_delta": round(best_delta, 4) if best else None,
             })
 
             if not accept_best:
@@ -475,62 +467,6 @@ class MetricGuidedLayoutOptimizer:
             return False, "reader_coverage_drop"
         return True, "ok"
 
-    def _objective_delta(self, current: Dict[str, Any], candidate: Dict[str, Any]) -> float:
-        current_sub = current.get("subscores", {})
-        candidate_sub = candidate.get("subscores", {})
-        weighted_delta = self.objective_weights.get("overall_score", 0.0) * (candidate["overall_score"] - current["overall_score"])
-        for key in ("layout_health", "readability", "aesthetic_proxy", "paperquiz_coverage"):
-            weighted_delta += self.objective_weights.get(key, 0.0) * (candidate_sub.get(key, 0.0) - current_sub.get(key, 0.0))
-
-        current_layout = current.get("layout", {})
-        candidate_layout = candidate.get("layout", {})
-        weighted_delta -= 0.08 * (candidate_layout.get("overflow_count", 0) - current_layout.get("overflow_count", 0))
-        weighted_delta -= 0.06 * (candidate_layout.get("overlap_count", 0) - current_layout.get("overlap_count", 0))
-        weighted_delta -= 0.05 * (candidate_layout.get("column_balance_gap", 0.0) - current_layout.get("column_balance_gap", 0.0))
-        weighted_delta -= 0.03 * (candidate_layout.get("target_utilization_error", 0.0) - current_layout.get("target_utilization_error", 0.0))
-        return round(weighted_delta, 4)
-
-    def _should_accept_candidate(
-        self,
-        current: Dict[str, Any],
-        best: Optional[Dict[str, Any]],
-        objective_delta: float,
-    ) -> bool:
-        if not best:
-            return False
-        if objective_delta >= self.min_improvement:
-            return True
-
-        metrics = best.get("metrics") or {}
-        current_sub = current.get("subscores", {})
-        candidate_sub = metrics.get("subscores", {})
-        layout_delta = candidate_sub.get("layout_health", 0.0) - current_sub.get("layout_health", 0.0)
-        score_delta = metrics.get("overall_score", 0.0) - current.get("overall_score", 0.0)
-        content_drop = current_sub.get("content_fidelity", 0.0) - candidate_sub.get("content_fidelity", 0.0)
-        reader_drop = current_sub.get("paperquiz_coverage", 0.0) - candidate_sub.get("paperquiz_coverage", 0.0)
-        return (
-            layout_delta >= self.layout_health_improvement
-            and score_delta >= 0.0
-            and content_drop <= 0.0
-            and reader_drop <= 0.0
-        )
-
-    def _accept_reason(
-        self,
-        current: Dict[str, Any],
-        best: Optional[Dict[str, Any]],
-        objective_delta: float,
-    ) -> str:
-        if not best:
-            return "none"
-        if objective_delta >= self.min_improvement:
-            return "objective_improvement"
-        metrics = best.get("metrics") or {}
-        layout_delta = metrics.get("subscores", {}).get("layout_health", 0.0) - current.get("subscores", {}).get("layout_health", 0.0)
-        if layout_delta >= self.layout_health_improvement:
-            return "layout_health_improvement"
-        return "below_threshold"
-
     def _trace_candidate(self, item: Dict[str, Any]) -> Dict[str, Any]:
         metrics = item.get("metrics")
         return {
@@ -538,7 +474,7 @@ class MetricGuidedLayoutOptimizer:
             "action": item.get("action"),
             "proxy_score": item.get("proxy_score"),
             "score": metrics.get("overall_score") if metrics else None,
-            "objective_delta": item.get("objective_delta"),
+            "score_delta": item.get("score_delta"),
             "accepted_by_hard_gates": item.get("accepted_by_hard_gates", False),
             "reject_reason": item.get("reject_reason"),
             "layout": self._metric_summary(metrics) if metrics else {},

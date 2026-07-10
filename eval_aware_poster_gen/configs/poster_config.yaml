@@ -235,7 +235,7 @@ eval_aware:
   optimizer:
     max_rounds: 3
     top_k: 3
-    min_improvement: 0.01
+    min_improvement: 0.0005
   reader_critic:
     use_llm: True
   post_render_vlm:
