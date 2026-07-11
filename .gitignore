@@ -34,7 +34,8 @@ Thumbs.db
 *.tmp
 tmp/
 temp/
-/scripts/
+/scripts/*
+!/scripts/setup_env.sh
 /__pycache__/
 
 # Large binary/model artifacts are ignored by default.
