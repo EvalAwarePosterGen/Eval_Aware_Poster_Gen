@@ -20,8 +20,8 @@ PROJECT_ROOT = PACKAGE_ROOT.parent
 
 for _env_path in (PROJECT_ROOT / ".env", PACKAGE_ROOT / ".env"):
     if _env_path.exists():
-        load_dotenv(_env_path, override=True)
-load_dotenv(override=True) # reload env every time
+        load_dotenv(_env_path, override=False)
+load_dotenv(override=False)
 
 OPENAI_COMPATIBLE_PROVIDERS = {"openai", "zhipu", "moonshot", "Minimax", "Alibaba"}
 

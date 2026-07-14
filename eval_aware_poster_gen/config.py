@@ -15,10 +15,10 @@ PACKAGE_ROOT = Path(__file__).resolve().parent
 
 
 def load_env() -> None:
-    """Load project/package .env files without making external adapters mandatory."""
+    """Load project/package .env files without overriding the process environment."""
     for env_path in (PROJECT_ROOT / ".env", PACKAGE_ROOT / ".env"):
         if env_path.exists():
-            load_dotenv(env_path, override=True)
+            load_dotenv(env_path, override=False)
 
 
 def load_yaml(path: str | Path) -> Dict[str, Any]:
