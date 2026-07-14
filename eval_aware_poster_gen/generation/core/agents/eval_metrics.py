@@ -89,7 +89,7 @@ class PosterMetricEvaluator:
         sections = story_board.get("spatial_content_plan", {}).get("sections", [])
         layout_metrics = self._layout_metrics(state, layout_data, column_analysis)
         content_metrics = self._content_metrics(sections)
-        reader_metrics = self._reader_metrics(sections)
+        reader_metrics = self._reader_metrics(state, sections)
         design_metrics = self._design_metrics(state, sections, layout_data)
 
         aggregate = self._aggregate(layout_metrics, content_metrics, reader_metrics, design_metrics)
@@ -191,7 +191,7 @@ class PosterMetricEvaluator:
             "sections_with_evidence": sections_with_evidence,
         }
 
-    def _reader_metrics(self, sections: List[Dict[str, Any]]) -> Dict[str, Any]:
+    def _reader_metrics(self, state: Dict[str, Any], sections: List[Dict[str, Any]]) -> Dict[str, Any]:
         roles = {self._role(section) for section in sections}
         required_roles = {"problem", "method", "result", "impact"}
         role_coverage = len(roles.intersection(required_roles)) / len(required_roles)
@@ -205,7 +205,26 @@ class PosterMetricEvaluator:
             for visual in section.get("visual_assets", [])
         )
         question_score = high_with_questions / max(len(high_importance), 1)
-        paperquiz_proxy = clamp(0.55 * role_coverage + 0.25 * question_score + 0.20 * (1.0 if key_visual_visible else 0.0))
+        reader_goals = state.get("reader_goals") or {}
+        goals = reader_goals.get("reader_goals", []) if isinstance(reader_goals, dict) else []
+        goal_ids = {str(goal.get("goal_id")) for goal in goals if goal.get("goal_id")}
+        covered_goal_ids = set()
+        for section in sections:
+            answers = section.get("answers_reader_goals") or []
+            if isinstance(answers, str):
+                answers = [answers]
+            covered_goal_ids.update(str(goal_id) for goal_id in answers if str(goal_id) in goal_ids)
+        reader_goal_coverage = len(covered_goal_ids) / max(len(goal_ids), 1)
+
+        if goal_ids:
+            paperquiz_proxy = clamp(
+                0.45 * role_coverage
+                + 0.20 * question_score
+                + 0.20 * (1.0 if key_visual_visible else 0.0)
+                + 0.15 * reader_goal_coverage
+            )
+        else:
+            paperquiz_proxy = clamp(0.55 * role_coverage + 0.25 * question_score + 0.20 * (1.0 if key_visual_visible else 0.0))
 
         return {
             "paperquiz_coverage_proxy": round(paperquiz_proxy, 4),
@@ -213,6 +232,10 @@ class PosterMetricEvaluator:
             "covered_roles": sorted(roles),
             "high_importance_question_score": round(question_score, 4),
             "key_visual_visible": key_visual_visible,
+            "reader_goal_coverage": round(reader_goal_coverage, 4),
+            "reader_goal_count": len(goal_ids),
+            "covered_reader_goals": sorted(covered_goal_ids),
+            "missing_reader_goals": sorted(goal_ids - covered_goal_ids),
         }
 
     def _design_metrics(
@@ -312,6 +335,8 @@ class PosterMetricEvaluator:
             issues.append({"type": "text_density", "severity": "medium", "message": "Some bullets exceed the target word budget."})
         if reader["paperquiz_coverage_proxy"] < 0.75:
             issues.append({"type": "reader_coverage", "severity": "medium", "message": "Reader simulation predicts weak PaperQuiz coverage."})
+        if reader.get("reader_goal_count", 0) and reader.get("reader_goal_coverage", 0.0) < 0.75:
+            issues.append({"type": "reader_goal_coverage", "severity": "medium", "message": "Storyboard misses one or more planned reader goals."})
         if design["visual_balance"] < 0.67:
             issues.append({"type": "visual_balance", "severity": "medium", "message": "At least one column lacks visual evidence."})
         if design["whitespace_ratio"] < 0.25:

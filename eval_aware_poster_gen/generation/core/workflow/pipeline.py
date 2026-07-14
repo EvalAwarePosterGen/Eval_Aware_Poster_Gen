@@ -15,6 +15,10 @@ from langgraph.graph import StateGraph, START, END
 
 from eval_aware_poster_gen.generation.core.state.poster_state import create_state, PosterState
 from eval_aware_poster_gen.generation.core.agents.parser import parser_node
+from eval_aware_poster_gen.generation.core.agents.reader_goal_planner import (
+    goal_coverage_evaluator_node,
+    reader_goal_planner_node,
+)
 from eval_aware_poster_gen.generation.core.agents.curator import curator_node
 from eval_aware_poster_gen.generation.core.agents.eval_aware_layout import eval_aware_layout_node
 from eval_aware_poster_gen.generation.core.agents.section_title_designer import section_title_designer_node
@@ -45,8 +49,12 @@ def create_timing_wrapper(node_func: Callable, component_name: str) -> Callable:
 
         if component_name == "parser":
             result["timing_metrics"].parser_time = elapsed
+        elif component_name == "reader_goal_planner":
+            result["timing_metrics"].reader_goal_planner_time = elapsed
         elif component_name == "curator":
             result["timing_metrics"].curator_time = elapsed
+        elif component_name == "goal_coverage_evaluator":
+            result["timing_metrics"].goal_coverage_evaluator_time = elapsed
         elif component_name == "layout_optimizer":
             result["timing_metrics"].layout_optimizer_time = elapsed
         elif component_name == "color_agent":
@@ -68,7 +76,9 @@ def create_workflow_graph(enable_post_render_vlm: bool = True) -> StateGraph:
     graph = StateGraph(PosterState)
 
     graph.add_node("parser", create_timing_wrapper(parser_node, "parser"))
+    graph.add_node("reader_goal_planner", create_timing_wrapper(reader_goal_planner_node, "reader_goal_planner"))
     graph.add_node("curator", create_timing_wrapper(curator_node, "curator"))
+    graph.add_node("goal_coverage_evaluator", create_timing_wrapper(goal_coverage_evaluator_node, "goal_coverage_evaluator"))
     graph.add_node("color_agent", create_timing_wrapper(color_agent_node, "color_agent"))
     graph.add_node("stylist_agent", create_timing_wrapper(stylist_agent_node, "stylist_agent"))
     graph.add_node("section_title_designer", create_timing_wrapper(section_title_designer_node, "section_title_designer"))
@@ -79,8 +89,10 @@ def create_workflow_graph(enable_post_render_vlm: bool = True) -> StateGraph:
         graph.add_node("post_render_vlm_critic", post_render_vlm_critic_node)
 
     graph.add_edge(START, "parser")
-    graph.add_edge("parser", "curator")
-    graph.add_edge("curator", "color_agent")
+    graph.add_edge("parser", "reader_goal_planner")
+    graph.add_edge("reader_goal_planner", "curator")
+    graph.add_edge("curator", "goal_coverage_evaluator")
+    graph.add_edge("goal_coverage_evaluator", "color_agent")
     graph.add_edge("color_agent", "stylist_agent")
     graph.add_edge("stylist_agent", "section_title_designer")
     graph.add_edge("section_title_designer", "layout_optimizer")
@@ -141,9 +153,17 @@ def save_timing_log(state: PosterState):
                 "time_seconds": round(metrics.parser_time, 2),
                 "percentage": metrics.get_component_percentage(metrics.parser_time)
             },
+            "reader_goal_planner": {
+                "time_seconds": round(metrics.reader_goal_planner_time, 2),
+                "percentage": metrics.get_component_percentage(metrics.reader_goal_planner_time)
+            },
             "curator": {
                 "time_seconds": round(metrics.curator_time, 2),
                 "percentage": metrics.get_component_percentage(metrics.curator_time)
+            },
+            "goal_coverage_evaluator": {
+                "time_seconds": round(metrics.goal_coverage_evaluator_time, 2),
+                "percentage": metrics.get_component_percentage(metrics.goal_coverage_evaluator_time)
             },
             "layout_optimizer": {
                 "time_seconds": round(metrics.layout_optimizer_time, 2),
@@ -191,6 +211,16 @@ def save_method_meta(state: PosterState, args: argparse.Namespace, timing_log: D
     png_path = output_dir / f"{state['poster_name']}.png"
     content_dir = output_dir / "content"
     meta_path = output_dir / "method_meta.json"
+    raw_coverage = state.get("raw_goal_coverage_report") or {}
+    augmented_coverage = state.get("augmented_goal_coverage_report") or state.get("goal_coverage_report") or {}
+    raw_score = raw_coverage.get("overall_score")
+    augmented_score = augmented_coverage.get("overall_score")
+    coverage_delta = None
+    if raw_score is not None and augmented_score is not None:
+        try:
+            coverage_delta = round(float(augmented_score) - float(raw_score), 4)
+        except (TypeError, ValueError):
+            coverage_delta = None
 
     method_name = args.method_name
     if not method_name:
@@ -216,6 +246,21 @@ def save_method_meta(state: PosterState, args: argparse.Namespace, timing_log: D
         "total_tokens": timing_log.get("overall", {}).get("total_tokens"),
         "eval_aware_options": state.get("eval_aware_options") or {},
         "post_render_vlm_enabled": not args.disable_post_render_vlm,
+        "reader_goals_enabled": bool(state.get("reader_goals")),
+        "reader_goal_count": len((state.get("reader_goals") or {}).get("reader_goals", [])),
+        "goal_conditioning_enabled": not args.disable_goal_conditioning,
+        "reader_goals_oracle_path": str(Path(args.reader_goals_oracle_path)) if args.reader_goals_oracle_path else None,
+        "goal_coverage_score": (state.get("goal_coverage_report") or {}).get("overall_score"),
+        "must_goal_coverage": (state.get("goal_coverage_report") or {}).get("must_goal_coverage"),
+        "raw_goal_coverage_score": raw_score,
+        "augmented_goal_coverage_score": augmented_score,
+        "goal_coverage_delta": coverage_delta,
+        "raw_missing_goals": raw_coverage.get("missing_goals"),
+        "augmented_missing_goals": augmented_coverage.get("missing_goals"),
+        "storyboard_self_critique_score": (state.get("storyboard_self_critique") or {}).get("overall_self_critique_score"),
+        "storyboard_schema_score": (state.get("storyboard_self_critique") or {}).get("schema_score"),
+        "storyboard_evidence_grounding_score": (state.get("storyboard_self_critique") or {}).get("evidence_grounding_score"),
+        "storyboard_layout_feasibility_score": (state.get("storyboard_self_critique") or {}).get("layout_feasibility_score"),
     }
 
     with open(meta_path, "w", encoding="utf-8") as f:
@@ -254,6 +299,8 @@ def main():
     parser.add_argument("--qa_path", type=str, default=None, help="Path to a PaperQuiz qa.json to ground the reader critic")
     parser.add_argument("--disable_stylist", action="store_true", help="Skip LLM stylist; use config typography defaults")
     parser.add_argument("--disable_post_render_vlm", action="store_true", help="Skip generation-time post-render VLM critic; use offline run_vlm_eval instead")
+    parser.add_argument("--reader_goals_oracle_path", type=str, default=None, help="Use an existing reader_goals.json as the coverage oracle and skip the planner LLM call")
+    parser.add_argument("--disable_goal_conditioning", action="store_true", help="Do not pass reader goals to Curator; coverage still uses reader_goals as oracle")
     
     args = parser.parse_args()
     
@@ -315,6 +362,19 @@ def main():
             output_dir=args.output_dir,
             output_suffix=args.output_suffix,
         )
+        if args.reader_goals_oracle_path:
+            oracle_path = Path(args.reader_goals_oracle_path)
+            if not oracle_path.exists():
+                log_agent_error("pipeline", f"Reader goals oracle not found: {oracle_path}")
+                return 1
+            with open(oracle_path, "r", encoding="utf-8") as f:
+                state["reader_goals"] = json.load(f)
+            log_agent_info("pipeline", f"Loaded reader goals oracle: {oracle_path}")
+
+        if args.disable_goal_conditioning:
+            state["curator_reader_goals"] = {}
+            log_agent_info("pipeline", "Goal conditioning disabled: Curator will not see reader_goals")
+
         state["eval_aware_options"] = {
             "disable_metric_optimizer": args.disable_metric_optimizer,
             "disable_repair": args.disable_repair,
@@ -324,6 +384,8 @@ def main():
             "disable_reader_personas": args.disable_reader_personas,
             "disable_qa_grounding": args.disable_qa_grounding,
             "disable_stylist": args.disable_stylist,
+            "disable_goal_conditioning": args.disable_goal_conditioning,
+            "reader_goals_oracle_path": str(Path(args.reader_goals_oracle_path)) if args.reader_goals_oracle_path else None,
         }
 
         if args.qa_path:
@@ -385,5 +447,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
 

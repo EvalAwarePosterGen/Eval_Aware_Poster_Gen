@@ -98,10 +98,14 @@ def build_generation_commands(config: Dict[str, Any], skip_existing: bool = Fals
             ("disable_reader_personas", "--disable_reader_personas"),
             ("disable_qa_grounding", "--disable_qa_grounding"),
             ("disable_stylist", "--disable_stylist"),
+            ("disable_goal_conditioning", "--disable_goal_conditioning"),
             ("use_old_repair", "--use_old_repair"),
         ]:
             if options.get(flag_name):
                 command.append(cli_flag)
+        reader_goals_oracle_path = options.get("reader_goals_oracle_path")
+        if reader_goals_oracle_path:
+            command.extend(["--reader_goals_oracle_path", str(resolve_path(reader_goals_oracle_path) or reader_goals_oracle_path)])
         command.extend(METHOD_FLAGS.get(method, []))
         commands.append(command)
     return commands

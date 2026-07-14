@@ -62,6 +62,10 @@ temp/
 
 !/data/datasets/.gitkeep
 
+# Root-level historical experiment artifacts are not source inputs.
+/Paper2Poster/
+/PosterGen/
+
 # Optional external project generated/downloaded artifacts
 /external/PosterGen/
 /external/PosterGen/output/
