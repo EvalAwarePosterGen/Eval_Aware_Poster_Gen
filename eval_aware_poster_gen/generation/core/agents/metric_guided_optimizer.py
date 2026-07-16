@@ -75,6 +75,15 @@ class MetricGuidedLayoutOptimizer:
         self.max_visual_area_drop_underfilled = float(
             optimizer_config.get("max_visual_area_drop_underfilled", 0.002)
         )
+        self.enable_single_section_moves = optimizer_config.get(
+            "enable_single_section_moves", True
+        )
+        self.enable_pairwise_swaps = optimizer_config.get(
+            "enable_pairwise_swaps", True
+        )
+        self.enable_visual_scales = optimizer_config.get(
+            "enable_visual_scales", True
+        )
         self.evaluator = PosterMetricEvaluator()
         self.layout_agent = LayoutAgent()
         # Track source content volume for anti-collapse gate.
@@ -274,10 +283,13 @@ class MetricGuidedLayoutOptimizer:
             if result:
                 candidates.append(result)
 
-        candidates.extend(self._candidate_single_section_moves(story_board))
-        candidates.extend(self._candidate_pairwise_swaps(story_board))
+        if self.enable_single_section_moves:
+            candidates.extend(self._candidate_single_section_moves(story_board))
+        if self.enable_pairwise_swaps:
+            candidates.extend(self._candidate_pairwise_swaps(story_board))
         candidates.extend(self._candidate_add_unused_visuals(story_board, metrics, state))
-        candidates.extend(self._candidate_visual_scales(story_board, metrics))
+        if self.enable_visual_scales:
+            candidates.extend(self._candidate_visual_scales(story_board, metrics))
 
         # Compression candidates are only generated when there is genuine
         # overcrowding — prevents the optimizer from trimming text in

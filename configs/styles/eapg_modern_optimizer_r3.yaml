@@ -71,15 +71,19 @@ eval_aware:
     readability: 0.03
     aesthetic_proxy: 0.17
   optimizer:
+    max_rounds: 2
     min_improvement: 0.002
-    proxy_candidate_budget: 60
-    exact_candidate_budget: 20
+    proxy_candidate_budget: 30
+    exact_candidate_budget: 8
     allow_visual_fill: true
     visual_fill_min_whitespace: 0.34
     visual_fill_max_assets_per_section: 2
     prevent_visual_shrink_underfilled: true
     visual_underfill_target_fraction: 0.78
     max_visual_area_drop_underfilled: 0.001
+    enable_single_section_moves: false
+    enable_pairwise_swaps: false
+    enable_visual_scales: false
     min_word_retention: 0.94
     min_bullet_retention: 0.90
     min_section_bullet_retention: 0.80
