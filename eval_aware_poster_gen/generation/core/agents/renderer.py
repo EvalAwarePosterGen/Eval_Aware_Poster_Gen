@@ -206,7 +206,16 @@ class Renderer:
         tf.auto_size = MSO_AUTO_SIZE.NONE
         tf.word_wrap = False
         tf.clear()
-        tf.vertical_anchor = MSO_VERTICAL_ANCHOR.TOP
+        anchor = str(element.get("vertical_anchor", "top")).lower()
+        tf.vertical_anchor = (
+            MSO_VERTICAL_ANCHOR.MIDDLE
+            if anchor == "middle"
+            else MSO_VERTICAL_ANCHOR.TOP
+        )
+        tf.margin_top = Inches(float(element.get("margin_top", 0.0)))
+        tf.margin_bottom = Inches(float(element.get("margin_bottom", 0.0)))
+        tf.margin_left = Inches(float(element.get("margin_left", 0.0)))
+        tf.margin_right = Inches(float(element.get("margin_right", 0.0)))
         
         # use existing first paragraph to avoid extra newline
         if len(tf.paragraphs) > 0:

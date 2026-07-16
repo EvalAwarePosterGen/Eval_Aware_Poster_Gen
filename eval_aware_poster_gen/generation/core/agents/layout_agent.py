@@ -879,16 +879,26 @@ class LayoutAgent:
         base_title_x = column_x + title_padding
         precise_title_height = section_title_font_size / 72  # pt to inches
 
-        def _title(x, y, width, text, color, priority=0.8):
+        def _title(
+            x,
+            y,
+            width,
+            text,
+            color,
+            priority=0.8,
+            height=None,
+            vertical_anchor="top",
+        ):
             return {
                 "type": "section_title",
-                "x": x, "y": y, "width": width, "height": precise_title_height,
+                "x": x, "y": y, "width": width, "height": height or precise_title_height,
                 "section_title": text,
                 "font_family": section_title_font,
                 "font_size": section_title_font_size,
                 "font_weight": title_styling.get("font_weight", "bold"),
                 "font_color": color,
                 "alignment": title_styling.get("alignment", "left"),
+                "vertical_anchor": vertical_anchor,
                 "priority": priority,
             }
 
@@ -907,17 +917,26 @@ class LayoutAgent:
         elif variant in ("full_bar", "boxed"):
             pad_v = precise_title_height * (0.35 if variant == "boxed" else 0.2)
             pad_h = precise_title_height * 0.5
+            bar_height = precise_title_height + 2 * pad_v
             elements.append({
                 "type": "title_accent_block",
                 "x": base_title_x,
                 "y": start_y,
                 "width": title_width,
-                "height": precise_title_height + 2 * pad_v,
+                "height": bar_height,
                 "color": accent_color,
                 "priority": 0.7,
             })
             # title text sits on top of the bar (higher priority renders later)
-            elements.append(_title(base_title_x + pad_h, start_y + pad_v, title_width - 2 * pad_h, section_title, text_on_theme))
+            elements.append(_title(
+                base_title_x + pad_h,
+                start_y,
+                title_width - 2 * pad_h,
+                section_title,
+                text_on_theme,
+                height=bar_height,
+                vertical_anchor="middle",
+            ))
         else:  # rectangle_left (default)
             rect_height = precise_title_height
             rect_width = rect_height * 0.618  # golden ratio width
