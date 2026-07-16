@@ -371,7 +371,8 @@ class EvalAwareBalancerAgent:
         dangling_words = {
             "and", "or", "but", "with", "within", "without", "to", "for",
             "of", "in", "on", "at", "by", "from", "as", "using", "than",
-            "while", "through", "under", "over",
+            "while", "through", "under", "over", "the", "a", "an", "this",
+            "that", "these", "those", "such", "same",
         }
         words = (text or "").split()
         if (
