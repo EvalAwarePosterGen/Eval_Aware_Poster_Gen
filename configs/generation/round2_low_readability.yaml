@@ -21,6 +21,6 @@ options:
   disable_stylist: false
   disable_goal_conditioning: false
   reader_goals_oracle_path: null
-  disable_generation_vlm: true
+  disable_generation_vlm: false
 paper_ids:
   - "001"

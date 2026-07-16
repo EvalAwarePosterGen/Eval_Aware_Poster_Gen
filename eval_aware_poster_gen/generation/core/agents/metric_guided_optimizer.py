@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -282,6 +283,9 @@ class MetricGuidedLayoutOptimizer:
         metrics: Dict[str, Any],
         state: PosterState,
     ) -> Dict[str, Any]:
+        if not self._allow_text_compression(metrics, story_board):
+            return {}
+
         candidate = copy.deepcopy(story_board)
         changed = []
         for section in self._sections(candidate):
@@ -659,23 +663,22 @@ class MetricGuidedLayoutOptimizer:
     ) -> Tuple[Optional[PosterState], Optional[Dict[str, Any]]]:
         """Run LayoutAgent in 'final' mode on a candidate storyboard.
 
-        The simulation happens entirely in-memory on a deep-copied state.
-        No intermediate files are written to disk unless the caller has
-        explicitly set an output_dir on the candidate state.
+        The simulation happens on a deep-copied state and writes any mandatory
+        LayoutAgent JSON side effects to a temporary directory, not to the real
+        experiment output tree.
         """
         candidate_state = copy.deepcopy(state)
         candidate_state["story_board"] = story_board
         candidate_state["optimized_story_board"] = story_board
         candidate_state["errors"] = []
-        # Keep the original output_dir so that later _save_outputs uses
-        # the correct location.  Do NOT create _optimizer_candidates/
-        # subdirectories — that would pollute the experiment output tree.
         try:
-            self.layout_agent(candidate_state, mode="final")
-            if candidate_state.get("errors"):
-                return candidate_state, None
-            metrics = self.evaluator.evaluate(candidate_state)
-            return candidate_state, metrics
+            with tempfile.TemporaryDirectory(prefix=f"eapg_optimizer_{self._safe_label(label)}_") as tmp_dir:
+                candidate_state["output_dir"] = tmp_dir
+                self.layout_agent(candidate_state, mode="final")
+                if candidate_state.get("errors"):
+                    return candidate_state, None
+                metrics = self.evaluator.evaluate(candidate_state)
+                return candidate_state, metrics
         except Exception as exc:
             log_agent_warning(
                 self.name, f"layout simulation failed for {label}: {exc}"
@@ -858,6 +861,36 @@ class MetricGuidedLayoutOptimizer:
             },
             "story_board": story_board,
         }
+
+    def _allow_text_compression(
+        self, metrics: Dict[str, Any], story_board: Dict[str, Any]
+    ) -> bool:
+        """Only propose text trimming when text is genuinely causing risk.
+
+        Readability is partly a content-volume proxy here: trimming text often
+        improves the score while making the poster visually sparse. Keep this
+        candidate available for real overflow/density problems, but do not let
+        it compete on already-underfilled layouts.
+        """
+        layout = metrics.get("layout", {}) if metrics else {}
+        design = metrics.get("design", {}) if metrics else {}
+        if layout.get("overflow_count", 0) > 0 or layout.get("overlap_count", 0) > 0:
+            return True
+        util_values = list((layout.get("column_utilization") or {}).values())
+        if util_values and max(util_values) > self.compression_max_util:
+            return True
+        if design.get("whitespace_ratio", 1.0) < self.compression_min_whitespace:
+            return True
+
+        # Allow cleanup of truly excessive bullets even without geometric
+        # pressure; this handles pathological text while preventing routine
+        # 25-word trimming from creating bottom whitespace.
+        extreme_limit = int(self.max_words_per_bullet * 1.5)
+        return any(
+            word_count(text) > extreme_limit
+            for section in self._sections(story_board)
+            for text in section.get("text_content", [])
+        )
 
     def _story_column_loads(
         self, sections: List[Dict[str, Any]]
