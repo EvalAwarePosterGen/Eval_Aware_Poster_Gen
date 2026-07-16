@@ -43,6 +43,13 @@ stylist:
   allowed_fonts: ["Georgia", "Calibri", "Verdana", "Garamond", "Times New Roman", "Arial"]
   default_section_title_variant: full_bar
 
+layout:
+  vertical_distribution:
+    enabled: true
+    spare_fill_fraction: 0.55
+    max_extra_per_gap: 2.2
+    min_spare_to_distribute: 1.0
+
 rendering:
   header_layout:
     variant: split_logos_center_title

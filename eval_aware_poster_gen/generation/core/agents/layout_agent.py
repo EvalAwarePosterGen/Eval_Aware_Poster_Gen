@@ -328,11 +328,18 @@ class LayoutAgent:
         for col_idx, column in enumerate(column_assignments):
             column_x = self.poster_margin + col_idx * (column_width + self.column_spacing)
             column_y = self.poster_margin + title_region_height  # fixed at poster_margin + 18%
+            sections = column.get("sections", [])
+            section_spacing = self._column_section_spacing(
+                sections=sections,
+                column_width=column_width,
+                state=state,
+                available_height=available_height,
+            )
             
             current_y = column_y
             
             # process each section in this column
-            for section in column.get("sections", []):
+            for section_index, section in enumerate(sections):
                 section_start_y = current_y
                 section_elements = self._create_section_elements(
                     section, column_x, current_y, column_width, state, available_height
@@ -367,11 +374,53 @@ class LayoutAgent:
                 layout_elements.append(section_container)
                 
                 layout_elements.extend(section_elements)
-                current_y += section_height + 1.0  # 1" section spacing for stability
+                current_y += section_height
+                if section_index < len(sections) - 1:
+                    current_y += section_spacing
                 
                 log_agent_info(self.name, f"placed section '{section.get('section_id')}' at y={section_start_y:.2f}, height={section_height:.2f}")
         
         return layout_elements
+
+    def _column_section_spacing(
+        self,
+        sections: List[Dict],
+        column_width: float,
+        state: PosterState,
+        available_height: float,
+    ) -> float:
+        """Return section gap for a column.
+
+        By default this is the configured fixed gap. Experimental profiles may
+        enable vertical distribution to place the same content more evenly in
+        underfilled columns without adding decorative fake content or changing
+        section semantics.
+        """
+        base_spacing = float(self.config["layout"].get("section_spacing", 1.0))
+        distribution = self.config["layout"].get("vertical_distribution", {}) or {}
+        if not distribution.get("enabled") or len(sections) <= 1:
+            return base_spacing
+
+        estimated_heights = [
+            self._calculate_precise_section_height(
+                section, column_width, state, available_height
+            )
+            for section in sections
+        ]
+        gap_count = len(sections) - 1
+        used_with_base_gap = sum(estimated_heights) + base_spacing * gap_count
+        spare = available_height - used_with_base_gap
+        if spare <= 0:
+            return base_spacing
+
+        fill_fraction = float(distribution.get("spare_fill_fraction", 0.5))
+        max_extra = float(distribution.get("max_extra_per_gap", 2.0))
+        min_spare = float(distribution.get("min_spare_to_distribute", 1.0))
+        if spare < min_spare:
+            return base_spacing
+
+        extra_per_gap = min(max_extra, spare * fill_fraction / gap_count)
+        return base_spacing + max(0.0, extra_per_gap)
 
     def _create_background_band(self, state: PosterState, poster_width: float, title_region_height: float) -> Dict[str, Any] | None:
         style_spec = state.get("style_spec") or {}
