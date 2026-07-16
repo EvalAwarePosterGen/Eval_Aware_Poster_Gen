@@ -130,6 +130,7 @@ class PosterState(TypedDict):
     color_scheme: Optional[Dict[str, str]]
     theme_colors: Optional[Dict[str, str]]
     style_spec: Optional[Dict[str, Any]]
+    style_distinctness_report: Optional[Dict[str, Any]]
     keywords: Optional[Dict[str, Any]]
     styled_layout: Optional[List[Dict[str, Any]]]
 
@@ -212,6 +213,7 @@ def create_state(
         color_scheme=None,
         theme_colors=None,
         style_spec=None,
+        style_distinctness_report=None,
         keywords=None,
         styled_layout=None,
         url=url,

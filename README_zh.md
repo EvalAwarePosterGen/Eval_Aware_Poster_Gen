@@ -161,6 +161,15 @@ eapg generate --config configs/generation/default.yaml --dry_run
 - `eval_aware_no_repair`
 - `eval_aware_no_llm_critic`
 
+默认生成配置使用 `configs/styles/eapg_modern.yaml`，这是 EAPG 的视觉身份
+profile：它会改变字体、section title 样式和轻量视觉 framing，但不改变
+EvalAware 的 reader/optimizer/repair 逻辑。如果需要复现接近原始 PosterGen 的
+classic 风格做样式消融，可在 generation config 中设为：
+
+```yaml
+poster_config: configs/styles/classic.yaml
+```
+
 如果 `paper_ids` 省略或为 `null`，默认处理 manifest 中全部论文。若只想处理子集，可传 `--paper_ids 001,003`。
 
 ## 2. 评测资产制造

@@ -161,6 +161,15 @@ Supported built-in methods:
 - `eval_aware_no_repair`
 - `eval_aware_no_llm_critic`
 
+The default generation config uses `configs/styles/eapg_modern.yaml`, a visual
+identity profile that changes typography, section-title chrome, and lightweight
+poster framing without changing the EvalAware reader/optimizer/repair logic. To
+reproduce the classic PosterGen-like look for style ablations, set:
+
+```yaml
+poster_config: configs/styles/classic.yaml
+```
+
 If `paper_ids` is omitted or set to `null`, every paper in the dataset manifest is processed. Use `--paper_ids 001,003` to run a subset.
 
 ## 2. Build Evaluation Assets

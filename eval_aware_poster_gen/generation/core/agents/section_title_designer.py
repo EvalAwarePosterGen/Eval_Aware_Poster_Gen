@@ -31,8 +31,9 @@ class SectionTitleDesigner:
                 log_agent_error(self.name, "missing color_scheme")
                 raise ValueError("missing color_scheme from color agent")
             
-            variant = resolve_typography(load_config(), state.get("style_spec"))["section_title_variant"]
-            title_design = self._generate_colorblock_design(story_board, color_scheme, variant)
+            typo = resolve_typography(load_config(), state.get("style_spec"))
+            variant = typo["section_title_variant"]
+            title_design = self._generate_colorblock_design(story_board, color_scheme, typo, variant)
             
             state["section_title_design"] = title_design
             state["current_agent"] = self.name
@@ -48,7 +49,7 @@ class SectionTitleDesigner:
             
         return state
 
-    def _generate_colorblock_design(self, story_board: Dict, color_scheme: Dict, variant: str = "rectangle_left") -> Dict:
+    def _generate_colorblock_design(self, story_board: Dict, color_scheme: Dict, typo: Dict, variant: str = "rectangle_left") -> Dict:
         """Generate colorblock design. The concrete geometry per ``variant`` is
         realised downstream in layout_agent; here we supply the accent colors and
         per-section title styling and record the selected variant."""
@@ -59,7 +60,7 @@ class SectionTitleDesigner:
         colors = self._map_rectangle_colors(color_scheme)
 
         # applications for all sections
-        applications = self._generate_rectangle_applications(sections, colors)
+        applications = self._generate_rectangle_applications(sections, colors, typo, variant)
 
         return {
             "section_title_design": {
@@ -90,7 +91,7 @@ class SectionTitleDesigner:
             "background_color": "#FFFFFF"
         }
 
-    def _generate_rectangle_applications(self, sections: List[Dict], colors: Dict) -> List[Dict]:
+    def _generate_rectangle_applications(self, sections: List[Dict], colors: Dict, typo: Dict, variant: str) -> List[Dict]:
        
         applications = []
         
@@ -99,10 +100,10 @@ class SectionTitleDesigner:
                 "section_id": section["section_id"],
                 "section_title": section.get("section_title", ""),
                 "title_styling": {
-                    "font_family": "Helvetica Neue",
-                    "font_size": 48,  # this will be overridden by styling_interfaces font_sizes
+                    "font_family": typo["fonts"].get("section_title", "Verdana"),
+                    "font_size": typo["sizes"].get("section_title", 48),
                     "font_weight": "bold",
-                    "color": colors["title_text_color"],
+                    "color": colors["title_text_color"] if variant not in {"full_bar", "boxed"} else colors.get("background_color", "#FFFFFF"),
                     "alignment": "left"
                 },
                 "accent_styling": {
@@ -133,4 +134,3 @@ def section_title_designer_node(state: PosterState) -> Dict[str, Any]:
         "current_agent": result["current_agent"],
         "errors": result["errors"]
     }
-

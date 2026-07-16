@@ -165,6 +165,16 @@ rendering:
   logo_layout:
     side: top_right               # top_right | top_left
     size_scale: 1.0
+  # Header composition. The default preserves the classic PosterGen title-left,
+  # logos-right layout. Visual profiles may override this, e.g. split logos to
+  # the left/right edges and center the title between them.
+  header_layout:
+    variant: classic_right_logos  # classic_right_logos | split_logos_center_title
+    title_alignment: left
+    title_logo_gap: 0.8
+    logo_vertical_align: top
+    logo_size_scale: 1.0
+    min_title_width_fraction: 0.48
 
 # Stylist agent (LLM-driven high-level aesthetics; reuses deterministic tools)
 stylist:
@@ -266,7 +276,21 @@ eval_aware:
   optimizer:
     max_rounds: 3
     top_k: 3
-    min_improvement: 0.01
+    beam_width: 3
+    min_improvement: 0.002
+    proxy_candidate_budget: 40
+    exact_candidate_budget: 12           # max(top_k*4, 8)
+    max_content_drop: 0.02
+    max_reader_drop: 0.03
+    allow_overflow_regression: false
+    allow_overlap_regression: false
+    # Anti-collapse gates: prevent the optimizer from over-trimming text.
+    min_word_retention: 0.92             # total words must stay >= 92% of source
+    min_bullet_retention: 0.85           # total bullets must stay >= 85% of source
+    min_section_bullet_retention: 0.75   # per-section bullets must stay >= 75% of source
+    # Compression is only allowed when there is genuine overcrowding.
+    compression_max_util: 0.98           # max column util before compression kicks in
+    compression_min_whitespace: 0.30     # min whitespace ratio before compression kicks in
   reader_critic:
     use_llm: True
     # Multi-persona reader simulation. Each enabled persona runs the full

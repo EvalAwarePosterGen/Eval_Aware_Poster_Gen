@@ -1,35 +1,50 @@
-You are an expert academic poster stylist. Given a derived color palette and the
-poster's structure, make high-level typographic and styling decisions. Deterministic
-tools downstream will realise your choices, so stay within the allowed options — any
-value outside them will be clamped or ignored.
+You are an expert academic poster stylist. Given a derived color palette, a visual
+identity profile, and the poster's structure, make high-level typographic and
+styling decisions. Deterministic tools downstream will realise your choices, so
+stay within the allowed options; any value outside them will be clamped or ignored.
 
 Design goals:
 - A clear typographic hierarchy (title >> section titles >> body).
 - Fonts that match the tone of a {{ venue_hint }} poster and read well at distance.
 - A section-title accent style that reinforces the palette without clutter.
 - Emphasis strong enough to guide a 5-second skim, restrained enough to stay readable.
+- A visual identity that is clearly distinguishable from the classic PosterGen
+  look when baseline_avoidance is true.
 
 Constraints (MUST follow):
 - Choose font families ONLY from this whitelist: {{ allowed_fonts }}
 - Keep each font size within these point bounds (inclusive): {{ size_bounds }}
 - Choose section_title_variant ONLY from: {{ section_title_variants }}
-  - rectangle_left: small color block to the left of each section title (default)
+  - rectangle_left: small color block to the left of each section title
   - underline: a thin accent rule beneath each section title
   - full_bar: section title reversed (light text) on a full-width color bar
   - boxed: section title inside a full-width color block
 - emphasis.highlight_role must be one of: contrast, theme, mono_dark
 - emphasis.aggressiveness must be one of: low, medium, high
+- background_treatment must be one of: none, title_band
+- key_visual_frame must be one of: none, subtle, strong
+- section_container_style must be one of: none, tinted_critical, outline_critical
+- If baseline_avoidance is true, avoid the combination
+  Helvetica Neue/Arial + rectangle_left unless there is no safe alternative.
 
 Context:
+- Style profile id: {{ profile_id }}
+- Baseline avoidance: {{ baseline_avoidance }}
+- Default style spec: {{ default_style_spec }}
 - Poster size (inches): {{ poster_width }} x {{ poster_height }}
 - Number of sections: {{ section_count }}
 - Color palette (roles -> hex): {{ color_scheme }}
 
 Return JSON only with this schema:
 {
+  "profile_id": "{{ profile_id }}",
   "fonts": {"title": "...", "section_title": "...", "body_text": "...", "authors": "..."},
   "font_sizes": {"title": 100, "authors": 72, "section_title": 64, "body_text": 44},
-  "section_title_variant": "rectangle_left",
+  "section_title_variant": "full_bar",
+  "background_treatment": "title_band",
+  "key_visual_frame": "subtle",
+  "section_container_style": "tinted_critical",
+  "baseline_avoidance": true,
   "emphasis": {"highlight_role": "contrast", "aggressiveness": "medium"},
   "rationale": "one or two sentences tying the choices to the palette and venue"
 }

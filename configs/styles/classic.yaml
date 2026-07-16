@@ -1,0 +1,29 @@
+# Classic profile for reproducing the original PosterGen-like visual language.
+# This file is intentionally partial and is deep-merged over poster_config.yaml.
+
+style_profile:
+  id: classic
+  baseline_avoidance: false
+  default_style_spec:
+    profile_id: classic
+    fonts:
+      title: "Helvetica Neue"
+      authors: Arial
+      section_title: "Helvetica Neue"
+      body_text: Arial
+    font_sizes:
+      title: 100
+      authors: 72
+      section_title: 64
+      body_text: 44
+    section_title_variant: rectangle_left
+    background_treatment: none
+    key_visual_frame: none
+    section_container_style: none
+    emphasis:
+      highlight_role: contrast
+      aggressiveness: medium
+
+stylist:
+  enabled: true
+  default_section_title_variant: rectangle_left

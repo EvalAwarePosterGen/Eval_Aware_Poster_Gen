@@ -1,4 +1,4 @@
-﻿"""Metric-guided story-board optimizer for scientific posters."""
+"""Metric-guided story-board optimizer for scientific posters."""
 
 from __future__ import annotations
 
@@ -6,86 +6,192 @@ import copy
 import json
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
-from eval_aware_poster_gen.generation.core.agents.eval_metrics import COLUMNS, ROLE_TARGET_COLUMNS, PosterMetricEvaluator, section_words, word_count
+from eval_aware_poster_gen.generation.core.agents.eval_metrics import (
+    COLUMNS,
+    ROLE_TARGET_COLUMNS,
+    PosterMetricEvaluator,
+    section_words,
+    word_count,
+)
+from eval_aware_poster_gen.generation.core.agents.layout_agent import LayoutAgent
 from eval_aware_poster_gen.generation.core.config.poster_config import load_config
 from eval_aware_poster_gen.generation.core.state.poster_state import PosterState
-from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success
+from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success, log_agent_warning
 
 
 class MetricGuidedLayoutOptimizer:
-    """Generates candidate edits and keeps the highest scoring storyboard."""
+    """Generates candidate edits and keeps the best exact-layout storyboard."""
 
     def __init__(self):
         self.name = "metric_guided_optimizer"
         self.config = load_config()
         self.eval_config = self.config.get("eval_aware", {})
-        self.max_rounds = self.eval_config.get("optimizer", {}).get("max_rounds", 3)
-        self.top_k = self.eval_config.get("optimizer", {}).get("top_k", 3)
-        self.min_improvement = self.eval_config.get("optimizer", {}).get("min_improvement", 0.01)
+        optimizer_config = self.eval_config.get("optimizer", {})
+        self.max_rounds = optimizer_config.get("max_rounds", 3)
+        self.top_k = optimizer_config.get("top_k", 3)
+        self.beam_width = optimizer_config.get("beam_width", self.top_k)
+        self.proxy_candidate_budget = optimizer_config.get("proxy_candidate_budget", 40)
+        self.exact_candidate_budget = optimizer_config.get(
+            "exact_candidate_budget", max(self.top_k * 4, 8)
+        )
+        self.min_improvement = optimizer_config.get("min_improvement", 0.002)
         self.max_words_per_bullet = self.eval_config.get("max_words_per_bullet", 25)
+        self.max_content_drop = optimizer_config.get("max_content_drop", 0.02)
+        self.max_reader_drop = optimizer_config.get("max_reader_drop", 0.03)
+        self.allow_overflow_regression = optimizer_config.get(
+            "allow_overflow_regression", False
+        )
+        self.allow_overlap_regression = optimizer_config.get(
+            "allow_overlap_regression", False
+        )
+        # Anti-collapse gates: prevent the optimizer from over-trimming text.
+        # These act as additional hard constraints beyond the metric score.
+        self.min_word_retention = optimizer_config.get("min_word_retention", 0.92)
+        self.min_bullet_retention = optimizer_config.get("min_bullet_retention", 0.85)
+        self.min_section_bullet_retention = optimizer_config.get(
+            "min_section_bullet_retention", 0.75
+        )
+        # Compression is only allowed when there is genuine overcrowding.
+        self.compression_max_util = optimizer_config.get("compression_max_util", 0.98)
+        self.compression_min_whitespace = optimizer_config.get(
+            "compression_min_whitespace", 0.30
+        )
         self.evaluator = PosterMetricEvaluator()
+        self.layout_agent = LayoutAgent()
+        # Track source content volume for anti-collapse gate.
+        self._source_word_count = 0
+        self._source_bullet_count = 0
+        self._source_section_bullet_counts: Dict[str, int] = {}
 
     def __call__(self, state: PosterState) -> PosterState:
         source_story = state.get("story_board")
         if not source_story:
             return state
 
-        log_agent_info(self.name, "starting metric-guided candidate search")
-        current_story = copy.deepcopy(source_story)
+        log_agent_info(self.name, "starting layout-simulated metric search")
+        current_story = self._normalize_story_order(copy.deepcopy(source_story))
+
+        # Snapshot source content volume for anti-collapse gates.
+        self._snapshot_source_volume(current_story)
+
         trace: List[Dict[str, Any]] = []
-        current_metrics = self.evaluator.evaluate(
-            state,
-            story_board=current_story,
-            layout_data=state.get("initial_layout_data"),
-            column_analysis=state.get("column_analysis"),
+
+        current_layout_state, current_metrics = self._simulate_layout(
+            state, current_story, "round0_current"
         )
+        if current_metrics is None:
+            log_agent_warning(
+                self.name,
+                "exact layout simulation failed; falling back to existing layout metrics",
+            )
+            current_metrics = self.evaluator.evaluate(
+                state,
+                story_board=current_story,
+                layout_data=state.get("initial_layout_data"),
+                column_analysis=state.get("column_analysis"),
+            )
+            current_layout_state = None
 
         for round_index in range(self.max_rounds):
-            candidates = self._generate_candidates(current_story, current_metrics, state)
+            raw_candidates = self._generate_candidates(
+                current_story, current_metrics, state
+            )
+            candidates = self._dedupe_candidates(raw_candidates)[
+                : self.proxy_candidate_budget
+            ]
             if not candidates:
                 break
 
-            scored = []
-            for candidate in candidates:
-                metrics = self.evaluator.evaluate(state, story_board=candidate["story_board"])
-                scored.append({
-                    "name": candidate["name"],
-                    "action": candidate["action"],
-                    "story_board": candidate["story_board"],
-                    "metrics": metrics,
-                })
+            proxy_ranked = self._rank_proxy_candidates(state, candidates)
+            exact_inputs = proxy_ranked[: self.exact_candidate_budget]
+            exact_scored = []
 
-            scored.sort(key=lambda item: item["metrics"]["overall_score"], reverse=True)
-            top_candidates = scored[: self.top_k]
-            best = top_candidates[0]
-            improvement = best["metrics"]["overall_score"] - current_metrics["overall_score"]
+            for candidate_index, candidate in enumerate(exact_inputs, start=1):
+                label = (
+                    f"round{round_index + 1}_cand{candidate_index}_{candidate['name']}"
+                )
+                candidate_state, metrics = self._simulate_layout(
+                    state, candidate["story_board"], label
+                )
+                if metrics is None:
+                    exact_scored.append(
+                        {
+                            **candidate,
+                            "metrics": None,
+                            "score": 0.0,
+                            "score_delta": -999.0,
+                            "accepted_by_hard_gates": False,
+                            "reject_reason": "layout_simulation_failed",
+                        }
+                    )
+                    continue
 
-            trace.append({
-                "round": round_index + 1,
-                "current_score": current_metrics["overall_score"],
-                "top_candidates": [
+                gate_ok, reject_reason = self._passes_hard_gates(
+                    current_metrics, metrics, candidate["story_board"]
+                )
+                score_delta = (
+                    metrics["overall_score"] - current_metrics["overall_score"]
+                )
+                exact_scored.append(
                     {
-                        "name": item["name"],
-                        "action": item["action"],
-                        "score": item["metrics"]["overall_score"],
-                        "subscores": item["metrics"]["subscores"],
+                        **candidate,
+                        "candidate_state": candidate_state,
+                        "metrics": metrics,
+                        "score": metrics["overall_score"],
+                        "score_delta": round(score_delta, 4),
+                        "accepted_by_hard_gates": gate_ok,
+                        "reject_reason": reject_reason,
                     }
-                    for item in top_candidates
-                ],
-                "selected": best["name"] if improvement >= self.min_improvement else "no_change",
-                "improvement": round(improvement, 4),
-            })
+                )
 
-            if improvement < self.min_improvement:
+            viable = [
+                item for item in exact_scored if item["accepted_by_hard_gates"]
+            ]
+            viable.sort(key=lambda item: item["score"], reverse=True)
+            trace_candidates = sorted(
+                exact_scored, key=lambda item: item["score"], reverse=True
+            )
+            best = viable[0] if viable else None
+            best_delta = best["score_delta"] if best else -999.0
+            accept_best = bool(best and best_delta >= self.min_improvement)
+            selected_name = best["name"] if accept_best else "no_change"
+
+            trace.append(
+                {
+                    "round": round_index + 1,
+                    "current_score": current_metrics["overall_score"],
+                    "current_layout": self._metric_summary(current_metrics),
+                    "generated_candidates": len(raw_candidates),
+                    "deduped_candidates": len(candidates),
+                    "exact_evaluated": len(exact_scored),
+                    "top_candidates": [
+                        self._trace_candidate(item)
+                        for item in trace_candidates[: self.beam_width]
+                    ],
+                    "selected": selected_name,
+                    "accept_reason": (
+                        "overall_score_improvement" if accept_best else "below_threshold"
+                    ),
+                    "score_delta": round(best_delta, 4) if best else None,
+                }
+            )
+
+            if not accept_best:
                 break
 
-            current_story = best["story_board"]
+            current_story = self._normalize_story_order(best["story_board"])
             current_metrics = best["metrics"]
+            current_layout_state = best.get("candidate_state")
 
         current_story = self._normalize_story_order(current_story)
-        final_metrics = self.evaluator.evaluate(state, story_board=current_story)
+        if current_layout_state is not None:
+            final_metrics = self.evaluator.evaluate(current_layout_state)
+        else:
+            final_metrics = self.evaluator.evaluate(
+                state, story_board=current_story
+            )
 
         state["optimized_story_board"] = current_story
         state["story_board"] = current_story
@@ -94,8 +200,44 @@ class MetricGuidedLayoutOptimizer:
         state["current_agent"] = self.name
         self._save_outputs(state)
 
-        log_agent_success(self.name, f"optimized storyboard score={final_metrics['overall_score']:.3f}")
+        log_agent_success(
+            self.name,
+            f"optimized storyboard score={final_metrics['overall_score']:.3f}",
+        )
         return state
+
+    # ------------------------------------------------------------------
+    # Source volume snapshot (for anti-collapse gates)
+    # ------------------------------------------------------------------
+
+    def _snapshot_source_volume(self, story_board: Dict[str, Any]) -> None:
+        """Remember the source storyboard content volume before optimization."""
+        sections = self._sections(story_board)
+        self._source_word_count = sum(section_words(s) for s in sections)
+        self._source_bullet_count = sum(
+            len(s.get("text_content", [])) for s in sections
+        )
+        self._source_section_bullet_counts = {
+            s.get("section_id", f"sec_{i}"): len(s.get("text_content", []))
+            for i, s in enumerate(sections)
+        }
+
+    def _compute_content_volume(
+        self, story_board: Dict[str, Any]
+    ) -> Tuple[int, int, Dict[str, int]]:
+        """Return (total_words, total_bullets, {section_id: bullet_count})."""
+        sections = self._sections(story_board)
+        total_words = sum(section_words(s) for s in sections)
+        total_bullets = sum(len(s.get("text_content", [])) for s in sections)
+        per_section = {
+            s.get("section_id", f"sec_{i}"): len(s.get("text_content", []))
+            for i, s in enumerate(sections)
+        }
+        return total_words, total_bullets, per_section
+
+    # ------------------------------------------------------------------
+    # Candidate generation
+    # ------------------------------------------------------------------
 
     def _generate_candidates(
         self,
@@ -103,7 +245,7 @@ class MetricGuidedLayoutOptimizer:
         metrics: Dict[str, Any],
         state: PosterState,
     ) -> List[Dict[str, Any]]:
-        candidates = []
+        candidates: List[Dict[str, Any]] = []
         builders = [
             self._candidate_trim_dense_text,
             self._candidate_balance_columns,
@@ -114,7 +256,25 @@ class MetricGuidedLayoutOptimizer:
             result = builder(story_board, metrics, state)
             if result:
                 candidates.append(result)
-        return candidates
+
+        candidates.extend(self._candidate_single_section_moves(story_board))
+        candidates.extend(self._candidate_pairwise_swaps(story_board))
+        candidates.extend(self._candidate_visual_scales(story_board))
+
+        # Compression candidates are only generated when there is genuine
+        # overcrowding — prevents the optimizer from trimming text in
+        # posters that already have enough whitespace.
+        layout = metrics.get("layout", {})
+        util_values = layout.get("column_utilization", {}).values()
+        max_util = max(util_values) if util_values else 0.0
+        design = metrics.get("design", {})
+        whitespace = design.get("whitespace_ratio", 0.5)
+        if max_util > self.compression_max_util or whitespace < self.compression_min_whitespace:
+            candidates.extend(
+                self._candidate_low_priority_compression(story_board)
+            )
+
+        return [c for c in candidates if c.get("story_board")]
 
     def _candidate_trim_dense_text(
         self,
@@ -127,9 +287,13 @@ class MetricGuidedLayoutOptimizer:
         for section in self._sections(candidate):
             budget = section.get("layout_budget", {})
             max_bullets = int(budget.get("max_bullets", 4))
-            max_words = int(budget.get("max_words_per_bullet", self.max_words_per_bullet))
+            max_words = int(
+                budget.get("max_words_per_bullet", self.max_words_per_bullet)
+            )
             original = list(section.get("text_content", []))
-            trimmed = [self._trim_bullet(text, max_words) for text in original[:max_bullets]]
+            trimmed = [
+                self._trim_bullet(text, max_words) for text in original[:max_bullets]
+            ]
             if trimmed != original:
                 section["text_content"] = trimmed
                 section["optimizer_note"] = "compressed_for_readability"
@@ -158,22 +322,27 @@ class MetricGuidedLayoutOptimizer:
             return {}
 
         movable = [
-            section for section in sections
+            section
+            for section in sections
             if section.get("column_assignment") == source_column
             and self._is_movable(section, target_column)
         ]
         if not movable:
-            return self._compress_column(candidate, source_column)
+            return self._compress_column(candidate, source_column, metrics)
 
-        movable.sort(key=lambda section: (
-            abs(self._target_column_penalty(section, target_column)),
-            float(section.get("importance_score", 0.5)),
-            section_words(section),
-        ))
+        movable.sort(
+            key=lambda section: (
+                abs(self._target_column_penalty(section, target_column)),
+                float(section.get("importance_score", 0.5)),
+                section_words(section),
+            )
+        )
         chosen = movable[0]
         old_column = chosen.get("column_assignment")
         chosen["column_assignment"] = target_column
-        chosen["optimizer_note"] = f"moved_from_{old_column}_to_{target_column}_for_metric_balance"
+        chosen["optimizer_note"] = (
+            f"moved_from_{old_column}_to_{target_column}_for_metric_balance"
+        )
         if "layout_budget" in chosen:
             chosen["layout_budget"]["target_column"] = target_column
 
@@ -199,12 +368,18 @@ class MetricGuidedLayoutOptimizer:
         for section in self._sections(candidate):
             role = section.get("design_role")
             target_column = ROLE_TARGET_COLUMNS.get(role)
-            if target_column and section.get("column_assignment") != target_column and self._is_movable(section, target_column):
+            if (
+                target_column
+                and section.get("column_assignment") != target_column
+                and self._is_movable(section, target_column)
+            ):
                 section["column_assignment"] = target_column
-                changed.append({
-                    "section_id": section.get("section_id", "unknown"),
-                    "target_column": target_column,
-                })
+                changed.append(
+                    {
+                        "section_id": section.get("section_id", "unknown"),
+                        "target_column": target_column,
+                    }
+                )
             if float(section.get("importance_score", 0.0)) >= 0.78:
                 section["vertical_priority"] = "top"
                 section["importance_level"] = 1
@@ -228,46 +403,436 @@ class MetricGuidedLayoutOptimizer:
         sections = self._sections(candidate)
         visual_counts = {column: 0 for column in COLUMNS}
         for section in sections:
-            visual_counts[section.get("column_assignment", "left")] += len(section.get("visual_assets", []))
+            visual_counts[section.get("column_assignment", "left")] += len(
+                section.get("visual_assets", [])
+            )
 
-        empty_columns = [column for column, count in visual_counts.items() if count == 0]
+        empty_columns = [
+            column for column, count in visual_counts.items() if count == 0
+        ]
         if not empty_columns:
             return {}
 
         changes = []
         for target_column in empty_columns:
             visual_sections = [
-                section for section in sections
+                section
+                for section in sections
                 if len(section.get("visual_assets", [])) > 0
-                and visual_counts.get(section.get("column_assignment", "left"), 0) > 1
+                and visual_counts.get(
+                    section.get("column_assignment", "left"), 0
+                )
+                > 1
                 and self._is_movable(section, target_column)
             ]
             if not visual_sections:
                 continue
-            visual_sections.sort(key=lambda section: (
-                self._target_column_penalty(section, target_column),
-                -float(section.get("importance_score", 0.5)),
-            ))
+            visual_sections.sort(
+                key=lambda section: (
+                    self._target_column_penalty(section, target_column),
+                    -float(section.get("importance_score", 0.5)),
+                )
+            )
             chosen = visual_sections[0]
             old_column = chosen.get("column_assignment", "left")
             chosen["column_assignment"] = target_column
             visual_counts[old_column] -= len(chosen.get("visual_assets", []))
-            visual_counts[target_column] += len(chosen.get("visual_assets", []))
-            changes.append({
-                "section_id": chosen.get("section_id", "unknown"),
-                "from": old_column,
-                "to": target_column,
-            })
+            visual_counts[target_column] += len(
+                chosen.get("visual_assets", [])
+            )
+            changes.append(
+                {
+                    "section_id": chosen.get("section_id", "unknown"),
+                    "from": old_column,
+                    "to": target_column,
+                }
+            )
 
         if not changes:
             return {}
         return {
             "name": "visual_coverage",
-            "action": {"type": "redistribute_visual_sections", "changes": changes},
+            "action": {
+                "type": "redistribute_visual_sections",
+                "changes": changes,
+            },
             "story_board": candidate,
         }
 
-    def _compress_column(self, story_board: Dict[str, Any], column: str) -> Dict[str, Any]:
+    # ------------------------------------------------------------------
+    # New candidate types (from optimizer branch, with fixes)
+    # ------------------------------------------------------------------
+
+    def _candidate_single_section_moves(
+        self, story_board: Dict[str, Any]
+    ) -> List[Dict[str, Any]]:
+        candidates = []
+        for section in self._sections(story_board):
+            old_column = section.get("column_assignment", "left")
+            section_id = section.get("section_id", "unknown")
+            for target_column in COLUMNS:
+                if target_column == old_column or not self._is_movable(
+                    section, target_column
+                ):
+                    continue
+                candidate = copy.deepcopy(story_board)
+                target = self._find_section(candidate, section_id)
+                if not target:
+                    continue
+                target["column_assignment"] = target_column
+                target["optimizer_note"] = (
+                    f"exact_sim_move_from_{old_column}_to_{target_column}"
+                )
+                if "layout_budget" in target:
+                    target["layout_budget"]["target_column"] = target_column
+                candidates.append(
+                    {
+                        "name": f"move_{section_id}_to_{target_column}",
+                        "action": {
+                            "type": "move_section",
+                            "section_id": section_id,
+                            "from": old_column,
+                            "to": target_column,
+                        },
+                        "story_board": self._normalize_story_order(candidate),
+                    }
+                )
+        return candidates
+
+    def _candidate_pairwise_swaps(
+        self, story_board: Dict[str, Any]
+    ) -> List[Dict[str, Any]]:
+        candidates = []
+        sections = self._sections(story_board)
+        for first_index, first in enumerate(sections):
+            first_column = first.get("column_assignment", "left")
+            first_id = first.get("section_id", "unknown")
+            for second in sections[first_index + 1 :]:
+                second_column = second.get("column_assignment", "left")
+                second_id = second.get("section_id", "unknown")
+                if first_column == second_column:
+                    continue
+                if not (
+                    self._is_movable(first, second_column)
+                    and self._is_movable(second, first_column)
+                ):
+                    continue
+                candidate = copy.deepcopy(story_board)
+                candidate_first = self._find_section(candidate, first_id)
+                candidate_second = self._find_section(candidate, second_id)
+                if not candidate_first or not candidate_second:
+                    continue
+                candidate_first["column_assignment"] = second_column
+                candidate_second["column_assignment"] = first_column
+                candidate_first["optimizer_note"] = (
+                    f"exact_sim_swap_with_{second_id}"
+                )
+                candidate_second["optimizer_note"] = (
+                    f"exact_sim_swap_with_{first_id}"
+                )
+                candidates.append(
+                    {
+                        "name": f"swap_{first_id}_{second_id}",
+                        "action": {
+                            "type": "swap_sections",
+                            "section_ids": [first_id, second_id],
+                        },
+                        "story_board": self._normalize_story_order(candidate),
+                    }
+                )
+        return candidates
+
+    def _candidate_visual_scales(
+        self, story_board: Dict[str, Any]
+    ) -> List[Dict[str, Any]]:
+        candidates = []
+        for section in self._sections(story_board):
+            section_id = section.get("section_id", "unknown")
+            visuals = section.get("visual_assets", [])
+            if not visuals:
+                continue
+            for scale in (0.9, 0.8, 0.7):
+                candidate = copy.deepcopy(story_board)
+                target = self._find_section(candidate, section_id)
+                if not target:
+                    continue
+                changed = False
+                for visual in target.get("visual_assets", []):
+                    if visual.get("is_key_visual") and scale < 0.9:
+                        continue
+                    # FIXED: use scale_factor — the field layout_agent and
+                    # renderer actually read (optimizer_scale was never consumed).
+                    visual["scale_factor"] = round(
+                        float(visual.get("scale_factor", 1.0)) * scale, 3
+                    )
+                    changed = True
+                if changed:
+                    candidates.append(
+                        {
+                            "name": f"scale_visuals_{section_id}_{scale}",
+                            "action": {
+                                "type": "scale_visuals",
+                                "section_id": section_id,
+                                "scale": scale,
+                            },
+                            "story_board": candidate,
+                        }
+                    )
+        return candidates
+
+    def _candidate_low_priority_compression(
+        self, story_board: Dict[str, Any]
+    ) -> List[Dict[str, Any]]:
+        candidates = []
+        for section in self._sections(story_board):
+            importance = float(section.get("importance_score", 0.5))
+            bullets = list(section.get("text_content", []))
+            if importance >= 0.78 or len(bullets) <= 2:
+                continue
+            section_id = section.get("section_id", "unknown")
+            candidate = copy.deepcopy(story_board)
+            target = self._find_section(candidate, section_id)
+            if not target:
+                continue
+            target["text_content"] = [
+                self._trim_bullet(text, max(10, self.max_words_per_bullet - 5))
+                for text in bullets[:2]
+            ]
+            target["optimizer_note"] = "low_priority_text_compressed_for_layout"
+            if target["text_content"] != bullets:
+                candidates.append(
+                    {
+                        "name": f"compress_low_priority_{section_id}",
+                        "action": {
+                            "type": "compress_section",
+                            "section_id": section_id,
+                            "max_bullets": 2,
+                        },
+                        "story_board": candidate,
+                    }
+                )
+        return candidates
+
+    # ------------------------------------------------------------------
+    # Proxy ranking, exact layout simulation, hard gates
+    # ------------------------------------------------------------------
+
+    def _rank_proxy_candidates(
+        self, state: PosterState, candidates: List[Dict[str, Any]]
+    ) -> List[Dict[str, Any]]:
+        ranked = []
+        for candidate in candidates:
+            story_board = candidate["story_board"]
+            proxy_metrics = self.evaluator.evaluate(
+                state, story_board=story_board
+            )
+            load_summary = self._story_column_loads(self._sections(story_board))
+            load_gap = (
+                max(load_summary.values()) - min(load_summary.values())
+                if load_summary
+                else 0.0
+            )
+            target_error = (
+                sum(abs(value - 0.9) for value in load_summary.values())
+                / max(len(load_summary), 1)
+            )
+            proxy_score = (
+                proxy_metrics["overall_score"]
+                - 0.05 * load_gap
+                - 0.03 * target_error
+            )
+            ranked.append(
+                {
+                    **candidate,
+                    "proxy_score": round(proxy_score, 4),
+                    "proxy_metrics": proxy_metrics,
+                }
+            )
+        ranked.sort(key=lambda item: item["proxy_score"], reverse=True)
+        return ranked
+
+    def _simulate_layout(
+        self,
+        state: PosterState,
+        story_board: Dict[str, Any],
+        label: str,
+    ) -> Tuple[Optional[PosterState], Optional[Dict[str, Any]]]:
+        """Run LayoutAgent in 'final' mode on a candidate storyboard.
+
+        The simulation happens entirely in-memory on a deep-copied state.
+        No intermediate files are written to disk unless the caller has
+        explicitly set an output_dir on the candidate state.
+        """
+        candidate_state = copy.deepcopy(state)
+        candidate_state["story_board"] = story_board
+        candidate_state["optimized_story_board"] = story_board
+        candidate_state["errors"] = []
+        # Keep the original output_dir so that later _save_outputs uses
+        # the correct location.  Do NOT create _optimizer_candidates/
+        # subdirectories — that would pollute the experiment output tree.
+        try:
+            self.layout_agent(candidate_state, mode="final")
+            if candidate_state.get("errors"):
+                return candidate_state, None
+            metrics = self.evaluator.evaluate(candidate_state)
+            return candidate_state, metrics
+        except Exception as exc:
+            log_agent_warning(
+                self.name, f"layout simulation failed for {label}: {exc}"
+            )
+            return candidate_state, None
+
+    def _passes_hard_gates(
+        self,
+        current: Dict[str, Any],
+        candidate: Dict[str, Any],
+        candidate_story: Optional[Dict[str, Any]] = None,
+    ) -> Tuple[bool, str]:
+        """Check all hard constraints on candidate acceptance.
+
+        Gate order:
+        1. No overflow regression (unless allow_overflow_regression is True)
+        2. No overlap regression (unless allow_overlap_regression is True)
+        3. Content fidelity must not drop more than max_content_drop
+        4. Reader coverage must not drop more than max_reader_drop
+        5. Content volume must stay above min_word_retention (anti-collapse)
+        """
+        current_layout = current.get("layout", {})
+        candidate_layout = candidate.get("layout", {})
+        if not self.allow_overflow_regression and candidate_layout.get(
+            "overflow_count", 0
+        ) > current_layout.get("overflow_count", 0):
+            return False, "overflow_regression"
+        if not self.allow_overlap_regression and candidate_layout.get(
+            "overlap_count", 0
+        ) > current_layout.get("overlap_count", 0):
+            return False, "overlap_regression"
+
+        current_sub = current.get("subscores", {})
+        candidate_sub = candidate.get("subscores", {})
+        if (
+            current_sub.get("content_fidelity", 0)
+            - candidate_sub.get("content_fidelity", 0)
+            > self.max_content_drop
+        ):
+            return False, "content_fidelity_drop"
+        if (
+            current_sub.get("paperquiz_coverage", 0)
+            - candidate_sub.get("paperquiz_coverage", 0)
+            > self.max_reader_drop
+        ):
+            return False, "reader_coverage_drop"
+
+        # Anti-collapse gate: total word count must not drop below threshold.
+        if self._source_word_count > 0 and candidate_story is not None:
+            cand_words, cand_bullets, cand_section_bullets = (
+                self._compute_content_volume(candidate_story)
+            )
+            if (
+                cand_words
+                < self._source_word_count * self.min_word_retention
+            ):
+                return False, "content_volume_drop_below_min_word_retention"
+            if (
+                cand_bullets
+                < self._source_bullet_count * self.min_bullet_retention
+            ):
+                return False, "content_volume_drop_below_min_bullet_retention"
+            # Per-section floor
+            for sec_id, orig_count in self._source_section_bullet_counts.items():
+                new_count = cand_section_bullets.get(sec_id, 0)
+                if new_count < orig_count * self.min_section_bullet_retention:
+                    return (
+                        False,
+                        f"section_bullet_drop_{sec_id}",
+                    )
+
+        return True, "ok"
+
+    # ------------------------------------------------------------------
+    # Trace helpers
+    # ------------------------------------------------------------------
+
+    def _trace_candidate(self, item: Dict[str, Any]) -> Dict[str, Any]:
+        metrics = item.get("metrics")
+        return {
+            "name": item.get("name"),
+            "action": item.get("action"),
+            "proxy_score": item.get("proxy_score"),
+            "score": metrics.get("overall_score") if metrics else None,
+            "score_delta": item.get("score_delta"),
+            "accepted_by_hard_gates": item.get("accepted_by_hard_gates", False),
+            "reject_reason": item.get("reject_reason"),
+            "layout": self._metric_summary(metrics) if metrics else {},
+        }
+
+    def _metric_summary(
+        self, metrics: Optional[Dict[str, Any]]
+    ) -> Dict[str, Any]:
+        if not metrics:
+            return {}
+        layout = metrics.get("layout", {})
+        subscores = metrics.get("subscores", {})
+        return {
+            "overall_score": metrics.get("overall_score"),
+            "layout_health": subscores.get("layout_health"),
+            "paperquiz_coverage": subscores.get("paperquiz_coverage"),
+            "readability": subscores.get("readability"),
+            "aesthetic_proxy": subscores.get("aesthetic_proxy"),
+            "overflow_count": layout.get("overflow_count"),
+            "overlap_count": layout.get("overlap_count"),
+            "column_balance_gap": layout.get("column_balance_gap"),
+            "target_utilization_error": layout.get("target_utilization_error"),
+            "column_utilization": layout.get("column_utilization", {}),
+        }
+
+    # ------------------------------------------------------------------
+    # Utility methods
+    # ------------------------------------------------------------------
+
+    def _dedupe_candidates(
+        self, candidates: List[Dict[str, Any]]
+    ) -> List[Dict[str, Any]]:
+        seen = set()
+        deduped = []
+        for candidate in candidates:
+            story_board = candidate.get("story_board")
+            if not story_board:
+                continue
+            key = json.dumps(
+                story_board.get("spatial_content_plan", {}).get("sections", []),
+                sort_keys=True,
+                ensure_ascii=False,
+            )
+            if key in seen:
+                continue
+            seen.add(key)
+            deduped.append(candidate)
+        return deduped
+
+    def _compress_column(
+        self,
+        story_board: Dict[str, Any],
+        column: str,
+        metrics: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """Compress sections in an overloaded column.
+
+        Only fires when the column is genuinely overcrowded (util > threshold
+        or whitespace below minimum).
+        """
+        # Gate: skip compression unless the column is actually overcrowded.
+        if metrics:
+            layout = metrics.get("layout", {})
+            col_util = layout.get("column_utilization", {}).get(column, 0.0)
+            design = metrics.get("design", {})
+            whitespace = design.get("whitespace_ratio", 0.5)
+            if (
+                col_util <= self.compression_max_util
+                and whitespace >= self.compression_min_whitespace
+            ):
+                return {}
+
         changed = []
         for section in self._sections(story_board):
             if section.get("column_assignment") != column:
@@ -276,18 +841,27 @@ class MetricGuidedLayoutOptimizer:
                 continue
             original = list(section.get("text_content", []))
             max_bullets = min(len(original), 3)
-            section["text_content"] = [self._trim_bullet(text, self.max_words_per_bullet - 4) for text in original[:max_bullets]]
+            section["text_content"] = [
+                self._trim_bullet(text, self.max_words_per_bullet - 4)
+                for text in original[:max_bullets]
+            ]
             if section["text_content"] != original:
                 changed.append(section.get("section_id", "unknown"))
         if not changed:
             return {}
         return {
             "name": "compress_overloaded_column",
-            "action": {"type": "compress_column", "column": column, "section_ids": changed},
+            "action": {
+                "type": "compress_column",
+                "column": column,
+                "section_ids": changed,
+            },
             "story_board": story_board,
         }
 
-    def _story_column_loads(self, sections: List[Dict[str, Any]]) -> Dict[str, float]:
+    def _story_column_loads(
+        self, sections: List[Dict[str, Any]]
+    ) -> Dict[str, float]:
         loads = {column: 0.0 for column in COLUMNS}
         for section in sections:
             column = section.get("column_assignment", "left")
@@ -296,19 +870,34 @@ class MetricGuidedLayoutOptimizer:
             title_load = 0.06
             loads[column] += title_load + text_load + visual_load
         max_load = max(loads.values()) if loads else 1.0
-        return {column: value / max(max_load, 0.1) for column, value in loads.items()}
+        return {
+            column: value / max(max_load, 0.1)
+            for column, value in loads.items()
+        }
 
-    def _is_movable(self, section: Dict[str, Any], target_column: str) -> bool:
+    def _is_movable(
+        self, section: Dict[str, Any], target_column: str
+    ) -> bool:
         budget = section.get("layout_budget", {})
-        if budget.get("allow_cross_column_move") is False and target_column != section.get("column_assignment"):
+        if (
+            budget.get("allow_cross_column_move") is False
+            and target_column != section.get("column_assignment")
+        ):
             return False
-        if any(visual.get("is_key_visual") for visual in section.get("visual_assets", [])):
+        if any(
+            visual.get("is_key_visual")
+            for visual in section.get("visual_assets", [])
+        ):
             return target_column == "middle"
         if float(section.get("importance_score", 0.5)) >= 0.92:
-            return target_column == ROLE_TARGET_COLUMNS.get(section.get("design_role"), target_column)
+            return target_column == ROLE_TARGET_COLUMNS.get(
+                section.get("design_role"), target_column
+            )
         return True
 
-    def _target_column_penalty(self, section: Dict[str, Any], target_column: str) -> float:
+    def _target_column_penalty(
+        self, section: Dict[str, Any], target_column: str
+    ) -> float:
         expected = ROLE_TARGET_COLUMNS.get(section.get("design_role"))
         if expected == target_column:
             return 0.0
@@ -316,21 +905,41 @@ class MetricGuidedLayoutOptimizer:
             return 0.15
         return 0.35
 
-    def _normalize_story_order(self, story_board: Dict[str, Any]) -> Dict[str, Any]:
+    def _normalize_story_order(
+        self, story_board: Dict[str, Any]
+    ) -> Dict[str, Any]:
         candidate = copy.deepcopy(story_board)
         sections = candidate.get("spatial_content_plan", {}).get("sections", [])
         priority_rank = {"top": 0, "middle": 1, "bottom": 2}
         column_rank = {"left": 0, "middle": 1, "right": 2}
-        sections.sort(key=lambda section: (
-            column_rank.get(section.get("column_assignment", "left"), 0),
-            priority_rank.get(section.get("vertical_priority", "middle"), 1),
-            -float(section.get("importance_score", 0.5)),
-            section.get("read_order_index", 999),
-        ))
+        sections.sort(
+            key=lambda section: (
+                column_rank.get(
+                    section.get("column_assignment", "left"), 0
+                ),
+                priority_rank.get(
+                    section.get("vertical_priority", "middle"), 1
+                ),
+                -float(section.get("importance_score", 0.5)),
+                section.get("read_order_index", 999),
+            )
+        )
         return candidate
 
-    def _sections(self, story_board: Dict[str, Any]) -> List[Dict[str, Any]]:
-        return story_board.get("spatial_content_plan", {}).get("sections", [])
+    def _sections(
+        self, story_board: Dict[str, Any]
+    ) -> List[Dict[str, Any]]:
+        return (
+            story_board.get("spatial_content_plan", {}).get("sections", [])
+        )
+
+    def _find_section(
+        self, story_board: Dict[str, Any], section_id: str
+    ) -> Optional[Dict[str, Any]]:
+        for section in self._sections(story_board):
+            if section.get("section_id") == section_id:
+                return section
+        return None
 
     def _trim_bullet(self, text: str, max_words: int) -> str:
         if word_count(text) <= max_words:
@@ -340,7 +949,7 @@ class MetricGuidedLayoutOptimizer:
         for prefix in ("•", "-", "*", "◦"):
             if stripped.startswith(prefix):
                 bullet_prefix = prefix + " "
-                stripped = stripped[len(prefix):].strip()
+                stripped = stripped[len(prefix) :].strip()
                 break
 
         bold_label = ""
@@ -354,14 +963,21 @@ class MetricGuidedLayoutOptimizer:
         trimmed = " ".join(words[:keep]).rstrip(" ,;:")
         return f"{bullet_prefix}{bold_label}{trimmed}"
 
+    def _safe_label(self, label: str) -> str:
+        return re.sub(r"[^A-Za-z0-9_.-]+", "_", label)[:120]
+
     def _save_outputs(self, state: PosterState):
         output_dir = Path(state["output_dir"]) / "content"
         output_dir.mkdir(parents=True, exist_ok=True)
-        with open(output_dir / "metric_scores.json", "w", encoding="utf-8") as f:
+        with open(
+            output_dir / "metric_scores.json", "w", encoding="utf-8"
+        ) as f:
             json.dump(state.get("metric_scores", {}), f, indent=2)
-        with open(output_dir / "metric_optimizer_trace.json", "w", encoding="utf-8") as f:
+        with open(
+            output_dir / "metric_optimizer_trace.json", "w", encoding="utf-8"
+        ) as f:
             json.dump(state.get("metric_optimizer_trace", []), f, indent=2)
-        with open(output_dir / "optimized_story_board.json", "w", encoding="utf-8") as f:
+        with open(
+            output_dir / "optimized_story_board.json", "w", encoding="utf-8"
+        ) as f:
             json.dump(state.get("optimized_story_board", {}), f, indent=2)
-
-

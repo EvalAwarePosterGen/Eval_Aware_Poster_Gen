@@ -1,6 +1,7 @@
 input_dataset: data/datasets/eapg_local_10
 output_dir: data/generated_posters/smoke
 method: eval_aware
+poster_config: configs/styles/eapg_modern.yaml
 models:
   text: gpt-4.1-2025-04-14
   vision: gpt-4.1-2025-04-14

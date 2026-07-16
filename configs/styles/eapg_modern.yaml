@@ -1,0 +1,57 @@
+# EvalAwarePosterGen visual identity profile.
+# This file is intentionally partial: it is deep-merged over the package
+# poster_config.yaml when passed as generation.poster_config.
+
+style_profile:
+  id: eapg_modern
+  baseline_avoidance: true
+  default_style_spec:
+    profile_id: eapg_modern
+    fonts:
+      title: Georgia
+      authors: Calibri
+      section_title: Verdana
+      body_text: Calibri
+    font_sizes:
+      title: 96
+      authors: 56
+      section_title: 48
+      body_text: 39
+    section_title_variant: full_bar
+    background_treatment: title_band
+    key_visual_frame: subtle
+    section_container_style: tinted_critical
+    emphasis:
+      highlight_role: mono_dark
+      aggressiveness: medium
+
+typography:
+  fonts:
+    title: Georgia
+    authors: Calibri
+    section_title: Verdana
+    body_text: Calibri
+  sizes:
+    title: 96
+    authors: 56
+    section_title: 48
+    body_text: 39
+    min_font_size: 36
+
+stylist:
+  enabled: true
+  allowed_fonts: ["Georgia", "Calibri", "Verdana", "Garamond", "Times New Roman", "Arial"]
+  default_section_title_variant: full_bar
+
+rendering:
+  header_layout:
+    variant: split_logos_center_title
+    title_alignment: center
+    title_logo_gap: 0.8
+    logo_vertical_align: center
+    logo_size_scale: 0.86
+    min_title_width_fraction: 0.48
+  visual_identity:
+    title_band_color_role: mono_light
+    key_visual_frame_color_role: contrast
+    key_visual_frame_width_pt: 2

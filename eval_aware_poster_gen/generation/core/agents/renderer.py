@@ -113,6 +113,7 @@ class Renderer:
         
         # get appropriate renderer
         renderer_map = {
+            "background_band": self._render_background_band,
             "title": self._render_title,
             "section_title": self._render_section_title,
             "title_accent_block": self._render_title_accent_block,
@@ -130,6 +131,14 @@ class Renderer:
             renderer(slide, element, state)
         else:
             log_agent_error(self.name, f"unknown element type: {element_type}")
+
+    def _render_background_band(self, slide, element: Dict, state: PosterState):
+        """Render low-priority visual identity background chrome."""
+        x, y, w, h = (Inches(element[k]) for k in ["x", "y", "width", "height"])
+        rect = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, x, y, w, h)
+        rect.fill.solid()
+        rect.fill.fore_color.rgb = self._parse_color(element.get("color", "#F1F5F9"))
+        rect.line.fill.background()
 
     def _render_title(self, slide, element: Dict, state: PosterState):
         """render poster title with authors"""
@@ -150,6 +159,11 @@ class Renderer:
         authors_text = lines[-1] if len(lines) > 1 else ""
         
         # add title lines
+        alignment = element.get("alignment", "left").lower()
+        paragraph_alignment = PP_ALIGN.CENTER if alignment == "center" else PP_ALIGN.RIGHT if alignment == "right" else PP_ALIGN.LEFT
+        title_color = self._parse_color(element.get("font_color", "#000000"))
+        author_color = self._parse_color(element.get("author_font_color", "#3C3C3C"))
+
         for i, title_line in enumerate(title_lines):
             if i == 0:
                 p = tf.paragraphs[0]
@@ -161,19 +175,19 @@ class Renderer:
             title_font_size = self.styling_interfaces.get("font_sizes", {}).get("title", 100)
             p.font.size = Pt(element.get("font_size", title_font_size))
             p.font.bold = True
-            p.font.color.rgb = RGBColor(0, 0, 0)  # black for readability
-            p.alignment = PP_ALIGN.LEFT
+            p.font.color.rgb = title_color
+            p.alignment = paragraph_alignment
             p.line_spacing = self.typography_config["line_spacing"]
         
         # add authors
         if authors_text:
             p_authors = tf.add_paragraph()
             p_authors.text = authors_text.strip()
-            p_authors.font.name = "Arial"
+            p_authors.font.name = element.get("author_font_family", "Arial")
             authors_font_size = self.styling_interfaces.get("font_sizes", {}).get("authors", 72)
             p_authors.font.size = Pt(element.get("author_font_size", authors_font_size))
-            p_authors.font.color.rgb = RGBColor(60, 60, 60)  # dark gray
-            p_authors.alignment = PP_ALIGN.LEFT
+            p_authors.font.color.rgb = author_color
+            p_authors.alignment = paragraph_alignment
             p_authors.line_spacing = self.typography_config["line_spacing"] + 0.1  # slightly looser for authors
 
     def _render_section_title(self, slide, element: Dict, state: PosterState):
@@ -254,12 +268,18 @@ class Renderer:
         
         is_debug = element.get("debug_border", False)
         importance_level = element.get("importance_level", 2)
+        fill_mode = element.get("fill_mode")
         
         # create base rectangle
         container = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, x, y, w, h)
         
-        # apply background fill based on importance level
-        if importance_level == 1:
+        # apply background fill based on style_spec-driven layout metadata.
+        if fill_mode == "solid":
+            container.fill.solid()
+            container.fill.fore_color.rgb = self._parse_color(element.get("fill_color", "#EEF2F7"))
+        elif fill_mode == "transparent":
+            container.fill.background()
+        elif importance_level == 1:
             # critical section gets mono_light background color
             color_scheme = state.get("color_scheme", {})
             mono_light = color_scheme.get("mono_light", "#e6eaef")
@@ -276,6 +296,9 @@ class Renderer:
             container.line.color.rgb = RGBColor(255, 0, 0)  # red border
             container.line.width = Pt(2)
             log_agent_info(self.name, f"added debug section border")
+        elif float(element.get("border_width", 0) or 0) > 0:
+            container.line.color.rgb = self._parse_color(element.get("border_color", "#1E3A8A"))
+            container.line.width = Pt(float(element.get("border_width", 1)))
         else:
             container.line.fill.background()
 
@@ -311,6 +334,15 @@ class Renderer:
                 x, y, w, h,
                 state, scale_factor
             )
+            if element.get("frame_color"):
+                self._render_visual_frame(slide, element)
+
+    def _render_visual_frame(self, slide, element: Dict):
+        x, y, w, h = (Inches(element[k]) for k in ["x", "y", "width", "height"])
+        frame = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, x, y, w, h)
+        frame.fill.background()
+        frame.line.color.rgb = self._parse_color(element.get("frame_color", "#1E3A8A"))
+        frame.line.width = Pt(float(element.get("frame_width_pt", 2)))
 
     def _render_mixed(self, slide, element: Dict, state: PosterState):
         """render mixed elements (text and visual)"""

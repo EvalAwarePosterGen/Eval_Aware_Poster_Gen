@@ -12,6 +12,7 @@ from marker.converters.pdf import PdfConverter
 from marker.models import create_model_dict
 from marker.output import text_from_rendered
 from marker.schema import BlockTypes
+from marker.schema.blocks import BlockId
 from marker.builders.document import DocumentBuilder
 from marker.builders.layout import LayoutBuilder
 from marker.builders.ocr import OcrBuilder
@@ -173,9 +174,13 @@ class Parser:
         tables = {}
         image_count = 0
         table_count = 0
+        materialized_block_ids = set()
         
         for img_name, pil_image in marker_images.items():
             caption_info = caption_map.get(img_name, {'captions': [], 'block_type': 'Unknown'})
+            block_id = caption_info.get('block_id')
+            if block_id:
+                materialized_block_ids.add(block_id)
             
             if 'table' in img_name.lower() or 'Table' in img_name or caption_info.get('block_type') == 'Table':
                 table_count += 1
@@ -202,6 +207,36 @@ class Parser:
                     'aspect': pil_image.width / pil_image.height if pil_image.height > 0 else 1,
                 }
         
+        # Marker's markdown/html renderer only materializes Picture/Figure blocks as
+        # images. Table blocks can still be detected structurally and rendered as
+        # Markdown tables, so crop those blocks directly from the page image to keep
+        # table assets available to downstream visual selection.
+        for _img_name, caption_info in sorted(caption_map.items(), key=lambda item: self._caption_sort_key(item[1])):
+            if caption_info.get('block_type') != 'Table':
+                continue
+            block_id = caption_info.get('block_id')
+            if block_id in materialized_block_ids:
+                continue
+
+            pil_image = self._crop_document_block(document, caption_info)
+            if pil_image is None:
+                log_agent_warning(self.name, f"skipping table asset; failed to crop block {block_id}")
+                continue
+
+            table_count += 1
+            path = assets_dir / f"table-{table_count}.png"
+            pil_image.save(path, "PNG")
+
+            tables[str(table_count)] = {
+                'caption': caption_info['captions'][0] if caption_info['captions'] else f"Table {table_count}",
+                'path': str(path),
+                'width': pil_image.width,
+                'height': pil_image.height,
+                'aspect': pil_image.width / pil_image.height if pil_image.height > 0 else 1,
+            }
+            if block_id:
+                materialized_block_ids.add(block_id)
+
         with open(assets_dir / "figures.json", 'w', encoding='utf-8') as f:
             json.dump(figures, f, indent=2)
         with open(assets_dir / "tables.json", 'w', encoding='utf-8') as f:
@@ -210,6 +245,55 @@ class Parser:
             json.dump(caption_map, f, indent=2, ensure_ascii=False)
         
         return figures, tables
+
+    def _caption_sort_key(self, caption_info: Dict[str, Any]) -> Tuple[int, int]:
+        block_id = self._parse_block_id(caption_info.get('block_id'))
+        if block_id is None:
+            return int(caption_info.get('page', 0) or 0), 0
+        return block_id.page_id, block_id.block_id or 0
+
+    def _parse_block_id(self, block_id: str | None) -> BlockId | None:
+        if not block_id:
+            return None
+        match = re.match(r"^/page/(\d+)/([^/]+)/(\d+)$", block_id)
+        if not match:
+            return None
+        page_id, block_type_name, block_idx = match.groups()
+        try:
+            block_type = BlockTypes[block_type_name]
+        except KeyError:
+            return None
+        return BlockId(page_id=int(page_id), block_type=block_type, block_id=int(block_idx))
+
+    def _crop_document_block(self, document, caption_info: Dict[str, Any]):
+        block_id = self._parse_block_id(caption_info.get('block_id'))
+        if block_id is None:
+            return None
+
+        block = document.get_block(block_id)
+        if block is None:
+            return None
+
+        page = document.get_page(block.page_id)
+        if page is None:
+            return None
+
+        page_image = getattr(page, "highres_image", None) or getattr(page, "lowres_image", None)
+        if page_image is None:
+            return None
+
+        image_box = block.polygon.rescale(page.polygon.size, page_image.size)
+        left, top, right, bottom = image_box.bbox
+        width, height = page_image.size
+        bbox = (
+            max(0, int(left)),
+            max(0, int(top)),
+            min(width, int(right)),
+            min(height, int(bottom)),
+        )
+        if bbox[2] <= bbox[0] or bbox[3] <= bbox[1]:
+            return None
+        return page_image.crop(bbox)
 
     def _extract_captions(self, document):
         caption_map = {}

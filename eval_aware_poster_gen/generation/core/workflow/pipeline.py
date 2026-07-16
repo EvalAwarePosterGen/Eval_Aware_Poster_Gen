@@ -34,9 +34,9 @@ PROJECT_ROOT = PACKAGE_ROOT.parent
 env_path = PROJECT_ROOT / ".env"
 package_env_path = PACKAGE_ROOT / ".env"
 if env_path.exists():
-    load_dotenv(env_path, override=False)
+    load_dotenv(env_path, override=True)
 if package_env_path.exists():
-    load_dotenv(package_env_path, override=False)
+    load_dotenv(package_env_path, override=True)
 
 
 def create_timing_wrapper(node_func: Callable, component_name: str) -> Callable:

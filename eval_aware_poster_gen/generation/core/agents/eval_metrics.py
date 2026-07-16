@@ -125,7 +125,8 @@ class PosterMetricEvaluator:
                     "bottom": round(bottom, 3),
                 })
 
-        checkable = [e for e in layout_data if e.get("type") not in {"section_container", "title_accent_block"}]
+        decorative_types = {"background_band", "section_container", "title_accent_block", "title_accent_line"}
+        checkable = [e for e in layout_data if e.get("type") not in decorative_types]
         for index, first in enumerate(checkable):
             for second in checkable[index + 1:]:
                 if self._overlap(first, second) and not self._allowed_overlap(first, second):

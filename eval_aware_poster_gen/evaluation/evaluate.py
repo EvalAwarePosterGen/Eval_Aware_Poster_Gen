@@ -106,6 +106,13 @@ def _internal_metrics(paper_dir: Path, poster_width: float, poster_height: float
     return _flatten("internal", metrics)
 
 
+def _style_distinctness_metrics(paper_dir: Path) -> Dict[str, Any]:
+    report = read_json(paper_dir / "content" / "style_distinctness_report.json", default={}) or {}
+    if not report:
+        return {"style.status": "unavailable"}
+    return _flatten("style", report)
+
+
 def _image_message(poster_png: Path, text: str) -> str:
     image_data = base64.b64encode(poster_png.read_bytes()).decode()
     return json.dumps([
@@ -201,6 +208,8 @@ def _evaluate_one(paper_id: str, posters_dir: Path, assets_dir: Path, config: Di
     poster = config.get("poster") or {}
     if metrics.get("internal", True):
         row.update(_internal_metrics(paper_dir, float(poster.get("width", 54)), float(poster.get("height", 36))))
+    if metrics.get("style_distinctness", True):
+        row.update(_style_distinctness_metrics(paper_dir))
     if metrics.get("vlm", False):
         row.update(_vlm_report(paper_dir, str(models.get("vlm_judge") or "gpt-4.1-2025-04-14"), skip_existing))
     if metrics.get("paper2poster_qa", False):

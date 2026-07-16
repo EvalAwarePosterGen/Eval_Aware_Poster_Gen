@@ -91,7 +91,8 @@ class FontAgent:
 
         # resolve typography and emphasis from the stylist's style_spec (config fallback)
         typo = resolve_typography(load_config(), state.get("style_spec"))
-        emphasis = (state.get("style_spec") or {}).get("emphasis", {})
+        style_spec = state.get("style_spec") or {}
+        emphasis = style_spec.get("emphasis", {})
 
         # process all elements with enhanced styling
         for element in layout:
@@ -106,10 +107,12 @@ class FontAgent:
                 pass
 
             elif element.get("type") == "section_container":
-                self._apply_section_container_styling(styled_element, colors)
+                self._apply_section_container_styling(styled_element, colors, style_spec)
 
             elif element.get("type") in ["text", "visual", "mixed"]:
                 self._apply_content_styling(styled_element, colors, section_keywords, typo, emphasis)
+                if element.get("type") == "visual":
+                    self._apply_visual_frame_styling(styled_element, colors, style_spec, state)
             
             elif element.get("type") in ["conf_logo", "aff_logo"]:
                 # logos don't need text styling
@@ -125,16 +128,54 @@ class FontAgent:
     def _apply_title_styling(self, element: Dict, colors: Dict, typo: Dict):
         """apply styling to title elements"""
         element["font_family"] = typo["fonts"].get("title", "Helvetica Neue")
-        element["font_color"] = colors.get("text_on_theme", "#FFFFFF")
+        element["author_font_family"] = typo["fonts"].get("authors", "Arial")
+        element["font_color"] = colors.get("text", "#000000")
+        element["author_font_color"] = "#3C3C3C"
         element["font_size"] = typo["sizes"].get("title", 100)
         element["author_font_size"] = typo["sizes"].get("authors", 72)
         element["font_weight"] = "bold"
 
-    def _apply_section_container_styling(self, element: Dict, colors: Dict):
+    def _apply_section_container_styling(self, element: Dict, colors: Dict, style_spec: Dict):
         """apply styling to section container elements"""
-        element["border_color"] = colors.get("mono_light", "#CCCCCC")
-        element["border_width"] = 1
-        element["fill_color"] = "#FFFFFF"  # white background
+        style = style_spec.get("section_container_style", "none")
+        importance_level = element.get("importance_level", 2)
+        element["fill_mode"] = "transparent"
+        element["border_width"] = 0
+        if importance_level == 1 and style == "tinted_critical":
+            element["fill_mode"] = "solid"
+            element["fill_color"] = colors.get("mono_light", "#EEF2F7")
+            element["border_color"] = colors.get("mono_light", "#CCCCCC")
+            element["border_width"] = 0
+        elif importance_level == 1 and style == "outline_critical":
+            element["fill_mode"] = "transparent"
+            element["border_color"] = colors.get("contrast", colors.get("theme", "#1E3A8A"))
+            element["border_width"] = 1.5
+
+    def _apply_visual_frame_styling(self, element: Dict, colors: Dict, style_spec: Dict, state: PosterState):
+        frame_style = style_spec.get("key_visual_frame", "none")
+        if frame_style == "none" or not self._is_key_visual(element, state):
+            return
+        config = load_config()
+        visual_identity = config.get("rendering", {}).get("visual_identity", {})
+        role = visual_identity.get("key_visual_frame_color_role", "contrast")
+        element["frame_color"] = colors.get(role) or colors.get("contrast") or colors.get("theme", "#1E3A8A")
+        base_width = float(visual_identity.get("key_visual_frame_width_pt", 2))
+        element["frame_width_pt"] = base_width if frame_style == "subtle" else base_width + 1
+
+    def _is_key_visual(self, element: Dict, state: PosterState) -> bool:
+        classified = state.get("classified_visuals") or {}
+        key_visual = str(classified.get("key_visual") or "").lower()
+        visual_id = str(element.get("visual_id") or "").lower()
+        if not key_visual or not visual_id:
+            return False
+        key_compact = key_visual.replace("_", "")
+        visual_compact = visual_id.replace("_", "")
+        return (
+            visual_id == key_visual
+            or visual_compact == key_compact
+            or visual_id.endswith(key_visual.split("_")[-1])
+            or key_visual.endswith(visual_id.split("_")[-1])
+        )
 
     def _apply_content_styling(self, element: Dict, colors: Dict, section_keywords: Dict, typo: Dict, emphasis: Dict = None):
         """apply styling to content elements with keyword highlighting"""
@@ -340,4 +381,3 @@ def font_agent_node(state: PosterState) -> Dict[str, Any]:
         "current_agent": result["current_agent"],
         "errors": result["errors"]
     }
-

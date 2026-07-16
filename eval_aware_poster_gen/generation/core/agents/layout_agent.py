@@ -2,6 +2,7 @@
 precise layout generation using css box model
 """
 
+import copy
 import json
 from pathlib import Path
 from typing import Dict, Any, List, Tuple
@@ -105,6 +106,13 @@ class LayoutAgent:
             
             # validate final layout
             validation = self._validate_precise_layout(layout_data, state["poster_width"], state["poster_height"])
+            layout_data, validation = self._apply_style_layout_fallback(
+                state=state,
+                story_board=optimized_story_board,
+                organized_layout=organized_layout,
+                layout_data=layout_data,
+                validation=validation,
+            )
             
             state["design_layout"] = layout_data
             state["final_column_analysis"] = final_column_analysis
@@ -298,6 +306,12 @@ class LayoutAgent:
         title_region_height = effective_height * self.title_height_fraction  # 18% fixed region
         available_height = effective_height - title_region_height  # remaining for sections
         column_width = (poster_width - 2 * self.poster_margin - 2 * self.column_spacing) / 3
+
+        # Optional visual-identity chrome. It is inserted as a low-priority
+        # element so it cannot move content or cover logos/text.
+        background_band = self._create_background_band(state, poster_width, title_region_height)
+        if background_band:
+            layout_elements.append(background_band)
         
         # add title element (still uses actual measured height, not fixed region height)
         title_element = self._create_title_element(state, poster_width, title_region_height)
@@ -358,13 +372,213 @@ class LayoutAgent:
                 log_agent_info(self.name, f"placed section '{section.get('section_id')}' at y={section_start_y:.2f}, height={section_height:.2f}")
         
         return layout_elements
+
+    def _create_background_band(self, state: PosterState, poster_width: float, title_region_height: float) -> Dict[str, Any] | None:
+        style_spec = state.get("style_spec") or {}
+        if style_spec.get("background_treatment") != "title_band":
+            return None
+        color_scheme = state.get("color_scheme", {}) or {}
+        role = self.config.get("rendering", {}).get("visual_identity", {}).get("title_band_color_role", "mono_light")
+        color = color_scheme.get(role) or color_scheme.get("mono_light") or "#F1F5F9"
+        return {
+            "type": "background_band",
+            "x": 0,
+            "y": 0,
+            "width": poster_width,
+            "height": self.poster_margin + title_region_height - 0.15,
+            "color": color,
+            "priority": 0.0,
+        }
+
+    def _apply_style_layout_fallback(
+        self,
+        state: PosterState,
+        story_board: Dict,
+        organized_layout: Dict,
+        layout_data: List[Dict],
+        validation: Dict[str, Any],
+    ) -> Tuple[List[Dict], Dict[str, Any]]:
+        """Downgrade high-chrome section-title variants if they harm layout."""
+        if validation.get("valid", False):
+            return layout_data, validation
+        issues = validation.get("issues", [])
+        has_overflow = any("overflows" in str(issue).lower() for issue in issues)
+        style_spec = state.get("style_spec") or {}
+        variant = style_spec.get("section_title_variant")
+        if not has_overflow or variant not in {"full_bar", "boxed"}:
+            return layout_data, validation
+
+        log_agent_warning(self.name, f"style variant '{variant}' caused layout overflow; trying underline fallback")
+        original_title_design = copy.deepcopy(state.get("section_title_design"))
+        self._set_section_title_variant(
+            state,
+            "underline",
+            "Automatically downgraded to underline to preserve layout health.",
+        )
+
+        fallback_layout = self._create_precise_layout(
+            story_board=story_board,
+            optimized_layout=organized_layout,
+            state=state,
+        )
+        fallback_validation = self._validate_precise_layout(fallback_layout, state["poster_width"], state["poster_height"])
+
+        report = state.get("style_distinctness_report") or {}
+        events = list(report.get("fallback_events", []))
+        fallback_accepted = fallback_validation.get("valid") or len(fallback_validation.get("issues", [])) <= len(issues)
+        events.append({
+            "reason": "layout_variant_downgrade",
+            "from": variant,
+            "to": "underline",
+            "original_issue_count": len(issues),
+            "fallback_issue_count": len(fallback_validation.get("issues", [])),
+            "accepted": bool(fallback_accepted),
+        })
+        report["fallback_events"] = events
+        state["style_distinctness_report"] = report
+
+        if fallback_accepted:
+            self._save_style_fallback_outputs(state)
+            log_agent_success(self.name, "accepted underline style fallback for layout safety")
+            return fallback_layout, fallback_validation
+        log_agent_warning(self.name, "underline style fallback did not improve layout; keeping original style layout")
+        state["style_spec"] = style_spec
+        if original_title_design is not None:
+            state["section_title_design"] = original_title_design
+        self._save_style_fallback_outputs(state)
+        return layout_data, validation
+
+    def _set_section_title_variant(self, state: PosterState, variant: str, rationale: str = ""):
+        """Update section-title variant and its dependent foreground colors together.
+
+        SectionTitleDesigner chooses white text for ``full_bar``/``boxed``. If
+        layout later downgrades those variants to ``underline``, keeping the old
+        foreground color makes headings disappear on the page. Treat the variant
+        and title foreground color as one state transition.
+        """
+        style_spec = dict(state.get("style_spec") or {})
+        style_spec["section_title_variant"] = variant
+        state["style_spec"] = style_spec
+
+        title_design = state.get("section_title_design", {}).get("section_title_design")
+        if not isinstance(title_design, dict):
+            return
+
+        title_design["selected_template"] = variant
+        if rationale:
+            title_design["design_rationale"] = rationale
+
+        palette = title_design.get("color_palette", {}) or {}
+        if variant in {"full_bar", "boxed"}:
+            title_color = palette.get("background_color", "#FFFFFF")
+        else:
+            title_color = palette.get("title_text_color", "#000000")
+
+        for app in title_design.get("section_applications", []) or []:
+            title_styling = app.setdefault("title_styling", {})
+            title_styling["color"] = title_color
+
+    def _save_style_fallback_outputs(self, state: PosterState):
+        output_dir = Path(state["output_dir"]) / "content"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        with open(output_dir / "style_spec.json", "w", encoding="utf-8") as f:
+            json.dump(state.get("style_spec", {}), f, indent=2)
+        with open(output_dir / "style_distinctness_report.json", "w", encoding="utf-8") as f:
+            json.dump(state.get("style_distinctness_report", {}), f, indent=2)
+    
+    def _header_layout_config(self) -> Dict[str, Any]:
+        return self.config.get("rendering", {}).get("header_layout", {}) or {}
+
+    def _header_variant(self) -> str:
+        return self._header_layout_config().get("variant", "classic_right_logos")
+
+    def _logo_aspect_ratios(self, state: PosterState) -> Dict[str, float]:
+        from PIL import Image
+
+        ratios = {
+            "conf_logo": self.layout_constants["default_logo_aspect_ratio"],
+            "aff_logo": self.layout_constants["default_logo_aspect_ratio"],
+        }
+        if state.get("logo_path") and Path(state["logo_path"]).exists():
+            with Image.open(state["logo_path"]) as img:
+                ratios["conf_logo"] = img.size[0] / img.size[1]
+        if state.get("aff_logo_path") and Path(state["aff_logo_path"]).exists():
+            with Image.open(state["aff_logo_path"]) as img:
+                ratios["aff_logo"] = img.size[0] / img.size[1]
+        return ratios
+
+    def _logo_dimensions(self, state: PosterState, poster_width: float, title_region_height: float) -> Dict[str, Dict[str, float]]:
+        """Calculate consistent header logo boxes for title and logo placement."""
+        present = []
+        if state.get("logo_path"):
+            present.append("conf_logo")
+        if state.get("aff_logo_path"):
+            present.append("aff_logo")
+        if not present:
+            return {}
+
+        ratios = self._logo_aspect_ratios(state)
+        column_width = (poster_width - 2 * self.poster_margin - 2 * self.column_spacing) / 3
+        total_ratio = max(0.1, sum(ratios[key] for key in present))
+        logo_height = (column_width - 1) / total_ratio
+        max_logo_height = max(0.1, title_region_height - self.column_spacing)
+        logo_height = min(logo_height, max_logo_height)
+
+        logo_layout = self.config.get("rendering", {}).get("logo_layout", {})
+        header_layout = self._header_layout_config()
+        size_scale = float(header_layout.get("logo_size_scale", logo_layout.get("size_scale", 1.0)))
+        size_scale = min(max(size_scale, 0.1), 1.0)
+        logo_height *= size_scale
+
+        return {
+            key: {
+                "width": logo_height * ratios[key],
+                "height": logo_height,
+            }
+            for key in present
+        }
+
+    def _classic_title_box(self, poster_width: float, title_height: float) -> Dict[str, Any]:
+        column_width = (poster_width - 2 * self.poster_margin - 2 * self.column_spacing) / 3
+        title_width = 2 * column_width + self.column_spacing
+        return {
+            "x": self.poster_margin,
+            "y": self.poster_margin,
+            "width": title_width,
+            "height": title_height - 1.0,
+            "alignment": "left",
+        }
+
+    def _split_logos_title_box(self, state: PosterState, poster_width: float, title_height: float) -> Dict[str, Any]:
+        """Title centered between split left/right logos for non-classic profiles."""
+        header_layout = self._header_layout_config()
+        dimensions = self._logo_dimensions(state, poster_width, title_height)
+        gap = float(header_layout.get("title_logo_gap", 0.8))
+        min_width_fraction = float(header_layout.get("min_title_width_fraction", 0.48))
+
+        left = self.poster_margin
+        right = poster_width - self.poster_margin
+        if "aff_logo" in dimensions:
+            left += dimensions["aff_logo"]["width"] + gap
+        if "conf_logo" in dimensions:
+            right -= dimensions["conf_logo"]["width"] + gap
+
+        if right - left < poster_width * min_width_fraction:
+            log_agent_warning(self.name, "split header title box too narrow; falling back to classic title geometry")
+            return self._classic_title_box(poster_width, title_height)
+
+        title_y_offset = float(header_layout.get("title_y_offset", 0.05))
+        title_height_adjust = float(header_layout.get("title_height_trim", 0.7))
+        return {
+            "x": left,
+            "y": self.poster_margin + title_y_offset,
+            "width": right - left,
+            "height": max(0.5, title_height - title_height_adjust),
+            "alignment": header_layout.get("title_alignment", "center"),
+        }
     
     def _create_title_element(self, state: PosterState, poster_width: float, title_height: float) -> Dict:
         """create title element with exact positioning"""
-        # calculate 2/3 width (2 columns + 1 margin width)
-        column_width = (poster_width - 2 * self.poster_margin - 2 * self.column_spacing) / 3
-        title_width = 2 * column_width + self.column_spacing  # 2 columns + 1 spacing
-        
         # extract title and authors from narrative content
         narrative = state.get("narrative_content", {})
         meta = narrative.get("meta", {})
@@ -372,16 +586,24 @@ class LayoutAgent:
         authors = meta.get("authors", state.get('authors', 'Authors'))
 
         typo = self._typo(state)
+        if self._header_variant() == "split_logos_center_title":
+            title_box = self._split_logos_title_box(state, poster_width, title_height)
+        else:
+            title_box = self._classic_title_box(poster_width, title_height)
+
         return {
             "type": "title",
-            "x": self.poster_margin,
-            "y": self.poster_margin,
-            "width": title_width,
-            "height": title_height - 1.0,
+            "x": title_box["x"],
+            "y": title_box["y"],
+            "width": title_box["width"],
+            "height": title_box["height"],
             "content": f"{poster_title}\n{authors}",
             "font_family": typo["fonts"].get("title", self.title_font_family),
+            "author_font_family": typo["fonts"].get("authors", self.authors_font_family),
             "font_size": typo["sizes"].get("title", 100),
             "author_font_size": typo["sizes"].get("authors", 72),
+            "alignment": title_box.get("alignment", "left"),
+            "header_variant": self._header_variant(),
             "priority": 1.0
         }
     
@@ -389,59 +611,81 @@ class LayoutAgent:
         """create logo elements with exact positioning"""
         elements = []
 
-        # get aspect ratio of logos
-        from PIL import Image
-        conf_logo_aspect_ratio = self.layout_constants["default_logo_aspect_ratio"]
-        aff_logo_aspect_ratio = self.layout_constants["default_logo_aspect_ratio"]
-        if state.get("logo_path") and Path(state["logo_path"]).exists():
-            with Image.open(state["logo_path"]) as img:
-                conf_logo_aspect_ratio = img.size[0] / img.size[1]
-        if state.get("aff_logo_path") and Path(state["aff_logo_path"]).exists():
-            with Image.open(state["aff_logo_path"]) as img:
-                aff_logo_aspect_ratio = img.size[0] / img.size[1]
+        dimensions = self._logo_dimensions(state, poster_width, title_region_height)
+        if not dimensions:
+            return elements
 
-        # calculate logo heights based on fit in 1/3 of poster width, then
-        # cap by the title region so logos cannot overlap body columns.
-        column_width = (poster_width - 2 * self.poster_margin - 2 * self.column_spacing) / 3
-        logo_height = (column_width - 1) / (conf_logo_aspect_ratio + aff_logo_aspect_ratio)
-        max_logo_height = max(0.1, title_region_height - self.column_spacing)
-        logo_height = min(logo_height, max_logo_height)
-        # optional shrink from config logo_layout.size_scale
-        logo_layout = self.config.get("rendering", {}).get("logo_layout", {})
-        size_scale = float(logo_layout.get("size_scale", 1.0))
-        size_scale = min(max(size_scale, 0.1), 1.0)
-        logo_height *= size_scale
-        # widths based on aspect ratios
-        conf_logo_width = logo_height * conf_logo_aspect_ratio
-        aff_logo_width = logo_height * aff_logo_aspect_ratio
+        header_layout = self._header_layout_config()
+        if self._header_variant() == "split_logos_center_title":
+            y_offset = float(header_layout.get("logo_y_offset", 0.0))
+            align = header_layout.get("logo_vertical_align", "center")
+
+            def _logo_y(logo_height: float) -> float:
+                if align == "top":
+                    return self.poster_margin + y_offset
+                return self.poster_margin + max(0.0, (title_region_height - logo_height) / 2) + y_offset
+
+            if state.get("aff_logo_path") and "aff_logo" in dimensions:
+                aff = dimensions["aff_logo"]
+                elements.append({
+                    "type": "aff_logo",
+                    "x": self.poster_margin,
+                    "y": _logo_y(aff["height"]),
+                    "width": aff["width"],
+                    "height": aff["height"],
+                    "priority": 0.9
+                })
+
+            if state.get("logo_path") and "conf_logo" in dimensions:
+                conf = dimensions["conf_logo"]
+                elements.append({
+                    "type": "conf_logo",
+                    "x": poster_width - self.poster_margin - conf["width"],
+                    "y": _logo_y(conf["height"]),
+                    "width": conf["width"],
+                    "height": conf["height"],
+                    "priority": 0.9
+                })
+
+            return elements
 
         # place both logos on the configured side; conference logo outboard,
         # affiliation logo inboard (next to it).
+        logo_layout = self.config.get("rendering", {}).get("logo_layout", {})
+        pair_gap = float(logo_layout.get("pair_gap", 1.0))
         side = logo_layout.get("side", "top_right")
         if side == "top_left":
             conf_logo_x = self.poster_margin
-            aff_logo_x = conf_logo_x + conf_logo_width + 1.0
+            aff_logo_x = conf_logo_x + dimensions.get("conf_logo", {}).get("width", 0.0) + pair_gap
         else:  # top_right (default)
-            conf_logo_x = poster_width - self.poster_margin - conf_logo_width
-            aff_logo_x = conf_logo_x - 1.0 - aff_logo_width
+            conf_logo_width = dimensions.get("conf_logo", {}).get("width", 0.0)
+            aff_logo_width = dimensions.get("aff_logo", {}).get("width", 0.0)
+            if state.get("logo_path"):
+                conf_logo_x = poster_width - self.poster_margin - conf_logo_width
+                aff_logo_x = conf_logo_x - pair_gap - aff_logo_width
+            else:
+                aff_logo_x = poster_width - self.poster_margin - aff_logo_width
+                conf_logo_x = aff_logo_x
 
-        if state.get("aff_logo_path"):
+        if state.get("aff_logo_path") and "aff_logo" in dimensions:
+            aff = dimensions["aff_logo"]
             elements.append({
                 "type": "aff_logo", 
                 "x": aff_logo_x,
                 "y": self.poster_margin,
-                "width": aff_logo_width,
-                "height": logo_height,
+                "width": aff["width"],
+                "height": aff["height"],
                 "priority": 0.9
             })
         
-        if state.get("logo_path"):
+        if state.get("logo_path") and "conf_logo" in dimensions:
+            conf = dimensions["conf_logo"]
             elements.append({
                 "type": "conf_logo",
                 "x": conf_logo_x,
                 "y": self.poster_margin,
-                "width": conf_logo_width,
-                "height": logo_height,
+                "width": conf["width"],
+                "height": conf["height"],
                 "priority": 0.9
             })
         
@@ -650,7 +894,11 @@ class LayoutAgent:
         valid = True
         
         # check for overflow
+        decorative_types = {"background_band", "section_container", "title_accent_block", "title_accent_line"}
+
         for element in layout_data:
+            if element.get("type") == "background_band":
+                continue
             right_edge = element["x"] + element["width"]
             bottom_edge = element["y"] + element["height"]
             
@@ -663,8 +911,9 @@ class LayoutAgent:
                 valid = False
         
         # check for overlaps (simplified check)
-        for i, elem1 in enumerate(layout_data):
-            for j, elem2 in enumerate(layout_data[i+1:], i+1):
+        checkable_layout = [element for element in layout_data if element.get("type") not in decorative_types]
+        for i, elem1 in enumerate(checkable_layout):
+            for j, elem2 in enumerate(checkable_layout[i+1:], i+1):
                 if self._elements_overlap(elem1, elem2):
                     issues.append(f"Elements {elem1.get('id', 'unknown')} and {elem2.get('id', 'unknown')} overlap")
                     valid = False
@@ -871,5 +1120,3 @@ def layout_agent_node(state: PosterState) -> Dict[str, Any]:
         "current_agent": result["current_agent"],
         "errors": result["errors"]
     }
-
-
