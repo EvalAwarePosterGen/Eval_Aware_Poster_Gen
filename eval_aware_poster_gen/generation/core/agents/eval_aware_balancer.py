@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -367,10 +368,24 @@ class EvalAwareBalancerAgent:
         return story_board
 
     def _trim_bullet(self, text: str, max_words: int) -> str:
-        if word_count(text) <= max_words:
-            return text
+        dangling_words = {
+            "and", "or", "but", "with", "within", "without", "to", "for",
+            "of", "in", "on", "at", "by", "from", "as", "using", "than",
+            "while", "through", "under", "over",
+        }
         words = (text or "").split()
-        return " ".join(words[:max(6, max_words)]).rstrip(" ,;:")
+        if (
+            word_count(text) <= max_words
+            and not (words and words[-1].strip(" ,;:()[]{}\"'").lower() in dangling_words)
+        ):
+            return text
+        kept = words[:max(6, max_words)]
+        while kept and kept[-1].strip(" ,;:()[]{}\"'").lower() in dangling_words:
+            kept.pop()
+        result = " ".join(kept).rstrip(" ,;:")
+        if result and not re.search(r"[.!?]\)?[\"']?$", result):
+            result += "."
+        return result
 
     def _layout_health(self, metrics: Dict[str, Any]) -> float:
         return float(metrics.get("layout", {}).get("layout_health", 0.0))

@@ -159,7 +159,7 @@ class PosterRepairAgent:
             therefore = narrative.get("therefore") or narrative.get("Therefore") or ""
             if not therefore:
                 return {}
-            takeaway = self._trim_bullet(f"• **Takeaway:** {therefore}", self.max_words_per_bullet)
+            takeaway = self._make_takeaway_text(therefore, suggestion)
             if takeaway in bullets:
                 return {}
             proposal.update({
@@ -289,7 +289,7 @@ class PosterRepairAgent:
         therefore = narrative.get("therefore") or narrative.get("Therefore") or ""
         if not therefore:
             return {}
-        takeaway = self._trim_bullet(f"• **Takeaway:** {therefore}", self.max_words_per_bullet)
+        takeaway = self._make_takeaway_text(therefore, suggestion)
         if takeaway in bullets:
             return {}
         bullets.append(takeaway)
@@ -349,7 +349,7 @@ class PosterRepairAgent:
         return story_board
 
     def _trim_bullet(self, text: str, max_words: int) -> str:
-        if word_count(text) <= max_words:
+        if word_count(text) <= max_words and not self._ends_with_dangling_terminal(text):
             return text
         bullet_prefix = ""
         stripped = text.strip()
@@ -364,7 +364,89 @@ class PosterRepairAgent:
             label = match.group(1) + " "
             stripped = match.group(2)
         keep = max(6, max_words - word_count(label))
-        return f"{bullet_prefix}{label}{' '.join(stripped.split()[:keep]).rstrip(' ,;:')}"
+        return f"{bullet_prefix}{label}{self._trim_fragment(stripped, keep)}"
+
+    def _make_takeaway_text(self, therefore: str, suggestion: Dict[str, Any]) -> str:
+        """Create a short, complete takeaway without chopping evidence mid-sentence."""
+        sentence = self._select_takeaway_sentence(therefore, suggestion)
+        return self._trim_bullet(f"• **Takeaway:** {sentence}", self.max_words_per_bullet)
+
+    def _select_takeaway_sentence(self, text: str, suggestion: Dict[str, Any]) -> str:
+        clean = re.sub(r"\s+", " ", text or "").strip()
+        if not clean:
+            return clean
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", clean) if s.strip()]
+        if not sentences:
+            return clean
+
+        rationale = " ".join([
+            str(suggestion.get("rationale", "")),
+            str(suggestion.get("section_id", "")),
+            str(suggestion.get("action", "")),
+        ]).lower()
+        keywords = {
+            token
+            for token in re.findall(r"[a-z0-9_]+", rationale)
+            if len(token) > 3
+        }
+        if any(token in rationale for token in ("resource", "budget", "constraint", "cost")):
+            keywords.update({"budget", "resource", "constraint", "cost", "outreach", "adaptive", "adapts"})
+        if any(token in rationale for token in ("result", "gain", "outperform", "baseline")):
+            keywords.update({"outperform", "baseline", "more", "found", "budget"})
+
+        def score(sentence: str) -> tuple[float, int]:
+            tokens = set(re.findall(r"[a-z0-9_]+", sentence.lower()))
+            overlap = len(tokens & keywords)
+            fits = word_count(f"• **Takeaway:** {sentence}") <= self.max_words_per_bullet
+            return (overlap + (1.0 if fits else 0.0), -word_count(sentence))
+
+        return max(sentences, key=score)
+
+    def _trim_fragment(self, text: str, max_words: int) -> str:
+        """Trim a text fragment to a word budget while preserving a usable sentence."""
+        clean = re.sub(r"\s+", " ", text or "").strip()
+        if word_count(clean) <= max_words and not self._ends_with_dangling_terminal(clean):
+            return clean
+
+        words = clean.split()
+        best_end = 0
+        running = 0
+        for index, token in enumerate(words):
+            running += word_count(token)
+            if running > max_words:
+                break
+            if re.search(r"[.!?]\)?[\"']?$", token):
+                best_end = index + 1
+        if best_end >= 6:
+            return " ".join(words[:best_end]).strip()
+
+        kept = []
+        running = 0
+        for token in words:
+            token_words = word_count(token)
+            if running + token_words > max_words:
+                break
+            kept.append(token)
+            running += token_words
+        while kept and self._is_dangling_terminal(kept[-1]):
+            kept.pop()
+        result = " ".join(kept).rstrip(" ,;:")
+        if result and not re.search(r"[.!?]\)?[\"']?$", result):
+            result += "."
+        return result
+
+    @staticmethod
+    def _ends_with_dangling_terminal(text: str) -> bool:
+        words = (text or "").split()
+        return bool(words) and PosterRepairAgent._is_dangling_terminal(words[-1])
+
+    @staticmethod
+    def _is_dangling_terminal(token: str) -> bool:
+        return token.strip(" ,;:()[]{}\"'").lower() in {
+            "and", "or", "but", "with", "within", "without", "to", "for",
+            "of", "in", "on", "at", "by", "from", "as", "using", "than",
+            "while", "through", "under", "over",
+        }
 
     def _save_outputs(self, state: PosterState):
         output_dir = Path(state["output_dir"]) / "content"

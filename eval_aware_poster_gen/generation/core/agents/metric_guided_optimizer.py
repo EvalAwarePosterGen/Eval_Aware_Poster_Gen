@@ -975,7 +975,19 @@ class MetricGuidedLayoutOptimizer:
         return None
 
     def _trim_bullet(self, text: str, max_words: int) -> str:
-        if word_count(text) <= max_words:
+        dangling_words = {
+            "and", "or", "but", "with", "within", "without", "to", "for",
+            "of", "in", "on", "at", "by", "from", "as", "using", "than",
+            "while", "through", "under", "over",
+        }
+        original_words = (text or "").split()
+        if (
+            word_count(text) <= max_words
+            and not (
+                original_words
+                and original_words[-1].strip(" ,;:()[]{}\"'").lower() in dangling_words
+            )
+        ):
             return text
         bullet_prefix = ""
         stripped = text.strip()
@@ -993,7 +1005,12 @@ class MetricGuidedLayoutOptimizer:
 
         words = stripped.split()
         keep = max(6, max_words - word_count(bold_label))
-        trimmed = " ".join(words[:keep]).rstrip(" ,;:")
+        kept = words[:keep]
+        while kept and kept[-1].strip(" ,;:()[]{}\"'").lower() in dangling_words:
+            kept.pop()
+        trimmed = " ".join(kept).rstrip(" ,;:")
+        if trimmed and not re.search(r"[.!?]\)?[\"']?$", trimmed):
+            trimmed += "."
         return f"{bullet_prefix}{bold_label}{trimmed}"
 
     def _safe_label(self, label: str) -> str:
