@@ -1,0 +1,31 @@
+posters_dir: data/generated_posters/eapg_10_eval_optimizer_r3/eval_aware
+eval_assets_dir: data/eval_assets/eapg_local_10_v1
+output_dir: data/eval_results/eapg_10_eval_optimizer_r3
+poster:
+  width: 54
+  height: 36
+metrics:
+  internal: true
+  style_distinctness: true
+  vlm: true
+  paper2poster_qa: true
+  p2p_checklist: true
+  clip: false
+  ppl: false
+models:
+  vlm_judge: gpt-4.1-2025-04-14
+  qa_judge: gpt-4.1
+  checklist_judge: gpt-4.1-2025-04-14
+workers:
+  api: 4
+paper_ids:
+  - "001"
+  - "002"
+  - "003"
+  - "004"
+  - "005"
+  - "006"
+  - "007"
+  - "008"
+  - "009"
+  - "010"

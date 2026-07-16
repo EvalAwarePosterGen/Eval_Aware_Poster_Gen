@@ -1,0 +1,33 @@
+# Ten-paper eval run using the current optimizer-tuned EAPG profile.
+input_dataset: data/datasets/eapg_local_10
+output_dir: data/generated_posters/eapg_10_eval_optimizer_r3
+method: eval_aware
+poster_config: configs/styles/eapg_modern_optimizer_r3.yaml
+models:
+  text: gpt-4.1-2025-04-14
+  vision: gpt-4.1-2025-04-14
+poster:
+  width: 54
+  height: 36
+options:
+  disable_metric_optimizer: false
+  disable_reader_critic: false
+  disable_repair: false
+  disable_llm_reader_critic: false
+  disable_reader_personas: false
+  disable_qa_grounding: false
+  disable_stylist: false
+  disable_goal_conditioning: false
+  reader_goals_oracle_path: null
+  disable_generation_vlm: false
+paper_ids:
+  - "001"
+  - "002"
+  - "003"
+  - "004"
+  - "005"
+  - "006"
+  - "007"
+  - "008"
+  - "009"
+  - "010"

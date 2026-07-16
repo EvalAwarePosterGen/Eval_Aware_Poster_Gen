@@ -121,6 +121,22 @@ def _image_message(poster_png: Path, text: str) -> str:
     ])
 
 
+def _poster_png_path(paper_dir: Path) -> Path | None:
+    """Resolve a poster preview image from generated output conventions."""
+    preferred = [
+        paper_dir / "poster.png",
+        paper_dir / f"{paper_dir.name}.png",
+    ]
+    for candidate in preferred:
+        if candidate.exists():
+            return candidate
+    candidates = sorted(
+        path for path in paper_dir.glob("*.png")
+        if not path.name.startswith(".")
+    )
+    return candidates[0] if candidates else None
+
+
 def _vlm_report(paper_dir: Path, model_name: str, skip_existing: bool) -> Dict[str, Any]:
     from eval_aware_poster_gen.utils.langgraph_utils import LangGraphAgent, extract_json, load_prompt
 
@@ -129,8 +145,8 @@ def _vlm_report(paper_dir: Path, model_name: str, skip_existing: bool) -> Dict[s
     if skip_existing and report_path.exists():
         report = read_json(report_path, default={}) or {}
         return _flatten("internal.vlm", report.get("visual_scores", {}))
-    poster_png = paper_dir / "poster.png"
-    if not poster_png.exists():
+    poster_png = _poster_png_path(paper_dir)
+    if not poster_png:
         return {"internal.vlm.status": "missing_poster_png"}
     metric_scores = read_json(content_dir / "metric_scores.json", default={}) or {}
     reader_critic_report = read_json(content_dir / "reader_critic_report.json", default={}) or {}
@@ -153,8 +169,8 @@ def _qa_eval(paper_dir: Path, asset_dir: Path, model_name: str) -> Dict[str, Any
 
     qa = read_json(asset_dir / "qa.json", default={}) or {}
     questions = qa.get("questions") or qa.get("qa") or []
-    poster_png = paper_dir / "poster.png"
-    if not questions or not poster_png.exists():
+    poster_png = _poster_png_path(paper_dir)
+    if not questions or not poster_png:
         return {"paper2poster.qa.status": "unavailable"}
     prompt = f"""
 Grade whether the poster answers each question.
@@ -174,8 +190,8 @@ def _checklist_eval(paper_dir: Path, asset_dir: Path, model_name: str) -> Dict[s
     from eval_aware_poster_gen.utils.langgraph_utils import LangGraphAgent, extract_json
 
     checklist_path = asset_dir / "checklist.yaml"
-    poster_png = paper_dir / "poster.png"
-    if not checklist_path.exists() or not poster_png.exists():
+    poster_png = _poster_png_path(paper_dir)
+    if not checklist_path.exists() or not poster_png:
         return {"p2p.status": "unavailable"}
     with open(checklist_path, "r", encoding="utf-8") as f:
         checklist = yaml.safe_load(f) or {}
