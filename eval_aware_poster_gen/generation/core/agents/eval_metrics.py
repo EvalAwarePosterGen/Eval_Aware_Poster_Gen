@@ -145,8 +145,17 @@ class PosterMetricEvaluator:
         min_util = min(utilization_values) if utilization_values else 0.0
         overflow_penalty = min(1.0, len(overflow_elements) * 0.25 + len(overlap_pairs) * 0.25)
         balance_penalty = clamp((max_util - min_util) / 0.8)
-        target_penalty = sum(abs(value - 0.9) for value in utilization_values) / max(len(utilization_values), 1)
-        layout_health = clamp(1.0 - overflow_penalty - 0.35 * balance_penalty - 0.35 * target_penalty)
+        layout_health_config = self.eval_config.get("layout_health", {})
+        target_utilization = float(layout_health_config.get("target_column_utilization", 0.9))
+        balance_weight = float(layout_health_config.get("balance_penalty_weight", 0.35))
+        target_weight = float(layout_health_config.get("target_penalty_weight", 0.35))
+        target_penalty = sum(abs(value - target_utilization) for value in utilization_values) / max(len(utilization_values), 1)
+        layout_health = clamp(
+            1.0
+            - overflow_penalty
+            - balance_weight * balance_penalty
+            - target_weight * target_penalty
+        )
 
         return {
             "layout_health": round(layout_health, 4),

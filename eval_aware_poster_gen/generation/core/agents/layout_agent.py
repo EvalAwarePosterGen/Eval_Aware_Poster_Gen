@@ -722,7 +722,7 @@ class LayoutAgent:
             visual_width = column_width - (2 * visual_padding)
             final_visual_width, final_visual_height, scale_factor = self._calculate_visual_height(visual_id, visual_width, state, available_height)
             requested_scale = float(visual_asset.get("scale_factor", visual_asset.get("scale", 1.0)))
-            if requested_scale < 1.0:
+            if requested_scale > 0 and requested_scale != 1.0:
                 final_visual_width *= requested_scale
                 final_visual_height *= requested_scale
                 scale_factor *= requested_scale
@@ -1028,7 +1028,7 @@ class LayoutAgent:
                 visual_width = column_width - (2 * visual_padding)
                 final_visual_width, final_visual_height, scale_factor = self._calculate_visual_height(visual_id, visual_width, state, available_height)
                 requested_scale = float(visual.get("scale_factor", visual.get("scale", 1.0)))
-                if requested_scale < 1.0:
+                if requested_scale > 0 and requested_scale != 1.0:
                     final_visual_height *= requested_scale
                 # use the already-scaled height for section sizing (no double scaling)
                 total_height += final_visual_height + 0.3  # visual margin

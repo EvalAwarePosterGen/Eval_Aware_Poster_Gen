@@ -59,6 +59,22 @@ class MetricGuidedLayoutOptimizer:
         self.compression_min_whitespace = optimizer_config.get(
             "compression_min_whitespace", 0.30
         )
+        self.allow_visual_fill = optimizer_config.get("allow_visual_fill", True)
+        self.visual_fill_min_whitespace = optimizer_config.get(
+            "visual_fill_min_whitespace", 0.34
+        )
+        self.visual_fill_max_assets_per_section = int(
+            optimizer_config.get("visual_fill_max_assets_per_section", 2)
+        )
+        self.prevent_visual_shrink_underfilled = optimizer_config.get(
+            "prevent_visual_shrink_underfilled", True
+        )
+        self.visual_underfill_target_fraction = float(
+            optimizer_config.get("visual_underfill_target_fraction", 0.70)
+        )
+        self.max_visual_area_drop_underfilled = float(
+            optimizer_config.get("max_visual_area_drop_underfilled", 0.002)
+        )
         self.evaluator = PosterMetricEvaluator()
         self.layout_agent = LayoutAgent()
         # Track source content volume for anti-collapse gate.
@@ -260,7 +276,8 @@ class MetricGuidedLayoutOptimizer:
 
         candidates.extend(self._candidate_single_section_moves(story_board))
         candidates.extend(self._candidate_pairwise_swaps(story_board))
-        candidates.extend(self._candidate_visual_scales(story_board))
+        candidates.extend(self._candidate_add_unused_visuals(story_board, metrics, state))
+        candidates.extend(self._candidate_visual_scales(story_board, metrics))
 
         # Compression candidates are only generated when there is genuine
         # overcrowding — prevents the optimizer from trimming text in
@@ -546,10 +563,167 @@ class MetricGuidedLayoutOptimizer:
                 )
         return candidates
 
+    def _candidate_add_unused_visuals(
+        self,
+        story_board: Dict[str, Any],
+        metrics: Dict[str, Any],
+        state: PosterState,
+    ) -> List[Dict[str, Any]]:
+        if not self.allow_visual_fill:
+            return []
+
+        design = metrics.get("design", {}) if metrics else {}
+        whitespace = float(design.get("whitespace_ratio", 0.0))
+        visual_ratio = float(design.get("visual_area_ratio", 0.0))
+        target_visual = float(self.eval_config.get("target_visual_area_ratio", 0.40))
+        if whitespace < self.visual_fill_min_whitespace or visual_ratio >= target_visual:
+            return []
+
+        used = {
+            visual.get("visual_id")
+            for section in self._sections(story_board)
+            for visual in section.get("visual_assets", [])
+            if visual.get("visual_id")
+        }
+        candidates = []
+        for visual_id, role in self._unused_visual_fill_order(state, used):
+            target_sections = self._visual_fill_target_sections(story_board, role)
+            for section in target_sections:
+                section_id = section.get("section_id", "unknown")
+                if len(section.get("visual_assets", [])) >= self.visual_fill_max_assets_per_section:
+                    continue
+                candidate = copy.deepcopy(story_board)
+                target = self._find_section(candidate, section_id)
+                if not target:
+                    continue
+                target.setdefault("visual_assets", []).append({
+                    "visual_id": visual_id,
+                    "visual_purpose": self._visual_fill_purpose(role),
+                    "placement_rationale": (
+                        "Added by metric optimizer to use an available, classified "
+                        "paper visual when the poster is underfilled."
+                    ),
+                    "optimizer_added": True,
+                    "visual_role": role,
+                })
+                target["optimizer_note"] = f"added_unused_visual_{visual_id}_for_fill"
+                candidates.append({
+                    "name": f"add_visual_{visual_id}_to_{section_id}",
+                    "action": {
+                        "type": "add_visual",
+                        "section_id": section_id,
+                        "visual_id": visual_id,
+                        "visual_role": role,
+                    },
+                    "story_board": candidate,
+                })
+        return candidates
+
+    def _unused_visual_fill_order(
+        self, state: PosterState, used: set
+    ) -> List[Tuple[str, str]]:
+        classified = state.get("classified_visuals") or {}
+        ordered_roles = [
+            "main_results",
+            "comparative_results",
+            "method_workflow",
+            "problem_illustration",
+            "supporting",
+        ]
+        pairs: List[Tuple[str, str]] = []
+        for role in ordered_roles:
+            for visual_id in classified.get(role, []) or []:
+                if visual_id and visual_id not in used:
+                    pairs.append((visual_id, role))
+        # Include any valid assets omitted by the classifier, after classified
+        # assets, so visual fill stays evidence-first but robust.
+        valid_ids = [f"figure_{key}" for key in (state.get("images") or {}).keys()]
+        valid_ids.extend(f"table_{key}" for key in (state.get("tables") or {}).keys())
+        seen = {visual_id for visual_id, _ in pairs} | set(used)
+        for visual_id in valid_ids:
+            if visual_id not in seen:
+                fallback_role = "main_results" if visual_id.startswith("table_") else "supporting"
+                pairs.append((visual_id, fallback_role))
+        return pairs
+
+    def _visual_fill_target_sections(
+        self, story_board: Dict[str, Any], role: str
+    ) -> List[Dict[str, Any]]:
+        sections = self._sections(story_board)
+
+        def text(section: Dict[str, Any]) -> str:
+            return " ".join([
+                str(section.get("section_title", "")),
+                str(section.get("content_type", "")),
+                str(section.get("column_assignment", "")),
+                str(section.get("section_id", "")),
+            ]).lower()
+
+        if role in {"main_results", "comparative_results"}:
+            preferred = [
+                section for section in sections
+                if (
+                    section.get("column_assignment") == "right"
+                    or "result" in text(section)
+                    or "performance" in text(section)
+                    or "comparison" in text(section)
+                    or "analysis" in text(section)
+                )
+            ]
+        elif role in {"method_workflow", "key_visual"}:
+            preferred = [
+                section for section in sections
+                if (
+                    section.get("column_assignment") == "middle"
+                    or "method" in text(section)
+                    or "approach" in text(section)
+                    or "work" in text(section)
+                )
+            ]
+        elif role == "problem_illustration":
+            preferred = [
+                section for section in sections
+                if (
+                    section.get("column_assignment") == "left"
+                    or "problem" in text(section)
+                    or "motivation" in text(section)
+                    or "related" in text(section)
+                )
+            ]
+        else:
+            preferred = sections
+
+        preferred.sort(
+            key=lambda section: (
+                len(section.get("visual_assets", [])),
+                0 if section.get("column_assignment") in {"right", "middle"} else 1,
+                section.get("section_id", ""),
+            )
+        )
+        return preferred
+
+    @staticmethod
+    def _visual_fill_purpose(role: str) -> str:
+        return {
+            "main_results": "Additional result evidence to improve visual coverage and reduce unused space.",
+            "comparative_results": "Comparative result evidence to clarify robustness or ablation findings.",
+            "method_workflow": "Additional method/workflow evidence to support the technical explanation.",
+            "problem_illustration": "Additional context visual to support the problem framing.",
+        }.get(role, "Additional paper visual selected to improve evidence coverage.")
+
     def _candidate_visual_scales(
-        self, story_board: Dict[str, Any]
+        self, story_board: Dict[str, Any], metrics: Dict[str, Any]
     ) -> List[Dict[str, Any]]:
         candidates = []
+        design = metrics.get("design", {}) if metrics else {}
+        target_visual = float(self.eval_config.get("target_visual_area_ratio", 0.40))
+        visual_ratio = float(design.get("visual_area_ratio", 0.0))
+        allow_downscale = (
+            not self.prevent_visual_shrink_underfilled
+            or visual_ratio >= target_visual * self.visual_underfill_target_fraction
+        )
+        if not allow_downscale:
+            return candidates
         for section in self._sections(story_board):
             section_id = section.get("section_id", "unknown")
             visuals = section.get("visual_assets", [])
@@ -725,6 +899,18 @@ class MetricGuidedLayoutOptimizer:
             > self.max_reader_drop
         ):
             return False, "reader_coverage_drop"
+
+        if self.prevent_visual_shrink_underfilled:
+            current_design = current.get("design", {})
+            candidate_design = candidate.get("design", {})
+            target_visual = float(self.eval_config.get("target_visual_area_ratio", 0.40))
+            current_visual = float(current_design.get("visual_area_ratio", 0.0))
+            candidate_visual = float(candidate_design.get("visual_area_ratio", 0.0))
+            if (
+                current_visual < target_visual * self.visual_underfill_target_fraction
+                and candidate_visual < current_visual - self.max_visual_area_drop_underfilled
+            ):
+                return False, "visual_area_drop_on_underfilled_poster"
 
         # Anti-collapse gate: total word count must not drop below threshold.
         if self._source_word_count > 0 and candidate_story is not None:

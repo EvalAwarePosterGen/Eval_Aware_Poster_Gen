@@ -60,6 +60,10 @@ eval_aware:
   target_text_area_ratio: 0.26
   target_visual_area_ratio: 0.38
   target_whitespace_ratio: 0.36
+  layout_health:
+    target_column_utilization: 0.88
+    balance_penalty_weight: 0.18
+    target_penalty_weight: 0.55
   score_weights:
     content_fidelity: 0.28
     paperquiz_coverage: 0.22
@@ -68,6 +72,14 @@ eval_aware:
     aesthetic_proxy: 0.17
   optimizer:
     min_improvement: 0.002
+    proxy_candidate_budget: 60
+    exact_candidate_budget: 20
+    allow_visual_fill: true
+    visual_fill_min_whitespace: 0.34
+    visual_fill_max_assets_per_section: 2
+    prevent_visual_shrink_underfilled: true
+    visual_underfill_target_fraction: 0.78
+    max_visual_area_drop_underfilled: 0.001
     min_word_retention: 0.94
     min_bullet_retention: 0.90
     min_section_bullet_retention: 0.80
