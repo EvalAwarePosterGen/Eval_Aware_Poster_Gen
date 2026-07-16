@@ -48,7 +48,7 @@ temp/
 *.zip
 *.pptx
 *.pdf
-*.txt
+
 # Keep the small bundled example dataset, including its PDFs.
 !data/datasets/eapg_local_10/
 !data/datasets/eapg_local_10/**
