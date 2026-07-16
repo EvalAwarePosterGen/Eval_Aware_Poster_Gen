@@ -103,6 +103,7 @@ class StoryBoardCurator:
                 response = agent.step(prompt)
                 
                 story_board = extract_json(response.content)
+                story_board = self._repair_key_visual_placement(story_board, classified_visuals)
                 
                 if self._validate_story_board(story_board, classified_visuals, visual_context):
                     log_agent_success(self.name, f"successfully created story board on attempt {attempt + 1}")
@@ -116,6 +117,145 @@ class StoryBoardCurator:
                     raise ValueError("failed to create story board after multiple attempts")
 
         raise ValueError("failed to create story board")
+
+    def _repair_key_visual_placement(self, story_board: Dict, classified_visuals: Dict = None) -> Dict:
+        """Enforce the key-visual placement contract before hard validation.
+
+        The prompt already requires the parser-selected key visual to anchor the
+        middle/top section. In practice, LLM plans sometimes select the correct
+        visual but place it in the wrong column. Rejecting the whole storyboard
+        loses otherwise valid content and can fail low-asset papers. This
+        deterministic repair preserves the selected content while enforcing the
+        pipeline's visual hierarchy.
+        """
+        if not isinstance(story_board, dict) or not isinstance(classified_visuals, dict):
+            return story_board
+
+        key_visual = classified_visuals.get("key_visual")
+        if not key_visual:
+            return story_board
+
+        scp = story_board.get("spatial_content_plan")
+        if not isinstance(scp, dict):
+            return story_board
+
+        sections = scp.get("sections")
+        if not isinstance(sections, list) or not sections:
+            return story_board
+
+        key_occurrences = []
+        middle_top_section = None
+
+        for section in sections:
+            if not isinstance(section, dict):
+                continue
+
+            if (
+                section.get("column_assignment") == "middle"
+                and section.get("vertical_priority") == "top"
+                and middle_top_section is None
+            ):
+                middle_top_section = section
+
+            visual_assets = section.get("visual_assets") or []
+            if not isinstance(visual_assets, list):
+                continue
+
+            for visual in visual_assets:
+                if isinstance(visual, dict) and visual.get("visual_id") == key_visual:
+                    key_occurrences.append((section, visual))
+
+        if len(key_occurrences) == 1:
+            only_section, only_visual = key_occurrences[0]
+            if (
+                only_section.get("column_assignment") == "middle"
+                and only_section.get("vertical_priority") == "top"
+            ):
+                only_visual["is_key_visual"] = True
+                return story_board
+
+        key_section = None
+        key_visual_asset = None
+        for section, visual in key_occurrences:
+            if section.get("column_assignment") == "middle" and section.get("vertical_priority") == "top":
+                key_section = section
+                key_visual_asset = dict(visual)
+                break
+
+        if key_section is None and key_occurrences:
+            key_section, key_visual_asset = key_occurrences[0]
+            key_visual_asset = dict(key_visual_asset)
+
+        if key_visual_asset is None:
+            key_visual_asset = {
+                "visual_id": key_visual,
+                "visual_purpose": "Key visual selected by parser/classifier",
+                "placement_rationale": "Inserted deterministically to satisfy key-visual middle/top contract",
+            }
+
+        key_visual_asset["is_key_visual"] = True
+
+        for section in sections:
+            if not isinstance(section, dict):
+                continue
+            visual_assets = section.get("visual_assets")
+            if not isinstance(visual_assets, list):
+                continue
+            section["visual_assets"] = [
+                visual
+                for visual in visual_assets
+                if not (isinstance(visual, dict) and visual.get("visual_id") == key_visual)
+            ]
+
+        if (
+            key_section
+            and key_section.get("column_assignment") == "middle"
+            and key_section.get("vertical_priority") == "top"
+        ):
+            key_section.setdefault("visual_assets", []).insert(0, key_visual_asset)
+            if len(key_occurrences) > 1:
+                log_agent_warning(
+                    self.name,
+                    f"repaired duplicate key_visual placement: kept '{key_visual}' only in section '{key_section.get('section_id')}'",
+                )
+            return story_board
+
+        if middle_top_section is None:
+            middle_top_section = next(
+                (section for section in sections if isinstance(section, dict) and section.get("column_assignment") == "middle"),
+                sections[0],
+            )
+
+        if key_section is not None:
+            original_column = key_section.get("column_assignment")
+            original_priority = key_section.get("vertical_priority")
+
+            if middle_top_section is not key_section:
+                middle_top_section["column_assignment"] = original_column
+                middle_top_section["vertical_priority"] = original_priority
+
+            key_section["column_assignment"] = "middle"
+            key_section["vertical_priority"] = "top"
+            key_section.setdefault("visual_assets", []).insert(0, key_visual_asset)
+            log_agent_warning(
+                self.name,
+                f"repaired key_visual placement: moved section '{key_section.get('section_id')}' to middle/top",
+            )
+            return story_board
+
+        visual_assets = middle_top_section.get("visual_assets")
+        if not isinstance(visual_assets, list):
+            visual_assets = []
+            middle_top_section["visual_assets"] = visual_assets
+
+        visual_assets.insert(0, key_visual_asset)
+        middle_top_section["column_assignment"] = "middle"
+        middle_top_section["vertical_priority"] = "top"
+        log_agent_warning(
+            self.name,
+            f"repaired missing key_visual placement: inserted '{key_visual}' into section '{middle_top_section.get('section_id')}'",
+        )
+        return story_board
 
     def _validate_story_board(self, story_board: Dict, classified_visuals: Dict = None, visual_context: Dict = None) -> bool:
         """validate story board structure and constraints"""
