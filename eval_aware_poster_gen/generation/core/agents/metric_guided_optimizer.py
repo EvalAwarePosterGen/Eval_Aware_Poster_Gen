@@ -84,6 +84,21 @@ class MetricGuidedLayoutOptimizer:
         self.enable_visual_scales = optimizer_config.get(
             "enable_visual_scales", True
         )
+        self.enable_trim_dense_text = optimizer_config.get(
+            "enable_trim_dense_text", True
+        )
+        self.enable_balance_columns = optimizer_config.get(
+            "enable_balance_columns", True
+        )
+        self.enable_promote_reader_path = optimizer_config.get(
+            "enable_promote_reader_path", True
+        )
+        self.enable_visual_coverage = optimizer_config.get(
+            "enable_visual_coverage", True
+        )
+        self.enable_low_priority_compression = optimizer_config.get(
+            "enable_low_priority_compression", True
+        )
         self.evaluator = PosterMetricEvaluator()
         self.layout_agent = LayoutAgent()
         # Track source content volume for anti-collapse gate.
@@ -272,12 +287,15 @@ class MetricGuidedLayoutOptimizer:
         state: PosterState,
     ) -> List[Dict[str, Any]]:
         candidates: List[Dict[str, Any]] = []
-        builders = [
-            self._candidate_trim_dense_text,
-            self._candidate_balance_columns,
-            self._candidate_promote_reader_path,
-            self._candidate_visual_coverage,
-        ]
+        builders = []
+        if self.enable_trim_dense_text:
+            builders.append(self._candidate_trim_dense_text)
+        if self.enable_balance_columns:
+            builders.append(self._candidate_balance_columns)
+        if self.enable_promote_reader_path:
+            builders.append(self._candidate_promote_reader_path)
+        if self.enable_visual_coverage:
+            builders.append(self._candidate_visual_coverage)
         for builder in builders:
             result = builder(story_board, metrics, state)
             if result:
@@ -299,7 +317,10 @@ class MetricGuidedLayoutOptimizer:
         max_util = max(util_values) if util_values else 0.0
         design = metrics.get("design", {})
         whitespace = design.get("whitespace_ratio", 0.5)
-        if max_util > self.compression_max_util or whitespace < self.compression_min_whitespace:
+        if (
+            self.enable_low_priority_compression
+            and (max_util > self.compression_max_util or whitespace < self.compression_min_whitespace)
+        ):
             candidates.extend(
                 self._candidate_low_priority_compression(story_board)
             )
