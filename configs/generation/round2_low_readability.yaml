@@ -2,9 +2,9 @@
 # Purpose: Test whether lowering readability weight (0.15→0.05) and raising
 # layout_health (0.20→0.32) prevents text collapse and bottom whitespace.
 input_dataset: data/datasets/eapg_local_10
-output_dir: data/generated_posters/round2_low_readability
+output_dir: data/generated_posters/optimizer_tuning_round2_low_readability
 method: eval_aware
-poster_config: configs/styles/eapg_modern.yaml  # weights overridden in poster_config.yaml
+poster_config: configs/styles/eapg_modern_optimizer_r2.yaml
 models:
   text: gpt-4.1-2025-04-14
   vision: gpt-4.1-2025-04-14

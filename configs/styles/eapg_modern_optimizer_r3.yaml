@@ -1,0 +1,73 @@
+# EAPG modern profile + optimizer round 3 weights.
+# Intent: keep readability from dominating, preserve content volume, and reduce
+# large blank regions by weighting layout/aesthetic balance more strongly.
+
+style_profile:
+  id: eapg_modern_optimizer_r3
+  baseline_avoidance: true
+  default_style_spec:
+    profile_id: eapg_modern_optimizer_r3
+    fonts:
+      title: Georgia
+      authors: Calibri
+      section_title: Verdana
+      body_text: Calibri
+    font_sizes:
+      title: 96
+      authors: 56
+      section_title: 48
+      body_text: 39
+    section_title_variant: full_bar
+    background_treatment: title_band
+    key_visual_frame: subtle
+    section_container_style: tinted_critical
+    emphasis:
+      highlight_role: mono_dark
+      aggressiveness: medium
+
+typography:
+  fonts:
+    title: Georgia
+    authors: Calibri
+    section_title: Verdana
+    body_text: Calibri
+  sizes:
+    title: 96
+    authors: 56
+    section_title: 48
+    body_text: 39
+    min_font_size: 36
+
+stylist:
+  enabled: true
+  allowed_fonts: ["Georgia", "Calibri", "Verdana", "Garamond", "Times New Roman", "Arial"]
+  default_section_title_variant: full_bar
+
+rendering:
+  header_layout:
+    variant: split_logos_center_title
+    title_alignment: center
+    title_logo_gap: 0.8
+    logo_vertical_align: center
+    logo_size_scale: 0.86
+    min_title_width_fraction: 0.48
+  visual_identity:
+    title_band_color_role: mono_light
+    key_visual_frame_color_role: contrast
+    key_visual_frame_width_pt: 2
+
+eval_aware:
+  target_text_area_ratio: 0.26
+  target_visual_area_ratio: 0.38
+  target_whitespace_ratio: 0.36
+  score_weights:
+    content_fidelity: 0.28
+    paperquiz_coverage: 0.22
+    layout_health: 0.30
+    readability: 0.03
+    aesthetic_proxy: 0.17
+  optimizer:
+    min_improvement: 0.002
+    min_word_retention: 0.94
+    min_bullet_retention: 0.90
+    min_section_bullet_retention: 0.80

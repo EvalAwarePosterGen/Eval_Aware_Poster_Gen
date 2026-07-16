@@ -1,7 +1,7 @@
 # Round 1: Baseline experiment
 # Purpose: Capture current-state poster with original weights to compare against.
 input_dataset: data/datasets/eapg_local_10
-output_dir: data/generated_posters/round1_baseline
+output_dir: data/generated_posters/optimizer_tuning_round1_baseline
 method: eval_aware
 poster_config: configs/styles/eapg_modern.yaml
 models:
