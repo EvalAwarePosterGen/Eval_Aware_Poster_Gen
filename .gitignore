@@ -36,6 +36,7 @@ tmp/
 temp/
 /scripts/*
 !/scripts/setup_env.sh
+!/scripts/run_optimizer_experiments.sh
 /__pycache__/
 
 # Large binary/model artifacts are ignored by default.
