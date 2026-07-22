@@ -1,0 +1,106 @@
+\begin{thebibliography}{14}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Huang et~al.(2025)Huang, Chen, Zhang, Li, Fang, Yang, Li, Shang, Xu,
+  Hao, Shao, and Wang}]{huang2025deepresearch}
+Huang, Y.; Chen, Y.; Zhang, H.; Li, K.; Fang, M.; Yang, L.; Li, X.; Shang, L.;
+  Xu, S.; Hao, J.; Shao, K.; and Wang, J. 2025.
+\newblock Deep Research Agents: A Systematic Examination and Roadmap.
+\newblock \emph{arXiv preprint arXiv:2506.18096}.
+
+\bibitem[{Inoue et~al.(2023)Inoue, Kikuchi, Simo-Serra, Otani, and
+  Yamaguchi}]{inoue2023layoutdm}
+Inoue, N.; Kikuchi, K.; Simo-Serra, E.; Otani, M.; and Yamaguchi, K. 2023.
+\newblock {LayoutDM}: Discrete Diffusion Model for Controllable Layout
+  Generation.
+\newblock \emph{arXiv preprint arXiv:2303.08137}.
+
+\bibitem[{Kikuchi et~al.(2021)Kikuchi, Simo-Serra, Otani, and
+  Yamaguchi}]{kikuchi2021constrained}
+Kikuchi, K.; Simo-Serra, E.; Otani, M.; and Yamaguchi, K. 2021.
+\newblock Constrained Graphic Layout Generation via Latent Optimization.
+\newblock \emph{arXiv preprint arXiv:2108.00871}.
+
+\bibitem[{Li et~al.(2019)Li, Yang, Hertzmann, Zhang, and Xu}]{li2019layoutgan}
+Li, J.; Yang, J.; Hertzmann, A.; Zhang, J.; and Xu, T. 2019.
+\newblock {LayoutGAN}: Generating Graphic Layouts with Wireframe
+  Discriminators.
+\newblock \emph{arXiv preprint arXiv:1901.06767}.
+
+\bibitem[{Li et~al.(2020)Li, Yang, Zhang, Liu, Wang, and Xu}]{li2020attribute}
+Li, J.; Yang, J.; Zhang, J.; Liu, C.; Wang, C.; and Xu, T. 2020.
+\newblock Attribute-Conditioned Layout {GAN} for Automatic Graphic Design.
+\newblock \emph{arXiv preprint arXiv:2009.05284}.
+
+\bibitem[{Liu et~al.(2023)Liu, Yu, Zhang, Xu, Lei, Lai, Gu, Ding, Men, Yang,
+  Zhang, Deng, Zeng, Du, Zhang, Shen, Zhang, Su, Sun, Huang, Dong, and
+  Tang}]{liu2023agentbench}
+Liu, X.; Yu, H.; Zhang, H.; Xu, Y.; Lei, X.; Lai, H.; Gu, Y.; Ding, H.; Men,
+  K.; Yang, K.; Zhang, S.; Deng, X.; Zeng, A.; Du, Z.; Zhang, C.; Shen, S.;
+  Zhang, T.; Su, Y.; Sun, H.; Huang, M.; Dong, Y.; and Tang, J. 2023.
+\newblock {AgentBench}: Evaluating {LLM}s as Agents.
+\newblock \emph{arXiv preprint arXiv:2308.03688}.
+
+\bibitem[{Madaan et~al.(2023)Madaan, Tandon, Gupta, Hallinan, Gao, Wiegreffe,
+  Alon, Dziri, Prabhumoye, Yang, Gupta, Majumder, Hermann, Welleck,
+  Yazdanbakhsh, and Clark}]{madaan2023selfrefine}
+Madaan, A.; Tandon, N.; Gupta, P.; Hallinan, S.; Gao, L.; Wiegreffe, S.; Alon,
+  U.; Dziri, N.; Prabhumoye, S.; Yang, Y.; Gupta, S.; Majumder, B.~P.; Hermann,
+  K.; Welleck, S.; Yazdanbakhsh, A.; and Clark, P. 2023.
+\newblock Self-Refine: Iterative Refinement with Self-Feedback.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36.
+
+\bibitem[{Pang et~al.(2025)Pang, Lin, Jian, He, and
+  Torr}]{pang2025paper2poster}
+Pang, W.; Lin, K.~Q.; Jian, X.; He, X.; and Torr, P. H.~S. 2025.
+\newblock {Paper2Poster}: Towards Multimodal Poster Automation from Scientific
+  Papers.
+\newblock \emph{arXiv preprint arXiv:2505.21497}.
+
+\bibitem[{Qian et~al.(2023)Qian, Liu, Liu, Chen, Dang, Li, Yang, Chen, Su,
+  Cong, Xu, Li, Liu, and Sun}]{qian2023chatdev}
+Qian, C.; Liu, W.; Liu, H.; Chen, N.; Dang, Y.; Li, J.; Yang, C.; Chen, W.; Su,
+  Y.; Cong, X.; Xu, J.; Li, D.; Liu, Z.; and Sun, M. 2023.
+\newblock {ChatDev}: Communicative Agents for Software Development.
+\newblock \emph{arXiv preprint arXiv:2307.07924}.
+
+\bibitem[{Shinn et~al.(2023)Shinn, Cassano, Berman, Gopinath, Narasimhan, and
+  Yao}]{shinn2023reflexion}
+Shinn, N.; Cassano, F.; Berman, E.; Gopinath, A.; Narasimhan, K.; and Yao, S.
+  2023.
+\newblock Reflexion: Language Agents with Verbal Reinforcement Learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36.
+
+\bibitem[{Sun et~al.(2025)Sun, Pan, Yang, Sui, Shi, Cheng, Li, Huang, Zhang,
+  Yang, and Li}]{sun2025p2p}
+Sun, T.; Pan, E.; Yang, Z.; Sui, K.; Shi, J.; Cheng, X.; Li, T.; Huang, W.;
+  Zhang, G.; Yang, J.; and Li, Z. 2025.
+\newblock {P2P}: Automated Paper-to-Poster Generation and Fine-Grained
+  Benchmark.
+\newblock \emph{arXiv preprint arXiv:2505.17104}.
+
+\bibitem[{Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao}]{yao2023react}
+Yao, S.; Zhao, J.; Yu, D.; Du, N.; Shafran, I.; Narasimhan, K.; and Cao, Y.
+  2023.
+\newblock {ReAct}: Synergizing Reasoning and Acting in Language Models.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Zhang et~al.(2025)Zhang, Zhang, Wei, Xu, and
+  You}]{zhang2025postergen}
+Zhang, Z.; Zhang, X.; Wei, J.; Xu, Y.; and You, C. 2025.
+\newblock {PosterGen}: Aesthetic-Aware Paper-to-Poster Generation via
+  Multi-Agent {LLM}s.
+\newblock \emph{arXiv preprint arXiv:2508.17188}.
+
+\bibitem[{Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and Stoica}]{zheng2023judge}
+Zheng, L.; Chiang, W.-L.; Sheng, Y.; Zhuang, S.; Wu, Z.; Zhuang, Y.; Lin, Z.;
+  Li, Z.; Li, D.; Xing, E.~P.; Zhang, H.; Gonzalez, J.~E.; and Stoica, I. 2023.
+\newblock Judging {LLM}-as-a-Judge with {MT-Bench} and Chatbot Arena.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~36.
+
+\end{thebibliography}

@@ -1,0 +1,46 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: EvalAwarePosterGen_AAAI2027_main.aux
+The style file: aaai2027.bst
+Database file #1: references.bib
+You've used 14 entries,
+            2840 wiz_defined-function locations,
+            643 strings with 8274 characters,
+and the built_in function-call counts, 12766 in all, are:
+= -- 791
+> -- 1174
+< -- 3
++ -- 435
+- -- 422
+* -- 1095
+:= -- 2212
+add.period$ -- 56
+call.type$ -- 14
+change.case$ -- 195
+chr.to.int$ -- 15
+cite$ -- 14
+duplicate$ -- 736
+empty$ -- 585
+format.name$ -- 463
+if$ -- 2287
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 211
+newline$ -- 74
+num.names$ -- 56
+pop$ -- 477
+preamble$ -- 1
+purify$ -- 187
+quote$ -- 0
+skip$ -- 326
+stack$ -- 0
+substring$ -- 154
+swap$ -- 422
+text.length$ -- 3
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 126
+warning$ -- 0
+while$ -- 56
+width$ -- 0
+write$ -- 174

@@ -111,18 +111,28 @@ class PosterMetricEvaluator:
     ) -> Dict[str, Any]:
         poster_width = float(state.get("poster_width", 54))
         poster_height = float(state.get("poster_height", 36))
+        body_bottom_limit = self._body_bottom_limit(poster_height)
         overflow_elements = []
         overlap_pairs = []
 
         for element in layout_data:
             right = element.get("x", 0) + element.get("width", 0)
             bottom = element.get("y", 0) + element.get("height", 0)
-            if right > poster_width or bottom > poster_height:
+            enters_bottom_margin = (
+                bottom > body_bottom_limit
+                and element.get("type") not in {"title", "aff_logo", "conf_logo", "background_band"}
+            )
+            if right > poster_width or bottom > poster_height or enters_bottom_margin:
                 overflow_elements.append({
                     "id": element.get("id") or element.get("section_id") or element.get("type", "unknown"),
                     "type": element.get("type", "unknown"),
                     "right": round(right, 3),
                     "bottom": round(bottom, 3),
+                    "reason": (
+                        "poster_bounds"
+                        if right > poster_width or bottom > poster_height
+                        else "bottom_safe_margin"
+                    ),
                 })
 
         decorative_types = {"background_band", "section_container", "title_accent_block", "title_accent_line"}
@@ -166,7 +176,17 @@ class PosterMetricEvaluator:
             "column_utilization": {k: round(v, 4) for k, v in utilization.items()},
             "column_balance_gap": round(max_util - min_util, 4),
             "target_utilization_error": round(target_penalty, 4),
+            "body_bottom_limit": round(body_bottom_limit, 3),
         }
+
+    def _body_bottom_limit(self, poster_height: float) -> float:
+        margin = float(
+            self.config.get("layout_constants", {}).get(
+                "section_bottom_margin",
+                self.config.get("layout", {}).get("poster_margin", 1.0),
+            )
+        )
+        return max(0.1, poster_height - max(0.0, margin))
 
     def _content_metrics(self, sections: List[Dict[str, Any]]) -> Dict[str, Any]:
         if not sections:
@@ -360,7 +380,8 @@ class PosterMetricEvaluator:
         poster_width = float(state.get("poster_width", 54))
         poster_height = float(state.get("poster_height", 36))
         effective_height = poster_height - 2 * margin
-        available_height = effective_height - effective_height * title_fraction
+        title_region_height = effective_height * title_fraction
+        available_height = self._body_bottom_limit(poster_height) - (margin + title_region_height)
         column_width = (poster_width - 2 * margin - 2 * spacing) / 3
         x_positions = {
             "left": margin,

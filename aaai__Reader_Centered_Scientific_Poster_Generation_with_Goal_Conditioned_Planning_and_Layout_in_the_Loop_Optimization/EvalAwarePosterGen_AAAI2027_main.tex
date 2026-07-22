@@ -1,0 +1,991 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+% The serif, sans-serif, and monospaced fonts are loaded automatically by
+% aaai2027.sty (newtxtext, helvet, courier). DO NOT add \usepackage{times},
+% \usepackage{helvet}, \usepackage{courier}, or any other font package.
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+%
+% These are recommended to typeset algorithms but not required. See the subsubsection on algorithms. Remove them if you don't have algorithms in your paper.
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+%
+% These are recommended to typeset listings but not required. See the subsubsection on listing. Remove this block if you don't have listings in your paper.
+\usepackage{newfloat}
+\usepackage{listings}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off} % DO NOT CHANGE THIS
+\lstset{%
+	basicstyle={\footnotesize\ttfamily},% footnotesize acceptable for monospace
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,% show line numbers, remove this entire line if you don't want the numbers.
+	aboveskip=0pt,belowskip=0pt,%
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+
+%
+% Recommended for better-looking tables
+\usepackage{booktabs}
+
+%
+% Keep the \pdfinfo as shown here. There's no need
+% for you to add the /Title and /Author tags.
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+% DISALLOWED PACKAGES
+% \usepackage{authblk} -- This package is specifically forbidden
+% \usepackage{balance} -- This package is specifically forbidden
+% \usepackage{CJK} -- This package is specifically forbidden
+% \usepackage{float} -- This package is specifically forbidden
+% \usepackage{flushend} -- This package is specifically forbidden
+% \usepackage{fullpage} -- This package is specifically forbidden
+% \usepackage{geometry} -- This package is specifically forbidden
+% \usepackage{hyperref} -- This package is specifically forbidden
+% \usepackage{navigator} -- This package is specifically forbidden
+% (or any other package that embeds links such as navigator or hyperref)
+% \usepackage{indentfirst} -- This package is specifically forbidden
+% \usepackage{layout} -- This package is specifically forbidden
+% \usepackage{multicol} -- This package is specifically forbidden
+% \usepackage{nameref} -- This package is specifically forbidden
+% \usepackage{savetrees} -- This package is specifically forbidden
+% \usepackage{setspace} -- This package is specifically forbidden
+% \usepackage{stfloats} -- This package is specifically forbidden
+% \usepackage{tabu} -- This package is specifically forbidden
+% \usepackage{titlesec} -- This package is specifically forbidden
+% \usepackage{tocbibind} -- This package is specifically forbidden
+% \usepackage{ulem} -- This package is specifically forbidden
+% \usepackage{wrapfig} -- This package is specifically forbidden
+% DISALLOWED COMMANDS
+% \nocopyright -- Your paper will not be published if you use this command
+% \addtolength -- This command may not be used
+% \balance -- This command may not be used
+% \baselinestretch -- Your paper will not be published if you use this command
+% \clearpage -- No page breaks of any kind may be used for the final version of your paper
+% \columnsep -- This command may not be used
+% \newpage -- No page breaks of any kind may be used for the final version of your paper
+% \pagebreak -- No page breaks of any kind may be used for the final version of your paper
+% \pagestyle -- This command may not be used
+% \tiny -- This is not an acceptable font size.
+% \vspace{- -- No negative value may be used in proximity of a caption, figure, table, section, subsection, subsubsection, or reference
+% \vskip{- -- No negative value may be used to alter spacing above or below a caption, figure, table, section, subsection, subsubsection, or reference
+
+\setcounter{secnumdepth}{0} %May be changed to 1 or 2 if section numbers are desired.
+
+% Additional packages required by the paper content.
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xspace}
+
+% Paper-specific definitions.
+\lstdefinestyle{promptstyle}{
+  basicstyle=\footnotesize\ttfamily,
+  breaklines=true,
+  columns=fullflexible,
+  showstringspaces=false,
+  tabsize=2,
+  aboveskip=4pt,
+  belowskip=4pt
+}
+
+\newcommand{\ours}{EvalAwarePosterGen\xspace}
+\newcommand{\readergoal}{ReaderGoalPlanner\xspace}
+\newcommand{\readerstate}{ReaderSimulationState\xspace}
+\newcommand{\readercritic}{Multi-Persona Reader Critic\xspace}
+\newcommand{\optimizer}{Metric-Guided Layout Optimizer\xspace}
+\newcommand{\stylist}{StylistAgent\xspace}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{EvalAwarePosterGen: Reader-Centered Scientific Poster Generation with Goal-Conditioned Planning and Layout-in-the-Loop Optimization}
+\author{Anonymous Submission}
+\affiliations{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Scientific poster generation has progressed from direct multimodal generation to modular agent pipelines that parse papers, curate content, arrange layouts, and render editable posters. However, existing systems mainly optimize what can be placed on a canvas, rather than what a reader can recover from the resulting poster. They rarely specify the knowledge a reader should acquire, and they lack a unified representation for measuring whether an individual edit improves communication or merely changes appearance.
+
+We present \ours, a reader-centered and evaluation-aware paper-to-poster agent framework. A \readergoal first extracts a staged question--answer--evidence graph describing what readers should understand after a 5-second skim, a 30-second inspection, and a deep read. A goal-aware Curator maps these goals to storyboard sections, while a post-layout \readerstate agent constructs an explicit chain from reader goal to section, content unit, source evidence, and layout pressure. A multi-persona, QA-grounded Reader Critic then evaluates the poster from the perspectives of domain experts, cross-field researchers, students, and conference reviewers. Finally, a layout-in-the-loop optimizer and repair compiler represent every modification as a bounded edit, instantiate its concrete layout, score it with a unified utility, and accept it only when hard safety constraints are satisfied. A constrained Stylist module provides typography, color, section-title, and logo decisions without compromising renderability.
+
+We additionally unify evaluation protocols from PosterGen, Paper2Poster, and P2P into a single benchmark covering layout health, visual quality, question answering, checklist compliance, source fidelity, and cost. On the current 10-paper benchmark, of which eight papers have paired human-designed posters, \ours improves PosterGen's layout health from 0.833 to 0.886 and readability from 0.926 to 0.956. A paired single-paper pilot further shows that planner conditioning increases storyboard-level reader-goal coverage from 0.571 to 0.857 under the same goal oracle. These results support reader-centered optimization as a promising direction, while larger-scale human studies remain necessary.
+\end{abstract}
+
+% ================================================================
+\section{Introduction}
+% ================================================================
+
+Scientific posters compress a full research paper into a spatial interface that must be understood under severe time and attention constraints. A conference attendee may first glance at a poster for only a few seconds, then spend half a minute deciding whether the work is relevant, and only later inspect technical details or experimental evidence. The quality of a poster therefore depends not only on visual aesthetics or content completeness, but on whether information is selected, prioritized, grounded, and arranged for these distinct reading behaviors.
+
+Recent large language models (LLMs) and vision-language models (VLMs) have enabled agentic paper-to-poster systems. PosterGen \citep{zhang2025postergen}, Paper2Poster \citep{pang2025paper2poster}, and P2P \citep{sun2025p2p} demonstrate that parsing, content curation, layout planning, styling, and rendering can be decomposed into specialized modules. Despite substantial progress, these systems retain a predominantly \emph{producer-centered} view: they ask how to transform a paper into a plausible poster, but do not explicitly ask what a reader should understand from it.
+
+This gap creates two concrete problems. First, poster planning is commonly organized around the source paper's section structure rather than a reader's information needs. A storyboard may include introduction, method, and experiments, yet still fail to make the central problem, mechanism, evidence, or takeaway recoverable within a realistic reading budget. Second, poster edits lack a shared semantic and geometric representation. Moving a section, trimming a bullet, enlarging a figure, or changing a title style may improve one metric while harming evidence coverage, visual balance, or readability. Without a common state and acceptance rule, iterative refinement can become a sequence of locally plausible but globally inconsistent modifications.
+
+We address these problems with \ours, a reader-centered, evaluation-aware poster generation framework. The central design principle is to explicitly model the complete communication chain:
+\begin{equation}
+\begin{aligned}
+\text{reader goal} &\rightarrow \text{poster section}\\
+&\rightarrow \text{content unit} \rightarrow \text{paper evidence}\\
+&\rightarrow \text{layout allocation} \rightarrow \text{reader outcome}.
+\end{aligned}
+\label{eq:communication-chain}
+\end{equation}
+This chain turns the storyboard from a paper-outline representation into an interpretable interface between planning, layout, critique, repair, and evaluation.
+
+Our framework begins with a \readergoal that extracts a global question--answer--evidence graph from the paper. Goals are assigned to three reading stages---\textit{skim}, \textit{understand}, and \textit{deep read}---and prioritized as \textit{must}, \textit{should}, or \textit{nice}. A goal-aware Curator then produces sections that explicitly state which goals they answer and why. After an initial concrete layout is generated, the \readerstate agent annotates each section with source evidence, bullet-level traceability, reader questions, design roles, importance, content units, and a layout-aware budget computed from the actual bounding boxes.
+
+Reader-centered generation also requires reader-centered feedback. We introduce a multi-persona Reader Critic that simulates domain experts, cross-field researchers, students, and conference reviewers at three time scales. The critic is grounded by PaperQuiz-style questions, so its feedback reflects whether the poster can answer paper-specific questions rather than only whether it appears well designed. The resulting repair suggestions do not directly mutate the final poster. Instead, both optimizer actions and critic-driven repairs are compiled into a unified edit representation, instantiated through the Layout Agent, evaluated by the same metric suite, and filtered by hard constraints on overflow, overlap, content fidelity, and reader coverage.
+
+Finally, we construct a unified evaluation benchmark that combines complementary protocols from PosterGen, Paper2Poster, and P2P. This evaluation suite connects deterministic layout diagnostics, image-level VLM judgments, paper-grounded QA, common and paper-specific checklists, reference similarity, and computational cost. The current benchmark contains 10 scientific papers from major computer-vision and machine-learning venues, with eight paired human-designed posters. We regard this release as a pilot benchmark and explicitly separate aggregate results from single-paper diagnostic evidence.
+
+Our main contributions are:
+\begin{itemize}
+    \item \textbf{A unified poster-generation benchmark and evaluation dataset.} We integrate the data requirements and metrics of PosterGen, Paper2Poster, and P2P into one evaluation protocol spanning layout, readability, aesthetics, information fidelity, reader comprehension, checklist compliance, and cost.
+    \item \textbf{A reader-centered poster generation agent.} To our knowledge, \ours is the first paper-to-poster framework that places staged reader goals at the center of content planning and uses multi-persona, QA-grounded reader simulation during iterative refinement.
+    \item \textbf{An interpretable state and edit representation.} We connect reader goals, sections, content units, evidence, and layout budgets, and represent every optimization or repair step as a bounded edit evaluated under a common poster state, utility, and hard-gate interface.
+    \item \textbf{Layout-in-the-loop optimization with safe repair.} Candidate edits are first coarsely ranked, then concretely re-laid out and scored. Only improvements that preserve structural safety, content fidelity, and reader coverage are accepted, with a complete trace retained for analysis.
+\end{itemize}
+
+% ================================================================
+\section{Related Work}
+% ================================================================
+
+\subsection{Agentic Scientific Poster Generation}
+
+Automatic scientific poster generation combines document understanding, content summarization, visual selection, layout generation, and graphic design. PosterGen \citep{zhang2025postergen} introduces a modular agent pipeline that parses scientific papers, curates poster content, plans layouts, and applies visual styling. Paper2Poster \citep{pang2025paper2poster} emphasizes multimodal paper understanding and evaluates generated posters through paper-grounded question answering and image-level judgments. P2P \citep{sun2025p2p} formulates poster evaluation through common and paper-specific checklists, reference-poster comparison, and learned human-score prediction.
+
+These systems establish strong foundations for paper parsing, storyboard construction, layout generation, and evaluation. Our work builds directly on these components, but changes the planning objective. Instead of treating the paper outline as the implicit target, we explicitly construct reader goals and require storyboard sections to justify which goals they answer. We further connect this semantic planning layer to concrete layout budgets and reader simulations.
+
+\subsection{Agents as Evaluators and Critics}
+
+LLM agents are increasingly used not only as generators but also as evaluators. Critique-and-revision methods such as Reflexion \citep{shinn2023reflexion} and Self-Refine \citep{madaan2023selfrefine} improve outputs through iterative feedback, while LLM-as-a-judge methods provide scalable evaluation signals \citep{zheng2023judge}. Similar evaluator roles appear in deep-research agents, coding agents, and planning systems \citep{huang2025deepresearch,liu2023agentbench,qian2023chatdev,yao2023react}.
+
+A generic evaluator, however, does not automatically reflect the communication objective of a scientific poster. We specialize the evaluator along two axes. First, the Reader Critic simulates multiple reader personas and time budgets. Second, it is grounded by paper-specific QA items and by a source-traceable storyboard, which limits unsupported aesthetic feedback and makes repair suggestions auditable.
+
+\subsection{Constrained Layout Generation and Optimization}
+
+Graphic layout generation represents visual elements through geometric and semantic attributes. LayoutGAN models relations between 2D elements and emphasizes alignment and non-overlap \citep{li2019layoutgan}. Attribute-conditioned Layout GAN adds controllable element attributes such as position, area, aspect ratio, and reading order \citep{li2020attribute}. LayoutDM uses discrete diffusion for controllable layout synthesis \citep{inoue2023layoutdm}, while constrained latent optimization incorporates alignment, overlap avoidance, and user-specified relations as explicit constraints \citep{kikuchi2021constrained}.
+
+These works motivate two choices in \ours. First, a storyboard edit must be evaluated after it is converted into a real geometric layout; storyboard-level proxies alone cannot reveal overflow, overlap, or column imbalance. Second, poster optimization should separate hard constraints from soft objectives. We therefore reject structurally unsafe candidates before comparing their overall utility.
+
+% ================================================================
+\section{Method}
+% ================================================================
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.98\textwidth]{figures/framework.pdf}
+    \caption{Overview of \ours. The Parser extracts structured paper content and visual assets. The \readergoal constructs staged reader goals, and the goal-aware Curator maps them into a storyboard. The Layout Agent produces an initial concrete layout, after which the \readerstate agent links goals, content units, source evidence, and layout pressure. The \optimizer searches over bounded edits using proxy screening and exact layout simulation. The \readercritic evaluates multiple reader personas and PaperQuiz items; a layout-safe Repair compiler applies only feasible suggestions. A constrained Stylist and Renderer produce the final editable poster. Every accepted change is recorded in a unified edit trace.}
+    \label{fig:framework}
+\end{figure*}
+
+\subsection{Problem Formulation}
+
+Given a scientific paper $P$, conference and affiliation assets $A$, and a poster canvas specification $C$, the system produces an editable poster $Y$ together with an optimization trace $\mathcal{T}$. We seek a poster that enables readers to recover the central problem, method, evidence, and takeaway while preserving scientific fidelity and visual quality.
+
+We represent generation step $t$ with a poster state
+\begin{equation}
+X_t = (G, S_t, L_t, R_t, V_t, H_t),
+\label{eq:poster-state}
+\end{equation}
+where $G$ is the global reader-goal graph, $S_t$ is the storyboard, $L_t$ is the concrete layout JSON, $R_t$ contains reader-state annotations and critic reports, $V_t$ is the style and visual specification, and $H_t$ is the edit history.
+
+Every modification is represented by a bounded edit
+\begin{equation}
+a_t = (\mathrm{op},\mathrm{target},\mathrm{parameters},\mathrm{preconditions}),
+\label{eq:edit-action}
+\end{equation}
+where \textit{op} may be move, swap, trim, scale, compress, emphasize, add-takeaway, or reduce-visual. Applying an edit yields a candidate state $X'_t=\mathcal{F}(X_t,a_t)$. Crucially, $\mathcal{F}$ includes a real Layout Agent call rather than only a symbolic storyboard change.
+
+The candidate is accepted only if it passes hard constraints $\mathcal{H}$ and improves a common utility $U$:
+\begin{equation}
+X_{t+1}=
+\begin{cases}
+X'_t, & \mathcal{H}(X_t,X'_t)=1 \text{ and } U(X'_t)-U(X_t)\geq\delta,\\
+X_t, & \text{otherwise}.
+\end{cases}
+\label{eq:acceptance}
+\end{equation}
+This state--edit--evaluation interface is shared by deterministic optimization and critic-driven repair, providing a unified representation of the effect of every modification.
+
+\subsection{Pipeline Overview}
+
+The complete conceptual pipeline is
+\begin{equation}
+\begin{aligned}
+P &\rightarrow \text{Parser} \rightarrow \text{Goal Planner}
+\rightarrow \text{Curator} \\
+&\rightarrow \text{Layout} \rightarrow \text{Reader State}
+\rightarrow \text{Optimizer} \\
+&\rightarrow \text{Reader Critic/Repair}
+\rightarrow \text{Stylist} \rightarrow \text{Renderer}.
+\end{aligned}
+\end{equation}
+
+The implementation computes color and style specifications early enough for the downstream layout, font, and rendering modules to consume them, while Figure~\ref{fig:framework} groups these operations conceptually as visual realization. All intermediate artifacts are serialized as JSON, including reader goals, storyboard annotations, metric reports, optimizer traces, critic reports, style specifications, and final layout files.
+
+\subsection{Reader Goal Planning}
+\label{sec:reader-goal-planner}
+
+\paragraph{Global question--answer--evidence graph.}
+A conventional Curator typically receives the paper and generates a poster outline. In contrast, the \readergoal first asks: \emph{What should a reader understand after seeing this poster?} It outputs a set of reader goals
+\begin{equation}
+G=\{g_j\}_{j=1}^{m},\qquad
+g_j=(r_j,q_j,a_j,p_j,E_j,V_j),
+\label{eq:reader-goal}
+\end{equation}
+where $r_j\in\{\text{skim}_{5s},\text{understand}_{30s},\text{deep}\}$ is the reading stage, $q_j$ is a reader question, $a_j$ is the expected answer, $p_j\in\{\text{must},\text{should},\text{nice}\}$ is the priority, $E_j$ is source evidence, and $V_j$ lists required visuals.
+
+The planner therefore creates a staged question--answer--evidence (Q--A--E) graph rather than a flat list of topics. In the current implementation, deterministic checks verify schema validity, stage coverage, evidence links, visual references, and poster suitability. Invalid identifiers are removed before the goals are passed downstream.
+
+\paragraph{Goal-aware storyboard planning.}
+The Curator receives both the parsed paper and $G$. Each storyboard section $s_i$ includes
+\begin{equation}
+\begin{aligned}
+(&\texttt{answers\_reader\_goals},\\
+ &\texttt{goal\_coverage\_role},\\
+ &\texttt{reader\_goal\_rationale},\\
+ &\texttt{why\_this\_section\_matters}).
+\end{aligned}
+\end{equation}
+The prompt explicitly forbids binding a goal merely because a section is topically related. A low-value background section may answer no reader goal. This design reduces over-annotation and makes the storyboard's communication function explicit.
+
+Let $C_{ij}\in\{0,1\}$ denote whether section $s_i$ substantively answers goal $g_j$. We define weighted storyboard goal coverage as
+\begin{equation}
+\mathrm{Coverage}(S,G)=
+\frac{\sum_{j=1}^{m}\omega(p_j)\max_i C_{ij}}
+{\sum_{j=1}^{m}\omega(p_j)},
+\label{eq:goal-coverage}
+\end{equation}
+where $\omega(\text{must})>\omega(\text{should})>\omega(\text{nice})$. Must-goal coverage is reported separately to ensure that gains do not come from replacing essential goals with optional ones.
+
+\paragraph{Fair planner-conditioning ablation.}
+To isolate the planner's effect on content selection, we compare two paired conditions. In \textit{with planner conditioning}, the Curator observes $G$. In \textit{without planner conditioning}, the Curator does not see $G$, but the same $G$ is retained as an oracle for evaluation. Thus, the coverage denominator, source paper, model, and goal set are identical, and the no-planner condition does not invoke an additional planner call.
+
+\subsection{Layout-Aware Reader Simulation State}
+\label{sec:reader-state}
+
+The initial Layout Agent converts the raw storyboard into a concrete layout JSON with bounding boxes and column analysis. The \readerstate agent runs \emph{after} this step, allowing it to annotate actual spatial pressure rather than infer importance from content alone.
+
+For section $s_i$, the reader simulation state is
+\begin{equation}
+Z_i=(C_i,E_i,B_i,Q_i,D_i,W_i,\Lambda_i,U_i,\kappa_i),
+\label{eq:reader-state}
+\end{equation}
+where:
+\begin{itemize}
+    \item $C_i$ is the set of reader goals explicitly answered by the section;
+    \item $E_i$ is section-level source evidence from paper text, figures, tables, or captions;
+    \item $B_i$ links individual bullets to evidence items and records direct or inherited grounding;
+    \item $Q_i$ is the reader question the section is designed to answer;
+    \item $D_i\in\{\text{problem},\text{method},\text{result},\text{impact},\text{context}\}$ is its communication role;
+    \item $W_i\in[0,1]$ is an importance score and corresponding discrete importance level;
+    \item $\Lambda_i$ is a layout-aware budget;
+    \item $U_i$ is a set of bullet- or visual-level content units;
+    \item $\kappa_i$ is annotation confidence.
+\end{itemize}
+
+The layout budget contains the observed bounding box, poster-area ratio, text word count, estimated text capacity, visual count, visual-area ratio, layout pressure, overflow risk, target column, and movement permissions. A representative schema is:
+\begin{lstlisting}[style=promptstyle]
+{
+  "bbox": [x, y, width, height],
+  "area_ratio": 0.12,
+  "text_word_count": 58,
+  "estimated_text_capacity": 75,
+  "visual_count": 1,
+  "visual_area_ratio": 0.35,
+  "layout_pressure": "low | medium | high",
+  "overflow_risk": false,
+  "allow_cross_column_move": false
+}
+\end{lstlisting}
+
+The addition of $U_i$ creates the trace
+\begin{equation}
+\begin{aligned}
+\text{goal} &\rightarrow \text{section} \rightarrow \text{content unit}\\
+&\rightarrow \text{evidence} \rightarrow \text{layout pressure},
+\end{aligned}
+\end{equation}
+which supports bullet-level debugging and allows repair operations to target a specific communication failure.
+
+\paragraph{Deterministic validation and self-critique.}
+A deterministic validator removes invalid goal, evidence, and visual IDs; enforces exactly one top-importance section; prevents sections without evidence from claiming must-goal coverage; and prunes meaningless goal links from low-importance sections. When goal conditioning is disabled, the validator does not restore goal links, preserving ablation fairness.
+
+Without an additional LLM call, the module also reports schema validity, evidence grounding, reader-goal alignment, layout feasibility, an overall self-critique score, and a list of missing goals or malformed annotations. These diagnostics are used for case analysis rather than as optimization targets.
+
+\subsection{Layout-in-the-Loop Metric-Guided Optimizer}
+\label{sec:optimizer}
+
+The \optimizer performs bounded local search over the annotated storyboard. Its purpose is not to maximize a proxy score at any cost, but to improve the concretely rendered layout without degrading scientific fidelity, reader coverage, overflow safety, or overlap safety.
+
+\paragraph{Exact current-state baseline.}
+At the start of optimization, the current storyboard is passed through the Layout Agent in final-layout mode. The resulting layout and column analysis define the reference state for all candidate comparisons. This avoids comparing a symbolic candidate against stale or non-equivalent geometry.
+
+\paragraph{Candidate actions.}
+Each round generates candidate actions from eight families:
+\begin{itemize}
+    \item \texttt{trim\_dense\_text}: trim bullets according to section-specific word and bullet budgets;
+    \item \texttt{balance\_columns}: move or compress low-risk sections in overloaded columns;
+    \item \texttt{promote\_reader\_path}: align problem, method, result, and impact roles with a legible reading path;
+    \item \texttt{visual\_coverage}: redistribute movable visuals so that each column has meaningful visual evidence;
+    \item \texttt{move\_section}: enumerate valid single-section movements;
+    \item \texttt{swap\_sections}: exchange compatible sections across positions or columns;
+    \item \texttt{scale\_visuals}: adjust visual allocations within allowed bounds;
+    \item \texttt{compress\_low\_priority\_text}: reduce low-value text while preserving high-priority evidence.
+\end{itemize}
+High-importance or key-visual sections obey role targets and movement permissions in $\Lambda_i$.
+
+\paragraph{Proxy screening.}
+Because every exact candidate invokes the Layout Agent, we first rank candidates with a lightweight proxy:
+\begin{equation}
+\widetilde U(X)=U_{\mathrm{proxy}}(X)
+-0.05\,\mathrm{Gap}_{\mathrm{col}}(X)
+-0.03\,\mathrm{Err}_{0.9}(X),
+\label{eq:proxy-score}
+\end{equation}
+where $\mathrm{Gap}_{\mathrm{col}}$ is the estimated column-load gap and $\mathrm{Err}_{0.9}$ is target-utilization error. Only a configurable budget of top proxy candidates enters exact simulation. The proxy affects computational cost, not final acceptance.
+
+\paragraph{Exact layout simulation and unified utility.}
+For each retained candidate, the optimizer copies the full state, applies the storyboard edit, calls the Layout Agent, and evaluates the resulting concrete layout. The main internal utility is
+\begin{equation}
+\begin{aligned}
+U(X)={}&0.25F_{\mathrm{content}}(X)
++0.25F_{\mathrm{reader}}(X)\\
+&+0.20F_{\mathrm{layout}}(X)
++0.15F_{\mathrm{read}}(X)\\
+&+0.15F_{\mathrm{aesthetic}}(X).
+\end{aligned}
+\label{eq:utility}
+\end{equation}
+with configurable weights.
+
+Content fidelity combines section evidence coverage and bullet traceability:
+\begin{equation}
+\begin{aligned}
+F_{\mathrm{content}}={}&
+0.55\frac{N_{\mathrm{evidence\ sections}}}{N_{\mathrm{sections}}}\\
+&+0.45\frac{N_{\mathrm{traceable\ bullets}}}{N_{\mathrm{bullets}}}.
+\end{aligned}
+\label{eq:content-fidelity}
+\end{equation}
+Reader coverage combines role coverage, high-importance reader questions, and key-visual visibility:
+\begin{equation}
+\begin{aligned}
+F_{\mathrm{reader}}={}&0.55F_{\mathrm{role}}
++0.25F_{\mathrm{question}}\\
+&+0.20F_{\mathrm{keyvis}}.
+\end{aligned}
+\label{eq:reader-coverage}
+\end{equation}
+Layout health is
+\begin{equation}
+\begin{aligned}
+F_{\mathrm{layout}}=\operatorname{clamp}\big(&1-P_{\mathrm{overflow}}
+-0.35P_{\mathrm{balance}}\\
+&-0.35P_{\mathrm{target}}\big),
+\end{aligned}
+\label{eq:layout-health}
+\end{equation}
+where
+\begin{align}
+P_{\mathrm{overflow}}&=\min\left(1,0.25N_{\mathrm{overflow}}+0.25N_{\mathrm{overlap}}\right),\\
+P_{\mathrm{balance}}&=\operatorname{clamp}\left(\frac{u_{\max}-u_{\min}}{0.8}\right),\\
+P_{\mathrm{target}}&=\frac{1}{K}\sum_{k=1}^{K}|u_k-0.9|.
+\end{align}
+Readability rewards short bullets, valid typography hierarchy, and moderate section density, while the aesthetic proxy combines text/visual/whitespace proportions, visual balance, figure--text proximity, typography, and contrast.
+
+\paragraph{Hard gates and acceptance.}
+Before ranking by utility, a candidate is rejected if it increases overflow or overlap, exceeds the permitted content-fidelity drop $\epsilon_c$, or exceeds the permitted reader-coverage drop $\epsilon_r$:
+\begin{equation}
+\mathcal{H}(X,X')=
+\mathbb{I}\left[
+\begin{array}{l}
+N'_{\mathrm{overflow}}\leq N_{\mathrm{overflow}},\\
+N'_{\mathrm{overlap}}\leq N_{\mathrm{overlap}},\\
+F_{\mathrm{content}}-F'_{\mathrm{content}}\leq\epsilon_c,\\
+F_{\mathrm{reader}}-F'_{\mathrm{reader}}\leq\epsilon_r
+\end{array}
+\right].
+\label{eq:hard-gates}
+\end{equation}
+Among viable candidates, only the highest-scoring candidate is considered. It is accepted when its exact utility improves by at least $\delta=5\times10^{-4}$. The optimizer records generated candidates, deduplicated candidates, exact evaluations, top candidates, the selected edit, score delta, and acceptance reason for every round.
+
+\subsection{Multi-Persona, QA-Grounded Reader Critic}
+\label{sec:reader-critic}
+
+The Reader Critic evaluates whether the current poster can serve different readers under realistic time budgets. We instantiate four personas by default:
+\begin{itemize}
+    \item a \textbf{domain expert} ($\alpha=0.3$), focused on novelty, rigor, and comparison to prior work;
+    \item a \textbf{cross-field researcher} ($\alpha=0.3$), focused on the problem and takeaway without specialized jargon;
+    \item a \textbf{student} ($\alpha=0.2$), focused on definitions and step-by-step method understanding;
+    \item a \textbf{conference reviewer} ($\alpha=0.2$), focused on contribution, evidence, and limitations at a glance.
+\end{itemize}
+The persona set and weights are configurable.
+
+Each persona evaluates three reading passes:
+\begin{enumerate}
+    \item \textbf{5-second skim}: Can the reader identify the topic, core contribution, and strongest visual anchor?
+    \item \textbf{30-second understanding}: Can the reader reconstruct the problem--method--result story?
+    \item \textbf{Deep read}: Can the reader verify the mechanism, evidence, comparisons, and limitations?
+\end{enumerate}
+
+For persona $m$ and pass $k$, the critic produces score $r_{m,k}$, strengths, failures, and actionable repair suggestions. Aggregated pass scores are
+\begin{equation}
+\bar r_k=\frac{\sum_m\alpha_m r_{m,k}}{\sum_m\alpha_m}.
+\label{eq:persona-aggregation}
+\end{equation}
+Suggestions are deduplicated by action and section ID, with the highest-priority rationale retained.
+
+\paragraph{PaperQuiz grounding.}
+QA items are either loaded from the benchmark or generated once from the structured paper sections through a shared prompt. Each item contains an ID, type, question, answer, and supporting evidence. Every persona predicts whether the poster can answer the question, the earliest pass at which it becomes answerable, and a confidence value. For question $q$, answerability is aggregated as
+\begin{equation}
+A(q)=\frac{\sum_m\alpha_m\mathbb{I}[q\text{ answerable for }m]}{\sum_m\alpha_m}.
+\label{eq:qa-answerability}
+\end{equation}
+When QA is available, the aggregated coverage replaces the purely deterministic PaperQuiz-readiness proxy. If persona calls fail, the system falls back to a single-reader prompt or a deterministic report.
+
+\subsection{Layout-Safe Repair}
+\label{sec:repair}
+
+The Reader Critic emits semantic suggestions such as \texttt{compress\_section}, \texttt{move\_section}, \texttt{emphasize\_section}, \texttt{add\_takeaway}, and \texttt{reduce\_visual}. These suggestions are not applied directly. The Repair compiler converts each suggestion into the edit representation in Equation~\ref{eq:edit-action}, applies it to a copied storyboard, invokes the Layout Agent, and evaluates the result under the same hard gates used by the optimizer.
+
+This separation assigns complementary responsibilities: the critic identifies \emph{what} a reader needs, while the repair compiler determines \emph{whether} the corresponding geometric change is feasible. If all candidate repairs fail, the system retains the pre-repair state. If the final layout violates an overflow or overlap gate, it rolls back to the last safe state.
+
+\subsection{Constrained Stylist and Rendering}
+\label{sec:stylist}
+
+The \stylist makes high-level visual decisions while reusing deterministic layout, typography, and rendering tools. It outputs a validated style specification
+\begin{equation}
+V=(F,S_f,T_v,E_s,C_s,L_s),
+\end{equation}
+where $F$ specifies fonts, $S_f$ specifies font sizes, $T_v$ is a section-title variant, $E_s$ is an emphasis policy, $C_s$ is the color scheme, and $L_s$ is the logo layout.
+
+All values pass through a single \texttt{resolve\_typography} interface. Fonts must belong to a whitelist, sizes are clamped to configured bounds, and title variants must be selected from \texttt{rectangle\_left}, \texttt{underline}, \texttt{full\_bar}, and \texttt{boxed}. Thus, an invalid LLM proposal cannot break the renderer.
+
+The Color Agent extracts conference and affiliation logo colors and selects a conference, affiliation, or fused theme. Under the fused setting, the main theme color is a weighted RGB combination with default conference weight 0.6. Logo side and scale are configurable, and the same style specification is consumed by the Layout Agent, Font Agent, section-title designer, and renderer. Outputs include editable PPTX and rendered PNG files.
+
+% ================================================================
+\section{Unified Benchmark and Evaluation}
+% ================================================================
+
+\subsection{Dataset}
+
+We construct a unified evaluation dataset for reader-centered scientific poster generation. Each benchmark sample may contain:
+\begin{itemize}
+    \item the source paper PDF;
+    \item a conference logo and an affiliation logo;
+    \item extracted paper figures, tables, captions, and structured sections;
+    \item PaperQuiz-style question--answer pairs;
+    \item common and paper-specific P2P checklists;
+    \item a human-designed poster when available.
+\end{itemize}
+
+The current pilot release contains 10 papers drawn from major computer-vision and machine-learning venues, including CVPR and ICML-related material. Eight samples have paired human-designed posters. This scale is sufficient for system debugging and preliminary comparison, but not for strong statistical claims. Benchmark expansion is ongoing.
+
+\subsection{Baselines and Settings}
+
+We compare the following systems:
+\begin{itemize}
+    \item \textbf{GPT-4.1 Direct}: a direct generation baseline without the agentic optimization loop; its complete metric run is pending in the current draft;
+    \item \textbf{Paper2Poster} \citep{pang2025paper2poster};
+    \item \textbf{PosterGen} \citep{zhang2025postergen}, which provides the main parser, curator, layout, and rendering backbone;
+    \item \textbf{\ours}, with reader-goal planning, reader-state annotation, layout-in-the-loop optimization, multi-persona QA critique, safe repair, and constrained styling;
+    \item \textbf{Human}, paired human-designed posters used as a reference where available.
+\end{itemize}
+
+GPT-4.1 is used as the default text and visual model for our current experiments. All compared generated posters are evaluated with the same offline prompts and aggregation scripts whenever their output format permits.
+
+\subsection{Evaluation Metrics}
+
+Our benchmark integrates complementary metrics from three existing systems and our reader-centered diagnostics.
+
+\paragraph{Deterministic layout and internal utility.}
+We report Layout Health, overflow and overlap counts, column utilization, column balance gap, target utilization error, readability and aesthetic proxies, evidence coverage, bullet traceability, role coverage, key-visual visibility, and the internal Overall Score from Equation~\ref{eq:utility}.
+
+\paragraph{Image-level VLM evaluation.}
+Following PosterGen, a VLM judge scores visual hierarchy, readability, layout balance, figure--text alignment, and aesthetic coherence on $[0,1]$. This judge operates on final rendered PNGs and is separate from the generation-time Reader Critic.
+
+\paragraph{Paper-grounded comprehension.}
+Following Paper2Poster, a VLM answers paper-specific questions using only the rendered poster. We report average detail accuracy and average understanding accuracy. Additional optional statistics include judge scores, reference-poster similarity, text and multimodal perplexity, visual relevance, word count, token count, and figure count.
+
+\paragraph{Checklist and pairwise evaluation.}
+Following P2P, we report common and paper-specific checklist scores. The full protocol can additionally compute ROUGE, BERTScore, reference-vs-generated pairwise preference, and a checklist-feature-based human-score prediction.
+
+\paragraph{Cost.}
+Runtime, input and output tokens, and API-call counts are aggregated from pipeline logs.
+
+% ================================================================
+\section{Experiments}
+% ================================================================
+
+\subsection{Main Results}
+
+Table~\ref{tab:main-results} reports the currently available aggregate metrics. Because not every baseline exposes a compatible internal layout JSON, Layout Health and Overall Score are unavailable for Paper2Poster and human posters. Missing direct-generation results are marked as pending rather than imputed.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccccc}
+\toprule
+Method & L. Health & L. Balance & Overall & Read. & Detail QA & Understand QA & Common & Specific \\
+\midrule
+GPT-4.1 Direct & -- & -- & -- & -- & -- & -- & -- & -- \\
+Paper2Poster & -- & 0.615 & -- & 0.580 & \textbf{0.778} & 0.994 & 0.571 & 0.611 \\
+PosterGen & 0.833 & \textbf{0.847} & 0.491 & 0.926 & 0.720 & \textbf{0.998} & 0.723 & 0.669 \\
+\ours & \textbf{0.886} & 0.829 & \textbf{0.884} & \textbf{0.956} & 0.684 & 0.990 & \textbf{0.726} & \textbf{0.697} \\
+Human & -- & 0.836 & -- & 0.779 & \textbf{0.843} & 0.986 & \textbf{1.000} & \textbf{0.943} \\
+\bottomrule
+\end{tabular}
+\caption{Main results on the current 10-paper pilot benchmark. Higher is better for all reported metrics. Human posters are references rather than a guaranteed upper bound for model-judge metrics. ``--'' denotes unavailable or pending measurements.}
+\label{tab:main-results}
+\end{table*}
+
+Relative to PosterGen, \ours improves Layout Health from 0.833 to 0.886 and the internal Overall Score from 0.491 to 0.884. Readability also increases from 0.926 to 0.956. These gains indicate that the reader-aware state, optimization, and repair loop can improve structural health and visual accessibility beyond the original backbone.
+
+The results also reveal non-trivial trade-offs. PosterGen achieves the best generated-poster Layout Balance and Understanding QA, while Paper2Poster achieves higher Detail QA. \ours instead provides the strongest generated-poster Common and Specific checklist scores and the highest readability. This pattern is consistent with a system that compresses and prioritizes information for communication rather than preserving the maximum amount of exact text. Human posters remain substantially stronger on checklist compliance and detail QA, showing that the current system is not close to replacing expert design.
+
+The low VLM readability score assigned to the human posters should not be interpreted as evidence that generated posters are more readable to people. Human posters vary in aspect ratio, typography, and image resolution, and an automated judge may prefer the visual regularities of machine-generated outputs. This motivates the human reader study described in the Discussion and Limitations section.
+
+\subsection{Component Ablations}
+
+We remove the Reader Critic, Optimizer, and Repair modules while keeping the remaining pipeline fixed. Results are shown in Table~\ref{tab:ablation}. The full system obtains the highest Layout Health and Overall Score. Removing Repair causes the largest structural degradation, reducing Layout Health from 0.886 to 0.792. Removing the Optimizer reduces Layout Health to 0.830, while removing the Reader Critic reduces it to 0.863.
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccccc}
+\toprule
+Method & L. Health & L. Balance & Overall & Read. & Detail QA & Understand QA & Common & Specific \\
+\midrule
+Full \ours & \textbf{0.886} & 0.829 & \textbf{0.884} & \textbf{0.956} & 0.684 & \textbf{0.990} & 0.726 & 0.697 \\
+w/o Reader Critic & 0.863 & \textbf{0.843} & 0.882 & 0.951 & \textbf{0.724} & 0.986 & \textbf{0.757} & 0.697 \\
+w/o Optimizer & 0.830 & 0.810 & 0.881 & 0.955 & \textbf{0.724} & 0.982 & 0.737 & \textbf{0.700} \\
+w/o Repair & 0.792 & 0.776 & 0.867 & \textbf{0.956} & 0.700 & 0.984 & 0.734 & 0.674 \\
+\bottomrule
+\end{tabular}
+\caption{Ablation study. Higher is better. Bold values mark the best generated-system value in each column; improvements in individual QA or checklist metrics under an ablation indicate metric trade-offs rather than uniformly beneficial removal.}
+\label{tab:ablation}
+\end{table*}
+
+The non-monotonic QA and checklist results are informative. Removing the Reader Critic or Optimizer slightly improves Detail QA, Common, or Specific scores in some cases. Reader-centered compression and reallocation may remove fine-grained facts that help exact QA, while improving structural health and the primary internal objective. These observations argue against presenting a single metric as a complete measure of poster quality. They also motivate future multi-objective tuning and direct human comprehension evaluation.
+
+\subsection{Planner-Conditioning Pilot}
+\label{sec:planner-pilot}
+
+We conduct a paired pilot on one paper to test whether the \readergoal changes Curator behavior rather than merely adding an evaluation signal. Both conditions are evaluated against the same seven-goal oracle. The Curator in the no-planner condition does not observe these goals.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Condition & All Goals & Must Goals \\
+\midrule
+Without planner conditioning & 0.5714 & 1.0000 \\
+With planner conditioning & \textbf{0.8571} & 1.0000 \\
+\bottomrule
+\end{tabular}
+\caption{Single-paper pilot of ReaderGoalPlanner conditioning. Both conditions use the same reader-goal oracle for evaluation.}
+\label{tab:planner-pilot}
+\end{table}
+
+Both conditions cover the three skim-level must goals, suggesting that a conventional Curator can often identify the headline problem and contribution. The gain comes from intermediate and deep-reading goals involving mechanism, comparisons, and experimental evidence. Qualitatively, the unconditioned Curator follows the paper's section structure and omits evidence links more often, whereas the conditioned Curator selects content according to reader questions.
+
+Because this is a single-paper pilot, it should be interpreted as case evidence rather than a statistical conclusion. The planned benchmark experiment will run the paired protocol over all papers and report mean, standard deviation, and paired differences.
+
+\subsection{Optimizer Diagnostic Rerun}
+
+We additionally compare one complete pipeline run before and after the optimizer implementation change. The new run uses proxy screening, exact Layout Agent simulation, hard gates, and the expanded candidate set. Results are shown in Table~\ref{tab:optimizer-diagnostic}.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Metric & Before & After & Change \\
+\midrule
+Overall Score & 0.8329 & 0.8559 & +0.0230 \\
+Content Fidelity & 1.0000 & 1.0000 & 0.0000 \\
+PaperQuiz Coverage & 0.7250 & 0.8625 & +0.1375 \\
+Layout Health & 0.8347 & 0.7778 & $-0.0569$ \\
+Readability & 0.9564 & 0.9564 & 0.0000 \\
+Overflow Count $\downarrow$ & 0 & 0 & 0 \\
+Overlap Count $\downarrow$ & 0 & 0 & 0 \\
+Column Balance Gap $\downarrow$ & 0.1876 & 0.2070 & +0.0194 \\
+Target Util. Error $\downarrow$ & 0.2377 & 0.3762 & +0.1385 \\
+\bottomrule
+\end{tabular}
+\caption{Single-paper end-to-end optimizer diagnostic. The two rows are separate complete API runs, so the difference is not a clean causal estimate of the optimizer alone. $\downarrow$ indicates lower is better.}
+\label{tab:optimizer-diagnostic}
+\end{table}
+
+Overall Score increases by 0.0230, driven primarily by a 0.1375 increase in PaperQuiz coverage, while content fidelity, readability, overflow, and overlap remain unchanged. However, Layout Health and utilization metrics worsen. Since the complete pipeline regenerates storyboard content and invokes multiple stochastic LLM/VLM modules, this comparison cannot attribute the overall gain solely to the optimizer. It instead demonstrates why submetric reporting and controlled ablation are necessary.
+
+The after run takes 140.40 seconds, performs nine API calls, and consumes 61,849 input tokens and 3,908 output tokens. Candidate-level optimizer traces provide a more direct mechanism-level audit and will be analyzed across the expanded benchmark.
+
+\subsection{Qualitative Case Study}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/case_study.pdf}
+\caption{Qualitative comparison. In this example, \ours produces a more concise problem--method--result path than the baselines and avoids the overflow observed in the PosterGen output. The human poster remains more selective and visually distinctive. Replace the packaged placeholder with the final four-panel case-study figure.}
+\label{fig:case-study}
+\end{figure*}
+
+The case-study visualization should be accompanied by two diagnostic views in the final paper: (1) a goal--section coverage matrix showing which reader goals are answered by each section, and (2) an optimizer trace showing the proposed edit, exact metric delta, hard-gate decision, and resulting layout. These views directly expose whether the latent agent decisions correspond to observable communication improvements.
+
+% ================================================================
+\section{Discussion and Limitations}
+\label{sec:limitations}
+% ================================================================
+
+\paragraph{Benchmark scale.}
+The current dataset contains only 10 papers and eight paired human posters. Aggregate results can guide development, but they do not establish broad generalization across fields, poster sizes, or visual conventions. Planner conditioning has so far been isolated in only one paired sample.
+
+\paragraph{Simulated readers are not human readers.}
+The Reader Critic operationalizes reader needs through LLM personas and QA, but it does not model eye movements, domain expertise, fatigue, or social interaction at a poster session. A central next step is a controlled human reader study measuring what participants can identify after 5 seconds, explain after 30 seconds, and answer after a deep read.
+
+\paragraph{Judge dependence and correlated errors.}
+Generation and evaluation currently rely heavily on GPT-4.1. Even with separate prompts, model-specific preferences may favor certain typography, density, or writing styles. Future evaluation should include multiple judge families, calibrated human ratings, and inter-rater agreement.
+
+\paragraph{Multi-objective trade-offs.}
+The full system improves Layout Health and Overall Score, but some ablations improve exact-detail QA or checklist metrics. This indicates a genuine trade-off between compression, communication, and factual retention. The current fixed utility weights should eventually be replaced by Pareto analysis or user-configurable objectives.
+
+\paragraph{Optimization granularity.}
+The optimizer primarily acts at the section and content-unit levels. It does not yet perform fine-grained continuous optimization of line breaks, local alignment, visual cropping, or typographic kerning. More expressive actions may improve aesthetics but require stronger constraints and more efficient simulation.
+
+\paragraph{End-to-end attribution.}
+A complete API rerun changes multiple stochastic intermediate artifacts. Therefore, before/after pipeline comparisons cannot be interpreted as isolated optimizer gains. We report controlled module ablations and retain candidate-level traces, but larger paired experiments with cached upstream artifacts are needed.
+
+% ================================================================
+\section{Conclusion}
+% ================================================================
+
+We introduced \ours, a reader-centered and evaluation-aware framework for scientific poster generation. The framework begins from staged reader goals rather than a paper outline, constructs a source-grounded and layout-aware reader state, simulates multiple reader personas with PaperQuiz grounding, and refines posters through a shared state--edit--evaluation interface. Its layout-in-the-loop optimizer and repair compiler instantiate every candidate edit as a concrete layout and reject changes that violate structural, fidelity, or reader-coverage constraints. A constrained Stylist provides diverse but render-safe visual design.
+
+We also unify PosterGen, Paper2Poster, and P2P evaluation protocols into a pilot benchmark that measures layout health, readability, aesthetics, comprehension, checklist compliance, reference similarity, and cost. Current results show improved layout health and readability over PosterGen, while also exposing trade-offs between communicative compression and exact-detail retention. Scaling the benchmark and validating the framework with real readers are the most important next steps.
+
+% ================================================================
+
+\bibliography{references}
+
+
+\appendix
+
+% ================================================================
+\section{Complete Metric Inventory}
+\label{app:metrics}
+% ================================================================
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.19\textwidth}p{0.31\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
+\toprule
+Metric & Meaning / computation & Required input & Source / script \\
+\midrule
+\path{layout_health} & $1-P_{\mathrm{overflow}}-0.35P_{\mathrm{balance}}-0.35P_{\mathrm{target}}$ & Layout JSON and column analysis & PosterGen internal; \texttt{run\_internal\_eval} \\
+\path{overflow_count} & Number of elements extending beyond poster width or height & Layout JSON & PosterGen internal \\
+\path{overlap_count} & Bounding-box overlaps between non-container elements & Layout JSON & PosterGen internal \\
+\path{column_utilization.*} & Utilization for each poster column & Layout JSON / column analysis & PosterGen internal \\
+\path{column_balance_gap} & Maximum minus minimum column utilization & Column analysis & PosterGen internal \\
+\path{target_utilization_error} & Mean absolute distance from target utilization $0.9$ & Column analysis & PosterGen internal \\
+\path{readability_proxy} & Bullet length, section density, and typography hierarchy & Storyboard and layout & PosterGen internal \\
+\path{aesthetic_proxy} & Area ratio, figure--text distance, balance, typography, and contrast & Storyboard, layout, color & PosterGen internal \\
+\path{text_area_ratio} & Text-element area divided by poster area & Layout JSON & PosterGen internal \\
+\bottomrule
+\end{tabular}
+\caption{Unified evaluation inventory (part 1 of 6). The main paper reports a compact subset; the remaining metrics are retained for diagnosis and reproducibility.}
+\label{tab:metric-inventory-1}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.19\textwidth}p{0.31\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
+\toprule
+Metric & Meaning / computation & Required input & Source / script \\
+\midrule
+\path{visual_area_ratio} & Visual and logo area divided by poster area & Layout JSON & PosterGen internal \\
+\path{whitespace_ratio} & $1-\text{text ratio}-\text{visual ratio}$ & Layout JSON & PosterGen internal \\
+\path{visual_balance} & Fraction of columns containing a meaningful visual & Storyboard & PosterGen internal \\
+\path{visual_text_proximity} & Distance-based score between visuals and text in the same section & Layout JSON & PosterGen internal \\
+\path{typography_hierarchy} & Validity and ratio of title, section-title, and body sizes & Layout JSON & PosterGen internal \\
+\path{contrast_score} & Luminance-based color contrast & Color scheme & PosterGen internal \\
+\path{source_fidelity_proxy} & Fraction of sections with source evidence & Eval-aware storyboard & \ours diagnostic \\
+\path{bullet_traceability} & Fraction of bullets linked to bullet- or section-level evidence & Eval-aware storyboard & \ours diagnostic \\
+\path{paperquiz_coverage_proxy} & Role coverage, reader questions, and key-visual visibility & Eval-aware storyboard & \ours diagnostic \\
+\bottomrule
+\end{tabular}
+\caption{Unified evaluation inventory (part 2 of 6). The main paper reports a compact subset; the remaining metrics are retained for diagnosis and reproducibility.}
+\label{tab:metric-inventory-2}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.19\textwidth}p{0.31\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
+\toprule
+Metric & Meaning / computation & Required input & Source / script \\
+\midrule
+\path{role_coverage} & Coverage of problem, method, result, and impact roles & Storyboard & PosterGen / \ours \\
+\path{key_visual_visible} & Whether the key visual remains visible & Storyboard & \ours diagnostic \\
+\path{overall_score} & Weighted content, reader, layout, readability, and aesthetic utility & Metric scores & \ours internal \\
+\path{visual_hierarchy_norm} & VLM score for prioritization of core claim and reading path & Rendered PNG & PosterGen VLM critic \\
+\path{readability_norm} & VLM score for text size, density, contrast, and spacing & Rendered PNG & PosterGen VLM critic \\
+\path{layout_balance_norm} & VLM score for visual and spatial balance & Rendered PNG & PosterGen VLM critic \\
+\path{figure_text_alignment_norm} & VLM score for semantic and spatial figure--text alignment & Rendered PNG & PosterGen VLM critic \\
+\path{aesthetic_coherence_norm} & VLM score for consistent professional visual style & Rendered PNG & PosterGen VLM critic \\
+\path{avg_detail_accuracy} & Accuracy on paper-detail QA answered from the poster & PNG and QA JSON & Paper2Poster; \texttt{--metrics qa} \\
+\bottomrule
+\end{tabular}
+\caption{Unified evaluation inventory (part 3 of 6). The main paper reports a compact subset; the remaining metrics are retained for diagnosis and reproducibility.}
+\label{tab:metric-inventory-3}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.19\textwidth}p{0.31\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
+\toprule
+Metric & Meaning / computation & Required input & Source / script \\
+\midrule
+\path{avg_understanding_accuracy} & Accuracy on high-level paper-understanding QA & PNG and QA JSON & Paper2Poster; \texttt{--metrics qa} \\
+\path{judge.overall/aesthetic/information} & Multi-aspect VLM poster judgment & Rendered PNG & Paper2Poster; \texttt{--metrics judge} \\
+\path{CLIP_similarity} & AltCLIP cosine similarity to a reference poster or its images & PNG and reference assets & Paper2Poster stats \\
+\path{textual_ppl} & Language-model perplexity of OCR or markdown text & Poster text & Paper2Poster stats \\
+\path{mixtual_ppl} & Multimodal perplexity of generated markdown & Generated markdown & Paper2Poster stats \\
+\path{visual_relevance} & Mean image--section-text CLIP similarity & Extracted visuals and text & Paper2Poster stats \\
+\path{visual_ppl} & VLM perplexity for individual images and poster text & Images and text & Paper2Poster stats \\
+\path{poster_image_ppl} & VLM perplexity of the entire poster image & Rendered PNG & Paper2Poster stats \\
+\path{word_count} & Number of OCR-extracted words & Rendered PNG & Paper2Poster \\
+\bottomrule
+\end{tabular}
+\caption{Unified evaluation inventory (part 4 of 6). The main paper reports a compact subset; the remaining metrics are retained for diagnosis and reproducibility.}
+\label{tab:metric-inventory-4}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.19\textwidth}p{0.31\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
+\toprule
+Metric & Meaning / computation & Required input & Source / script \\
+\midrule
+\path{token_count} & Tokenizer count of OCR-extracted poster text & Rendered PNG & Paper2Poster \\
+\path{figure_count} & Number of poster figures & PNG, PDF, or markdown & Paper2Poster \\
+\path{p2p.common_score} & Normalized VLM score over a common design checklist & PNG, GT poster, common checklist & P2P checklist/full \\
+\path{p2p.specific_score} & Normalized VLM score over a paper-specific checklist & PNG, GT poster, specific checklist & P2P checklist/full \\
+\path{p2p.text.rouge-*} & ROUGE F-scores against reference-poster text & Poster JSON and GT text & P2P full \\
+\path{p2p.text.bert_*} & BERTScore precision, recall, and F1 & Poster JSON and GT text & P2P full \\
+\path{p2p.pairwise_judge} & VLM A/B preference between generated and reference posters & Two poster PNGs and paper & P2P full \\
+\path{p2p.human_score} & XGBoost prediction from checklist features & Common-checklist results & P2P full \\
+\path{pairwise_winrate} & Fraction of paired papers on which one method has a higher metric & Two method result directories & \ours aggregator \\
+\bottomrule
+\end{tabular}
+\caption{Unified evaluation inventory (part 5 of 6). The main paper reports a compact subset; the remaining metrics are retained for diagnosis and reproducibility.}
+\label{tab:metric-inventory-5}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.19\textwidth}p{0.31\textwidth}p{0.20\textwidth}p{0.20\textwidth}}
+\toprule
+Metric & Meaning / computation & Required input & Source / script \\
+\midrule
+\path{runtime/tokens/api_calls} & Runtime and API cost from logs & Timing and usage logs & PosterGen / \ours aggregator \\
+\bottomrule
+\end{tabular}
+\caption{Unified evaluation inventory (part 6 of 6). The main paper reports a compact subset; the remaining metrics are retained for diagnosis and reproducibility.}
+\label{tab:metric-inventory-6}
+\end{table*}
+
+% ================================================================
+\section{Reader Goal and Reader State Schemas}
+\label{app:schemas}
+% ================================================================
+
+\subsection{Reader Goal Schema}
+
+\begin{lstlisting}[style=promptstyle]
+{
+  "goal_id": "g1",
+  "stage": "skim_5s | understand_30s | deep_read",
+  "question": "What should the reader be able to ask?",
+  "expected_answer": "Paper-grounded answer.",
+  "priority": "must | should | nice",
+  "source_evidence": ["section or evidence IDs"],
+  "required_visuals": ["figure or table IDs"]
+}
+\end{lstlisting}
+
+\subsection{Goal-Aware Storyboard Section}
+
+\begin{lstlisting}[style=promptstyle]
+{
+  "section_id": "method",
+  "title": "Method",
+  "answers_reader_goals": ["g2", "g4"],
+  "goal_coverage_role": "primary | supporting",
+  "reader_goal_rationale": "Why this section answers the goals.",
+  "why_this_section_matters": "Reader-facing justification.",
+  "bullets": [...],
+  "visuals": [...]
+}
+\end{lstlisting}
+
+\subsection{Reader Simulation State Fields}
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{0.21\textwidth}L{0.19\textwidth}Y L{0.20\textwidth}}
+\toprule
+Field & Type & Annotation procedure & Main use \\
+\midrule
+\path{answers_reader_goals} & list & Validated goal IDs explicitly answered by the section & Goal coverage and ablation \\
+\path{source_evidence} & list & Text retrieval plus figure/table caption links & Source fidelity and safe repair \\
+\path{bullet_evidence} & list & Bullet-to-evidence matching with inherited fallback & Bullet traceability \\
+\path{reader_question} & string & Goal- or role-conditioned reader question & Critic and QA readiness \\
+\path{design_role} & categorical & Problem, method, result, impact, or context & Reading path and role coverage \\
+\path{importance_score} & $[0,1]$ & Goal priority, role, visual status, and curator priority & Search and compression constraints \\
+\path{importance_level} & discrete & Validator enforces exactly one top-level section & Visual hierarchy \\
+\path{layout_budget} & dictionary & Actual bbox, capacity, pressure, visual allocation, and movement rules & Layout-in-the-loop search \\
+\path{content_units} & list & Bullet- and visual-level units with evidence and goal links & Fine-grained repair \\
+\path{annotation_confidence} & $[0,1]$ & Confidence in evidence, goal, and layout annotations & Diagnostics \\
+\bottomrule
+\end{tabularx}
+\caption{Section-level fields produced by the \readerstate agent.}
+\label{tab:reader-state-fields}
+\end{table*}
+
+% ================================================================
+\section{Reader Critic and Stylist Configuration}
+\label{app:configuration}
+% ================================================================
+
+\subsection{Default Reader Personas}
+
+\begin{lstlisting}[style=promptstyle]
+eval_aware:
+  reader_critic:
+    use_llm: true
+    use_personas: true
+    personas:
+      - id: domain_expert
+        weight: 0.3
+        needs: verify novelty, method rigor, and comparison to SOTA
+      - id: cross_field_researcher
+        weight: 0.3
+        needs: grasp the problem and takeaway without domain jargon
+      - id: student
+        weight: 0.2
+        needs: follow the method step by step and learn definitions
+      - id: conference_reviewer
+        weight: 0.2
+        needs: assess contribution, evidence, and limitations at a glance
+    use_qa_grounding: true
+\end{lstlisting}
+
+\subsection{Default Stylist Configuration}
+
+\begin{lstlisting}[style=promptstyle]
+typography:
+  size_bounds:
+    title: [60, 160]
+    authors: [40, 120]
+    section_title: [40, 100]
+    body_text: [36, 60]
+  section_title_variants:
+    [rectangle_left, underline, full_bar, boxed]
+colors:
+  theme_source: fused
+  fusion_conference_weight: 0.6
+rendering:
+  logo_layout: {side: top_right, size_scale: 1.0}
+stylist:
+  enabled: true
+  allowed_fonts:
+    [Helvetica Neue, Arial, Georgia, Times New Roman,
+     Verdana, Calibri, Garamond]
+  default_section_title_variant: rectangle_left
+\end{lstlisting}
+
+\subsection{Ablation Flags}
+
+The implementation exposes the following ablation variants:
+\begin{itemize}
+    \item \texttt{eval\_aware\_single\_reader}: disable multi-persona aggregation;
+    \item \texttt{eval\_aware\_no\_qa}: disable QA grounding;
+    \item \texttt{eval\_aware\_no\_stylist}: disable the LLM Stylist and use deterministic defaults;
+    \item \texttt{--disable\_goal\_conditioning}: hide reader goals from the Curator while retaining the same oracle for evaluation.
+\end{itemize}
+
+% ================================================================
+\section{Optimizer Trace Format}
+\label{app:optimizer-trace}
+% ================================================================
+
+Each optimizer round serializes the following information:
+\begin{lstlisting}[style=promptstyle]
+{
+  "round": 1,
+  "current_score": 0.8421,
+  "generated_candidates": 42,
+  "deduped_candidates": 31,
+  "exact_evaluated": 8,
+  "top_candidates": [
+    {
+      "action": "move_section",
+      "target": "results_2",
+      "score": 0.8460,
+      "score_delta": 0.0039,
+      "accepted_by_hard_gates": true
+    }
+  ],
+  "selected": "move_section:results_2:right",
+  "accept_reason": "exact score improves and all hard gates pass",
+  "score_delta": 0.0039
+}
+\end{lstlisting}
+
+The main saved files are \texttt{content/metric\_scores.json},
+\texttt{content/metric\_optimizer\_trace.json}, and
+\texttt{content/optimized\_story\_board.json}.
+
+% ================================================================
+\section{Additional Qualitative Results}
+\label{app:additional-results}
+% ================================================================
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/additional_results.pdf}
+\caption{Additional posters generated by \ours. Replace the packaged placeholder with the final three-panel qualitative figure.}
+\label{fig:appendix-results}
+\end{figure*}
+
+
+
+\end{document}

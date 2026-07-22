@@ -136,7 +136,7 @@ class LayoutAgent:
         # calculate available space
         effective_height = poster_height - 2 * self.poster_margin  # total height minus margins
         title_region_height = effective_height * self.title_height_fraction  # 18% of effective height
-        available_height = effective_height - title_region_height  # remaining height for sections
+        available_height = self._body_bottom_limit(poster_height) - (self.poster_margin + title_region_height)
         column_width = (poster_width - 2 * self.poster_margin - 2 * self.column_spacing) / 3
         
         # handle new spatial content plan format
@@ -214,7 +214,7 @@ class LayoutAgent:
         poster_height = state["poster_height"]
         effective_height = poster_height - 2 * self.poster_margin
         title_region_height = effective_height * self.title_height_fraction
-        available_height = effective_height - title_region_height
+        available_height = self._body_bottom_limit(poster_height) - (self.poster_margin + title_region_height)
         
         # calculate precise column x coordinates using global constants
         column_width = (poster_width - 2 * self.poster_margin - 2 * self.column_spacing) / 3
@@ -306,6 +306,7 @@ class LayoutAgent:
         title_region_height = effective_height * self.title_height_fraction  # 18% fixed region
         available_height = effective_height - title_region_height  # remaining for sections
         column_width = (poster_width - 2 * self.poster_margin - 2 * self.column_spacing) / 3
+        body_bottom_limit = self._body_bottom_limit(poster_height)
 
         # Optional visual-identity chrome. It is inserted as a low-priority
         # element so it cannot move content or cover logos/text.
@@ -329,12 +330,25 @@ class LayoutAgent:
             column_x = self.poster_margin + col_idx * (column_width + self.column_spacing)
             column_y = self.poster_margin + title_region_height  # fixed at poster_margin + 18%
             sections = column.get("sections", [])
+            column_available_height = max(0.1, body_bottom_limit - column_y)
+            sections, compaction_scale = self._compact_sections_to_column(
+                sections=sections,
+                column_width=column_width,
+                state=state,
+                available_height=column_available_height,
+            )
             section_spacing = self._column_section_spacing(
                 sections=sections,
                 column_width=column_width,
                 state=state,
-                available_height=available_height,
+                available_height=column_available_height,
             )
+            if compaction_scale < 1.0:
+                section_spacing *= max(0.65, compaction_scale)
+                log_agent_warning(
+                    self.name,
+                    f"compacted column {col_idx} to scale={compaction_scale:.2f} to preserve bottom margin",
+                )
             
             current_y = column_y
             
@@ -381,6 +395,47 @@ class LayoutAgent:
                 log_agent_info(self.name, f"placed section '{section.get('section_id')}' at y={section_start_y:.2f}, height={section_height:.2f}")
         
         return layout_elements
+
+    def _body_bottom_limit(self, poster_height: float) -> float:
+        """Bottom edge for body content, preserving the configured safe margin."""
+        bottom_margin = float(
+            self.layout_constants.get(
+                "section_bottom_margin",
+                self.config["layout"].get("poster_margin", self.poster_margin),
+            )
+        )
+        bottom_margin = max(0.0, bottom_margin)
+        return max(0.1, poster_height - bottom_margin)
+
+    def _compact_sections_to_column(
+        self,
+        sections: List[Dict],
+        column_width: float,
+        state: PosterState,
+        available_height: float,
+    ) -> Tuple[List[Dict], float]:
+        """Attach a per-column layout scale when content would exceed the body area."""
+        if not sections:
+            return sections, 1.0
+
+        base_spacing = float(self.config["layout"].get("section_spacing", 1.0))
+        estimated_height = sum(
+            self._calculate_precise_section_height(section, column_width, state, available_height)
+            for section in sections
+        )
+        estimated_height += base_spacing * max(0, len(sections) - 1)
+        if estimated_height <= available_height:
+            return sections, 1.0
+
+        # Keep text readable while still preventing hard crop at the slide bottom.
+        scale = max(0.68, min(0.98, available_height / max(estimated_height, 0.1)))
+        compacted_sections = []
+        for section in sections:
+            compacted = copy.deepcopy(section)
+            existing_scale = float(compacted.get("_layout_compaction_scale", 1.0) or 1.0)
+            compacted["_layout_compaction_scale"] = min(existing_scale, scale)
+            compacted_sections.append(compacted)
+        return compacted_sections, scale
 
     def _column_section_spacing(
         self,
@@ -747,8 +802,13 @@ class LayoutAgent:
         current_y = start_y
 
         typo = self._typo(state)
+        layout_scale = self._section_layout_scale(section)
         body_font = typo["fonts"].get("body_text", self.body_text_font_family)
-        body_size = typo["sizes"].get("body_text", 44)
+        body_size = self._scaled_font_size(
+            typo["sizes"].get("body_text", 44),
+            layout_scale,
+            "body_text",
+        )
 
         # enhanced section title with design styling
         section_title = section.get("section_title", "")
@@ -771,6 +831,7 @@ class LayoutAgent:
             visual_width = column_width - (2 * visual_padding)
             final_visual_width, final_visual_height, scale_factor = self._calculate_visual_height(visual_id, visual_width, state, available_height)
             requested_scale = float(visual_asset.get("scale_factor", visual_asset.get("scale", 1.0)))
+            requested_scale *= layout_scale
             if requested_scale > 0 and requested_scale != 1.0:
                 final_visual_width *= requested_scale
                 final_visual_height *= requested_scale
@@ -835,6 +896,19 @@ class LayoutAgent:
             current_y += text_height + 0.3
             
         return elements
+
+    def _section_layout_scale(self, section: Dict) -> float:
+        try:
+            scale = float(section.get("_layout_compaction_scale", 1.0) or 1.0)
+        except (TypeError, ValueError):
+            scale = 1.0
+        return min(1.0, max(0.5, scale))
+
+    def _scaled_font_size(self, base_size: float, scale: float, role: str) -> int:
+        bounds = self.config.get("typography", {}).get("size_bounds", {})
+        default_min = self.config.get("typography", {}).get("sizes", {}).get("min_font_size", 36)
+        role_min = (bounds.get(role) or [default_min])[0]
+        return int(round(max(float(role_min), float(base_size) * scale)))
     
     def _create_section_title_design(self, section: Dict, column_x: float, start_y: float, column_width: float, state: PosterState) -> List[Dict]:
         """create section title with the style_spec-selected accent variant.
@@ -867,7 +941,12 @@ class LayoutAgent:
 
         # resolve typography + selected variant from style_spec ∪ config
         typo = self._typo(state)
-        section_title_font_size = typo["sizes"].get("section_title", 64)
+        layout_scale = self._section_layout_scale(section)
+        section_title_font_size = self._scaled_font_size(
+            typo["sizes"].get("section_title", 64),
+            layout_scale,
+            "section_title",
+        )
         section_title_font = title_styling.get("font_family") or typo["fonts"].get("section_title", self.section_title_font_family)
         variant = typo.get("section_title_variant", "rectangle_left")
         color_scheme = state.get("color_scheme", {}) or {}
@@ -963,6 +1042,7 @@ class LayoutAgent:
         
         # check for overflow
         decorative_types = {"background_band", "section_container", "title_accent_block", "title_accent_line"}
+        body_bottom_limit = self._body_bottom_limit(poster_height)
 
         for element in layout_data:
             if element.get("type") == "background_band":
@@ -976,6 +1056,9 @@ class LayoutAgent:
             
             if bottom_edge > poster_height:
                 issues.append(f"Element {element.get('id', 'unknown')} overflows bottom edge")
+                valid = False
+            elif bottom_edge > body_bottom_limit and element.get("type") not in {"title", "aff_logo", "conf_logo"}:
+                issues.append(f"Element {element.get('id', 'unknown')} enters bottom safe margin")
                 valid = False
         
         # check for overlaps (simplified check)
@@ -1055,6 +1138,7 @@ class LayoutAgent:
         
         total_height = 0.0
         typo = self._typo(state)
+        layout_scale = self._section_layout_scale(section)
 
         # section title height (if exists)
         title = section.get("section_title", "")
@@ -1064,7 +1148,11 @@ class LayoutAgent:
                 text_content=title,
                 width_inches=column_width - (2 * title_padding),  # account for padding
                 font_name=typo["fonts"].get("section_title", self.section_title_font_family),
-                font_size=typo["sizes"].get("section_title", 64),
+                font_size=self._scaled_font_size(
+                    typo["sizes"].get("section_title", 64),
+                    layout_scale,
+                    "section_title",
+                ),
                 line_spacing=1.0
             )
             title_height = title_measurement["optimal_height"] + 0.3  # title margin
@@ -1081,7 +1169,11 @@ class LayoutAgent:
                 text_content=full_text,
                 width_inches=column_width - (2 * text_padding),  # account for padding
                 font_name=typo["fonts"].get("body_text", self.body_text_font_family),
-                font_size=typo["sizes"].get("body_text", 44),
+                font_size=self._scaled_font_size(
+                    typo["sizes"].get("body_text", 44),
+                    layout_scale,
+                    "body_text",
+                ),
                 line_spacing=1.0
             )
             text_height = text_measurement["optimal_height"] + 0.2  # text margin
@@ -1096,6 +1188,7 @@ class LayoutAgent:
                 visual_width = column_width - (2 * visual_padding)
                 final_visual_width, final_visual_height, scale_factor = self._calculate_visual_height(visual_id, visual_width, state, available_height)
                 requested_scale = float(visual.get("scale_factor", visual.get("scale", 1.0)))
+                requested_scale *= layout_scale
                 if requested_scale > 0 and requested_scale != 1.0:
                     final_visual_height *= requested_scale
                 # use the already-scaled height for section sizing (no double scaling)

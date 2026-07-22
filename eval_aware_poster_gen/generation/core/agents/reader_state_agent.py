@@ -186,7 +186,22 @@ class ReaderSimulationStateAgent:
     def _element_overflows(self, element: Dict[str, Any], state: PosterState) -> bool:
         right = float(element.get("x", 0.0)) + float(element.get("width", 0.0))
         bottom = float(element.get("y", 0.0)) + float(element.get("height", 0.0))
-        return right > float(state.get("poster_width", 54)) or bottom > float(state.get("poster_height", 36))
+        poster_height = float(state.get("poster_height", 36))
+        bottom_margin = float(
+            self.config.get("layout_constants", {}).get(
+                "section_bottom_margin",
+                self.config.get("layout", {}).get("poster_margin", 1.0),
+            )
+        )
+        body_bottom_limit = max(0.1, poster_height - max(0.0, bottom_margin))
+        return (
+            right > float(state.get("poster_width", 54))
+            or bottom > poster_height
+            or (
+                bottom > body_bottom_limit
+                and element.get("type") not in {"title", "aff_logo", "conf_logo", "background_band"}
+            )
+        )
 
     def _infer_design_role(self, section: Dict[str, Any], evidence_index: List[Dict[str, Any]]) -> str:
         text = " ".join([
