@@ -68,7 +68,6 @@ temp/
 /PosterGen/
 
 # Optional external project generated/downloaded artifacts
-/external/PosterGen/
 /external/PosterGen/output/
 /external/PosterGen/eval_runs/
 /external/PosterGen/raw_outputs/
