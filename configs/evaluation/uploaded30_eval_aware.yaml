@@ -1,0 +1,19 @@
+posters_dir: data/generated_posters/uploaded30_eval_aware/eval_aware
+eval_assets_dir: data/eval_assets/uploaded30_eval_aware_v1
+output_dir: data/eval_results/uploaded30_eval_aware
+poster:
+  width: 54
+  height: 36
+metrics:
+  internal: true
+  style_distinctness: true
+  vlm: true
+  paper2poster_qa: true
+  p2p_checklist: true
+models:
+  vlm_judge: gpt-4.1-2025-04-14
+  qa_judge: gpt-4.1-2025-04-14
+  checklist_judge: gpt-4.1-2025-04-14
+workers:
+  api: 8
+paper_ids: null

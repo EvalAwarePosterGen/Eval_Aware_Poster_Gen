@@ -1,0 +1,27 @@
+input_dataset: data/uploaded_dataset
+output_dir: data/generated_posters/uploaded30_postergen_like_first5
+method: eval_aware
+poster_config: configs/styles/classic.yaml
+models:
+  text: gpt-4.1-2025-04-14
+  vision: gpt-4.1-2025-04-14
+poster:
+  width: 54
+  height: 36
+options:
+  disable_metric_optimizer: true
+  disable_reader_critic: true
+  disable_repair: true
+  disable_llm_reader_critic: true
+  disable_reader_personas: true
+  disable_qa_grounding: true
+  disable_stylist: false
+  disable_goal_conditioning: true
+  reader_goals_oracle_path: null
+  disable_generation_vlm: true
+paper_ids:
+  - "0001"
+  - "0002"
+  - "0003"
+  - "0004"
+  - "0005"

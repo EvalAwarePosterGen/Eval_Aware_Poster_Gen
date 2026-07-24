@@ -27,7 +27,7 @@ from eval_aware_poster_gen.generation.core.agents.stylist_agent import stylist_a
 from eval_aware_poster_gen.generation.core.agents.font_agent import font_agent_node
 from eval_aware_poster_gen.generation.core.agents.renderer import renderer_node
 from eval_aware_poster_gen.generation.core.agents.post_render_vlm_critic import post_render_vlm_critic_node
-from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success, log_agent_error
+from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success, log_agent_error, log_agent_warning
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[3]
 PROJECT_ROOT = PACKAGE_ROOT.parent
@@ -42,6 +42,10 @@ if package_env_path.exists():
 def create_timing_wrapper(node_func: Callable, component_name: str) -> Callable:
     """Wrap agent node with timing tracking"""
     def wrapper(state: PosterState) -> PosterState:
+        if state.get("errors"):
+            log_agent_warning("pipeline", f"skipping {component_name} because previous errors exist")
+            return state
+
         start_time = time.time()
         result = node_func(state)
         end_time = time.time()
@@ -86,7 +90,7 @@ def create_workflow_graph(enable_post_render_vlm: bool = True) -> StateGraph:
     graph.add_node("font_agent", create_timing_wrapper(font_agent_node, "font_agent"))
     graph.add_node("renderer", create_timing_wrapper(renderer_node, "renderer"))
     if enable_post_render_vlm:
-        graph.add_node("post_render_vlm_critic", post_render_vlm_critic_node)
+        graph.add_node("post_render_vlm_critic", create_timing_wrapper(post_render_vlm_critic_node, "post_render_vlm_critic"))
 
     graph.add_edge(START, "parser")
     graph.add_edge("parser", "reader_goal_planner")
@@ -273,10 +277,10 @@ def save_method_meta(state: PosterState, args: argparse.Namespace, timing_log: D
 def main():
     parser = argparse.ArgumentParser(description="EvalAwarePosterGen: scientific poster generation")
     parser.add_argument("--paper_path", type=str, required=True, help="Path to the PDF paper")
-    parser.add_argument("--text_model", type=str, default="gpt-4o-2024-08-06",
+    parser.add_argument("--text_model", type=str, default="gpt-4.1-2025-04-14",
                        choices=["gpt-4o-2024-08-06", "gpt-4.1-2025-04-14", "gpt-4.1-mini-2025-04-14", "claude-sonnet-4-20250514", "claude-opus-4.5", "gemini-2.5-pro", "glm-4.6", "glm-4.5", "glm-4.5-air", "glm-4", "kimi-k2-turbo-preview", "MiniMax-M2", "qwen3-max"],
                        help="Text model for content processing")
-    parser.add_argument("--vision_model", type=str, default="gpt-4o-2024-08-06",
+    parser.add_argument("--vision_model", type=str, default="gpt-4.1-2025-04-14",
                        choices=["gpt-4o-2024-08-06", "gpt-4.1-2025-04-14", "gpt-4.1-mini-2025-04-14", "claude-sonnet-4-20250514", "claude-opus-4.5", "gemini-2.5-pro", "glm-4.6v", "glm-4.5v", "glm-4v", "moonshot-v1-8k-vision-preview", "MiniMax-M2", "qwen3-vl-plus"],
                        help="Vision model for image analysis")
     parser.add_argument("--poster_width", type=float, default=54, help="Poster width in inches")

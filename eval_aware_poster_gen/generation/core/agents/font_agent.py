@@ -205,7 +205,22 @@ class FontAgent:
         # apply base text styling
         element["font_family"] = typo["fonts"].get("body_text", "Arial")
         element["font_color"] = colors.get("text", "#000000")
-        element["font_size"] = typo["sizes"].get("body_text", 44)
+        element["font_size"] = self._layout_safe_font_size(
+            element.get("font_size"),
+            typo["sizes"].get("body_text", 44),
+        )
+
+    def _layout_safe_font_size(self, current_size, target_size) -> int:
+        """Preserve the layout-computed size so text stays inside its bbox."""
+        try:
+            current = int(round(float(current_size)))
+        except (TypeError, ValueError):
+            current = 0
+        try:
+            target = int(round(float(target_size)))
+        except (TypeError, ValueError):
+            target = 44
+        return current if current > 0 else target
 
     def _extract_parent_section(self, element: Dict) -> str:
         """extract parent section id from element"""

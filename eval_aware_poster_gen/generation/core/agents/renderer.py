@@ -4,6 +4,8 @@ powerpoint rendering using python-pptx
 
 import re
 import qrcode
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Dict, Any, Optional
 import json
@@ -16,8 +18,10 @@ from pptx.dml.color import RGBColor
 from PIL import Image
 
 from eval_aware_poster_gen.generation.core.state.poster_state import PosterState
-from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success, log_agent_error
+from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success, log_agent_error, log_agent_warning
 from eval_aware_poster_gen.generation.core.config.poster_config import load_config
+
+PPTX_SUPPORTED_IMAGE_FORMATS = {"BMP", "GIF", "JPEG", "PNG", "TIFF"}
 
 
 class Renderer:
@@ -649,12 +653,17 @@ class Renderer:
     def _render_logo_with_aspect_ratio(self, slide, element: Dict, image_path: str):
         """render logo with proper aspect ratio preservation"""
         x, y, w, h = (Inches(element[k]) for k in ["x", "y", "width", "height"])
+        pptx_image_path = image_path
+        cleanup_path = None
         
         try:
             # calculate dimensions while preserving aspect ratio
             with Image.open(image_path) as img:
                 orig_width, orig_height = img.size
                 aspect_ratio = orig_width / orig_height
+                if (img.format or "").upper() not in PPTX_SUPPORTED_IMAGE_FORMATS:
+                    cleanup_path = self._convert_image_for_pptx(img, image_path)
+                    pptx_image_path = cleanup_path
             
             available_width = w.inches if hasattr(w, 'inches') else float(w)
             available_height = h.inches if hasattr(h, 'inches') else float(h)
@@ -671,11 +680,26 @@ class Renderer:
             centered_left = x + (w - final_width) / 2
             centered_top = y + (h - final_height) / 2
             
-            slide.shapes.add_picture(image_path, centered_left, centered_top, 
+            slide.shapes.add_picture(pptx_image_path, centered_left, centered_top, 
                                    width=final_width, height=final_height)
                                    
         except Exception as e:
             log_agent_error(self.name, f"failed to render logo: {e}")
+        finally:
+            if cleanup_path:
+                Path(cleanup_path).unlink(missing_ok=True)
+
+    def _convert_image_for_pptx(self, img: Image.Image, source_path: str) -> str:
+        """Convert logo formats unsupported by python-pptx, such as WebP, to PNG."""
+        converted = img.convert("RGBA") if "A" in img.getbands() else img.convert("RGB")
+        with tempfile.NamedTemporaryFile(prefix="eapg_logo_", suffix=".png", delete=False) as tmp:
+            converted.save(tmp.name, format="PNG")
+            output_path = tmp.name
+        log_agent_warning(
+            self.name,
+            f"converted unsupported logo format '{img.format}' to PNG for pptx: {source_path}",
+        )
+        return output_path
 
     def _get_visual_path(self, visual_id: str, state: PosterState) -> Optional[str]:
         """get path to visual asset"""
@@ -757,7 +781,17 @@ class Renderer:
                     "soffice"
                 ]
             
-            for lo_path in libreoffice_paths:
+            discovered_paths = [
+                shutil.which("libreoffice"),
+                shutil.which("soffice"),
+            ]
+            candidate_paths = [path for path in discovered_paths + libreoffice_paths if path]
+            seen_paths = set()
+
+            for lo_path in candidate_paths:
+                if lo_path in seen_paths:
+                    continue
+                seen_paths.add(lo_path)
                 try:
                     cmd = [
                         lo_path, "--headless", "--convert-to", "png",
@@ -771,11 +805,18 @@ class Renderer:
                         png_path = output_dir / png_name
                         if png_path.exists():
                             return str(png_path)
+                    else:
+                        log_agent_error(
+                            self.name,
+                            f"LibreOffice conversion failed via {lo_path} "
+                            f"(returncode={result.returncode}, stdout={result.stdout.strip()[:300]}, "
+                            f"stderr={result.stderr.strip()[:300]})",
+                        )
                             
                 except (subprocess.SubprocessError, FileNotFoundError):
                     continue
             
-            log_agent_error(self.name, "LibreOffice not found - install for PNG conversion")
+            log_agent_error(self.name, "PNG conversion failed with all LibreOffice candidates")
             
         except Exception as e:
             log_agent_error(self.name, f"PNG conversion failed: {e}")

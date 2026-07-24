@@ -20,6 +20,23 @@ ROLE_TARGET_COLUMNS = {
     "takeaway": "right",
 }
 
+GROUNDING_STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "can", "for", "from",
+    "has", "have", "in", "into", "is", "it", "its", "of", "on", "or", "our",
+    "paper", "poster", "section", "show", "shows", "shown", "that", "the",
+    "their", "this", "to", "use", "used", "using", "was", "were", "with",
+}
+
+ROLE_KEYWORDS = {
+    "problem": {"problem", "challenge", "motivation", "background", "gap", "limitation"},
+    "context": {"background", "related", "prior", "context", "problem"},
+    "method": {"method", "model", "framework", "algorithm", "architecture", "pipeline", "workflow"},
+    "mechanism": {"method", "module", "mechanism", "architecture", "process", "workflow"},
+    "result": {"result", "performance", "experiment", "evaluation", "benchmark", "accuracy", "score"},
+    "impact": {"impact", "takeaway", "application", "deploy", "practical", "availability", "scope"},
+    "takeaway": {"takeaway", "conclusion", "impact", "future", "limitation", "scope"},
+}
+
 
 def clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
     return max(low, min(high, value))
@@ -303,11 +320,19 @@ class PosterMetricEvaluator:
         visual_balance = sum(1 for count in column_visuals.values() if count > 0) / len(COLUMNS)
 
         proximity = self._visual_text_proximity(layout_data)
+        grounding = self._visual_text_grounding(state, sections)
         typography = self._typography_score(layout_data)
         contrast = self._contrast_score(state)
 
-        aesthetic_proxy = clamp(0.30 * ratio_score + 0.25 * visual_balance + 0.20 * proximity + 0.15 * typography + 0.10 * contrast)
+        aesthetic_proxy = clamp(
+            0.30 * ratio_score
+            + 0.25 * visual_balance
+            + 0.20 * proximity
+            + 0.15 * typography
+            + 0.10 * contrast
+        )
         readability = self._readability_score(sections, typography)
+        font_safety = self._font_safety_metrics(layout_data)
 
         return {
             "aesthetic_proxy": round(aesthetic_proxy, 4),
@@ -317,8 +342,16 @@ class PosterMetricEvaluator:
             "whitespace_ratio": round(whitespace_ratio, 4),
             "visual_balance": round(visual_balance, 4),
             "visual_text_proximity": round(proximity, 4),
+            "visual_text_grounding_score": round(grounding["score"], 4),
+            "visual_text_mismatch_count": grounding["mismatch_count"],
+            "visual_text_key_mismatch_count": grounding["key_mismatch_count"],
+            "visual_text_evaluated_section_count": grounding["evaluated_section_count"],
+            "visual_text_evaluated_visual_count": grounding["evaluated_visual_count"],
+            "visual_text_grounding_sections": grounding["section_scores"],
+            "visual_text_mismatch_sections": grounding["mismatch_sections"],
             "typography_hierarchy": round(typography, 4),
             "contrast_score": round(contrast, 4),
+            **font_safety,
         }
 
     def _aggregate(
@@ -369,6 +402,12 @@ class PosterMetricEvaluator:
             issues.append({"type": "reader_goal_coverage", "severity": "medium", "message": "Storyboard misses one or more planned reader goals."})
         if design["visual_balance"] < 0.67:
             issues.append({"type": "visual_balance", "severity": "medium", "message": "At least one column lacks visual evidence."})
+        if design.get("visual_text_mismatch_count", 0):
+            issues.append({
+                "type": "visual_text_grounding",
+                "severity": "high" if design.get("visual_text_key_mismatch_count", 0) else "medium",
+                "message": "One or more visuals are weakly grounded in their section text.",
+            })
         if design["whitespace_ratio"] < 0.25:
             issues.append({"type": "white_space", "severity": "medium", "message": "Poster is likely too dense."})
         return issues
@@ -425,6 +464,153 @@ class PosterMetricEvaluator:
             best_gap = min(abs(text.get("y", 0) - (visual.get("y", 0) + visual.get("height", 0))) for text in same_section_texts)
             scores.append(clamp(1.0 - best_gap / 2.0))
         return sum(scores) / len(scores)
+
+    def _visual_text_grounding(self, state: Dict[str, Any], sections: List[Dict[str, Any]]) -> Dict[str, Any]:
+        section_scores = []
+        visual_scores = []
+        mismatch_sections = []
+        visual_count = 0
+        for section in sections:
+            visuals = section.get("visual_assets", []) or []
+            if not visuals:
+                continue
+            section_tokens = self._grounding_tokens(self._section_grounding_text(section))
+            if not section_tokens:
+                continue
+            per_visual = []
+            for visual in visuals:
+                visual_id = str(visual.get("visual_id", ""))
+                visual_text = self._visual_grounding_text(visual, section, state)
+                visual_tokens = self._grounding_tokens(visual_text)
+                score = self._grounding_pair_score(section, section_tokens, visual_tokens, visual_text)
+                per_visual.append(score)
+                visual_scores.append(score)
+                visual_count += 1
+            if not per_visual:
+                continue
+            section_score = sum(per_visual) / len(per_visual)
+            item = {
+                "section_id": section.get("section_id", "unknown"),
+                "section_title": section.get("section_title", ""),
+                "design_role": self._role(section),
+                "score": round(section_score, 4),
+                "visual_ids": [visual.get("visual_id", "unknown") for visual in visuals],
+            }
+            section_scores.append(item)
+            if section_score < 0.50:
+                mismatch_sections.append(item)
+
+        score = sum(visual_scores) / len(visual_scores) if visual_scores else 0.0
+        key_mismatch_count = sum(
+            1 for item in mismatch_sections
+            if item.get("design_role") in {"method", "mechanism", "result", "impact", "takeaway"}
+        )
+        return {
+            "score": clamp(score),
+            "mismatch_count": len(mismatch_sections),
+            "key_mismatch_count": key_mismatch_count,
+            "evaluated_section_count": len(section_scores),
+            "evaluated_visual_count": visual_count,
+            "section_scores": section_scores,
+            "mismatch_sections": mismatch_sections,
+        }
+
+    def _section_grounding_text(self, section: Dict[str, Any]) -> str:
+        parts = [
+            section.get("section_title", ""),
+            section.get("design_role", ""),
+            section.get("visual_role", ""),
+            section.get("reader_question", ""),
+            section.get("why_this_section_matters", ""),
+            " ".join(str(item) for item in section.get("text_content", []) or []),
+        ]
+        for evidence in section.get("source_evidence", []) or []:
+            if isinstance(evidence, dict):
+                parts.append(str(evidence.get("section_name", "")))
+        return " ".join(str(part) for part in parts if part)
+
+    def _visual_grounding_text(
+        self,
+        visual: Dict[str, Any],
+        section: Dict[str, Any],
+        state: Dict[str, Any],
+    ) -> str:
+        visual_id = str(visual.get("visual_id", ""))
+        parts = [
+            visual_id,
+            visual.get("visual_role", ""),
+            visual.get("visual_purpose", ""),
+            visual.get("placement_rationale", ""),
+            self._visual_caption(visual_id, state),
+        ]
+        for evidence in section.get("source_evidence", []) or []:
+            if not isinstance(evidence, dict):
+                continue
+            if str(evidence.get("visual_id", "")) == visual_id:
+                parts.append(str(evidence.get("evidence_text", "")))
+        return " ".join(str(part) for part in parts if part)
+
+    def _visual_caption(self, visual_id: str, state: Dict[str, Any]) -> str:
+        lookup_id = visual_id
+        collection_name = "images"
+        if visual_id.startswith("figure_"):
+            lookup_id = visual_id.replace("figure_", "")
+            collection_name = "images"
+        elif visual_id.startswith("table_"):
+            lookup_id = visual_id.replace("table_", "")
+            collection_name = "tables"
+        for collection in (state.get(collection_name) or {}, state.get("images") or {}, state.get("tables") or {}):
+            item = collection.get(lookup_id) if isinstance(collection, dict) else None
+            if isinstance(item, dict):
+                return str(item.get("caption") or item.get("text") or "")
+        return ""
+
+    def _grounding_pair_score(
+        self,
+        section: Dict[str, Any],
+        section_tokens: set[str],
+        visual_tokens: set[str],
+        visual_text: str,
+    ) -> float:
+        if not visual_tokens:
+            return 0.15
+        overlap = len(section_tokens & visual_tokens) / math.sqrt(max(len(section_tokens), 1) * max(len(visual_tokens), 1))
+        role_tokens = ROLE_KEYWORDS.get(self._role(section), set())
+        role_score = 1.0 if role_tokens and role_tokens & visual_tokens else 0.0
+        purpose_bonus = 1.0 if visual_text and len(visual_tokens) >= 4 else 0.0
+        return clamp(0.15 + 1.35 * overlap + 0.20 * role_score + 0.10 * purpose_bonus)
+
+    def _grounding_tokens(self, text: str) -> set[str]:
+        tokens = set()
+        for token in re.findall(r"[A-Za-z][A-Za-z0-9_-]{2,}", text or ""):
+            normalized = token.lower().replace("_", "-")
+            if normalized in GROUNDING_STOPWORDS:
+                continue
+            tokens.add(normalized)
+        return tokens
+
+    def _font_safety_metrics(self, layout_data: List[Dict[str, Any]]) -> Dict[str, Any]:
+        sizes = self.config.get("typography", {}).get("sizes", {})
+        min_size = float(sizes.get("min_font_size", 36))
+        target_body = float(sizes.get("body_text", 44))
+        body_sizes = [
+            float(element.get("font_size", 0))
+            for element in layout_data
+            if element.get("type") == "text" and element.get("font_size")
+        ]
+        section_sizes = [
+            float(element.get("font_size", 0))
+            for element in layout_data
+            if element.get("type") == "section_title" and element.get("font_size")
+        ]
+        min_body = min(body_sizes) if body_sizes else target_body
+        min_section = min(section_sizes) if section_sizes else float(sizes.get("section_title", 48))
+        body_floor_score = clamp((min_body - min_size) / max(target_body - min_size, 1.0))
+        return {
+            "min_body_font_size": round(min_body, 4),
+            "min_section_title_font_size": round(min_section, 4),
+            "font_size_safety": round(body_floor_score, 4),
+        }
 
     def _typography_score(self, layout_data: List[Dict[str, Any]]) -> float:
         if not layout_data:

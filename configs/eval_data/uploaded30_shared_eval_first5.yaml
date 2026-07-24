@@ -1,0 +1,11 @@
+input_dataset: data/uploaded_dataset
+output_assets: data/eval_assets/uploaded30_shared_eval_first5_v1
+models:
+  qa: gpt-4.1-2025-04-14
+  checklist: gpt-4.1-2025-04-14
+assets:
+  generate_qa: true
+  generate_checklist: true
+  download_known_gt_posters: false
+  known_gt_posters: {}
+paper_ids: null

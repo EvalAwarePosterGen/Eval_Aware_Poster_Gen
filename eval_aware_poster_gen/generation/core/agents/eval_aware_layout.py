@@ -107,7 +107,22 @@ class EvalAwareLayoutAgent:
 
             repaired_state["story_board"] = repaired_state.get("optimized_story_board") or repaired_state.get("story_board")
             repaired_state["current_agent"] = self.name
+            if self._has_hard_layout_problem(repaired_state.get("metric_scores") or {}):
+                summary = self._metric_summary(repaired_state.get("metric_scores") or {})
+                message = (
+                    "unresolved hard layout overflow after rescue "
+                    f"(overflow_count={summary['overflow_count']}, "
+                    f"max_column_utilization={summary['max_column_utilization']})"
+                )
+                log_agent_error(self.name, message)
+                report = repaired_state.get("layout_safe_repair_report") or {}
+                report["status"] = "failed_hard_layout_gate"
+                report["final_hard_layout"] = summary
+                repaired_state["layout_safe_repair_report"] = report
+                repaired_state.setdefault("errors", []).append(f"{self.name}: {message}")
             self._save_summary(repaired_state)
+            if repaired_state.get("errors"):
+                return repaired_state
             log_agent_success(self.name, "eval-aware layout pipeline complete")
             return repaired_state
 
@@ -131,12 +146,26 @@ class EvalAwareLayoutAgent:
         return False
 
     def _metric_summary(self, metrics: Dict[str, Any]) -> Dict[str, Any]:
+        max_column_utilization = self._max_column_utilization(metrics)
         return {
             "overall_score": metrics.get("overall_score"),
             "layout_health": metrics.get("layout", {}).get("layout_health"),
             "overflow_count": metrics.get("layout", {}).get("overflow_count"),
+            "max_column_utilization": round(max_column_utilization, 4),
             "column_utilization": metrics.get("layout", {}).get("column_utilization", {}),
         }
+
+    def _has_hard_layout_problem(self, metrics: Dict[str, Any]) -> bool:
+        layout = metrics.get("layout", {})
+        return (
+            int(layout.get("overflow_count", 0) or 0) > 0
+            or self._max_column_utilization(metrics) > 1.02
+        )
+
+    def _max_column_utilization(self, metrics: Dict[str, Any]) -> float:
+        utilization = metrics.get("layout", {}).get("column_utilization", {})
+        values = [float(value or 0.0) for value in utilization.values()]
+        return max(values) if values else 0.0
 
     def _save_summary(self, state: PosterState):
         output_dir = Path(state["output_dir"]) / "content"
@@ -190,5 +219,4 @@ def eval_aware_layout_node(state: PosterState) -> Dict[str, Any]:
         "current_agent": result.get("current_agent"),
         "errors": result.get("errors", []),
     }
-
 

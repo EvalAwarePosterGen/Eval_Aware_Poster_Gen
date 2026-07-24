@@ -104,6 +104,11 @@ class StoryBoardCurator:
                 
                 story_board = extract_json(response.content)
                 story_board = self._repair_key_visual_placement(story_board, classified_visuals)
+                story_board = self._repair_oversized_visual_selection(
+                    story_board,
+                    visual_context,
+                    classified_visuals,
+                )
                 
                 if self._validate_story_board(story_board, classified_visuals, visual_context):
                     log_agent_success(self.name, f"successfully created story board on attempt {attempt + 1}")
@@ -255,6 +260,114 @@ class StoryBoardCurator:
             self.name,
             f"repaired missing key_visual placement: inserted '{key_visual}' into section '{middle_top_section.get('section_id')}'",
         )
+        return story_board
+
+    def _repair_oversized_visual_selection(
+        self,
+        story_board: Dict,
+        visual_context: Dict = None,
+        classified_visuals: Dict = None,
+    ) -> Dict:
+        """Keep the storyboard valid when reader goals request multiple tall visuals.
+
+        The reader-goal prompt may ask for several high-value visual evidences,
+        while the layout validator allows at most one visual taller than 50% of
+        the column. Rather than discarding an otherwise useful plan, convert the
+        extra oversized visuals to textual evidence summaries before validation.
+        """
+        if not isinstance(story_board, dict) or not isinstance(visual_context, dict):
+            return story_board
+
+        scp = story_board.get("spatial_content_plan")
+        if not isinstance(scp, dict):
+            return story_board
+
+        sections = scp.get("sections")
+        if not isinstance(sections, list):
+            return story_board
+
+        visual_heights = visual_context.get("visual_assets_heights") or {}
+        oversized = {}
+        for visual_id, height_info in visual_heights.items():
+            if not isinstance(height_info, dict):
+                continue
+            try:
+                height_percentage = float(str(height_info.get("height_percentage", "0%")).rstrip("%"))
+            except ValueError:
+                continue
+            if height_percentage > 50:
+                oversized[visual_id] = height_percentage
+
+        if not oversized:
+            return story_board
+
+        selected = []
+        for section in sections:
+            if not isinstance(section, dict):
+                continue
+            for visual in section.get("visual_assets") or []:
+                if not isinstance(visual, dict):
+                    continue
+                visual_id = visual.get("visual_id")
+                if visual_id in oversized:
+                    selected.append((section, visual_id, oversized[visual_id]))
+
+        selected_ids = {visual_id for _, visual_id, _ in selected}
+        if len(selected_ids) <= 1:
+            return story_board
+
+        key_visual = classified_visuals.get("key_visual") if isinstance(classified_visuals, dict) else None
+        if key_visual in selected_ids:
+            keep_visual = key_visual
+        else:
+            keep_visual = min(selected, key=lambda item: item[2])[1]
+
+        removed_by_section = {}
+        for section in sections:
+            if not isinstance(section, dict):
+                continue
+            visual_assets = section.get("visual_assets")
+            if not isinstance(visual_assets, list):
+                continue
+            kept_assets = []
+            removed_ids = []
+            for visual in visual_assets:
+                if not isinstance(visual, dict):
+                    kept_assets.append(visual)
+                    continue
+                visual_id = visual.get("visual_id")
+                if visual_id in oversized and visual_id != keep_visual:
+                    removed_ids.append(visual_id)
+                    continue
+                kept_assets.append(visual)
+            if removed_ids:
+                section["visual_assets"] = kept_assets
+                removed_by_section[section.get("section_id", "unknown")] = sorted(set(removed_ids))
+                text_content = section.get("text_content")
+                if isinstance(text_content, list) and len(text_content) < 3:
+                    visual_list = ", ".join(sorted(set(removed_ids)))
+                    text_content.append(
+                        f"• Evidence from {visual_list} summarized in text to avoid visual overflow"
+                    )
+                rationale = section.get("reader_goal_rationale")
+                note = " Oversized visual evidence was converted to text for layout fit."
+                section["reader_goal_rationale"] = f"{rationale}{note}" if rationale else note.strip()
+
+        if removed_by_section:
+            strategy = scp.setdefault("poster_strategy", {})
+            coverage_plan = strategy.get("reader_goal_coverage_plan", "")
+            removed_flat = sorted({vid for ids in removed_by_section.values() for vid in ids})
+            repair_note = (
+                " Oversized visuals converted to text summaries for fit: "
+                + ", ".join(removed_flat)
+                + "."
+            )
+            strategy["reader_goal_coverage_plan"] = f"{coverage_plan}{repair_note}".strip()
+            log_agent_warning(
+                self.name,
+                f"repaired oversized visual selection: kept '{keep_visual}', converted {removed_by_section} to text summaries",
+            )
+
         return story_board
 
     def _validate_story_board(self, story_board: Dict, classified_visuals: Dict = None, visual_context: Dict = None) -> bool:

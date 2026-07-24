@@ -15,6 +15,9 @@ from eval_aware_poster_gen.generation.core.state.poster_state import PosterState
 from eval_aware_poster_gen.utils.logging_utils import log_agent_info, log_agent_success
 
 
+LAYOUT_ONLY_REPAIR_ACTIONS = {"compress_section", "reduce_visual", "move_section"}
+
+
 class EvalAwareBalancerAgent:
     """Applies reader-repair intent only when the resulting layout stays safe."""
 
@@ -26,6 +29,7 @@ class EvalAwareBalancerAgent:
         self.max_repairs = int(repair_config.get("max_repairs", 3))
         self.max_rescue_rounds = int(repair_config.get("max_rescue_rounds", 3))
         self.allow_cross_column_moves = bool(repair_config.get("allow_cross_column_moves", True))
+        self.hard_utilization_limit = float(repair_config.get("hard_utilization_limit", 1.02))
         self.max_words_per_bullet = int(eval_config.get("max_words_per_bullet", 25))
         self.evaluator = PosterMetricEvaluator()
         self.layout_agent = LayoutAgent()
@@ -35,17 +39,35 @@ class EvalAwareBalancerAgent:
         if not story_board:
             return state
 
-        proposals = sorted(
+        raw_proposals = sorted(
             state.get("repair_proposals") or [],
             key=lambda item: int(item.get("priority", 5)),
         )
         current_story = copy.deepcopy(story_board)
         current_metrics = state.get("metric_scores") or self.evaluator.evaluate(state, story_board=current_story)
+
+        blocked_proposals = []
+        proposals = raw_proposals
+        if self._needs_rescue(current_metrics):
+            proposals = []
+            for proposal in raw_proposals:
+                if proposal.get("action") in LAYOUT_ONLY_REPAIR_ACTIONS:
+                    proposals.append(proposal)
+                else:
+                    blocked_proposals.append(
+                        self._reject(
+                            proposal,
+                            "blocked_until_hard_layout_safe",
+                            current_metrics,
+                        )
+                    )
+
         report = {
             "status": "complete",
-            "proposal_count": len(proposals),
+            "proposal_count": len(raw_proposals),
+            "space_safe_proposal_count": len(proposals),
             "accepted": [],
-            "rejected": [],
+            "rejected": blocked_proposals,
             "rescue_actions": [],
             "pre_repair": self._metric_summary(current_metrics),
         }
@@ -79,7 +101,7 @@ class EvalAwareBalancerAgent:
                     candidate_metrics,
                 ))
 
-        if self._overflow_count(current_metrics) > 0:
+        if self._needs_rescue(current_metrics):
             current_story, current_metrics, rescue_actions = self._rescue_layout(
                 state, current_story, current_metrics
             )
@@ -190,17 +212,22 @@ class EvalAwareBalancerAgent:
         candidate_health = self._layout_health(candidate_metrics)
         current_max_util = self._max_column_utilization(current_metrics)
         candidate_max_util = self._max_column_utilization(candidate_metrics)
+        current_needs_rescue = self._needs_rescue(current_metrics)
 
-        if current_overflow == 0:
+        if not current_needs_rescue:
             if candidate_overflow > 0:
                 return False
-            if candidate_max_util > max(1.02, current_max_util + 0.05):
+            if candidate_max_util > max(self.hard_utilization_limit, current_max_util + 0.05):
                 return False
             return candidate_health + 0.02 >= current_health
 
         if candidate_overflow > current_overflow:
             return False
         if candidate_overflow < current_overflow:
+            return True
+        if candidate_max_util <= self.hard_utilization_limit and candidate_health + 0.05 >= current_health:
+            return True
+        if candidate_max_util < current_max_util - 0.015 and candidate_health + 0.05 >= current_health:
             return True
         return candidate_health >= current_health + 0.03
 
@@ -215,7 +242,7 @@ class EvalAwareBalancerAgent:
         actions = []
 
         for round_index in range(self.max_rescue_rounds):
-            if self._overflow_count(current_metrics) == 0:
+            if not self._needs_rescue(current_metrics):
                 break
 
             candidate_story, action = self._build_rescue_candidate(current_story, current_metrics, round_index)
@@ -243,28 +270,56 @@ class EvalAwareBalancerAgent:
     ) -> Tuple[Optional[Dict[str, Any]], Dict[str, Any]]:
         candidate = copy.deepcopy(story_board)
         sections = candidate.get("spatial_content_plan", {}).get("sections", [])
+        problem_section_ids = self._overflow_section_ids(metrics, sections)
         target_columns = self._overflow_columns(metrics)
         target_sections = [
             section for section in sections
-            if section.get("column_assignment", "left") in target_columns
+            if section.get("section_id") in problem_section_ids
+            or section.get("column_assignment", "left") in target_columns
         ] or sections
         target_sections.sort(key=lambda section: (
+            0 if section.get("section_id") in problem_section_ids else 1,
+            0 if section.get("layout_budget", {}).get("overflow_risk") else 1,
             float(section.get("importance_score", 0.5)),
             -int(section.get("importance_level", 2)),
-            -section_words(section),
+            -(section_words(section) + 24 * len(section.get("visual_assets", []))),
         ))
 
         for section in target_sections:
-            if round_index >= 2 and self._can_remove_section(section):
-                sections.remove(section)
-                return self._normalize_story_order(candidate), {
-                    "action": "remove_section_for_layout_rescue",
-                    "section_id": section.get("section_id", "unknown"),
-                    "rationale": "Removed low-importance section to resolve layout overflow.",
-                }
+            if round_index == 0:
+                changed = self._compress_for_rescue(section, max_bullets=2, target_words=18)
+                changed = self._reduce_visuals_for_rescue(section, figure_scale=0.72, table_scale=0.60) or changed
+                changed = self._apply_section_compaction_scale(section, 0.72) or changed
+                if changed:
+                    return self._normalize_story_order(candidate), {
+                        "action": "compress_section_for_layout_rescue",
+                        "section_id": section.get("section_id", "unknown"),
+                        "rationale": "Compressed text and reduced visuals to resolve layout overflow.",
+                    }
 
-            changed = self._compress_for_rescue(section)
-            changed = self._reduce_visuals_for_rescue(section) or changed
+            elif round_index == 1:
+                removed = self._remove_low_priority_visual_for_rescue(section)
+                if removed:
+                    return self._normalize_story_order(candidate), {
+                        "action": "remove_visual_for_layout_rescue",
+                        "section_id": section.get("section_id", "unknown"),
+                        "visual_id": removed.get("visual_id", "unknown"),
+                        "rationale": "Converted a low-priority visual to text summary to resolve layout overflow.",
+                    }
+
+            else:
+                changed = self._compress_for_rescue(section, max_bullets=1, target_words=16)
+                changed = self._reduce_visuals_for_rescue(section, figure_scale=0.45, table_scale=0.45) or changed
+                changed = self._apply_section_compaction_scale(section, 0.50) or changed
+                if changed:
+                    return self._normalize_story_order(candidate), {
+                        "action": "severe_compaction_for_layout_rescue",
+                        "section_id": section.get("section_id", "unknown"),
+                        "rationale": "Applied final text and visual compaction to resolve layout overflow.",
+                    }
+
+            changed = self._compress_for_rescue(section, max_bullets=2, target_words=18)
+            changed = self._reduce_visuals_for_rescue(section, figure_scale=0.72, table_scale=0.60) or changed
             if changed:
                 return self._normalize_story_order(candidate), {
                     "action": "compress_section_for_layout_rescue",
@@ -274,12 +329,17 @@ class EvalAwareBalancerAgent:
 
         return None, {}
 
-    def _compress_for_rescue(self, section: Dict[str, Any]) -> bool:
+    def _compress_for_rescue(
+        self,
+        section: Dict[str, Any],
+        max_bullets: int = 2,
+        target_words: int = 18,
+    ) -> bool:
         original = list(section.get("text_content", []))
         if not original:
             return False
-        max_bullets = 2 if float(section.get("importance_score", 0.5)) < 0.75 else 3
-        target_words = max(14, self.max_words_per_bullet - 7)
+        max_bullets = max(1, int(max_bullets))
+        target_words = max(8, min(int(target_words), self.max_words_per_bullet))
         compressed = [self._trim_bullet(bullet, target_words) for bullet in original[:max_bullets]]
         if compressed == original:
             return False
@@ -287,13 +347,19 @@ class EvalAwareBalancerAgent:
         section["repair_note"] = "compressed_for_layout_rescue"
         return True
 
-    def _reduce_visuals_for_rescue(self, section: Dict[str, Any]) -> bool:
+    def _reduce_visuals_for_rescue(
+        self,
+        section: Dict[str, Any],
+        figure_scale: float = 0.72,
+        table_scale: float = 0.60,
+    ) -> bool:
         changed = False
         for visual in section.get("visual_assets", []):
             if visual.get("is_key_visual"):
                 continue
             old_scale = float(visual.get("scale_factor", visual.get("scale", 1.0)))
-            new_scale = max(0.65, old_scale * 0.8)
+            target_scale = table_scale if str(visual.get("visual_id", "")).startswith("table_") else figure_scale
+            new_scale = min(old_scale * 0.8, target_scale) if old_scale > target_scale else old_scale
             if new_scale < old_scale:
                 visual["scale_factor"] = round(new_scale, 3)
                 changed = True
@@ -301,12 +367,53 @@ class EvalAwareBalancerAgent:
             section["repair_note"] = "visual_scale_reduced_for_layout_rescue"
         return changed
 
-    def _can_remove_section(self, section: Dict[str, Any]) -> bool:
-        if any(visual.get("is_key_visual") for visual in section.get("visual_assets", [])):
+    def _apply_section_compaction_scale(self, section: Dict[str, Any], target_scale: float) -> bool:
+        old_scale = float(section.get("_layout_compaction_scale", 1.0) or 1.0)
+        new_scale = min(old_scale, target_scale)
+        if new_scale >= old_scale:
             return False
-        if int(section.get("importance_level", 2)) <= 1:
-            return False
-        return float(section.get("importance_score", 0.5)) < 0.65 or int(section.get("importance_level", 2)) >= 3
+        section["_layout_compaction_scale"] = round(new_scale, 3)
+        section["repair_note"] = "section_scaled_for_layout_rescue"
+        return True
+
+    def _remove_low_priority_visual_for_rescue(self, section: Dict[str, Any]) -> Dict[str, Any]:
+        visuals = list(section.get("visual_assets", []))
+        candidates = []
+        for index, visual in enumerate(visuals):
+            if visual.get("is_key_visual"):
+                continue
+            visual_id = str(visual.get("visual_id", ""))
+            candidates.append((
+                0 if visual_id.startswith("table_") else 1,
+                0 if visual.get("optimizer_added") else 1,
+                index,
+                visual,
+            ))
+        if not candidates:
+            return {}
+
+        _, _, index, removed = sorted(candidates)[0]
+        del visuals[index]
+        section["visual_assets"] = visuals
+
+        summary = self._visual_summary_bullet(removed)
+        if summary:
+            text_content = list(section.get("text_content", []))
+            if len(text_content) >= 2:
+                text_content[1] = summary
+            else:
+                text_content.append(summary)
+            section["text_content"] = text_content[:2]
+
+        section["repair_note"] = "visual_removed_for_layout_rescue"
+        return removed
+
+    def _visual_summary_bullet(self, visual: Dict[str, Any]) -> str:
+        source = visual.get("visual_purpose") or visual.get("placement_rationale") or ""
+        source = re.sub(r"\s+", " ", str(source)).strip()
+        if not source:
+            return ""
+        return self._trim_bullet(f"- Visual summary: {source}", 18)
 
     def _action_from_proposal(self, proposal: Dict[str, Any], metrics: Dict[str, Any]) -> Dict[str, Any]:
         action = {
@@ -338,7 +445,10 @@ class EvalAwareBalancerAgent:
 
     def _overflow_columns(self, metrics: Dict[str, Any]) -> List[str]:
         utilization = metrics.get("layout", {}).get("column_utilization", {})
-        columns = [column for column, value in utilization.items() if float(value or 0.0) > 1.0]
+        columns = [
+            column for column, value in utilization.items()
+            if float(value or 0.0) > self.hard_utilization_limit
+        ]
         if columns:
             return columns
         overflow_columns = set()
@@ -348,6 +458,23 @@ class EvalAwareBalancerAgent:
                 if column in element_id:
                     overflow_columns.add(column)
         return sorted(overflow_columns) or list(COLUMNS)
+
+    def _overflow_section_ids(
+        self,
+        metrics: Dict[str, Any],
+        sections: List[Dict[str, Any]],
+    ) -> set[str]:
+        overflow_ids = [
+            str(item.get("id", ""))
+            for item in metrics.get("layout", {}).get("overflow_elements", [])
+        ]
+        section_ids = {str(section.get("section_id", "")) for section in sections}
+        matched = set()
+        for overflow_id in overflow_ids:
+            for section_id in section_ids:
+                if overflow_id == section_id or overflow_id.startswith(f"{section_id}_"):
+                    matched.add(section_id)
+        return matched
 
     def _find_section(self, story_board: Dict[str, Any], section_id: str) -> Dict[str, Any]:
         for section in story_board.get("spatial_content_plan", {}).get("sections", []):
@@ -399,11 +526,18 @@ class EvalAwareBalancerAgent:
         values = [float(value or 0.0) for value in utilization.values()]
         return max(values) if values else 0.0
 
+    def _needs_rescue(self, metrics: Dict[str, Any]) -> bool:
+        return (
+            self._overflow_count(metrics) > 0
+            or self._max_column_utilization(metrics) > self.hard_utilization_limit
+        )
+
     def _metric_summary(self, metrics: Dict[str, Any]) -> Dict[str, Any]:
         return {
             "overall_score": metrics.get("overall_score"),
             "layout_health": self._layout_health(metrics),
             "overflow_count": self._overflow_count(metrics),
+            "max_column_utilization": round(self._max_column_utilization(metrics), 4),
             "column_utilization": metrics.get("layout", {}).get("column_utilization", {}),
         }
 
