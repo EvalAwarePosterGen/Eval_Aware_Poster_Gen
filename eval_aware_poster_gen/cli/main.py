@@ -27,6 +27,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--output_dir", default=None)
     p_eval.add_argument("--paper_ids", default=None)
     p_eval.add_argument("--workers", type=int, default=None)
+    p_eval.add_argument("--method", default=None, help="Override the method label used in summary tables.")
+    p_eval.add_argument("--method_family", default=None, choices=["ours", "ours_ablation", "external", "auto"], help="Controls whether ours-only diagnostics may read agent traces.")
     p_eval.add_argument("--skip_existing", action="store_true")
     p_eval.add_argument("--dry_run", action="store_true")
 

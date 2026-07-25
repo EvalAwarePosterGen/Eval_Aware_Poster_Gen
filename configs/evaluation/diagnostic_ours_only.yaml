@@ -1,0 +1,22 @@
+method: ours
+method_family: ours
+posters_dir: data/generated_posters/uploaded30_goal_30/eval_aware
+eval_assets_dir: data/eval_assets/uploaded30_shared_eval_30_v1
+output_dir: data/eval_results/diagnostic_ours_only
+poster:
+  width: 54
+  height: 36
+evaluation:
+  method_family: ours
+  failure_penalty: 0.0
+  tracks:
+    official_image_only: false
+    legacy_original_metrics: false
+    diagnostic_ours_only: true
+models:
+  vlm_judge: gpt-4.1-2025-04-14
+  qa_judge: gpt-4.1
+  checklist_judge: gpt-4.1-2025-04-14
+workers:
+  api: 8
+paper_ids: null

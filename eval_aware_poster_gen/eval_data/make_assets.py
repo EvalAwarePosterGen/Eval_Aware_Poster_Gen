@@ -150,14 +150,29 @@ def make_eval_data(args: argparse.Namespace) -> int:
         else:
             write_json(target_dir / "meta.json", {key: paper.get(key) for key in ("paper_id", "title", "old_id")})
         pdf_text = None
-        if assets_cfg.get("generate_qa", False) and not (target_dir / "qa.json").exists():
-            pdf_text = pdf_text or _extract_pdf_text(source_pdf)
-            write_json(target_dir / "qa.json", _generate_qa(pdf_text, str(models.get("qa") or "gpt-4.1")))
-        if assets_cfg.get("generate_checklist", False) and not (target_dir / "checklist.yaml").exists():
-            pdf_text = pdf_text or _extract_pdf_text(source_pdf)
-            checklist = _generate_checklist(pdf_text, str(models.get("checklist") or "gpt-4.1-2025-04-14"))
-            with open(target_dir / "checklist.yaml", "w", encoding="utf-8") as f:
-                yaml.safe_dump(checklist, f, allow_unicode=True, sort_keys=False)
+        if assets_cfg.get("generate_qa", False):
+            if (target_dir / "qa.json").exists():
+                print(f"[make-eval-data] {paper_id}: qa exists; skipping", flush=True)
+            else:
+                print(f"[make-eval-data] {paper_id}: extracting pdf text for qa", flush=True)
+                pdf_text = pdf_text or _extract_pdf_text(source_pdf)
+                qa_model = str(models.get("qa") or "gpt-4.1")
+                print(f"[make-eval-data] {paper_id}: generating qa with {qa_model}", flush=True)
+                write_json(target_dir / "qa.json", _generate_qa(pdf_text, qa_model))
+                print(f"[make-eval-data] {paper_id}: wrote qa.json", flush=True)
+        if assets_cfg.get("generate_checklist", False):
+            if (target_dir / "checklist.yaml").exists():
+                print(f"[make-eval-data] {paper_id}: checklist exists; skipping", flush=True)
+            else:
+                print(f"[make-eval-data] {paper_id}: extracting pdf text for checklist", flush=True)
+                pdf_text = pdf_text or _extract_pdf_text(source_pdf)
+                checklist_model = str(models.get("checklist") or "gpt-4.1-2025-04-14")
+                print(f"[make-eval-data] {paper_id}: generating checklist with {checklist_model}", flush=True)
+                checklist = _generate_checklist(pdf_text, checklist_model)
+                print(f"[make-eval-data] {paper_id}: writing checklist.yaml", flush=True)
+                with open(target_dir / "checklist.yaml", "w", encoding="utf-8") as f:
+                    yaml.safe_dump(checklist, f, allow_unicode=True, sort_keys=False)
+                print(f"[make-eval-data] {paper_id}: wrote checklist.yaml", flush=True)
         gt_source = None
         if assets_cfg.get("download_known_gt_posters", False):
             gt_source = _copy_or_download_gt(
@@ -175,7 +190,7 @@ def make_eval_data(args: argparse.Namespace) -> int:
             "reference_poster_path": f"{paper_id}/reference_poster.png" if (target_dir / "reference_poster.png").exists() else None,
             "reference_poster_source": gt_source,
         })
-        print(f"[make-eval-data] prepared {paper_id}")
+        print(f"[make-eval-data] prepared {paper_id}", flush=True)
 
     write_json(output_assets / "manifest.json", {
         "asset_id": output_assets.name,
@@ -183,6 +198,7 @@ def make_eval_data(args: argparse.Namespace) -> int:
         "id_scheme": "sequential_3digit",
         "papers": out_papers,
     })
+    print(f"[make-eval-data] wrote manifest: {output_assets / 'manifest.json'}", flush=True)
     return 0
 
 
