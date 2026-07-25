@@ -1,0 +1,216 @@
+{
+  "dataset_id": "uploaded_dataset_30",
+  "id_scheme": "uploaded_sequential",
+  "papers": [
+    {
+      "paper_id": "0001",
+      "title": "0001",
+      "paper_path": "0001/paper.pdf",
+      "logo_path": "0001/logo.png",
+      "aff_logo_path": "0001/aff.png"
+    },
+    {
+      "paper_id": "0002",
+      "title": "0002",
+      "paper_path": "0002/paper.pdf",
+      "logo_path": "0002/logo.png",
+      "aff_logo_path": "0002/aff.png"
+    },
+    {
+      "paper_id": "0003",
+      "title": "0003",
+      "paper_path": "0003/paper.pdf",
+      "logo_path": "0003/logo.png",
+      "aff_logo_path": "0003/aff.png"
+    },
+    {
+      "paper_id": "0004",
+      "title": "0004",
+      "paper_path": "0004/paper.pdf",
+      "logo_path": "0004/logo.png",
+      "aff_logo_path": "0004/aff.png"
+    },
+    {
+      "paper_id": "0005",
+      "title": "0005",
+      "paper_path": "0005/paper.pdf",
+      "logo_path": "0005/logo.png",
+      "aff_logo_path": "0005/aff.png"
+    },
+    {
+      "paper_id": "0006",
+      "title": "0006",
+      "paper_path": "0006/paper.pdf",
+      "logo_path": "0006/logo.png",
+      "aff_logo_path": "0006/aff.png"
+    },
+    {
+      "paper_id": "0007",
+      "title": "0007",
+      "paper_path": "0007/paper.pdf",
+      "logo_path": "0007/logo.png",
+      "aff_logo_path": "0007/aff.png"
+    },
+    {
+      "paper_id": "0008",
+      "title": "0008",
+      "paper_path": "0008/paper.pdf",
+      "logo_path": "0008/logo.png",
+      "aff_logo_path": "0008/aff.png"
+    },
+    {
+      "paper_id": "0009",
+      "title": "0009",
+      "paper_path": "0009/paper.pdf",
+      "logo_path": "0009/logo.png",
+      "aff_logo_path": "0009/aff.png"
+    },
+    {
+      "paper_id": "0010",
+      "title": "0010",
+      "paper_path": "0010/paper.pdf",
+      "logo_path": "0010/logo.png",
+      "aff_logo_path": "0010/aff.png"
+    },
+    {
+      "paper_id": "0011",
+      "title": "0011",
+      "paper_path": "0011/paper.pdf",
+      "logo_path": "0011/logo.png",
+      "aff_logo_path": "0011/aff.png"
+    },
+    {
+      "paper_id": "0012",
+      "title": "0012",
+      "paper_path": "0012/paper.pdf",
+      "logo_path": "0012/logo.png",
+      "aff_logo_path": "0012/aff.png"
+    },
+    {
+      "paper_id": "0013",
+      "title": "0013",
+      "paper_path": "0013/paper.pdf",
+      "logo_path": "0013/logo.png",
+      "aff_logo_path": "0013/aff.png"
+    },
+    {
+      "paper_id": "0014",
+      "title": "0014",
+      "paper_path": "0014/paper.pdf",
+      "logo_path": "0014/logo.png",
+      "aff_logo_path": "0014/aff.png"
+    },
+    {
+      "paper_id": "0015",
+      "title": "0015",
+      "paper_path": "0015/paper.pdf",
+      "logo_path": "0015/logo.png",
+      "aff_logo_path": "0015/aff.png"
+    },
+    {
+      "paper_id": "0016",
+      "title": "0016",
+      "paper_path": "0016/paper.pdf",
+      "logo_path": "0016/logo.png",
+      "aff_logo_path": "0016/aff.png"
+    },
+    {
+      "paper_id": "0017",
+      "title": "0017",
+      "paper_path": "0017/paper.pdf",
+      "logo_path": "0017/logo.png",
+      "aff_logo_path": "0017/aff.png"
+    },
+    {
+      "paper_id": "0018",
+      "title": "0018",
+      "paper_path": "0018/paper.pdf",
+      "logo_path": "0018/logo.png",
+      "aff_logo_path": "0018/aff.png"
+    },
+    {
+      "paper_id": "0019",
+      "title": "0019",
+      "paper_path": "0019/paper.pdf",
+      "logo_path": "0019/logo.png",
+      "aff_logo_path": "0019/aff.png"
+    },
+    {
+      "paper_id": "0020",
+      "title": "0020",
+      "paper_path": "0020/paper.pdf",
+      "logo_path": "0020/logo.png",
+      "aff_logo_path": "0020/aff.png"
+    },
+    {
+      "paper_id": "0021",
+      "title": "0021",
+      "paper_path": "0021/paper.pdf",
+      "logo_path": "0021/logo.png",
+      "aff_logo_path": "0021/aff.png"
+    },
+    {
+      "paper_id": "0022",
+      "title": "0022",
+      "paper_path": "0022/paper.pdf",
+      "logo_path": "0022/logo.png",
+      "aff_logo_path": "0022/aff.png"
+    },
+    {
+      "paper_id": "0023",
+      "title": "0023",
+      "paper_path": "0023/paper.pdf",
+      "logo_path": "0023/logo.png",
+      "aff_logo_path": "0023/aff.png"
+    },
+    {
+      "paper_id": "0024",
+      "title": "0024",
+      "paper_path": "0024/paper.pdf",
+      "logo_path": "0024/logo.png",
+      "aff_logo_path": "0024/aff.png"
+    },
+    {
+      "paper_id": "0025",
+      "title": "0025",
+      "paper_path": "0025/paper.pdf",
+      "logo_path": "0025/logo.png",
+      "aff_logo_path": "0025/aff.png"
+    },
+    {
+      "paper_id": "0026",
+      "title": "0026",
+      "paper_path": "0026/paper.pdf",
+      "logo_path": "0026/logo.png",
+      "aff_logo_path": "0026/aff.png"
+    },
+    {
+      "paper_id": "0027",
+      "title": "0027",
+      "paper_path": "0027/paper.pdf",
+      "logo_path": "0027/logo.png",
+      "aff_logo_path": "0027/aff.png"
+    },
+    {
+      "paper_id": "0028",
+      "title": "0028",
+      "paper_path": "0028/paper.pdf",
+      "logo_path": "0028/logo.png",
+      "aff_logo_path": "0028/aff.png"
+    },
+    {
+      "paper_id": "0029",
+      "title": "0029",
+      "paper_path": "0029/paper.pdf",
+      "logo_path": "0029/logo.png",
+      "aff_logo_path": "0029/aff.png"
+    },
+    {
+      "paper_id": "0030",
+      "title": "0030",
+      "paper_path": "0030/paper.pdf",
+      "logo_path": "0030/logo.png",
+      "aff_logo_path": "0030/aff.png"
+    }
+  ]
+}
