@@ -71,6 +71,13 @@ class EvalAwareLayoutAgent:
                 log_agent_info(self.name, "poster repair disabled for ablation")
                 critiqued_state["repair_proposals"] = []
                 critiqued_state["repair_actions"] = []
+                critiqued_state["layout_safe_repair_report"] = {
+                    "status": "skipped",
+                    "reason": "disabled_by_eval_aware_options",
+                    "repair_stack_enabled": False,
+                    "hard_overflow_rescue_enabled": False,
+                }
+                self._save_repair_skip_outputs(critiqued_state)
                 repaired_state = critiqued_state
             elif options.get("use_old_repair"):
                 log_agent_info(self.name, "using legacy direct repair for ablation")
@@ -160,6 +167,16 @@ class EvalAwareLayoutAgent:
         with open(output_dir / "eval_aware_summary.json", "w", encoding="utf-8") as f:
             json.dump(summary, f, indent=2)
 
+    def _save_repair_skip_outputs(self, state: PosterState):
+        output_dir = Path(state["output_dir"]) / "content"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        with open(output_dir / "repair_proposals.json", "w", encoding="utf-8") as f:
+            json.dump(state.get("repair_proposals") or [], f, indent=2)
+        with open(output_dir / "repair_actions.json", "w", encoding="utf-8") as f:
+            json.dump(state.get("repair_actions") or [], f, indent=2)
+        with open(output_dir / "layout_safe_repair_report.json", "w", encoding="utf-8") as f:
+            json.dump(state.get("layout_safe_repair_report") or {}, f, indent=2)
+
 
 def eval_aware_layout_node(state: PosterState) -> Dict[str, Any]:
     result = EvalAwareLayoutAgent()(state)
@@ -190,5 +207,4 @@ def eval_aware_layout_node(state: PosterState) -> Dict[str, Any]:
         "current_agent": result.get("current_agent"),
         "errors": result.get("errors", []),
     }
-
 

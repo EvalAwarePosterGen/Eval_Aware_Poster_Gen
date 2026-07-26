@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
-from eval_aware_poster_gen.config import load_env, load_yaml, resolve_path
+from eval_aware_poster_gen.config import PROJECT_ROOT, load_env, load_yaml, resolve_path
 from eval_aware_poster_gen.manifest import manifest_papers, paper_abs_path, read_manifest, split_csv
 
 
@@ -31,6 +31,13 @@ def _selected_paper_ids(config: Dict[str, Any], cli_value: str | None) -> List[s
 
 def _poster_exists(output_dir: Path) -> bool:
     return (output_dir / "poster.png").exists() or any(output_dir.glob("*.png"))
+
+
+def _absolute_path_without_resolving_symlinks(value: str | Path) -> Path:
+    path = Path(value)
+    if path.is_absolute():
+        return path
+    return PROJECT_ROOT / path
 
 
 def build_generation_commands(config: Dict[str, Any], skip_existing: bool = False, paper_ids: str | None = None) -> List[List[str]]:
@@ -91,6 +98,8 @@ def build_generation_commands(config: Dict[str, Any], skip_existing: bool = Fals
         if options.get("disable_generation_vlm", True):
             command.append("--disable_post_render_vlm")
         for flag_name, cli_flag in [
+            ("disable_reader_goal_planner", "--disable_reader_goal_planner"),
+            ("disable_reader_state_agent", "--disable_reader_state_agent"),
             ("disable_metric_optimizer", "--disable_metric_optimizer"),
             ("disable_reader_critic", "--disable_reader_critic"),
             ("disable_repair", "--disable_repair"),
@@ -103,9 +112,17 @@ def build_generation_commands(config: Dict[str, Any], skip_existing: bool = Fals
         ]:
             if options.get(flag_name):
                 command.append(cli_flag)
-        reader_goals_oracle_path = options.get("reader_goals_oracle_path")
+        reader_goals_oracle_path = None
+        reader_goals_oracle_template = options.get("reader_goals_oracle_template")
+        if reader_goals_oracle_template:
+            reader_goals_oracle_path = str(reader_goals_oracle_template).format(paper_id=paper_id)
+        else:
+            reader_goals_oracle_path = options.get("reader_goals_oracle_path")
         if reader_goals_oracle_path:
-            command.extend(["--reader_goals_oracle_path", str(resolve_path(reader_goals_oracle_path) or reader_goals_oracle_path)])
+            command.extend([
+                "--reader_goals_oracle_path",
+                str(_absolute_path_without_resolving_symlinks(reader_goals_oracle_path)),
+            ])
         command.extend(METHOD_FLAGS.get(method, []))
         commands.append(command)
     return commands

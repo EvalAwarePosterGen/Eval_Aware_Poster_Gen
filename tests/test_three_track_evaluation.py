@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+from eval_aware_poster_gen.evaluation import evaluate as evaluate_module
 from eval_aware_poster_gen.evaluation.evaluate import (
+    DEFAULT_FAILURE_AWARE_SCORE_FIELDS,
     _diagnostic_ours_only_metrics,
+    _legacy_original_metrics,
     _official_score_from_components,
     _poster_artifact_status,
     _summarize_failure_aware,
@@ -40,6 +43,26 @@ def test_official_score_uses_hard_gate_cap():
 
     assert scores["reader_facing_score_uncapped"] == 0.95
     assert scores["reader_facing_score"] == 0.80
+    assert "poster_proxy_score" not in scores
+
+
+def test_official_score_does_not_mix_legacy_proxy_dimensions():
+    scores = _official_score_from_components({
+        "qa_answerability": 0.8,
+        "checklist_fulfillment": 0.8,
+        "scan_understanding": 0.8,
+        "visual_text_grounding": 0.8,
+        "readability": 0.1,
+        "layout_balance": 0.1,
+        "visual_hierarchy": 0.1,
+        "aesthetic_coherence": 0.1,
+        "hard_gate_cap": 1.0,
+    })
+
+    assert scores["reader_utility_score"] == 0.8
+    assert scores["reader_facing_score_uncapped"] == 0.8
+    assert scores["reader_facing_score"] == 0.8
+    assert "poster_proxy_score" not in scores
 
 
 def test_diagnostic_external_method_is_unavailable_even_with_trace(tmp_path):
@@ -108,3 +131,56 @@ def test_failure_aware_summary_reports_success_only_and_penalized_means():
         "official.image_only.reader_facing_score.success_only_mean": 0.8,
         "official.image_only.reader_facing_score.failure_penalized_mean": 0.4,
     }]
+
+
+def test_legacy_metrics_exports_overall_formula_subscores(monkeypatch, tmp_path):
+    paper_dir = tmp_path / "0001"
+    paper_dir.mkdir()
+    (paper_dir / "0001.png").write_bytes(b"png")
+
+    monkeypatch.setattr(evaluate_module, "_internal_metrics", lambda *args, **kwargs: {
+        "internal.overall_score": 0.77,
+        "internal.subscores.content_fidelity": 0.81,
+        "internal.subscores.paperquiz_coverage": 0.82,
+        "internal.subscores.layout_health": 0.83,
+        "internal.subscores.readability": 0.84,
+        "internal.subscores.aesthetic_proxy": 0.85,
+        "internal.layout.layout_health": 0.83,
+    })
+    monkeypatch.setattr(evaluate_module, "_vlm_report", lambda *args, **kwargs: {
+        "internal.vlm.readability": 0.91,
+        "internal.vlm.layout_balance": 0.92,
+    })
+    monkeypatch.setattr(evaluate_module, "_qa_eval_report", lambda *args, **kwargs: {
+        "avg_detail_accuracy": 0.93,
+        "avg_understanding_accuracy": 0.94,
+    })
+    monkeypatch.setattr(evaluate_module, "_checklist_eval_report", lambda *args, **kwargs: {
+        "common_score": 0.95,
+        "specific_score": 0.96,
+    })
+
+    metrics = _legacy_original_metrics(
+        paper_dir,
+        tmp_path / "assets" / "0001",
+        {"models": {}, "poster": {"width": 54, "height": 36}},
+        skip_existing=False,
+    )
+
+    assert metrics["legacy.original_metrics.overall_score"] == 0.77
+    assert metrics["legacy.original_metrics.subscores.content_fidelity"] == 0.81
+    assert metrics["legacy.original_metrics.subscores.paperquiz_coverage"] == 0.82
+    assert metrics["legacy.original_metrics.subscores.layout_health"] == 0.83
+    assert metrics["legacy.original_metrics.subscores.readability"] == 0.84
+    assert metrics["legacy.original_metrics.subscores.aesthetic_proxy"] == 0.85
+
+
+def test_failure_aware_defaults_include_legacy_formula_subscores():
+    for field in [
+        "legacy.original_metrics.subscores.content_fidelity",
+        "legacy.original_metrics.subscores.paperquiz_coverage",
+        "legacy.original_metrics.subscores.layout_health",
+        "legacy.original_metrics.subscores.readability",
+        "legacy.original_metrics.subscores.aesthetic_proxy",
+    ]:
+        assert field in DEFAULT_FAILURE_AWARE_SCORE_FIELDS

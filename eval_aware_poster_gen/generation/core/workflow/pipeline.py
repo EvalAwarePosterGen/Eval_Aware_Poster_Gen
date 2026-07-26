@@ -249,7 +249,7 @@ def save_method_meta(state: PosterState, args: argparse.Namespace, timing_log: D
         "reader_goals_enabled": bool(state.get("reader_goals")),
         "reader_goal_count": len((state.get("reader_goals") or {}).get("reader_goals", [])),
         "goal_conditioning_enabled": not args.disable_goal_conditioning,
-        "reader_goals_oracle_path": str(Path(args.reader_goals_oracle_path)) if args.reader_goals_oracle_path else None,
+        "reader_goals_oracle_path": (state.get("eval_aware_options") or {}).get("reader_goals_oracle_path"),
         "goal_coverage_score": (state.get("goal_coverage_report") or {}).get("overall_score"),
         "must_goal_coverage": (state.get("goal_coverage_report") or {}).get("must_goal_coverage"),
         "raw_goal_coverage_score": raw_score,
@@ -300,6 +300,9 @@ def main():
     parser.add_argument("--disable_stylist", action="store_true", help="Skip LLM stylist; use config typography defaults")
     parser.add_argument("--disable_post_render_vlm", action="store_true", help="Skip generation-time post-render VLM critic; use offline run_vlm_eval instead")
     parser.add_argument("--reader_goals_oracle_path", type=str, default=None, help="Use an existing reader_goals.json as the coverage oracle and skip the planner LLM call")
+    parser.add_argument("--reader_goals_oracle_template", type=str, default=None, help="Template for per-paper reader_goals.json; supports {paper_id}")
+    parser.add_argument("--disable_reader_goal_planner", action="store_true", help="Skip global reader-goal planning for ablation")
+    parser.add_argument("--disable_reader_state_agent", action="store_true", help="Skip section-level reader-state enrichment for ablation")
     parser.add_argument("--disable_goal_conditioning", action="store_true", help="Do not pass reader goals to Curator; coverage still uses reader_goals as oracle")
     
     args = parser.parse_args()
@@ -362,8 +365,13 @@ def main():
             output_dir=args.output_dir,
             output_suffix=args.output_suffix,
         )
-        if args.reader_goals_oracle_path:
-            oracle_path = Path(args.reader_goals_oracle_path)
+        reader_goals_oracle_path = args.reader_goals_oracle_path
+        if args.reader_goals_oracle_template:
+            oracle_paper_id = args.paper_id or Path(pdf_path).stem
+            reader_goals_oracle_path = args.reader_goals_oracle_template.format(paper_id=oracle_paper_id)
+
+        if reader_goals_oracle_path and not args.disable_reader_goal_planner:
+            oracle_path = Path(reader_goals_oracle_path)
             if not oracle_path.exists():
                 log_agent_error("pipeline", f"Reader goals oracle not found: {oracle_path}")
                 return 1
@@ -376,6 +384,8 @@ def main():
             log_agent_info("pipeline", "Goal conditioning disabled: Curator will not see reader_goals")
 
         state["eval_aware_options"] = {
+            "disable_reader_goal_planner": args.disable_reader_goal_planner,
+            "disable_reader_state_agent": args.disable_reader_state_agent,
             "disable_metric_optimizer": args.disable_metric_optimizer,
             "disable_repair": args.disable_repair,
             "use_old_repair": args.use_old_repair,
@@ -385,7 +395,8 @@ def main():
             "disable_qa_grounding": args.disable_qa_grounding,
             "disable_stylist": args.disable_stylist,
             "disable_goal_conditioning": args.disable_goal_conditioning,
-            "reader_goals_oracle_path": str(Path(args.reader_goals_oracle_path)) if args.reader_goals_oracle_path else None,
+            "reader_goals_oracle_path": str(Path(reader_goals_oracle_path)) if reader_goals_oracle_path else None,
+            "reader_goals_oracle_template": args.reader_goals_oracle_template,
         }
 
         if args.qa_path:

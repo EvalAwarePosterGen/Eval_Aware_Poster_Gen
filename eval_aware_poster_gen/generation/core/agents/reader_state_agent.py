@@ -29,6 +29,10 @@ class ReaderSimulationStateAgent:
             log_agent_warning(self.name, "missing story_board; skipping reader state")
             return state
 
+        if (state.get("eval_aware_options") or {}).get("disable_reader_state_agent"):
+            log_agent_info(self.name, "reader simulation state disabled for ablation")
+            return self._skip_for_ablation(state)
+
         log_agent_info(self.name, "building source-grounded reader state")
         raw_story = copy.deepcopy(story_board)
         enriched_story = copy.deepcopy(story_board)
@@ -107,6 +111,47 @@ class ReaderSimulationStateAgent:
         self._save_outputs(state)
 
         log_agent_success(self.name, f"enriched {len(sections)} sections with reader-state metadata")
+        return state
+
+    def _skip_for_ablation(self, state: PosterState) -> PosterState:
+        story_board = state.get("story_board") or {}
+        sections = story_board.get("spatial_content_plan", {}).get("sections", [])
+        raw_coverage = state.get("raw_goal_coverage_report") or state.get("goal_coverage_report") or {}
+        reader_goals = state.get("reader_goals") or {}
+        goal_count = len(reader_goals.get("reader_goals", [])) if isinstance(reader_goals, dict) else 0
+        skipped_report = {
+            "status": "skipped",
+            "reason": "disabled_by_eval_aware_options",
+            "source": self.name,
+        }
+        state["raw_story_board"] = copy.deepcopy(story_board)
+        state["reader_simulation_state"] = {
+            **skipped_report,
+            "section_count": len(sections),
+            "reader_goal_count": goal_count,
+        }
+        state["source_evidence_graph"] = skipped_report
+        state["storyboard_validation_report"] = skipped_report
+        state["goal_section_matrix"] = {
+            **skipped_report,
+            "goal_count": goal_count,
+            "rows": [],
+        }
+        state["layout_budget_report"] = {
+            **skipped_report,
+            "section_count": len(sections),
+            "sections": [],
+        }
+        state["storyboard_self_critique"] = {
+            **skipped_report,
+            "reader_goal_count": goal_count,
+        }
+        state["raw_goal_coverage_report"] = raw_coverage
+        state["augmented_goal_coverage_report"] = raw_coverage
+        state["goal_coverage_report"] = raw_coverage
+        state["current_agent"] = self.name
+        self._save_outputs(state)
+        log_agent_success(self.name, "skipped reader-state enrichment for ablation")
         return state
 
     def _build_evidence_index(self, state: PosterState) -> List[Dict[str, Any]]:

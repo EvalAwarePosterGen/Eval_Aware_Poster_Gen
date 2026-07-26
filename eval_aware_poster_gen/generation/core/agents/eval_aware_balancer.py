@@ -52,6 +52,22 @@ class EvalAwareBalancerAgent:
 
         log_agent_info(self.name, f"validating {len(proposals)} repair proposals with layout simulation")
 
+        if not proposals and self._overflow_count(current_metrics) <= 0:
+            report.update({
+                "status": "skipped",
+                "reason": "no_repair_proposals",
+                "post_repair": self._metric_summary(current_metrics),
+            })
+            state["optimized_story_board"] = current_story
+            state["story_board"] = current_story
+            state["repair_actions"] = []
+            state["metric_scores"] = current_metrics
+            state["layout_safe_repair_report"] = report
+            state["current_agent"] = self.name
+            self._save_outputs(state)
+            log_agent_success(self.name, "skipped layout-safe repair: no proposals")
+            return state
+
         accepted_actions = []
         for proposal in proposals[: self.max_repairs]:
             candidate_story = self._apply_proposal(current_story, proposal)

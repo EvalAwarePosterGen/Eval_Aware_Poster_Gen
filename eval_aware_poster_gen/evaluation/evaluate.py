@@ -7,6 +7,7 @@ import base64
 import csv
 import json
 import math
+import os
 import statistics
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -119,8 +120,12 @@ def _summarize(rows: List[Dict[str, Any]], group_key: str = "method") -> List[Di
 DEFAULT_FAILURE_AWARE_SCORE_FIELDS = [
     "official.image_only.reader_facing_score",
     "official.image_only.reader_utility_score",
-    "official.image_only.poster_proxy_score",
     "legacy.original_metrics.overall_score",
+    "legacy.original_metrics.subscores.content_fidelity",
+    "legacy.original_metrics.subscores.paperquiz_coverage",
+    "legacy.original_metrics.subscores.layout_health",
+    "legacy.original_metrics.subscores.readability",
+    "legacy.original_metrics.subscores.aesthetic_proxy",
     "legacy.original_metrics.readability_gpt4.1",
     "legacy.original_metrics.qa.avg_detail_accuracy",
     "legacy.original_metrics.qa.avg_understanding_accuracy",
@@ -477,25 +482,13 @@ def _official_score_from_components(components: Dict[str, Any]) -> Dict[str, Any
         ("scan_understanding", 0.25, components),
         ("visual_text_grounding", 0.15, components),
     ])
-    poster_proxy = _weighted_mean([
-        ("readability", 0.40, components),
-        ("layout_balance", 0.25, components),
-        ("visual_hierarchy", 0.20, components),
-        ("aesthetic_coherence", 0.15, components),
-    ])
-    if reader_utility is None and poster_proxy is None:
-        return {}
     if reader_utility is None:
-        uncapped = poster_proxy
-    elif poster_proxy is None:
-        uncapped = reader_utility
-    else:
-        uncapped = 0.80 * reader_utility + 0.20 * poster_proxy
+        return {}
+    uncapped = reader_utility
     hard_gate_cap = _bounded_float(components.get("hard_gate_cap"), 1.0)
     reader_facing = min(uncapped, hard_gate_cap if hard_gate_cap is not None else 1.0)
     return {
-        "reader_utility_score": round(reader_utility, 4) if reader_utility is not None else None,
-        "poster_proxy_score": round(poster_proxy, 4) if poster_proxy is not None else None,
+        "reader_utility_score": round(reader_utility, 4),
         "reader_facing_score_uncapped": round(uncapped, 4),
         "reader_facing_score": round(reader_facing, 4),
     }
@@ -614,6 +607,11 @@ def _legacy_original_metrics(
     compat.update(checklist)
 
     _copy_metric(compat, "internal.overall_score", out, "legacy.original_metrics.overall_score")
+    _copy_metric(compat, "internal.subscores.content_fidelity", out, "legacy.original_metrics.subscores.content_fidelity")
+    _copy_metric(compat, "internal.subscores.paperquiz_coverage", out, "legacy.original_metrics.subscores.paperquiz_coverage")
+    _copy_metric(compat, "internal.subscores.layout_health", out, "legacy.original_metrics.subscores.layout_health")
+    _copy_metric(compat, "internal.subscores.readability", out, "legacy.original_metrics.subscores.readability")
+    _copy_metric(compat, "internal.subscores.aesthetic_proxy", out, "legacy.original_metrics.subscores.aesthetic_proxy")
     _copy_metric(compat, "internal.layout.layout_health", out, "legacy.original_metrics.layout_health")
     _copy_metric(compat, "internal.vlm.readability", out, "legacy.original_metrics.readability_gpt4.1")
     _copy_metric(compat, "internal.vlm.layout_balance", out, "legacy.original_metrics.layout_balance_gpt4.1")
@@ -797,6 +795,11 @@ def _evaluate_one(paper_id: str, posters_dir: Path, assets_dir: Path, config: Di
 def evaluate(args: argparse.Namespace) -> int:
     load_env()
     config = load_yaml(args.config)
+    poster_config = config.get("poster_config")
+    if poster_config:
+        poster_config_path = resolve_path(poster_config)
+        if poster_config_path:
+            os.environ["EAPG_POSTER_CONFIG"] = str(poster_config_path)
     if args.method:
         config["method"] = args.method
     if args.method_family:

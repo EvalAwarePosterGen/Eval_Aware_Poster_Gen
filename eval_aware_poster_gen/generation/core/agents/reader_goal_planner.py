@@ -31,6 +31,19 @@ class ReaderGoalPlanner:
         classified_visuals = state.get("classified_visuals") or {}
         options = state.get("eval_aware_options") or {}
 
+        if options.get("disable_reader_goal_planner"):
+            log_agent_info(self.name, "reader goal planner disabled for ablation")
+            state["reader_goals"] = {
+                "status": "skipped",
+                "reason": "disabled_by_eval_aware_options",
+                "reader_goal_summary": "",
+                "reader_goals": [],
+            }
+            state["curator_reader_goals"] = {}
+            state["current_agent"] = self.name
+            self._save_outputs(state)
+            return state
+
         if state.get("reader_goals") and options.get("reader_goals_oracle_path"):
             log_agent_info(self.name, "using preloaded reader goals oracle; skipping planner LLM")
             state["current_agent"] = self.name
@@ -227,10 +240,12 @@ class GoalCoverageEvaluator:
     def __call__(self, state: PosterState) -> PosterState:
         reader_goals = state.get("reader_goals") or {}
         story_board = state.get("story_board") or {}
-        if not reader_goals or not story_board:
+        goals = reader_goals.get("reader_goals") if isinstance(reader_goals, dict) else []
+        if not reader_goals or not goals or not story_board:
             report = {
                 "status": "skipped",
-                "reason": "missing reader_goals or story_board",
+                "reason": "missing_or_empty_reader_goals_or_story_board",
+                "source": "goal_coverage_evaluator",
             }
             state["goal_coverage_report"] = report
             state["raw_goal_coverage_report"] = report
