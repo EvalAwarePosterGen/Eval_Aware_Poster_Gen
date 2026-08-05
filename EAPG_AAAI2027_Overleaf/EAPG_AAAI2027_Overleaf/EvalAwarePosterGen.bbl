@@ -1,0 +1,154 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Choi et~al.(2026)Choi, Park, Song, and Shim}]{choi2026posterforest}
+Choi, J.; Park, S.; Song, S.; and Shim, H. 2026.
+\newblock {PosterForest}: Hierarchical Multi-Agent Collaboration for Scientific
+  Poster Generation.
+\newblock arXiv:2508.21720.
+
+\bibitem[{Hong et~al.(2024)Hong, Zhuge, Chen, Zheng, Cheng, Zhang, Wang, Wang,
+  Yau, Lin, Zhou, Ran, Xiao, Wu, and Schmidhuber}]{hong2024metagpt}
+Hong, S.; Zhuge, M.; Chen, J.; Zheng, X.; Cheng, Y.; Zhang, C.; Wang, J.; Wang,
+  Z.; Yau, S. K.~S.; Lin, Z.; Zhou, L.; Ran, C.; Xiao, L.; Wu, C.; and
+  Schmidhuber, J. 2024.
+\newblock {MetaGPT}: Meta Programming for a Multi-Agent Collaborative
+  Framework.
+\newblock arXiv:2308.00352.
+
+\bibitem[{Inadumi et~al.(2026)Inadumi, Tanaka, Hirasawa, Hashimoto, Yoshino,
+  and Ushiku}]{inadumi2026scipostgen}
+Inadumi, S.; Tanaka, S.; Hirasawa, T.; Hashimoto, A.; Yoshino, K.; and Ushiku,
+  Y. 2026.
+\newblock {SciPostGen}: Bridging the Gap between Scientific Papers and Poster
+  Layouts.
+\newblock arXiv:2511.22490.
+
+\bibitem[{Jaisankar et~al.(2024)Jaisankar, Bandyopadhyay, Vyas, Chaitanya, and
+  Somasundaram}]{jaisankar2024postdoc}
+Jaisankar, V.; Bandyopadhyay, S.; Vyas, K.; Chaitanya, V.; and Somasundaram, S.
+  2024.
+\newblock {PostDoc}: Generating Poster from a Long Multimodal Document Using
+  Deep Submodular Optimization.
+\newblock arXiv:2405.20213.
+
+\bibitem[{Kim et~al.(2024)Kim, Shin, Cho, Jang, Longpre, Lee, Yun, Shin, Kim,
+  Thorne, and Seo}]{kim2024prometheus}
+Kim, S.; Shin, J.; Cho, Y.; Jang, J.; Longpre, S.; Lee, H.; Yun, S.; Shin, S.;
+  Kim, S.; Thorne, J.; and Seo, M. 2024.
+\newblock Prometheus: Inducing Fine-Grained Evaluation Capability in Language
+  Models.
+\newblock arXiv:2310.08491.
+
+\bibitem[{Li et~al.(2023)Li, Hammoud, Itani, Khizbullin, and
+  Ghanem}]{li2023camel}
+Li, G.; Hammoud, H. A. A.~K.; Itani, H.; Khizbullin, D.; and Ghanem, B. 2023.
+\newblock {CAMEL}: Communicative Agents for ``Mind'' Exploration of Large
+  Language Model Society.
+\newblock arXiv:2303.17760.
+
+\bibitem[{Liu et~al.(2023)Liu, Iter, Xu, Wang, Xu, and Zhu}]{liu2023geval}
+Liu, Y.; Iter, D.; Xu, Y.; Wang, S.; Xu, R.; and Zhu, C. 2023.
+\newblock {G-Eval}: {NLG} Evaluation Using {GPT-4} with Better Human Alignment.
+\newblock arXiv:2303.16634.
+
+\bibitem[{Madaan et~al.(2023)Madaan, Tandon, Gupta, Hallinan, Gao, Wiegreffe,
+  Alon, Dziri, Prabhumoye, Yang, Gupta, Majumder, Hermann, Welleck,
+  Yazdanbakhsh, and Clark}]{madaan2023selfrefine}
+Madaan, A.; Tandon, N.; Gupta, P.; Hallinan, S.; Gao, L.; Wiegreffe, S.; Alon,
+  U.; Dziri, N.; Prabhumoye, S.; Yang, Y.; Gupta, S.; Majumder, B.~P.; Hermann,
+  K.; Welleck, S.; Yazdanbakhsh, A.; and Clark, P. 2023.
+\newblock Self-Refine: Iterative Refinement with Self-Feedback.
+\newblock arXiv:2303.17651.
+
+\bibitem[{Pang et~al.(2025)Pang, Lin, Jian, He, and
+  Torr}]{pang2025paper2poster}
+Pang, W.; Lin, K.~Q.; Jian, X.; He, X.; and Torr, P. 2025.
+\newblock {Paper2Poster}: Towards Multimodal Poster Automation from Scientific
+  Papers.
+\newblock arXiv:2505.21497.
+
+\bibitem[{Qiang et~al.(2016)Qiang, Fu, Guo, Zhou, and
+  Sigal}]{qiang2016learning}
+Qiang, Y.; Fu, Y.; Guo, Y.; Zhou, Z.-H.; and Sigal, L. 2016.
+\newblock Learning to Generate Posters of Scientific Papers.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~30.
+
+\bibitem[{Qiang et~al.(2019)Qiang, Fu, Yu, Guo, Zhou, and
+  Sigal}]{qiang2019probabilistic}
+Qiang, Y.-T.; Fu, Y.-W.; Yu, X.; Guo, Y.-W.; Zhou, Z.-H.; and Sigal, L. 2019.
+\newblock Learning to Generate Posters of Scientific Papers by Probabilistic
+  Graphical Models.
+\newblock \emph{Journal of Computer Science and Technology}, 34(1): 155--169.
+
+\bibitem[{Saxena, Minervini, and Keller(2025)}]{saxena2025postersum}
+Saxena, R.; Minervini, P.; and Keller, F. 2025.
+\newblock {PosterSum}: A Multimodal Benchmark for Scientific Poster
+  Summarization.
+\newblock arXiv:2502.17540.
+
+\bibitem[{Shinn et~al.(2023)Shinn, Cassano, Berman, Gopinath, Narasimhan, and
+  Yao}]{shinn2023reflexion}
+Shinn, N.; Cassano, F.; Berman, E.; Gopinath, A.; Narasimhan, K.; and Yao, S.
+  2023.
+\newblock Reflexion: Language Agents with Verbal Reinforcement Learning.
+\newblock arXiv:2303.11366.
+
+\bibitem[{Sun et~al.(2025)Sun, Pan, Yang, Sui, Shi, Cheng, Li, Huang, Zhang,
+  Yang, and Li}]{sun2025p2p}
+Sun, T.; Pan, E.; Yang, Z.; Sui, K.; Shi, J.; Cheng, X.; Li, T.; Huang, W.;
+  Zhang, G.; Yang, J.; and Li, Z. 2025.
+\newblock {P2P}: Automated Paper-to-Poster Generation and Fine-Grained
+  Benchmark.
+\newblock arXiv:2505.17104.
+
+\bibitem[{Tanaka, Wang, and Ushiku(2024)}]{tanaka2024scipostlayout}
+Tanaka, S.; Wang, H.; and Ushiku, Y. 2024.
+\newblock {SciPostLayout}: A Dataset for Layout Analysis and Layout Generation
+  of Scientific Posters.
+\newblock arXiv:2407.19787.
+
+\bibitem[{Wu et~al.(2023)Wu, Bansal, Zhang, Wu, Li, Zhu, Jiang, Zhang, Zhang,
+  Liu, Awadallah, White, Burger, and Wang}]{wu2023autogen}
+Wu, Q.; Bansal, G.; Zhang, J.; Wu, Y.; Li, B.; Zhu, E.; Jiang, L.; Zhang, X.;
+  Zhang, S.; Liu, J.; Awadallah, A.~H.; White, R.~W.; Burger, D.; and Wang, C.
+  2023.
+\newblock {AutoGen}: Enabling Next-Gen {LLM} Applications via Multi-Agent
+  Conversation.
+\newblock arXiv:2308.08155.
+
+\bibitem[{Xu and Wan(2021)}]{xu2021neural}
+Xu, S.; and Wan, X. 2021.
+\newblock Neural Content Extraction for Poster Generation of Scientific Papers.
+\newblock arXiv:2112.08550.
+
+\bibitem[{Xu and Wan(2022)}]{xu2022posterbot}
+Xu, S.; and Wan, X. 2022.
+\newblock {PosterBot}: A System for Generating Posters of Scientific Papers
+  with Neural Models.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, volume~36, 13233--13235.
+
+\bibitem[{Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
+  Cao}]{yao2023react}
+Yao, S.; Zhao, J.; Yu, D.; Du, N.; Shafran, I.; Narasimhan, K.; and Cao, Y.
+  2023.
+\newblock {ReAct}: Synergizing Reasoning and Acting in Language Models.
+\newblock arXiv:2210.03629.
+
+\bibitem[{Zhang et~al.(2026)Zhang, Zhang, Wei, Xu, and
+  You}]{zhang2026postergen}
+Zhang, Z.; Zhang, X.; Wei, J.; Xu, Y.; and You, C. 2026.
+\newblock {PosterGen}: Aesthetic-Aware Multi-Modal Paper-to-Poster Generation
+  via Multi-Agent {LLM}s.
+\newblock arXiv:2508.17188.
+
+\bibitem[{Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
+  Li, Xing, Zhang, Gonzalez, and Stoica}]{zheng2023judge}
+Zheng, L.; Chiang, W.-L.; Sheng, Y.; Zhuang, S.; Wu, Z.; Zhuang, Y.; Lin, Z.;
+  Li, Z.; Li, D.; Xing, E.~P.; Zhang, H.; Gonzalez, J.~E.; and Stoica, I. 2023.
+\newblock Judging {LLM}-as-a-Judge with {MT-Bench} and Chatbot Arena.
+\newblock arXiv:2306.05685.
+
+\end{thebibliography}

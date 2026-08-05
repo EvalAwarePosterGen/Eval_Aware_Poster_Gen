@@ -34,7 +34,7 @@ class PosterRepairAgent:
         report = state.get("reader_critic_report") or {}
         suggestions = sorted(
             report.get("repair_suggestions", []),
-            key=lambda item: int(item.get("priority", 5)),
+            key=self._suggestion_sort_key,
         )
 
         proposals = []
@@ -61,7 +61,7 @@ class PosterRepairAgent:
         report = state.get("reader_critic_report") or {}
         suggestions = sorted(
             report.get("repair_suggestions", []),
-            key=lambda item: int(item.get("priority", 5)),
+            key=self._suggestion_sort_key,
         )
 
         log_agent_info(self.name, f"applying up to {self.max_repairs} reader-critic repairs")
@@ -98,6 +98,8 @@ class PosterRepairAgent:
         section_id = suggestion.get("section_id")
         section = self._find_section(story_board, section_id)
         if not section:
+            return {}
+        if self._reject_visual_entry_content_drop(section, suggestion):
             return {}
 
         proposal = {
@@ -204,6 +206,8 @@ class PosterRepairAgent:
         section_id = suggestion.get("section_id")
         section = self._find_section(story_board, section_id)
         if not section:
+            return {}
+        if self._reject_visual_entry_content_drop(section, suggestion):
             return {}
 
         if action == "compress_section":
@@ -335,6 +339,34 @@ class PosterRepairAgent:
             if section.get("section_id") == section_id:
                 return section
         return {}
+
+    def _suggestion_sort_key(self, item: Dict[str, Any]) -> tuple:
+        try:
+            priority = int(item.get("priority", 5))
+        except (TypeError, ValueError):
+            priority = 5
+        action_rank = {
+            "compress_section": 0,
+            "move_section": 1,
+            "emphasize_section": 2,
+            "add_takeaway": 2,
+            "reduce_visual": 3,
+        }.get(item.get("action"), 9)
+        pass_rank = {
+            "understand_30s": 0,
+            "deep_read": 1,
+            "skim_5s": 2,
+        }.get(item.get("reader_pass"), 3)
+        return (priority, action_rank, pass_rank)
+
+    def _reject_visual_entry_content_drop(self, section: Dict[str, Any], suggestion: Dict[str, Any]) -> bool:
+        if suggestion.get("reader_pass") != "skim_5s":
+            return False
+        if suggestion.get("action") != "compress_section":
+            return False
+        carries_answers = bool(section.get("answers_reader_goals"))
+        carries_evidence = bool(section.get("source_evidence") or section.get("bullet_evidence"))
+        return carries_answers or carries_evidence
 
     def _normalize_story_order(self, story_board: Dict[str, Any]) -> Dict[str, Any]:
         sections = story_board.get("spatial_content_plan", {}).get("sections", [])

@@ -1,0 +1,78 @@
+\section{Method}\label{sec::method}
+In this work, we propose a novel multi-agent framework for generating functionally effective and aesthetic-aware scientific posters, as shown in~Figure \ref{fig::methods}. Our framework implements the core design criteria from Section~\ref{sec::design_principles} by incorporating them as core logic within each specialized agent. This architecture establishes a cascade of structured design constraints throughout the entire generation process.
+
+The PosterGen workflow consists of five specialist agents and one post-processing module: ParserAgent~(Section \ref{sec::parser}), CuratorAgent~(Section \ref{sec::curator_agent}), LayoutAgent~(Section \ref{sec::layout_agent}), ColorAgent and FontAgent~(Section \ref{sec::styling_agent}), and Renderer~(Section \ref{sec::renderer}).
+
+\subsection{ParserAgent}\label{sec::parser}
+Given a research paper in PDF format, ParserAgent initiates the workflow and is responsible for extracting the raw text and all available visual assets (e.g., figures and tables). To accomplish this, we utilize an external PDF converter tool, Marker~\citep{paruchuri2025marker}, which converts the paper's content into Markdown format and saves all visual assets as PNG images. 
+
+To minimize token usage for downstream agents (particularly for lengthy papers), ParserAgent concurrently performs several processing functions. (a) It distills the paper's core narrative into the ABT structure (see Section~\ref{sec::design_principles}), to establish a guiding framework for all subsequent content organization; (b) it restructures the raw text into logical sections that focus on main content and essential details, under rigid limitation of maximum 1000 words per section; and (c) it classifies the extracted visual assets into distinct categories based on their narrative role: a single ``key\_visual'' representing the core research; visuals for ``problem\_illustration'' and ``method\_workflow''; figures depicting ``main\_results'' and ``comparative\_results''; and all other visual elements as ``supporting'' material. Prompts of ParserAgent can be found in~\cref{fig::prompt_parser_part1,fig::prompt_parser_part2,fig::prompt_parser_part3,fig::prompt_parser_part4} in the supplementary material.
+
+\subsection{CuratorAgent}\label{sec::curator_agent}
+CuratorAgent functions as a spatial narrative designer. Its primary design consideration is to orchestrate all parsed content elements tightly around the ABT narrative. This narrative-centric approach ensures that the poster's structure is fluid and engaging. By establishing a strong narrative foundation early, it also minimizes the need for unnecessary content and visual refinements in later stages.
+
+Operating on the ABT structure and structured sections provided by ParserAgent, CuratorAgent performs the initial strategic placement of content, and maps the narrative onto a preliminary three-column storyboard. To follow the narrative and visual strategy, CuratorAgent enforces a strict limit of five to eight sections for the entire poster. This constraint guarantees that the three-column layout is fully utilized while preventing content overflow, which imitates a typical human design pattern that progresses logically from introduction and methods to results and discussion. Representative prompts of CuratorAgent can be found in~\cref{fig::prompt_curator_part1,fig::prompt_curator_part2,fig::prompt_curator_part3} in the supplementary material.
+
+\subsection{LayoutAgent}\label{sec::layout_agent}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig/box_model.pdf}
+\caption{An illustration of the CSS-like box model used to control the spacing between poster elements for XML files.}
+\vspace{-3mm}
+\label{fig::box_model}
+\end{figure}
+
+\begin{algorithm}[!t]
+\caption{Optimal TextFrame Height Estimate}
+\label{alg:text_height_estimation}
+\KwIn{Text $T$, width $w$, font attr.\ $f$, precision $\varepsilon$}
+\KwData{Initial bounds for binary search}
+\KwOut{$h^\star$ (estimated height)}
+
+$h_{\min}, h_{\max} \leftarrow \text{initial bounds}$\;
+
+\While{$h_{\max} - h_{\min} > \varepsilon$}{
+    $h_{\text{test}} \leftarrow (h_{\min} + h_{\max}) / 2$\;
+    $B \leftarrow \textbf{SimulateTextbox}(T, w, h_{\text{test}}, f)$\;
+    \eIf{\textbf{IsOverflowing}$(B)$}{
+        $h_{\min} \leftarrow h_{\text{test}}$\;
+    }{
+        $h_{\max} \leftarrow h_{\text{test}}$\;
+    }
+    \textbf{Delete}$(B)$\;
+}
+
+$h^\star \leftarrow h_{\max} + \textbf{NewlineOffset}(T, f.\text{size})$\;
+\Return{$h^\star$}\;
+\end{algorithm}
+
+LayoutAgent is a hybrid procedure that transforms the storyboard from CuratorAgent into a precise spatial layout. It operates in three phases: Phases 1 and 3 are procedural, computing the exact coordinates and dimensions $\{x, y, w, h\}$ for each element within a three-column grid (Figure~\ref{fig::layout}); Phase 2 invokes an LLM-based Balancer to optimize column utilization based on the spatial analysis from Phase 1. We use two key tools support this process: an element height estimation algorithm (Algorithm~\ref{alg:text_height_estimation}) for accurate vertical space allocation, and a CSS-like box model (Figure~\ref{fig::box_model}) for precise whitespace control in XML.
+
+While calculating the height for visual assets is straightforward due to their fixed aspect ratios, determining the height for textFrames is much more complex for \texttt{PPTX}. This challenge derives from a discrepancy between the \texttt{python-pptx} library, which acts as an XML editor, and the final rendering engine (e.g., Microsoft PowerPoint) that determines the actual appearance. To bridge this gap, we propose the estimation algorithm detailed in Algorithm~\ref{alg:text_height_estimation}. The algorithm first employs a binary search to identify the minimum text box height that avoids any font size reduction by the rendering engine. It then applies a corrective offset, calculated from the number of newline characters, to compensate for subtle deviations in the engine's behavior.
+
+To control whitespace precisely, we implement a CSS-like box model (Figure~\ref{fig::box_model}) that encapsulates every element with distinct `margin' and `padding' settings for fine-grained spacing control. This approach significantly narrows the layout capability gap that typically exists between automated HTML-based and PPTX-based layout generation methods. The prompts of LayoutAgent can be found in~\cref{fig::prompt_balancer_part1,fig::prompt_balancer_part2} in the supplementary material.
+
+\subsection{StylistAgents}\label{sec::styling_agent}
+Once the spatial layout is determined, StylistAgents apply the visual and typographic details to generate styled layouts. This stage consists of two specialized components: ColorAgent and FontAgent. Rather than the simple assignment of colors and fonts, we highlight the importance of a design thinking process rooted in the principles of poster aesthetics. This perspective is based on a core understanding that in academic posters, color and typography are not merely decorative; instead, they serve as essential media for both visual and semantic hierarchy.
+
+\myparagraph{ColorAgent.}
+ColorAgent focuses on creating a suitable and harmonious color palette, as shown in Figure~\ref{fig::color_palette}. It first searches for the author's affiliation logo. If it exists, a VLM is adopted to analyze the image and extract a dominant theme color. This method leverages the institution's official branding to ensure an official appearance. For a fallback plan, ColorAgent can also analyze the key figure from the paper to identify a suitable theme color. After selecting the primary theme color, the next step for ColorAgent is to generate a complete color scheme strictly following color theory principles. For instance, given the theme color, ColorAgent will create the following color scheme:
+\begin{itemize}
+    \item monochromatic shades for backgrounds and accents, e.g., monochromatic light and dark;
+    \item a high-contrast color that is used specifically for highlighting important keywords.
+\end{itemize}
+
+In this way, the ColorAgent generates a limited color palette that ensures aesthetic cohesion and high readability. Complete prompts of ColorAgent can be found in~\cref{fig::prompt_color} in the supplementary material.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.8\columnwidth]{fig/color_palette.pdf}
+\caption{Overview of the color palette generation. A primary color is extracted from a source image to get monochromatic and contrast colors.}
+\vspace{-3mm}
+\label{fig::color_palette}
+\end{figure}
+
+\myparagraph{FontAgent.}
+FontAgent manages typography and works to establish a clear visual hierarchy and emphasize key information within the text. It operates in a two-stage process: it first employs one LLM call to analyze the summarized text of the paper, which extracts a list of important keywords for each section. Next, FontAgent applies styling by using a set of predefined interfaces to assign different font families and sizes. FontAgent also highlights the keywords identified in the previous stage via the contrast color from ColorAgent. To avoid a tedious appearance, we adopt diverse highlighting styles, i.e., \textbf{bolding} and \textit{italics}, to make the poster more visually engaging. Complete prompts of FontAgent can be found in~\cref{fig::prompt_font} in the supplementary material.
+
+\subsection{Renderer}\label{sec::renderer}
+The renderer post-processes the fully styled layout metadata from the previous agents and renders a standard \texttt{PPTX} file using the \texttt{python-pptx} library. Additionally, it attaches affiliation and conference logos to the top-right corner of the poster. In the final step, the renderer uses \texttt{LibreOffice} (headless mode) to convert this \texttt{PPTX} file into a high-quality \texttt{PNG} image for visual inspection and evaluation.

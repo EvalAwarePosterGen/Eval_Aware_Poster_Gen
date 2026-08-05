@@ -1,0 +1,64 @@
+\subsection{Agent Specifications}\label{AgentSpecifications}
+Table~\ref{tab:agent_specs} details the type and role of each agent in our pipeline. Most agents (CuratorAgent, ColorAgent, FontAgent) operate via a single LLM call, while ParserAgent and LayoutAgent adopt a hybrid design that runs mostly procedural logic and only calls the LLM for specific subtasks. Renderer is entirely procedural and requires no LLM call.
+
+\begin{table}[!t]
+    \centering
+    \setlength{\tabcolsep}{2pt}
+    \caption{Agent specifications in PosterGen.}
+    \resizebox{1.0\linewidth}{!}{
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Agent/Module} & \textbf{Type} & \textbf{Model} & \textbf{Role} \\
+        \midrule
+        Parser & Hybrid & GPT 4.1 & Structure section content \\
+        $\drsh$Marker & Tool & N/A & Extract content from PDF \\
+        Curator & LLM & GPT 4.1 & Create spatial content plan and storyboard \\
+        Color & LLM & GPT 4.1 & Generate color palette \\
+        \textbf{Layout} & \textbf{Hybrid} & N/A & Control precise element coords (CSS-style) \\
+        \textbf{$\drsh$Balancer} & \textbf{LLM} & GPT 4.1 & Optimize column utilization\\
+        Font & LLM & GPT 4.1 & Apply typography and keyword highlighting \\
+        Renderer & Proced. & N/A & Generate final PPTX and PNG files \\
+        \bottomrule
+    \end{tabular}
+    }
+    \label{tab:agent_specs}
+\end{table}
+
+\subsection{Experimental Environment}\label{ExperimentalEnvironment}
+\begin{table}[!t]
+\centering
+\caption{Key hyperparameters for PosterGen Implementations. The default LLM/VLM model is \texttt{gpt-4.1-2025-04-14}. The ``Content Constraints'' are controlled via instructions within the agent prompts. The symbol `\#' denotes ``number of.''}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{llc}
+\toprule
+\textbf{Category} & \textbf{Parameter} & \textbf{Value} \\
+\midrule
+\multirow{5}{*}{\makecell{LLM/VLM \\ Configuration}} & Model & \texttt{GPT-4.1} \\%-2025-04-14
+& \hspace{1em}$\drsh$~Alternatives & \texttt{GPT-4o}\\ % -2024-08-06
+&  & \texttt{GPT-4.1 mini}\\ %-2025-04-14
+&  & \texttt{Claude-Sonnet-4}\\ %-20250514
+& Temperature & 0.7 \\
+\midrule
+\multirow{3}{*}{Content Constraints}& \# Sections & $[5, 8]$\\
+& \# Visual Assets & $[4, 6]$\\
+& Max Words per Section & 1000 \\
+\midrule
+\multirow{2}{*}{Text Height Estimation} & Height Precision ($\epsilon$) & 0.001 inches \\
+& Newline Offset Ratio & 1.0 \\
+\bottomrule
+\end{tabular}
+}
+\vspace{-3mm}
+\label{table:hyperparams}
+\end{table}
+
+The framework is compatible with Windows, Linux and macOS operating systems, and is implemented in Python 3.11. While a GPU is not strictly required, it is strongly recommended to accelerate document parsing and optical character recognition (OCR) tasks handled by the \texttt{marker-pdf} tool. The framework relies on several key libraries; the most critical dependencies for reproducing our work include:
+\begin{itemize} 
+    \item $\texttt{python-pptx} = 1.0.2$ for PPT generation. 
+    \item $\texttt{langchain} = 0.3.25$ and $\texttt{langgraph} = 0.4.8$ for building the multi-agent workflow. 
+    \item $\texttt{marker-pdf} = 1.8.2$ for PDF-to-Markdown conversion and parsing. Notably, we slightly modify the official \texttt{marker-pdf} source code to extract tables as \underline{images} rather than Markdown text. 
+    \item $\texttt{Pillow} = 10.4.0$ for image manipulation. 
+\end{itemize}
+
+\subsection{Configuration Parameters}\label{ConfigurationParameters}
+To ensure the reproducibility of our implementation and experiments, we list the most critical parameters that directly influence the behavior of the agents and the quality of generated posters in Table~\ref{table:hyperparams}. Aesthetic parameters related to layout, color and typography (font sizes, margins, color values) are defined in the configuration files within our source code but omitted here for clarity.

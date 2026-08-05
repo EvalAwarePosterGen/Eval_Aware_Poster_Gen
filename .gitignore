@@ -37,6 +37,9 @@ temp/
 /scripts/*
 !/scripts/setup_env.sh
 !/scripts/run_optimizer_experiments.sh
+!/scripts/run_ablation30_all.sh
+!/scripts/run_parallel_reader_tasks_30.sh
+!/scripts/build_aaai_code_zip.sh
 /__pycache__/
 
 # Large binary/model artifacts are ignored by default.

@@ -1,0 +1,100 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage{cvpr}
+
+\input{preamble}
+
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[accsupp]{axessibility}
+\usepackage[table]{xcolor}
+\usepackage{mathabx}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{arydshln}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{pifont}
+\usepackage[latin, english]{babel}
+\usepackage{titletoc}
+\usepackage{tcolorbox}
+\usepackage[linesnumbered,ruled,longend,commentsnumbered]{algorithm2e}
+\usepackage[pagebackref,breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{float}
+\usepackage{newfloat}
+
+\usepackage{listings}
+\DeclareCaptionStyle{ruled}{labelfont=normalfont,labelsep=colon,strut=off}
+\lstset{
+	basicstyle={\footnotesize\ttfamily},
+	numbers=left,numberstyle=\footnotesize,xleftmargin=2em,
+	aboveskip=0pt,belowskip=0pt,
+	showstringspaces=false,tabsize=2,breaklines=true}
+\floatstyle{ruled}
+\newfloat{listing}{tb}{lst}{}
+\floatname{listing}{Listing}
+\makeatletter
+\def\adl@drawiv#1#2#3{%
+        \hskip.5\tabcolsep
+        \xleaders#3{#2.5\@tempdimb #1{1}#2.5\@tempdimb}%
+                #2\z@ plus1fil minus1fil\relax
+        \hskip.5\tabcolsep}
+\newcommand{\cdashlinelr}[1]{%
+  \noalign{\vskip\aboverulesep
+           \global\let\@dashdrawstore\adl@draw
+           \global\let\adl@draw\adl@drawiv}
+  \cdashline{#1}
+  \noalign{\global\let\adl@draw\@dashdrawstore
+           \vskip\belowrulesep}}
+\makeatother
+
+\newcommand{\myparagraph}[1]{\vspace{1pt}\noindent{\bf{#1}}~~}
+\newcommand{\cmark}{\textcolor{green!60!black}{\checkmark}}
+\newcommand{\xmark}{\textcolor{red}{\ding{55}}}
+\newcommand{\tmark}{\textcolor{yellow}{$\triangle$}}
+
+%%%%%%%%% PAPER ID
+\def\paperID{45166}
+\def\confName{CVPR}
+\def\confYear{2026}
+
+%%%%%%%%% TITLE
+\title{PosterGen: Aesthetic-Aware Multi-Modal Paper-to-Poster Generation via Multi-Agent LLMs}
+
+%%%%%%%%% AUTHORS
+\author{
+Zhilin Zhang\textsuperscript{1,2}\footnotemark[1] \quad
+Xiang Zhang\textsuperscript{3}$^*$ \quad
+Jiaqi Wei\textsuperscript{4} \quad
+Yiwei Xu\textsuperscript{5} \quad
+Chenyu You\textsuperscript{1}\footnotemark[2]  \\
+\textsuperscript{1}Stony Brook University \quad 
+\textsuperscript{2}New York University \quad
+\textsuperscript{3}University of British Columbia \quad \\
+\textsuperscript{4}Zhejiang University \quad 
+\textsuperscript{5}University of California, Los Angeles \\
+}
+
+\begin{document}
+\maketitle
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\footnotetext[1]{Equal contribution.}
+\footnotetext[2]{Corresponding author.}
+\input{sec/0_abstract}    
+\input{sec/1_intro}
+\input{sec/2_rw}
+\input{sec/3_design}
+\input{sec/4_method}
+\input{sec/5_exp}
+\input{sec/6_conclusion}
+
+{
+    \small
+    \bibliographystyle{ieeenat_fullname}
+    \bibliography{main}
+}
+
+% Appendix
+\input{sec/X_suppl}
+
+\end{document}

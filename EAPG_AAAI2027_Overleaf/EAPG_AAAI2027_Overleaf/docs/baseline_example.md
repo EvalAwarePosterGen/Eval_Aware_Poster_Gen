@@ -1,0 +1,8 @@
+Baselines
+We choose two types of baselines: an end-to-end text-to-image generation method, i.e., GPT-4o-Image, and the state-of-the-art multi-agent poster generation methods.
+
+GPT-4o-Image Generation is directly based on the ChatGPT web interface. We provide the GPT-4o model with the source PDF file, along with a text prompt that instructs it to generate an academic poster of a given size. This method produces the final poster as a single image in an end-to-end way, without explicit intermediate generation stages.
+
+P2P [44] is the first LLM-based multi-agent framework for academic poster generation. It uses three agents for visual element extraction, textual content generation, and final poster assembly, respectively. However, P2P renders its output exclusively in HTML and CSS, which is neither directly editable nor easily portable for practical use.
+
+PosterAgent [32] proposes a top-down, multi-agent pipeline that consists of (1) Parser to distill the source paper into a structured asset library; and (2) Planner agent that arranges assets into a binary-tree layout, which is subsequently refined by a (3) Painter-Commenter loop that leverages VLM feedback to address layout issues. Although this baseline provides a solid technical solution for poster generation in the PPTX format, it does not sufficiently incorporate aesthetic and design principles into its agent workflow, which marks a key difference from our approach.

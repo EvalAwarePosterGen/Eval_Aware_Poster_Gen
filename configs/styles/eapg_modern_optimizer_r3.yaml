@@ -82,7 +82,7 @@ eval_aware:
     min_improvement: 0.002
     proxy_candidate_budget: 12
     exact_candidate_budget: 4
-    allow_visual_fill: true
+    allow_visual_fill: false
     visual_fill_min_whitespace: 0.34
     visual_fill_max_assets_per_section: 2
     prevent_visual_shrink_underfilled: true

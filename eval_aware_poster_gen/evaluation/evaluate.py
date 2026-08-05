@@ -8,6 +8,7 @@ import csv
 import json
 import math
 import os
+import re
 import statistics
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -17,6 +18,10 @@ import yaml
 from jinja2 import Template
 
 from eval_aware_poster_gen.config import ensure_dir, load_env, load_yaml, resolve_path
+from eval_aware_poster_gen.reader_pass_rubric import (
+    official_image_only_definitions,
+    official_image_only_score_schema,
+)
 from eval_aware_poster_gen.generation.core.agents.eval_metrics import PosterMetricEvaluator
 from eval_aware_poster_gen.generation.core.agents.vlm_score_utils import sanitize_vlm_report
 from eval_aware_poster_gen.generation.core.state.poster_state import TimingMetrics, _get_model_config
@@ -94,6 +99,31 @@ def _round_score(value: Any) -> float | None:
     return round(number, 4) if number is not None else None
 
 
+def _as_report_dict(value: Any) -> Dict[str, Any]:
+    """Normalize judge JSON into a report object.
+
+    VLM/LLM judges occasionally wrap the requested JSON object in a one-item
+    list. Evaluation should record that drift, not crash the whole method run.
+    """
+    if isinstance(value, dict):
+        return dict(value)
+    if isinstance(value, list):
+        for item in value:
+            if isinstance(item, dict):
+                report = dict(item)
+                report.setdefault("response_wrapped_in_list", True)
+                return report
+        return {
+            "status": "invalid_response",
+            "reason": "json_list_without_object",
+            "raw_item_count": len(value),
+        }
+    return {
+        "status": "invalid_response",
+        "reason": f"expected_object_got_{type(value).__name__}",
+    }
+
+
 def _summarize(rows: List[Dict[str, Any]], group_key: str = "method") -> List[Dict[str, Any]]:
     grouped: Dict[str, List[Dict[str, Any]]] = {}
     for row in rows:
@@ -118,6 +148,19 @@ def _summarize(rows: List[Dict[str, Any]], group_key: str = "method") -> List[Di
 
 
 DEFAULT_FAILURE_AWARE_SCORE_FIELDS = [
+    "official.image_only.skim_5s_score",
+    "official.image_only.understand_30s_score",
+    "official.image_only.deep_read_score",
+    "official.image_only.reader_task_balance_score",
+    "official.image_only.qa_answerability",
+    "official.image_only.checklist_fulfillment",
+    "official.image_only.scan_understanding",
+    "official.image_only.visual_text_grounding",
+    "official.image_only.readability",
+    "official.image_only.layout_balance",
+    "official.image_only.visual_hierarchy",
+    "official.image_only.aesthetic_coherence",
+    "official.image_only.hard_gate_cap",
     "official.image_only.reader_facing_score",
     "official.image_only.reader_utility_score",
     "legacy.original_metrics.overall_score",
@@ -131,12 +174,14 @@ DEFAULT_FAILURE_AWARE_SCORE_FIELDS = [
     "legacy.original_metrics.qa.avg_understanding_accuracy",
     "legacy.original_metrics.p2p.common_score",
     "legacy.original_metrics.p2p.specific_score",
+    "legacy.original_metrics.section_visual_grounding",
     "diagnostic.ours_only.reader_goal_fulfillment",
     "diagnostic.ours_only.must_goal_coverage",
     "diagnostic.ours_only.optimizer_delta",
     "diagnostic.ours_only.repair_success",
     "diagnostic.ours_only.overflow_rescue_success",
     "diagnostic.ours_only.evidence_traceability",
+    "diagnostic.ours_only.accepted_optimizer_actions",
 ]
 
 
@@ -214,6 +259,481 @@ def _internal_metrics(paper_dir: Path, poster_width: float, poster_height: float
     metrics = evaluator.evaluate(state, story_board=story_board, layout_data=layout_data, column_analysis=column_analysis)
     write_json(content_dir / "metric_scores.json", metrics)
     return _flatten("internal", metrics)
+
+
+_TRACE_GROUNDING_STOPWORDS = {
+    "about",
+    "above",
+    "after",
+    "again",
+    "against",
+    "also",
+    "among",
+    "and",
+    "are",
+    "based",
+    "been",
+    "being",
+    "between",
+    "both",
+    "can",
+    "caption",
+    "figure",
+    "figures",
+    "from",
+    "has",
+    "have",
+    "having",
+    "into",
+    "its",
+    "key",
+    "may",
+    "method",
+    "more",
+    "most",
+    "not",
+    "paper",
+    "result",
+    "results",
+    "section",
+    "show",
+    "shown",
+    "shows",
+    "such",
+    "table",
+    "tables",
+    "that",
+    "the",
+    "their",
+    "these",
+    "this",
+    "through",
+    "using",
+    "visual",
+    "was",
+    "were",
+    "with",
+    "within",
+}
+
+
+def _trace_tokens(text: Any) -> set[str]:
+    if isinstance(text, list):
+        text = " ".join(str(item) for item in text)
+    elif not isinstance(text, str):
+        text = str(text or "")
+    tokens = {
+        token
+        for token in re.findall(r"[a-zA-Z][a-zA-Z0-9_+-]{2,}", text.lower())
+        if token not in _TRACE_GROUNDING_STOPWORDS
+    }
+    return tokens
+
+
+def _trace_token_overlap(left: Any, right: Any) -> float:
+    left_tokens = _trace_tokens(left)
+    right_tokens = _trace_tokens(right)
+    if not left_tokens or not right_tokens:
+        return 0.0
+    shared = left_tokens.intersection(right_tokens)
+    denominator = max(1, min(len(left_tokens), len(right_tokens), 6))
+    return min(1.0, len(shared) / denominator)
+
+
+def _section_text(section: Dict[str, Any], include_evidence: bool = True) -> str:
+    parts: List[str] = [
+        str(section.get("section_title") or section.get("title") or ""),
+        " ".join(str(item) for item in section.get("text_content") or section.get("bullets") or []),
+        str(section.get("reader_question") or ""),
+        str(section.get("design_role") or ""),
+    ]
+    if include_evidence:
+        for evidence in section.get("source_evidence") or []:
+            if isinstance(evidence, dict):
+                parts.append(str(evidence.get("evidence_text") or evidence.get("snippet") or ""))
+                parts.append(str(evidence.get("section_name") or ""))
+    return " ".join(parts)
+
+
+def _normalize_visual_id(value: Any, default_kind: str | None = None) -> str:
+    raw = str(value or "").strip().lower().replace("-", "_")
+    if not raw:
+        return ""
+    match = re.search(r"\b(fig(?:ure)?|table)[_\s.-]*([0-9]+[a-z]?)\b", raw)
+    if match:
+        kind = "table" if match.group(1).startswith("table") else "figure"
+        return f"{kind}_{match.group(2)}"
+    if default_kind and re.fullmatch(r"[0-9]+[a-z]?", raw):
+        return f"{default_kind}_{raw}"
+    return raw
+
+
+def _visual_id_kind(visual_id: str) -> str:
+    return "table" if str(visual_id).startswith("table_") else "figure"
+
+
+def _visual_catalog(paper_dir: Path) -> Dict[str, Dict[str, Any]]:
+    content_dir = paper_dir / "content"
+    assets_dir = paper_dir / "assets"
+    catalog: Dict[str, Dict[str, Any]] = {}
+
+    source_graph = read_json(content_dir / "source_evidence_graph.json", default={}) or {}
+    graph_visuals = source_graph.get("visual_assets", {}) if isinstance(source_graph, dict) else {}
+    if isinstance(graph_visuals, dict):
+        for raw_id, meta in graph_visuals.items():
+            visual_id = _normalize_visual_id(meta.get("visual_id") if isinstance(meta, dict) else raw_id)
+            if visual_id and isinstance(meta, dict):
+                catalog[visual_id] = dict(meta)
+
+    for filename, kind in [("figures.json", "figure"), ("tables.json", "table")]:
+        assets = read_json(assets_dir / filename, default={}) or {}
+        if not isinstance(assets, dict):
+            continue
+        for raw_id, meta in assets.items():
+            visual_id = _normalize_visual_id(raw_id, kind)
+            if not visual_id or not isinstance(meta, dict):
+                continue
+            merged = dict(meta)
+            merged.setdefault("source_type", kind)
+            merged.setdefault("visual_id", visual_id)
+            if visual_id in catalog:
+                catalog[visual_id].update({k: v for k, v in merged.items() if v not in (None, "")})
+            else:
+                catalog[visual_id] = merged
+    return catalog
+
+
+def _classified_visual_categories(content_dir: Path) -> Dict[str, str]:
+    classified = read_json(content_dir / "classified_visuals.json", default={}) or {}
+    categories: Dict[str, str] = {}
+    if not isinstance(classified, dict):
+        return categories
+    for category, values in classified.items():
+        if values in (None, "", []):
+            continue
+        value_list = values if isinstance(values, list) else [values]
+        for value in value_list:
+            visual_id = _normalize_visual_id(value)
+            if visual_id:
+                categories.setdefault(visual_id, str(category))
+    return categories
+
+
+def _structured_visual_map(content_dir: Path) -> Dict[str, List[Dict[str, Any]]]:
+    structured = read_json(content_dir / "structured_sections.json", default={}) or {}
+    sections = structured.get("paper_sections") or structured.get("sections") or []
+    visual_map: Dict[str, List[Dict[str, Any]]] = {}
+    if not isinstance(sections, list):
+        return visual_map
+    for section in sections:
+        if not isinstance(section, dict):
+            continue
+        for field, kind in [("contains_figures", "figure"), ("contains_tables", "table")]:
+            for value in section.get(field) or []:
+                visual_id = _normalize_visual_id(value, kind)
+                if visual_id:
+                    visual_map.setdefault(visual_id, []).append(section)
+    return visual_map
+
+
+def _infer_trace_section_role(section: Dict[str, Any]) -> str:
+    role = str(section.get("design_role") or "").lower().strip()
+    if role:
+        return role
+    title = str(section.get("section_title") or section.get("title") or "").lower()
+    text = _section_text(section, include_evidence=False).lower()
+    combined = f"{title} {text}"
+    if any(key in combined for key in ("method", "approach", "framework", "algorithm", "model", "architecture")):
+        return "method"
+    if any(key in combined for key in ("result", "experiment", "evaluation", "performance", "benchmark")):
+        return "result"
+    if any(key in combined for key in ("limitation", "scope", "availability", "future", "impact", "conclusion")):
+        return "impact"
+    if any(key in combined for key in ("problem", "motivation", "background", "challenge", "intro")):
+        return "problem"
+    return str(section.get("column_assignment") or "unknown").lower()
+
+
+def _category_role_score(role: str, category: str, visual: Dict[str, Any]) -> float:
+    if visual.get("is_key_visual") or category == "key_visual":
+        return 1.0 if role in {"method", "mechanism", "unknown"} else 0.65
+    if not category:
+        return 0.55
+    if category == "supporting":
+        return 0.70
+    expected = {
+        "problem": {"problem_illustration", "supporting"},
+        "context": {"problem_illustration", "supporting"},
+        "left": {"problem_illustration", "supporting"},
+        "method": {"method_workflow", "key_visual", "supporting"},
+        "mechanism": {"method_workflow", "key_visual", "supporting"},
+        "middle": {"method_workflow", "key_visual", "supporting"},
+        "result": {"main_results", "comparative_results", "supporting"},
+        "evaluation": {"main_results", "comparative_results", "supporting"},
+        "impact": {"main_results", "comparative_results", "supporting"},
+        "takeaway": {"main_results", "comparative_results", "supporting"},
+        "right": {"main_results", "comparative_results", "supporting"},
+    }
+    return 1.0 if category in expected.get(role, set()) else 0.30
+
+
+def _caption_is_generic(caption: str, visual_id: str) -> bool:
+    value = " ".join(str(caption or "").strip().lower().split())
+    if not value:
+        return True
+    kind = _visual_id_kind(visual_id)
+    return bool(re.fullmatch(rf"{kind}\s*[0-9]+[a-z]?", value) or re.fullmatch(rf"{kind[:3]}\.?\s*[0-9]+[a-z]?", value))
+
+
+def _placeholder_reason(caption: str, visual: Dict[str, Any]) -> str:
+    combined = " ".join([
+        str(caption or ""),
+        str(visual.get("visual_purpose") or ""),
+        str(visual.get("placement_rationale") or ""),
+        Path(str(visual.get("path") or "")).name,
+    ]).lower()
+    bad_patterns = [
+        "check for updates",
+        "publisher",
+        "springer",
+        "elsevier",
+        "wiley",
+        "bmc",
+        "mdpi",
+        "frontiers",
+        "copyright",
+        "creative commons",
+        "open access",
+        "download",
+        "webpage",
+        "web page",
+        "logo",
+    ]
+    for pattern in bad_patterns:
+        if pattern in combined:
+            return pattern.replace(" ", "_")
+    return ""
+
+
+def _section_requires_visual(section: Dict[str, Any]) -> bool:
+    text = _section_text(section, include_evidence=False).lower()
+    if section.get("required_visuals"):
+        return True
+    return bool(re.search(
+        r"\b(fig(?:ure)?\.?\s*[0-9]+[a-z]?|table\s*[0-9]+[a-z]?|shown in|as shown|see fig|see table)\b",
+        text,
+    ))
+
+
+def _source_link_score(
+    visual_id: str,
+    section: Dict[str, Any],
+    visual_caption: str,
+    structured_visual_map: Dict[str, List[Dict[str, Any]]],
+) -> float:
+    evidence_text = _section_text(section, include_evidence=True)
+    caption_evidence_overlap = _trace_token_overlap(evidence_text, visual_caption)
+    source_sections = structured_visual_map.get(visual_id) or []
+    if not source_sections:
+        return caption_evidence_overlap
+
+    section_source_names = {
+        str(evidence.get("section_name") or "").lower()
+        for evidence in section.get("source_evidence") or []
+        if isinstance(evidence, dict)
+    }
+    linked_scores = []
+    for source_section in source_sections:
+        source_name = str(source_section.get("section_name") or "").lower()
+        source_type = str(source_section.get("section_type") or "").lower()
+        source_text = " ".join([
+            str(source_section.get("section_name") or ""),
+            str(source_section.get("section_type") or ""),
+            str(source_section.get("content") or ""),
+            " ".join(str(item) for item in source_section.get("key_points") or []),
+        ])
+        text_score = max(
+            _trace_token_overlap(_section_text(section, include_evidence=False), source_text),
+            _trace_token_overlap(evidence_text, source_text),
+            caption_evidence_overlap,
+        )
+        if source_name and source_name in section_source_names:
+            text_score = max(text_score, 0.85)
+        role = _infer_trace_section_role(section)
+        if source_type and role in {"method", "result", "problem"} and source_type in {
+            "method": "method",
+            "result": "evaluation",
+            "problem": "foundation",
+        }.get(role, ""):
+            text_score = max(text_score, 0.75)
+        linked_scores.append(text_score)
+    return max(linked_scores) if linked_scores else caption_evidence_overlap
+
+
+def _score_section_visual(
+    section: Dict[str, Any],
+    visual: Dict[str, Any],
+    catalog: Dict[str, Dict[str, Any]],
+    categories: Dict[str, str],
+    structured_visual_map: Dict[str, List[Dict[str, Any]]],
+) -> Dict[str, Any]:
+    visual_id = _normalize_visual_id(visual.get("visual_id"))
+    catalog_meta = catalog.get(visual_id, {})
+    merged_visual = {**catalog_meta, **visual}
+    caption = str(merged_visual.get("caption") or "")
+    category = categories.get(visual_id, "key_visual" if merged_visual.get("is_key_visual") else "")
+    role = _infer_trace_section_role(section)
+    section_core_text = _section_text(section, include_evidence=False)
+    purpose_text = " ".join([
+        str(merged_visual.get("visual_purpose") or ""),
+        str(merged_visual.get("placement_rationale") or ""),
+    ])
+
+    caption_overlap = _trace_token_overlap(section_core_text, caption)
+    evidence_score = _source_link_score(visual_id, section, caption, structured_visual_map)
+    role_score = _category_role_score(role, category, merged_visual)
+    purpose_score = max(
+        _trace_token_overlap(section_core_text, purpose_text),
+        _trace_token_overlap(caption, purpose_text),
+    )
+    generic_caption = _caption_is_generic(caption, visual_id)
+    if generic_caption and caption_overlap < 0.15:
+        # A parser link alone is not enough to trust a visual whose caption is
+        # effectively "Figure N"; this catches publisher/UI/logo crops better
+        # than an image-only judge can.
+        evidence_score = min(evidence_score, 0.35)
+    score = (
+        0.42 * caption_overlap
+        + 0.25 * evidence_score
+        + 0.18 * role_score
+        + 0.15 * purpose_score
+    )
+    if caption_overlap >= 0.45 and evidence_score >= 0.75 and role_score >= 0.80:
+        score = max(score, 0.78)
+
+    reasons: List[str] = []
+    placeholder = _placeholder_reason(caption, merged_visual)
+    if placeholder:
+        reasons.append(f"placeholder_or_logo:{placeholder}")
+        score = min(score, 0.20)
+    if generic_caption:
+        reasons.append("generic_or_missing_caption")
+        if caption_overlap < 0.15 and evidence_score < 0.40:
+            score = min(score, 0.25)
+    if role_score <= 0.35 and caption_overlap < 0.25 and evidence_score < 0.40:
+        reasons.append("category_role_mismatch")
+        score = min(score, 0.30)
+
+    score = _bounded_float(score, 0.0) or 0.0
+    verdict = "grounded"
+    if score < 0.35:
+        verdict = "wrong_visual"
+    elif score < 0.60:
+        verdict = "weak_grounding"
+
+    return {
+        "visual_id": visual_id,
+        "score": round(score, 4),
+        "verdict": verdict,
+        "role": role,
+        "category": category or "unknown",
+        "caption_overlap": round(caption_overlap, 4),
+        "source_evidence_overlap": round(evidence_score, 4),
+        "role_category_score": round(role_score, 4),
+        "purpose_rationale_score": round(purpose_score, 4),
+        "reasons": reasons,
+    }
+
+
+def _section_visual_grounding_report(paper_dir: Path) -> Dict[str, Any]:
+    content_dir = paper_dir / "content"
+    story_board = _load_first(content_dir, ["repaired_story_board.json", "optimized_story_board.json", "reader_augmented_story_board.json", "story_board.json"], {})
+    sections = story_board.get("spatial_content_plan", {}).get("sections", []) if isinstance(story_board, dict) else []
+    if not isinstance(sections, list) or not sections:
+        report = {
+            "status": "unavailable",
+            "reason": "missing_story_board_sections",
+            "visual_optional_policy": "no penalty for absent content visual",
+        }
+        write_json(content_dir / "section_visual_grounding_report.json", report)
+        return report
+
+    catalog = _visual_catalog(paper_dir)
+    categories = _classified_visual_categories(content_dir)
+    structured_visual_map = _structured_visual_map(content_dir)
+    per_section: List[Dict[str, Any]] = []
+    all_visual_scores: List[float] = []
+    section_scores: List[float] = []
+    wrong_visual_count = 0
+    missing_required_visual_count = 0
+    no_visual_section_count = 0
+
+    for section in sections:
+        visual_assets = section.get("visual_assets") or []
+        if not isinstance(visual_assets, list):
+            visual_assets = []
+        section_entry = {
+            "section_id": section.get("section_id") or section.get("section_title") or "unknown",
+            "section_title": section.get("section_title") or section.get("title") or "",
+            "design_role": _infer_trace_section_role(section),
+            "visual_count": len(visual_assets),
+            "visuals": [],
+            "issues": [],
+        }
+        if not visual_assets:
+            no_visual_section_count += 1
+            if _section_requires_visual(section):
+                missing_required_visual_count += 1
+                section_entry["issues"].append("missing_required_visual")
+                section_entry["section_score"] = 0.70
+            else:
+                section_entry["section_score"] = 1.0
+            section_scores.append(float(section_entry["section_score"]))
+            per_section.append(section_entry)
+            continue
+
+        visual_scores = []
+        for visual in visual_assets:
+            if not isinstance(visual, dict):
+                visual = {"visual_id": visual}
+            scored = _score_section_visual(section, visual, catalog, categories, structured_visual_map)
+            section_entry["visuals"].append(scored)
+            visual_scores.append(float(scored["score"]))
+            all_visual_scores.append(float(scored["score"]))
+            if scored["verdict"] == "wrong_visual":
+                wrong_visual_count += 1
+                section_entry["issues"].append(f"wrong_visual:{scored['visual_id']}")
+        section_entry["section_score"] = round(statistics.fmean(visual_scores), 4) if visual_scores else 1.0
+        section_scores.append(float(section_entry["section_score"]))
+        per_section.append(section_entry)
+
+    visual_quality = statistics.fmean(all_visual_scores) if all_visual_scores else 1.0
+    section_quality = statistics.fmean(section_scores) if section_scores else 1.0
+    overall = 0.75 * visual_quality + 0.25 * section_quality if all_visual_scores else section_quality
+    if missing_required_visual_count:
+        overall = min(overall, max(0.65, 0.90 - 0.06 * missing_required_visual_count))
+    if wrong_visual_count:
+        wrong_fraction = wrong_visual_count / max(len(all_visual_scores), 1)
+        wrong_cap = max(0.25, 0.78 - 0.45 * wrong_fraction - 0.05 * min(wrong_visual_count, 3))
+        overall = min(overall, wrong_cap)
+
+    report = {
+        "status": "complete",
+        "overall_score": round(max(0.0, min(1.0, overall)), 4),
+        "visual_optional_policy": "no penalty for absent content visual",
+        "evaluated_visual_count": len(all_visual_scores),
+        "wrong_visual_count": wrong_visual_count,
+        "missing_required_visual_count": missing_required_visual_count,
+        "no_visual_section_count": no_visual_section_count,
+        "per_section_visual_grounding": per_section,
+    }
+    write_json(content_dir / "section_visual_grounding_report.json", report)
+    return report
+
+
+def _section_visual_grounding_metrics(paper_dir: Path) -> Dict[str, Any]:
+    report = _section_visual_grounding_report(paper_dir)
+    return _flatten("trace.section_visual_grounding", report)
 
 
 def _style_distinctness_metrics(paper_dir: Path) -> Dict[str, Any]:
@@ -344,7 +864,7 @@ def _qa_eval_report(
 
     cache_path = paper_dir / "eval_cache" / cache_name if cache_name else None
     if skip_existing and cache_path and cache_path.exists():
-        return read_json(cache_path, default={}) or {}
+        return _as_report_dict(read_json(cache_path, default={}) or {})
     qa = read_json(asset_dir / "qa.json", default={}) or {}
     questions = qa.get("questions") or qa.get("qa") or []
     poster_png = _poster_png_path(paper_dir)
@@ -360,7 +880,7 @@ Questions:
 """
     state = {"timing_metrics": TimingMetrics()}
     agent = LangGraphAgent("PaperQuiz-style poster grader", _get_model_config(model_name), state, "qa_eval")
-    report = extract_json(agent.step(_image_message(poster_png, prompt)).content) or {}
+    report = _as_report_dict(extract_json(agent.step(_image_message(poster_png, prompt)).content) or {})
     report.setdefault("status", "complete")
     if cache_path:
         write_json(cache_path, report)
@@ -383,7 +903,7 @@ def _checklist_eval_report(
 
     cache_path = paper_dir / "eval_cache" / cache_name if cache_name else None
     if skip_existing and cache_path and cache_path.exists():
-        return read_json(cache_path, default={}) or {}
+        return _as_report_dict(read_json(cache_path, default={}) or {})
     checklist_path = asset_dir / "checklist.yaml"
     poster_png = _poster_png_path(paper_dir)
     if not checklist_path.exists() or not poster_png:
@@ -400,7 +920,7 @@ Checklist:
 """
     state = {"timing_metrics": TimingMetrics()}
     agent = LangGraphAgent("P2P-style checklist poster grader", _get_model_config(model_name), state, "checklist_eval")
-    report = extract_json(agent.step(_image_message(poster_png, prompt)).content) or {}
+    report = _as_report_dict(extract_json(agent.step(_image_message(poster_png, prompt)).content) or {})
     report.setdefault("status", "complete")
     if cache_path:
         write_json(cache_path, report)
@@ -423,7 +943,7 @@ def _official_image_only_vlm_report(
 
     cache_path = paper_dir / "eval_cache" / "official_image_only_vlm_report.json"
     if skip_existing and cache_path.exists():
-        return read_json(cache_path, default={}) or {}
+        return _as_report_dict(read_json(cache_path, default={}) or {})
     poster_png = _poster_png_path(paper_dir)
     if not poster_png:
         return {"status": "missing_poster_png"}
@@ -440,25 +960,10 @@ You are evaluating a scientific poster as a reader. Use only the poster image an
 Do not assume access to the generation trace, storyboard, layout JSON, optimizer logs, or paper source text.
 
 Return strict JSON with numeric 0.0-1.0 scores:
-{{
-  "readability": 0.0,
-  "layout_balance": 0.0,
-  "visual_hierarchy": 0.0,
-  "aesthetic_coherence": 0.0,
-  "scan_understanding": 0.0,
-  "visual_text_grounding": 0.0,
-  "hard_gate_cap": 1.0,
-  "hard_gate_reasons": []
-}}
+{official_image_only_score_schema()}
 
 Definitions:
-- readability: text legibility, font size, contrast, and density from the poster image.
-- layout_balance: whether columns/regions are spatially balanced without hard overflow.
-- visual_hierarchy: whether the reader can identify the title, main claim, method, results, and takeaways.
-- aesthetic_coherence: consistency of color, typography, spacing, and visual style.
-- scan_understanding: how well a reader can understand the paper in a 5-30 second scan.
-- visual_text_grounding: whether figures/tables/images visibly support nearby text instead of feeling unrelated.
-- hard_gate_cap: cap the final reader-facing score when hard failures exist, such as unreadable text, severe overflow, missing main result, or unrelated visuals.
+{official_image_only_definitions()}
 
 Shared QA questions:
 {json.dumps(questions, ensure_ascii=False, indent=2)}
@@ -468,7 +973,7 @@ Shared checklist:
 """
     state = {"timing_metrics": TimingMetrics()}
     agent = LangGraphAgent("official image-only poster reader judge", _get_model_config(model_name), state, "official_image_only_eval")
-    report = extract_json(agent.step(_image_message(poster_png, prompt)).content) or {}
+    report = _as_report_dict(extract_json(agent.step(_image_message(poster_png, prompt)).content) or {})
     report.setdefault("status", "complete")
     report["input_policy"] = "poster_image_and_shared_eval_assets_only"
     write_json(cache_path, report)
@@ -476,6 +981,11 @@ Shared checklist:
 
 
 def _official_score_from_components(components: Dict[str, Any]) -> Dict[str, Any]:
+    task_scores = [
+        _bounded_float(components.get(key), None)
+        for key in ("skim_5s_score", "understand_30s_score", "deep_read_score")
+    ]
+    task_scores = [score for score in task_scores if score is not None]
     reader_utility = _weighted_mean([
         ("qa_answerability", 0.35, components),
         ("checklist_fulfillment", 0.25, components),
@@ -487,11 +997,14 @@ def _official_score_from_components(components: Dict[str, Any]) -> Dict[str, Any
     uncapped = reader_utility
     hard_gate_cap = _bounded_float(components.get("hard_gate_cap"), 1.0)
     reader_facing = min(uncapped, hard_gate_cap if hard_gate_cap is not None else 1.0)
-    return {
+    out = {
         "reader_utility_score": round(reader_utility, 4),
         "reader_facing_score_uncapped": round(uncapped, 4),
         "reader_facing_score": round(reader_facing, 4),
     }
+    if len(task_scores) == 3:
+        out["reader_task_balance_score"] = round(min(task_scores), 4)
+    return out
 
 
 def _official_image_only_metrics(
@@ -532,6 +1045,9 @@ def _official_image_only_metrics(
     )
 
     components: Dict[str, Any] = {
+        "skim_5s_score": visual_report.get("skim_5s_score"),
+        "understand_30s_score": visual_report.get("understand_30s_score"),
+        "deep_read_score": visual_report.get("deep_read_score"),
         "qa_answerability": _mean_present([
             qa_report.get("avg_detail_accuracy"),
             qa_report.get("avg_understanding_accuracy"),
@@ -599,12 +1115,14 @@ def _legacy_original_metrics(
         skip_existing=skip_existing,
         cache_name="legacy_original_checklist_report.json",
     )
+    section_visual_grounding = _section_visual_grounding_metrics(paper_dir)
     qa = _flatten("paper2poster.qa", qa_report)
     checklist = _flatten("p2p", checklist_report)
     compat.update(internal)
     compat.update(vlm)
     compat.update(qa)
     compat.update(checklist)
+    compat.update(section_visual_grounding)
 
     _copy_metric(compat, "internal.overall_score", out, "legacy.original_metrics.overall_score")
     _copy_metric(compat, "internal.subscores.content_fidelity", out, "legacy.original_metrics.subscores.content_fidelity")
@@ -619,6 +1137,13 @@ def _legacy_original_metrics(
     _copy_metric(compat, "paper2poster.qa.avg_understanding_accuracy", out, "legacy.original_metrics.qa.avg_understanding_accuracy")
     _copy_metric(compat, "p2p.common_score", out, "legacy.original_metrics.p2p.common_score")
     _copy_metric(compat, "p2p.specific_score", out, "legacy.original_metrics.p2p.specific_score")
+    _copy_metric(compat, "trace.section_visual_grounding.overall_score", out, "legacy.original_metrics.section_visual_grounding")
+    _copy_metric(compat, "trace.section_visual_grounding.evaluated_visual_count", out, "legacy.original_metrics.section_visual_grounding.evaluated_visual_count")
+    _copy_metric(compat, "trace.section_visual_grounding.wrong_visual_count", out, "legacy.original_metrics.section_visual_grounding.wrong_visual_count")
+    _copy_metric(compat, "trace.section_visual_grounding.missing_required_visual_count", out, "legacy.original_metrics.section_visual_grounding.missing_required_visual_count")
+    _copy_metric(compat, "trace.section_visual_grounding.no_visual_section_count", out, "legacy.original_metrics.section_visual_grounding.no_visual_section_count")
+    _copy_metric(compat, "trace.section_visual_grounding.per_section_visual_grounding.count", out, "legacy.original_metrics.section_visual_grounding.per_section_visual_grounding.count")
+    _copy_metric(compat, "trace.section_visual_grounding.visual_optional_policy", out, "legacy.original_metrics.section_visual_grounding.visual_optional_policy")
     out["legacy.original_metrics.status"] = "complete" if "legacy.original_metrics.overall_score" in out else "partial"
     if emit_compat_fields:
         out.update(compat)

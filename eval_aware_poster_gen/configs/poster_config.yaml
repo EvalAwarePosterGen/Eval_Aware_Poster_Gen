@@ -267,6 +267,9 @@ eval_aware:
   target_text_area_ratio: 0.20
   target_visual_area_ratio: 0.40
   target_whitespace_ratio: 0.40
+  final_font_uplift:
+    precision_pt: 0.5
+    height_guard_inches: 0.05
   score_weights:
     content_fidelity: 0.25
     paperquiz_coverage: 0.25

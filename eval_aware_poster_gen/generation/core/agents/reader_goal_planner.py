@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 from pathlib import Path
@@ -9,6 +10,13 @@ from typing import Any, Dict, List
 
 from jinja2 import Template
 
+from eval_aware_poster_gen.reader_pass_rubric import (
+    READER_PASS_SET,
+    READER_TASK_PLANNING_ORDER,
+    normalize_reader_pass,
+    reader_goal_planner_guidance,
+    stage_role_alignment,
+)
 from eval_aware_poster_gen.generation.core.state.poster_state import PosterState
 from eval_aware_poster_gen.utils.langgraph_utils import LangGraphAgent, extract_json, load_prompt
 from eval_aware_poster_gen.utils.logging_utils import (
@@ -71,6 +79,7 @@ class ReaderGoalPlanner:
                 narrative_content=json.dumps(narrative_content, indent=2),
                 classified_visuals=json.dumps(classified_visuals, indent=2),
                 available_visuals=json.dumps(self._visual_context(state), indent=2),
+                reader_pass_rubric=reader_goal_planner_guidance(),
             )
             response = agent.step(prompt)
             state["tokens"].add_text(response.input_tokens, response.output_tokens)
@@ -122,15 +131,15 @@ class ReaderGoalPlanner:
         classified = state.get("classified_visuals") or {}
         key_visual = classified.get("key_visual")
         goals = [
-            self._goal("g1", "skim_5s", "problem", "must",
+            self._goal("g1", "understand_30s", "problem", "should",
                        "What research problem does this paper address?",
                        narrative.get("because") or narrative.get("Because") or "The poster should make the research problem explicit.",
                        ["paper_section_1"], []),
-            self._goal("g2", "skim_5s", "method", "must",
+            self._goal("g2", "understand_30s", "method", "should",
                        "What is the core technical idea?",
                        narrative.get("therefore") or narrative.get("Therefore") or "The poster should summarize the core method.",
                        ["paper_section_2"], [key_visual] if key_visual else []),
-            self._goal("g3", "understand_30s", "result", "must",
+            self._goal("g3", "understand_30s", "result", "should",
                        "What evidence shows that the method works?",
                        "The poster should expose the main experimental evidence and strongest result.",
                        ["paper_section_3"], []),
@@ -142,10 +151,23 @@ class ReaderGoalPlanner:
                        "Which figure or table supports the main claim?",
                        "The poster should connect claims to visible figures or tables.",
                        ["paper_section_4"], []),
+            self._goal("g6", "deep_read", "scope", "nice",
+                       "What scope, limitation, availability, or caveat bounds the claim when supported?",
+                       "The poster should reveal scope or caveats only when they are supported by the source.",
+                       [], []),
+            self._goal("g7", "skim_5s", "visual_entry", "nice",
+                       "What visual entry point and reading path make the poster approachable?",
+                       "The poster should expose a clear title hierarchy, compact visual anchor, and reading path without displacing content.",
+                       [], []),
         ]
         return {
             "reader_goal_summary": "Fallback reader goals derived from narrative and visual metadata.",
             "reader_goals": goals,
+            "coverage_requirements": {
+                "important_goal_ids": ["g1", "g2", "g3", "g4", "g5"],
+                "visual_evidence_goal_ids": ["g5"],
+                "skim_order": [],
+            },
         }
 
     def _goal(
@@ -183,11 +205,13 @@ class ReaderGoalPlanner:
         for idx, goal in enumerate(raw_goals[:15]):
             if not isinstance(goal, dict):
                 continue
-            stage = goal.get("stage") or "understand_30s"
-            if stage not in {"skim_5s", "understand_30s", "deep_read"}:
+            stage = normalize_reader_pass(goal.get("stage"))
+            if stage not in READER_PASS_SET:
                 stage = "understand_30s"
             priority = goal.get("priority") or "should"
             if priority not in {"must", "should", "nice"}:
+                priority = "should"
+            if priority == "must":
                 priority = "should"
             goal_id = str(goal.get("goal_id") or f"g{idx + 1}")
             normalized.append({
@@ -204,10 +228,137 @@ class ReaderGoalPlanner:
 
         if len(normalized) < 5:
             return fallback
+        normalized = self._balance_reader_tasks(normalized, fallback.get("reader_goals", []))
         return {
             "reader_goal_summary": parsed.get("reader_goal_summary") or parsed.get("summary") or "",
             "reader_goals": normalized,
-            "coverage_requirements": parsed.get("coverage_requirements") or {},
+            "coverage_requirements": self._coverage_requirements(parsed, normalized),
+        }
+
+    def _balance_reader_tasks(
+        self,
+        goals: List[Dict[str, Any]],
+        fallback_goals: List[Dict[str, Any]],
+    ) -> List[Dict[str, Any]]:
+        """Normalize reader-task labels without letting visual entry dominate."""
+        balanced: List[Dict[str, Any]] = []
+        skim_count = 0
+        for goal in goals:
+            goal = copy.deepcopy(goal)
+            alignment = stage_role_alignment(goal)
+            expected = alignment.get("expected_stage")
+            if expected and expected != "ambiguous":
+                goal["stage"] = expected
+            if goal.get("stage") == "skim_5s":
+                if goal.get("answer_type") not in {
+                    "visual",
+                    "visual_entry",
+                    "visual_anchor",
+                    "layout",
+                    "hierarchy",
+                    "entry",
+                    "navigation",
+                    "attention",
+                }:
+                    goal["stage"] = "understand_30s"
+                else:
+                    skim_count += 1
+                    if skim_count > 2:
+                        continue
+                    goal["priority"] = "nice" if goal.get("priority") == "must" else goal.get("priority", "nice")
+                    goal["required_visuals"] = []
+                    hint = goal.get("poster_design_hint", "")
+                    goal["poster_design_hint"] = (
+                        f"{hint} Use existing content/evidence visuals only; do not add visuals or expand visual budget for this task."
+                    ).strip()
+            balanced.append(goal)
+
+        for role in ("problem", "method", "result", "contribution"):
+            self._ensure_fallback_role(balanced, fallback_goals, role)
+        self._ensure_fallback_role(balanced, fallback_goals, "evidence")
+        if not any(goal.get("stage") == "deep_read" and goal.get("answer_type") in {"scope", "limitation", "availability", "caveat"} for goal in balanced):
+            self._ensure_fallback_role(balanced, fallback_goals, "scope")
+        if not any(goal.get("stage") == "skim_5s" for goal in balanced):
+            self._ensure_fallback_role(balanced, fallback_goals, "visual_entry")
+
+        balanced = self._dedupe_goals(balanced)
+        balanced.sort(key=self._reader_task_sort_key)
+        return self._renumber_goals(balanced[:9])
+
+    def _ensure_fallback_role(
+        self,
+        goals: List[Dict[str, Any]],
+        fallback_goals: List[Dict[str, Any]],
+        answer_type: str,
+    ) -> None:
+        if any(goal.get("answer_type") == answer_type for goal in goals):
+            return
+        for fallback_goal in fallback_goals:
+            if fallback_goal.get("answer_type") == answer_type:
+                goals.append(copy.deepcopy(fallback_goal))
+                return
+
+    def _dedupe_goals(self, goals: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        seen = set()
+        out = []
+        for goal in goals:
+            key = " ".join([
+                str(goal.get("stage", "")),
+                str(goal.get("answer_type", "")),
+                str(goal.get("question", "")).strip().lower(),
+            ])
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(goal)
+        return out
+
+    def _reader_task_sort_key(self, goal: Dict[str, Any]) -> tuple:
+        try:
+            task_rank = READER_TASK_PLANNING_ORDER.index(goal.get("stage"))
+        except ValueError:
+            task_rank = len(READER_TASK_PLANNING_ORDER)
+        role_rank = {
+            "problem": 0,
+            "method": 1,
+            "result": 2,
+            "contribution": 3,
+            "evidence": 4,
+            "grounding": 5,
+            "scope": 6,
+            "limitation": 6,
+            "availability": 7,
+            "visual_entry": 8,
+        }.get(goal.get("answer_type"), 9)
+        return (task_rank, role_rank)
+
+    def _renumber_goals(self, goals: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        out = []
+        for index, goal in enumerate(goals, start=1):
+            item = copy.deepcopy(goal)
+            item["goal_id"] = f"g{index}"
+            out.append(item)
+        return out
+
+    def _coverage_requirements(self, parsed: Dict[str, Any], goals: List[Dict[str, Any]]) -> Dict[str, Any]:
+        important = [
+            goal["goal_id"]
+            for goal in goals
+            if goal.get("answer_type") in {"problem", "method", "result", "contribution", "evidence"}
+        ]
+        visual_evidence = [
+            goal["goal_id"]
+            for goal in goals
+            if goal.get("answer_type") in {"evidence", "grounding", "figure", "table"}
+        ]
+        raw = parsed.get("coverage_requirements") if isinstance(parsed, dict) else {}
+        raw = raw if isinstance(raw, dict) else {}
+        return {
+            **raw,
+            "important_goal_ids": important[:5],
+            "visual_evidence_goal_ids": visual_evidence[:3],
+            "skim_order": [],
+            "note": "skim_order is backward-compatible only and is not used as a content or layout priority.",
         }
 
     def _as_list(self, value: Any) -> List[str]:
@@ -266,6 +417,7 @@ class GoalCoverageEvaluator:
                 paper_context=json.dumps(self._paper_context(state), indent=2),
                 story_board=json.dumps(story_board, indent=2),
                 deterministic_coverage=json.dumps(deterministic, indent=2),
+                reader_pass_rubric=reader_goal_planner_guidance(),
             )
             response = agent.step(prompt)
             state["tokens"].add_text(response.input_tokens, response.output_tokens)
@@ -331,7 +483,7 @@ class GoalCoverageEvaluator:
         must_covered = [gid for gid in covered + weak if gid in must_ids]
         overall = len(covered) + 0.5 * len(weak)
         overall_score = overall / max(len(goals), 1)
-        must_score = len(must_covered) / max(len(must_goals), 1)
+        must_score = len(must_covered) / len(must_goals) if must_goals else 1.0
         stage_scores = {
             stage: round(v["covered"] / max(v["total"], 1), 4)
             for stage, v in stage_counts.items()

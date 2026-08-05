@@ -294,6 +294,12 @@ def main():
     parser.add_argument("--use_old_repair", action="store_true", help="Use legacy direct repair instead of layout-safe repair compiler")
     parser.add_argument("--disable_llm_reader_critic", action="store_true", help="Use deterministic reader critic only")
     parser.add_argument("--disable_reader_critic", action="store_true", help="Skip reader critic entirely")
+    parser.add_argument(
+        "--reader_critic_passes",
+        type=str,
+        default=None,
+        help="Comma-separated active reader critic passes, e.g. skim_5s,understand_30s,deep_read",
+    )
     parser.add_argument("--disable_reader_personas", action="store_true", help="Use single generic reviewer instead of multi-persona reader critic")
     parser.add_argument("--disable_qa_grounding", action="store_true", help="Skip PaperQuiz QA grounding in the reader critic")
     parser.add_argument("--qa_path", type=str, default=None, help="Path to a PaperQuiz qa.json to ground the reader critic")
@@ -391,6 +397,11 @@ def main():
             "use_old_repair": args.use_old_repair,
             "disable_llm_reader_critic": args.disable_llm_reader_critic,
             "disable_reader_critic": args.disable_reader_critic,
+            "reader_critic_passes": [
+                part.strip()
+                for part in args.reader_critic_passes.split(",")
+                if part.strip()
+            ] if args.reader_critic_passes else None,
             "disable_reader_personas": args.disable_reader_personas,
             "disable_qa_grounding": args.disable_qa_grounding,
             "disable_stylist": args.disable_stylist,

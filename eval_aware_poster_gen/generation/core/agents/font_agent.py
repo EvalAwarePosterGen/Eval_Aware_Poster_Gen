@@ -205,7 +205,8 @@ class FontAgent:
         # apply base text styling
         element["font_family"] = typo["fonts"].get("body_text", "Arial")
         element["font_color"] = colors.get("text", "#000000")
-        element["font_size"] = typo["sizes"].get("body_text", 44)
+        if element.get("font_size") in (None, ""):
+            element["font_size"] = typo["sizes"].get("body_text", 44)
 
     def _extract_parent_section(self, element: Dict) -> str:
         """extract parent section id from element"""

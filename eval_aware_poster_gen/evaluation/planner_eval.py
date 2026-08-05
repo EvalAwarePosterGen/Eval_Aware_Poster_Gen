@@ -14,10 +14,15 @@ from typing import Any, Dict, Iterable, List
 from eval_aware_poster_gen.config import ensure_dir, load_env, resolve_path
 from eval_aware_poster_gen.generation.core.state.poster_state import TimingMetrics, _get_model_config
 from eval_aware_poster_gen.manifest import read_json, split_csv, write_json
+from eval_aware_poster_gen.reader_pass_rubric import (
+    READER_PASS_KEYS,
+    reader_goal_planner_guidance,
+    stage_role_alignment,
+)
 
 
 REQUIRED_GOAL_FIELDS = {"goal_id", "stage", "question", "expected_answer", "priority"}
-REQUIRED_STAGES = {"skim_5s", "understand_30s", "deep_read"}
+REQUIRED_STAGES = set(READER_PASS_KEYS)
 VALID_PRIORITIES = {"must", "should", "nice"}
 POSTER_UNSUITABLE_TERMS = {
     "appendix",
@@ -54,6 +59,7 @@ def _write_csv(path: Path, rows: List[Dict[str, Any]]) -> None:
         "planner.goal_count",
         "planner.schema_valid",
         "planner.stage_coverage",
+        "planner.stage_role_alignment",
         "planner.must_goal_count",
         "planner.evidence_validity",
         "planner.visual_validity",
@@ -205,10 +211,13 @@ def _deterministic_metrics(
     evidence_valid = 0
     visual_total = 0
     visual_valid = 0
+    stage_role_total = 0
+    stage_role_aligned = 0
 
     invalid_goals = []
     invalid_evidence_refs = []
     invalid_visual_refs = []
+    invalid_stage_role_goals = []
 
     for index, goal in enumerate(goals):
         if not isinstance(goal, dict):
@@ -236,6 +245,14 @@ def _deterministic_metrics(
         if _poster_suitable(goal):
             suitable_count += 1
 
+        alignment = stage_role_alignment(goal)
+        if alignment["expected_stage"] != "ambiguous":
+            stage_role_total += 1
+            if alignment["aligned"]:
+                stage_role_aligned += 1
+            else:
+                invalid_stage_role_goals.append(alignment)
+
         for evidence_id in _as_list(goal.get("source_evidence") or goal.get("evidence_ids")):
             evidence_total += 1
             if evidence_id in evidence_ids:
@@ -257,11 +274,13 @@ def _deterministic_metrics(
         "must_goal_count": must_goal_count,
         "evidence_validity": evidence_valid / evidence_total if evidence_total else 0.0,
         "visual_validity": visual_valid / visual_total if visual_total else 1.0,
+        "stage_role_alignment": stage_role_aligned / stage_role_total if stage_role_total else 1.0,
         "nonempty_answer_rate": nonempty_answer_count / max(goal_count, 1),
         "poster_suitability_proxy": suitable_count / max(goal_count, 1),
         "invalid_goals": invalid_goals,
         "invalid_evidence_refs": invalid_evidence_refs,
         "invalid_visual_refs": invalid_visual_refs,
+        "invalid_stage_role_goals": invalid_stage_role_goals,
         "stage_set": sorted(stages),
         "evidence_ref_count": evidence_total,
         "visual_ref_count": visual_total,
@@ -270,7 +289,7 @@ def _deterministic_metrics(
         _goal_count_score(goal_count),
         metrics["schema_valid"],
         metrics["stage_coverage"],
-        _must_count_score(must_goal_count),
+        metrics["stage_role_alignment"],
         metrics["evidence_validity"],
         metrics["visual_validity"],
         metrics["nonempty_answer_rate"],
@@ -321,6 +340,11 @@ Score each dimension from 0.0 to 1.0:
 - reader_centered_score: goals are phrased as reader-understanding needs, not paper outline labels.
 - nonredundancy_score: goals are not repetitive.
 - actionability_score: goals are concrete enough for a curator to assign poster sections and visuals.
+
+Unified parallel reader-task rubric:
+{reader_goal_planner_guidance()}
+
+Reader-task role expectation: visual-entry goals belong in skim_5s; problem, method, result, contribution, story, and takeaway goals belong in understand_30s; evidence, detail, scope, limitation, availability, and caveat goals belong in deep_read. These are parallel facets, not a reading sequence.
 
 Return strict JSON:
 {{
@@ -375,6 +399,7 @@ def _flatten_row(paper_id: str, status: str, report: Dict[str, Any]) -> Dict[str
         "planner.goal_count": deterministic.get("goal_count"),
         "planner.schema_valid": round(float(deterministic.get("schema_valid", 0.0)), 4),
         "planner.stage_coverage": round(float(deterministic.get("stage_coverage", 0.0)), 4),
+        "planner.stage_role_alignment": round(float(deterministic.get("stage_role_alignment", 0.0)), 4),
         "planner.must_goal_count": deterministic.get("must_goal_count"),
         "planner.evidence_validity": round(float(deterministic.get("evidence_validity", 0.0)), 4),
         "planner.visual_validity": round(float(deterministic.get("visual_validity", 0.0)), 4),

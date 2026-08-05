@@ -1,0 +1,49 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: EvalAwarePosterGen.aux
+The style file: aaai2027.bst
+Database file #1: references.bib
+Warning--can't use both volume and number fields in qiang2016learning
+Warning--can't use both volume and number fields in xu2022posterbot
+You've used 21 entries,
+            2840 wiz_defined-function locations,
+            680 strings with 9187 characters,
+and the built_in function-call counts, 16270 in all, are:
+= -- 1131
+> -- 1401
+< -- 2
++ -- 515
+- -- 495
+* -- 1391
+:= -- 2856
+add.period$ -- 84
+call.type$ -- 21
+change.case$ -- 238
+chr.to.int$ -- 22
+cite$ -- 23
+duplicate$ -- 905
+empty$ -- 727
+format.name$ -- 557
+if$ -- 2922
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 228
+newline$ -- 109
+num.names$ -- 84
+pop$ -- 543
+preamble$ -- 1
+purify$ -- 234
+quote$ -- 0
+skip$ -- 418
+stack$ -- 0
+substring$ -- 304
+swap$ -- 516
+text.length$ -- 2
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 189
+warning$ -- 2
+while$ -- 89
+width$ -- 0
+write$ -- 259
+(There were 2 warnings)

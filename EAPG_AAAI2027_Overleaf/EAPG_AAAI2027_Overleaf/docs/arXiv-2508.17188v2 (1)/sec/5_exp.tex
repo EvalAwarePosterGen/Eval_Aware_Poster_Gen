@@ -1,0 +1,237 @@
+\definecolor{darkblue}{RGB}{123, 166, 180}
+\definecolor{lightblue}{RGB}{173, 216, 230}
+\definecolor{lightpurple}{RGB}{216, 191, 216}
+\definecolor{darkpurple}{RGB}{166, 141, 166}
+
+\section{Experiments}
+\subsection{Metrics}
+\begin{table}[!t]
+\centering
+\caption{VLM-as-Judge evaluation criteria for poster content and design, all on a 1-5 scale.}
+\resizebox{0.9\linewidth}{!}{
+\begin{tabular}{ccc}
+\toprule
+\textbf{Domain} & \textbf{Focus Area} & \textbf{Dimension} \\
+\midrule
+\multirow{3}{*}{\textbf{Content}} & \multirow{2}{*}{Information} & Layering, Coverage, \\
+& & Depth, Completeness\\
+\cmidrule(lr){2-3}
+& Narrative & ABT, Flow, Conciseness \\
+\midrule
+\multirow{7}{*}{\textbf{Aesthetics}} & \multirow{2}{*}{Layout} & Grid, Whitespace, \\
+& & Anchor, Balance\\
+\cmidrule(lr){2-3}
+& \multirow{2}{*}{Color} & Palette, Hierarchy, \\
+& & Contrast, Source\\
+\cmidrule(lr){2-3}
+& \multirow{2}{*}{Typography} & Font, Emphasis, \\
+& & Legibility\\
+\cmidrule(lr){2-3}
+& Strictness & Alignment, Robustness \\
+\bottomrule
+\end{tabular}
+}
+\vspace{-1mm}
+\label{table:criteria}
+\end{table}
+\begin{table}[!t]
+    \centering 
+    \setlength{\tabcolsep}{2pt}
+    \caption{Quantitative results on \textbf{content metrics} across different poster generation methods, with scores averaged over 30 posters rated on a 1-5 scale. The best scores for each content metric are \textbf{bolded}. The second best scores are \underline{underlined}.}
+    \resizebox{1.0\linewidth}{!}{
+    \begin{tabular}{llcccccccc}
+        \toprule
+        \multirow{2}{*}{\textbf{VLM}} & \multirow{2}{*}{\textbf{Method}} & \multicolumn{4}{c}{\textbf{Information}} & \multicolumn{3}{c}{\textbf{Narrative}} & \multirow{2}{*}{\textbf{Avg.}}\\
+        \cmidrule(lr){3-6}
+        \cmidrule(lr){7-9}
+        & & Layer.$\uparrow$ & Cover.$\uparrow$ & Depth$\uparrow$ & Compl.$\uparrow$ & ABT$\uparrow$ & Flow$\uparrow$ & Conc.$\uparrow$ & \\
+        \midrule
+        %%% GPT 4.1 start %%%
+        \multirow{5}{*}{GPT-4.1} & \cellcolor{darkblue!25}Human-designed & \cellcolor{lightblue!25}\textbf{3.47} & \cellcolor{lightblue!25}\underline{3.83} & \cellcolor{lightblue!25}\textbf{3.97} & \cellcolor{lightblue!25}4.50 & \cellcolor{lightblue!25}4.53 & \cellcolor{lightblue!25}4.47 & \cellcolor{lightblue!25}4.47 & \cellcolor{darkblue!25}\underline{4.18}\\
+        
+        & \cellcolor{darkblue!25}GPT-4o-Image & \cellcolor{lightblue!25}2.23 & \cellcolor{lightblue!25}2.10 & \cellcolor{lightblue!25}2.20 & \cellcolor{lightblue!25}2.20 & \cellcolor{lightblue!25}2.73 & \cellcolor{lightblue!25}2.87 & \cellcolor{lightblue!25}2.57 & \cellcolor{darkblue!25}2.41\\
+        
+        & \cellcolor{darkblue!25}P2P~\citep{sun2026pp} & \cellcolor{lightblue!25}2.63 & \cellcolor{lightblue!25}3.33 & \cellcolor{lightblue!25}3.17 & \cellcolor{lightblue!25}3.83 & \cellcolor{lightblue!25}\underline{4.67} & \cellcolor{lightblue!25}\underline{4.57} & \cellcolor{lightblue!25}\underline{4.53} & \cellcolor{darkblue!25}3.82\\
+        
+        & \cellcolor{darkblue!25}PosterAgent~\citep{pang2025paperposter} & \cellcolor{lightblue!25}3.00 & \cellcolor{lightblue!25}3.33 & \cellcolor{lightblue!25}3.33 & \cellcolor{lightblue!25}\textbf{4.80} & \cellcolor{lightblue!25}4.07 & \cellcolor{lightblue!25}4.17 & \cellcolor{lightblue!25}4.07 & \cellcolor{darkblue!25}3.82 \\
+        
+        \cdashlinelr{2-10}
+        
+        & \cellcolor{darkblue!25}PosterGen (ours) & \cellcolor{lightblue!25}\underline{3.27} & \cellcolor{lightblue!25}\textbf{3.93} & \cellcolor{lightblue!25}\underline{3.83} & \cellcolor{lightblue!25}\underline{4.70} & \cellcolor{lightblue!25}\textbf{4.87} & \cellcolor{lightblue!25}\textbf{4.90} & \cellcolor{lightblue!25}\textbf{4.83} & \cellcolor{darkblue!25}\textbf{4.33} \\
+        %%% GPT 4.1 end %%%
+        \midrule
+        %%% Sonnet 4 start %%%
+        \multirow{5}{*}{\makecell[l]{Claude \\ Sonnet 4}} & \cellcolor{darkpurple!25}Human-designed & \cellcolor{lightpurple!25}\underline{3.73} & \cellcolor{lightpurple!25}\underline{3.33} & \cellcolor{lightpurple!25}\underline{4.13} & \cellcolor{lightpurple!25}4.47 & \cellcolor{lightpurple!25}\underline{4.40} & \cellcolor{lightpurple!25}4.27 & \cellcolor{lightpurple!25}3.73 & \cellcolor{darkpurple!25}\underline{4.01}\\
+        
+        & \cellcolor{darkpurple!25}GPT-4o-Image & \cellcolor{lightpurple!25}2.23 & \cellcolor{lightpurple!25}2.03 & \cellcolor{lightpurple!25}2.87 & \cellcolor{lightpurple!25}2.10 & \cellcolor{lightpurple!25}2.83 & \cellcolor{lightpurple!25}2.60 & \cellcolor{lightpurple!25}2.13 & \cellcolor{darkpurple!25}2.40\\
+
+        & \cellcolor{darkpurple!25}P2P~\citep{sun2026pp} & \cellcolor{lightpurple!25}2.90 & \cellcolor{lightpurple!25}3.13 & \cellcolor{lightpurple!25}3.50 & \cellcolor{lightpurple!25}\underline{4.73} & \cellcolor{lightpurple!25}4.27 & \cellcolor{lightpurple!25}4.27 & \cellcolor{lightpurple!25}3.77 & \cellcolor{darkpurple!25}3.80 \\
+        
+        & \cellcolor{darkpurple!25}PosterAgent~\citep{pang2025paperposter} & \cellcolor{lightpurple!25}3.03 & \cellcolor{lightpurple!25}3.07 & \cellcolor{lightpurple!25}3.50 & \cellcolor{lightpurple!25}\textbf{4.80} & \cellcolor{lightpurple!25}4.23 & \cellcolor{lightpurple!25}\underline{4.30} & \cellcolor{lightpurple!25}\underline{3.90} & \cellcolor{darkpurple!25}3.83 \\
+        
+        \cdashlinelr{2-10}
+        
+        & \cellcolor{darkpurple!25}PosterGen (ours) & \cellcolor{lightpurple!25}\textbf{3.97} & \cellcolor{lightpurple!25}\textbf{3.43} & \cellcolor{lightpurple!25}\textbf{4.27} & \cellcolor{lightpurple!25}\textbf{4.80} & \cellcolor{lightpurple!25}\textbf{4.60} & \cellcolor{lightpurple!25}\textbf{4.87} & \cellcolor{lightpurple!25}\textbf{4.53} & \cellcolor{darkpurple!25}\textbf{4.35} \\
+        %%% Sonnet 4 end %%%
+        \bottomrule
+    \end{tabular}
+    }
+    \vspace{-3mm}
+    \label{table:result_content}
+\end{table}
+
+\begin{table*}[!t]
+    \centering 
+    \setlength{\tabcolsep}{2.5pt}
+    \caption{Quantitative results on \textbf{aesthetic metrics} across different poster generation methods, with scores averaged over 30 posters rated on a 1-5 scale. The best scores for each aesthetic metric are \textbf{bolded}. The second best scores are \underline{underlined}.}
+    \resizebox{\linewidth}{!}{
+    \begin{tabular}{llcccccccccccccc}
+        \toprule
+        \multirow{2}{*}{\textbf{VLM}} & \multirow{2}{*}{\textbf{Method}} & \multicolumn{4}{c}{\textbf{Layout}} & \multicolumn{4}{c}{\textbf{Color}} & \multicolumn{3}{c}{\textbf{Typography}} & \multicolumn{2}{c}{\textbf{Strictness}} & \multirow{2}{*}{\textbf{Avg.}}\\
+        \cmidrule(lr){3-6}
+        \cmidrule(lr){7-10}
+        \cmidrule(lr){11-13}
+        \cmidrule(lr){14-15}
+        & & Grid$\uparrow$ & Wh.Sp.$\uparrow$ & Anch.$\uparrow$ & Bal.$\uparrow$ & P.l.t.$\uparrow$ & Hier.$\uparrow$ & Ctrst.$\uparrow$ & Src.$\uparrow$ & Font$\uparrow$ & Empha.$\uparrow$ & Legi.$\uparrow$ & Align.$\uparrow$ & Robust.$\uparrow$ & \\
+        \midrule
+        %%% GPT 4.1 start %%%
+        \multirow{5}{*}{GPT-4.1} & \cellcolor{darkblue!25}Human-designed & \cellcolor{lightblue!25}3.77 & \cellcolor{lightblue!25}3.80 & \cellcolor{lightblue!25}\underline{4.47} & \cellcolor{lightblue!25}3.83 & \cellcolor{lightblue!25}\textbf{3.83} & \cellcolor{lightblue!25}\textbf{3.93} & \cellcolor{lightblue!25}\underline{4.97} & \cellcolor{lightblue!25}\underline{4.10} & \cellcolor{lightblue!25}\underline{3.93} & \cellcolor{lightblue!25}\textbf{4.30} & \cellcolor{lightblue!25}4.70 & \cellcolor{lightblue!25}\underline{4.93} & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{darkblue!25}\underline{4.27} \\
+        
+        & \cellcolor{darkblue!25}GPT-4o-Image & \cellcolor{lightblue!25}2.80 & \cellcolor{lightblue!25}3.07 & \cellcolor{lightblue!25}4.00 & \cellcolor{lightblue!25}2.80 & \cellcolor{lightblue!25}2.90 & \cellcolor{lightblue!25}2.73 & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{lightblue!25}2.43 & \cellcolor{lightblue!25}3.37 & \cellcolor{lightblue!25}3.17 & \cellcolor{lightblue!25}4.13 & \cellcolor{lightblue!25}3.33 & \cellcolor{lightblue!25}\underline{1.13} & \cellcolor{darkblue!25}3.14 \\
+        
+        & \cellcolor{darkblue!25}P2P~\citep{sun2026pp} & \cellcolor{lightblue!25}3.80 & \cellcolor{lightblue!25}3.90 & \cellcolor{lightblue!25}4.20 & \cellcolor{lightblue!25}3.90 & \cellcolor{lightblue!25}\underline{3.53} & \cellcolor{lightblue!25}\underline{3.63} & \cellcolor{lightblue!25}\underline{4.97} & \cellcolor{lightblue!25}3.33 & \cellcolor{lightblue!25}3.13 & \cellcolor{lightblue!25}3.17 & \cellcolor{lightblue!25}4.37 & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{darkblue!25}3.99\\
+        
+        & \cellcolor{darkblue!25}PosterAgent~\citep{pang2025paperposter} & \cellcolor{lightblue!25}\underline{3.97} & \cellcolor{lightblue!25}\underline{4.00} & \cellcolor{lightblue!25}4.13 & \cellcolor{lightblue!25}\underline{3.97} & \cellcolor{lightblue!25}3.20 & \cellcolor{lightblue!25}3.27 & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{lightblue!25}3.17 & \cellcolor{lightblue!25}3.17 & \cellcolor{lightblue!25}3.00 & \cellcolor{lightblue!25}\underline{4.73} & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{darkblue!25}3.97 \\
+        \cdashlinelr{2-16}
+        
+        & \cellcolor{darkblue!25}PosterGen (ours) & \cellcolor{lightblue!25}\textbf{4.20} & \cellcolor{lightblue!25}\textbf{4.27} & \cellcolor{lightblue!25}\textbf{4.97} & \cellcolor{lightblue!25}\textbf{4.27} & \cellcolor{lightblue!25}3.50 & \cellcolor{lightblue!25}3.53 & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{lightblue!25}\textbf{4.47} & \cellcolor{lightblue!25}\textbf{4.17} & \cellcolor{lightblue!25}\underline{4.23} & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{lightblue!25}\textbf{5.00} & \cellcolor{darkblue!25}\textbf{4.43} \\
+        %%% GPT 4.1 end %%%
+        \midrule
+        %%% Sonnet 4 start %%%
+        \multirow{5}{*}{\makecell[l]{Claude \\ Sonnet 4}} & \cellcolor{darkpurple!25}Human-designed & \cellcolor{lightpurple!25}4.27 & \cellcolor{lightpurple!25}\underline{3.97} & \cellcolor{lightpurple!25}\underline{4.47} & \cellcolor{lightpurple!25}\underline{4.27} & \cellcolor{lightpurple!25}\textbf{4.17} & \cellcolor{lightpurple!25}\textbf{4.13} & \cellcolor{lightpurple!25}\textbf{5.00} & \cellcolor{lightpurple!25}\textbf{4.20} & \cellcolor{lightpurple!25}\textbf{3.30} & \cellcolor{lightpurple!25}\underline{4.77} & \cellcolor{lightpurple!25}\underline{3.87} & \cellcolor{lightpurple!25}4.47 & \cellcolor{lightpurple!25}\textbf{5.00} & \cellcolor{darkpurple!25}\textbf{4.30} \\
+        
+        & \cellcolor{darkpurple!25}GPT-4o-Image & \cellcolor{lightpurple!25}2.90 & \cellcolor{lightpurple!25}2.83 & \cellcolor{lightpurple!25}3.73 & \cellcolor{lightpurple!25}2.60 & \cellcolor{lightpurple!25}2.10 & \cellcolor{lightpurple!25}1.97 & \cellcolor{lightpurple!25}\underline{4.93} & \cellcolor{lightpurple!25}2.17 & \cellcolor{lightpurple!25}3.00 & \cellcolor{lightpurple!25}3.10 & \cellcolor{lightpurple!25}2.87 & \cellcolor{lightpurple!25}2.77 & \cellcolor{lightpurple!25}\underline{2.00} & \cellcolor{darkpurple!25}2.84 \\
+
+        & \cellcolor{darkpurple!25}P2P~\citep{sun2026pp} & \cellcolor{lightpurple!25}4.30 & \cellcolor{lightpurple!25}3.90 & \cellcolor{lightpurple!25}4.37 & \cellcolor{lightpurple!25}4.10 & \cellcolor{lightpurple!25}\underline{3.37} & \cellcolor{lightpurple!25}\underline{3.60} & \cellcolor{lightpurple!25}\textbf{5.00} & \cellcolor{lightpurple!25}3.43 & \cellcolor{lightpurple!25}2.97 & \cellcolor{lightpurple!25}3.70 & \cellcolor{lightpurple!25}3.50 & \cellcolor{lightpurple!25}\textbf{4.87} & \cellcolor{lightpurple!25}\textbf{5.00} & \cellcolor{darkpurple!25}4.01 \\
+        
+        & \cellcolor{darkpurple!25}PosterAgent~\citep{pang2025paperposter} & \cellcolor{lightpurple!25}\textbf{4.50} & \cellcolor{lightpurple!25}3.93 & \cellcolor{lightpurple!25}4.03 & \cellcolor{lightpurple!25}\underline{4.27} & \cellcolor{lightpurple!25}2.90 & \cellcolor{lightpurple!25}3.10 & \cellcolor{lightpurple!25}\textbf{5.00} & \cellcolor{lightpurple!25}2.83 & \cellcolor{lightpurple!25}3.10 & \cellcolor{lightpurple!25}3.70 & \cellcolor{lightpurple!25}3.63 & \cellcolor{lightpurple!25}\underline{4.80} & \cellcolor{lightpurple!25}\textbf{5.00} & \cellcolor{darkpurple!25}3.91 \\
+
+        \cdashlinelr{2-16}
+        
+        & \cellcolor{darkpurple!25}PosterGen (ours) & \cellcolor{lightpurple!25}\underline{4.37} & \cellcolor{lightpurple!25}\textbf{4.10} & \cellcolor{lightpurple!25}\textbf{4.87} & \cellcolor{lightpurple!25}\textbf{4.57} & \cellcolor{lightpurple!25}3.07 & \cellcolor{lightpurple!25}3.20 & \cellcolor{lightpurple!25}\textbf{5.00} & \cellcolor{lightpurple!25}\underline{4.10} & \cellcolor{lightpurple!25}\underline{3.27} & \cellcolor{lightpurple!25}\textbf{4.83} & \cellcolor{lightpurple!25}\textbf{4.00} & \cellcolor{lightpurple!25}4.70 & \cellcolor{lightpurple!25}\textbf{5.00} & \cellcolor{darkpurple!25}\underline{4.24} \\
+        %%% Sonnet 4 end %%%
+        \bottomrule
+    \end{tabular}
+    }
+    \vspace{-3mm}
+    \label{table:result_design}
+\end{table*}
+
+We evaluate the generated posters using the comprehensive criteria detailed in Table~\ref{table:criteria}. To simulate how humans perceive and evaluate academic posters, we utilize Vision-Language Models (VLMs) as judges, and use both GPT-4.1 and Claude Sonnet 4 to mitigate assessment biases.
+
+The evaluation is divided into two fundamental domains: \textbf{Content} and \textbf{Aesthetics}, which are detailed in Table~\ref{table:criteria}. The Content domain assesses the poster's fidelity to the source paper, focusing on two key areas: Information (evaluating the layering, coverage, depth, and completeness) and Narrative (evaluating the ABT structure, logical flow, and conciseness). The Aesthetic domain evaluates the poster's visual execution based on the principles from Section~\ref{sec::design_principles}. This is broken down into four focus areas: Layout (grid, whitespace, anchor, balance), Color (palette, hierarchy, contrast, source), and Typography (font, emphasis, legibility). Finally, the Strictness focus area assesses the technical quality, such as element Alignment and Robustness against critical flaws like content overlap and overflow.
+
+\subsection{Baselines}
+We choose two types of baselines: an end-to-end text-to-image generation method, i.e., GPT-4o-Image, and the state-of-the-art multi-agent poster generation methods.
+
+\noindent\textbf{GPT-4o-Image Generation} is directly based on the ChatGPT web interface. We provide the GPT-4o model with the source PDF file, along with a text prompt that instructs it to generate an academic poster of a given size. This method produces the final poster as a single image in an end-to-end way, without explicit intermediate generation stages.
+
+\noindent\textbf{P2P}~\citep{sun2026pp} is the first LLM-based multi-agent framework for academic poster generation. It uses three agents for visual element extraction, textual content generation, and final poster assembly, respectively. However, P2P renders its output exclusively in HTML and CSS, which is neither directly editable nor easily portable for practical use.
+
+\noindent\textbf{PosterAgent}~\citep{pang2025paperposter} proposes a top-down, multi-agent pipeline that consists of (1) Parser to distill the source paper into a structured asset library; and (2) Planner agent that arranges assets into a binary-tree layout, which is subsequently refined by a (3) Painter-Commenter loop that leverages VLM feedback to address layout issues. Although this baseline provides a solid technical solution for poster generation in the \texttt{PPTX} format, it does not sufficiently incorporate aesthetic and design principles into its agent workflow, which marks a key difference from our approach.
+
+\subsection{Quantitative Results and Comparisons}
+We compare PosterGen with baseline approaches on 30 top-conference papers, which are detailed in \cref{AdditionalQualitativeResults} in the supplementary material. The results are presented in Table~\ref{table:result_content} and Table~\ref{table:result_design}. Overall, PosterGen achieves best or second-best performance across almost every metric, thus \textbf{significantly outperforming all baselines} and achieving a level of quality that is \textbf{comparable to} human-designed posters.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig/human_study.png}
+\vspace{-8pt}
+\caption{Human evaluation on aesthetic scores across 10 randomly picked sets of posters. Specific dimension scores are averaged to represent design aesthetics.}
+\label{fig::vlm_humanstudy}
+\end{figure}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{fig/case_study.pdf}
+\vspace{-3mm}
+\caption{Qualitative comparison on two representative papers~\citep{zhang2025neural,zhou2024segmentation}. (a) Posters generated by GPT-4o-Image; (b) Posters generated by PosterAgent~\citep{pang2025paperposter}; (c) Posters generated by PosterGen (ours); (d) Posters designed by humans (Ground truth).}
+\vspace{-3mm}
+\label{fig::case_study}
+\end{figure*}
+
+\myparagraph{Content Performance.} As shown in Table~\ref{table:result_content}, PosterGen achieves the highest average content score across both VLM judges. With GPT-4.1, PosterGen attains an average score of \textbf{4.33}, surpassing both P2P~\cite{sun2026pp} and PosterAgent~\cite{pang2025paperposter} by \textbf{13.4\%}. The improvement is driven mainly by the superior narrative structure, as PosterGen achieves near-perfect scores in narrative metrics. This contrasts sharply with PosterAgent, which scores well on section completeness, but much lower across narrative metrics (\textbf{-15.7\%}). This highlights the efficacy of our \textbf{CuratorAgent}, which leverages the ABT narrative structure to create a coherent storyboard rather than just aggregating content. Meanwhile, the Claude Sonnet 4 judge gives highly similar results, which further reinforces PosterGen's informative capabilities.
+
+\myparagraph{Aesthetic Performance.} As shown in Table~\ref{table:result_design}, PosterGen again achieves the highest average aesthetic score of \textbf{4.43} (per GPT-4.1), which is comparable to the Human-designed score (4.27), outperforming P2P by \textbf{11.0\%} and PosterAgent by \textbf{11.6\%}. With regard to layout design, PosterGen leads across all four related metrics, including a near-perfect 4.97 on visual anchor (``Anch."). Notably, although P2P benefits from HTML and CSS, which natively handle element alignment and responsive spacing, PosterGen surpasses it across all layout metrics under both VLM judges. This demonstrates the effectiveness of \textbf{LayoutAgent} in implementing core design principles, such as placing a visual anchor at eye-level, and using its CSS-like box model to effectively manage white space and visual balance.
+
+While subjective metrics like color scheme (``P.l.t.") are competitive with human designers, our \textbf{StylistAgents} perform much better in systematic and aesthetic design. Per GPT-4.1, PosterGen achieves perfect legibility and the highest score for color source, validating its principled approach to typography and color. This confirms that while agent-based methods are feasible, PosterGen's design-centric agents are what truly deliver satisfactory aesthetic quality.
+
+\subsection{Human Evaluation}
+\begin{table*}[!t]
+    \centering
+    \caption{Quantitative results of ablation experiments over 10 posters. The best scores for each metric are \textbf{bolded}.}
+    \vspace{-1mm}
+    \resizebox{0.95\textwidth}{!}{
+    \begin{tabular}{lccccccccccc}
+        \toprule
+        \multirow{2}{*}{\textbf{VLM Model}} & \multicolumn{3}{c}{\textbf{Agent Stage}} & \multicolumn{3}{c}{\textbf{Content Metrics}} & \multicolumn{5}{c}{\textbf{Aesthetic Metrics}} \\  
+        \cmidrule(lr){2-4}
+        \cmidrule(lr){5-7}
+        \cmidrule(lr){8-12}
+        & {\textbf{Curator}} & {\textbf{Layout}} & {\textbf{Styling}} & \textbf{Information}$\uparrow$ & \textbf{Narrative}$\uparrow$ & \textbf{Avg.}$\uparrow$ & \textbf{Layout}$\uparrow$ & \textbf{Color}$\uparrow$ & \textbf{Typography}$\uparrow$ & \textbf{Strictness}$\uparrow$ & \textbf{Avg.}$\uparrow$ \\
+        
+        \midrule
+        
+        \multirow{3}{*}{GPT-4.1} & \cmark & \xmark & \xmark & 3.70 & \textbf{4.90} & 4.30 & 3.68 & 3.10 & 3.17 & 4.35 & 3.57 \\
+         & \cmark & \cmark & \xmark & 3.80 & 4.83 & 4.32 & \textbf{4.40} & 3.25 & 3.47 & \textbf{5.00} & 4.03 \\
+         & \cmark & \cmark & \cmark & \textbf{3.93} & \textbf{4.90} & \textbf{4.41} & 4.28 & \textbf{4.33} & \textbf{4.50} & \textbf{5.00} & \textbf{4.53} \\
+        \bottomrule
+    \end{tabular}
+    }
+    \vspace{-3mm}
+    \label{tab:ablation_2}
+\end{table*}
+
+Motivated by previous works~\citep{chen2025postercraft, xue2025comfybench}, we conduct a user study to establish correlation with human preferences. We randomly chose 10 sets of posters generated by PosterAgent, PosterGen, and humans to create 10 questions, and invited 30 researchers to evaluate these posters, rating each using a 1-5 Likert scale across four aesthetic dimensions, i.e., layout, color, typography, and technical quality. As shown in Figure~\ref{fig::vlm_humanstudy}, the results indicate that PosterGen significantly outperforms PosterAgent in all aesthetic scores. Moreover, PosterGen's scores (4.15 for layout, 4.20 for color, 4.17 for typography) tend to be very close to those of the human-made posters (4.32, 4.32 and 4.21, respectively). This further verifies the effectiveness of our aesthetic-centric framework. Additionally, it also shows that human evaluators are stricter in comparison to VLM judges, as PosterAgent's aesthetic scores in the human evaluation are around \textbf{15\%} lower than its VLM-as-Judge scores, suggesting that it potentially requires more manual refinement. More details of the user study can be found in Section~\ref{HumanEvaluationDetails} in the supplementary material.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig/ablation.pdf}
+\vspace{-3mm}
+\caption{Qualitative results of ablation experiments on~\cite{cao2025phishagent}. (a) Output of CuratorAgent. Chaotic layouts are highlighted in the \textcolor{red}{red} dashed boxes. (b) Output of LayoutAgent. LayoutAgent applies spatial adjustments and balances space usage of columns. (c) Output of the entire multi-agent pipeline. StylistAgents apply visually appealing color and font elements to the poster.}
+\vspace{-3mm}
+\label{fig::ablation_study}
+\end{figure*}
+
+\subsection{Qualitative Results}\label{sec::qualitative}
+To provide visually convincing demonstration, we conduct a qualitative comparison on two representative papers \citep{zhang2025neural,zhou2024segmentation}, as shown in Figure~\ref{fig::case_study}. A visual inspection shows that PosterGen significantly outperforms the baselines.
+
+A major flaw in the end-to-end GPT-4o-Image method (\cref{fig::case_study} (a)) is the presence of critical content failures, despite a clear layout at first glance. Its outputs frequently suffer from sections of gibberish text, duplicated or broken content blocks, and the hallucination of visual assets not present in the source paper. In comparison, PosterAgent (\cref{fig::case_study} (b)) represents a significant improvement in content fidelity using multi-agent workflow. However, it remains limited due to lack of aesthetic consideration. The layout often suffers from misaligned sections or huge wasted space, and fails to establish a logical reading flow. Furthermore, its stylings merely rely on identically sized, black bullet points and monotonous plain text that cannot create a visual hierarchy or emphasize any key information.
+
+In contrast, the posters generated by PosterGen (\cref{fig::case_study} (c)) exhibit a superior level of design quality that approaches the human-designed ones (\cref{fig::case_study} (d)). The region around the title bar is designed with elegance, applying varied fonts to the title, authors, and affiliation, along with their respective logos, which impose an instant hierarchy. Instead of applying lined borders, PosterGen adopts an easy-reading approach that utilizes colored section blocks and deliberate use of whitespace. The textual content is also enriched, as key phrases are highlighted using contrasting colors and varied formats to direct the viewer's attention. This is well demonstrated by the main anchor section, which applies a light monochromatic background to provide emphasis without imposing visual strains. More detailed qualitative results can be found in Section~\ref{AdditionalQualitativeResults} in the supplementary material.
+
+\subsection{Ablation Study}
+We conduct an ablation study on 10 randomly selected posters to validate the contribution of each agent, with results reported in Table~\ref{tab:ablation_2}. The full pipeline consistently achieves the highest performance across both content and aesthetic metrics.
+
+CuratorAgent effectively establishes the poster content, as ``Information'' and ``Narrative'' metrics remain high with negligible variation across all stages, suggesting that the core content is successfully curated at this early stage. LayoutAgent then significantly improves the ``Layout'' score and technical quality via spatial arrangement. StylistAgents further enhance color and typography, underscoring their contribution to the final visual quality.
+
+We also visualize the progressive output on a representative paper~\citep{cao2025phishagent} in Figure~\ref{fig::ablation_study}. CuratorAgent (a) produces the storyboard but with layout flaws such as imbalanced columns and content overflow, which are highlighted in the red dashed boxes. LayoutAgent (b) resolves these spatial issues through its box model and balancing loop, yielding a properly aligned three-column grid. StylistAgents (c) then apply aesthetic refinement by introducing themed colors to section titles and using a light background to emphasize the key method section, while highlighting keywords in contrasting colors and varied typography.
+
+\subsection{Efficiency Analysis}
+\begin{table}[!t]
+    \centering
+    \setlength{\tabcolsep}{2pt}
+    \caption{Runtime and cost analysis averaged over 10 posters.}
+    \resizebox{1.0\linewidth}{!}{
+    \begin{tabular}{ccccccc}
+        \toprule
+        \multirow{2}{*}{\textbf{Runtime}} & \multirow{2}{*}{\textbf{API Calls}} & \multirow{2}{*}{\textbf{Cost (GPT-4.1)}} & \multicolumn{4}{c}{\textbf{Runtime Composition}} \\
+        \cmidrule(lr){4-7}
+        & & & \textbf{Parser} & \textbf{Curator} & \textbf{Layout} & \textbf{Other} \\
+        \midrule
+        5.32 min & 8 & \$0.20/poster & 62.73\% & 13.11\% & 17.89\% & 6.27\% \\
+        \bottomrule
+    \end{tabular}
+    }
+    \vspace{-3mm}
+    \label{tab:runtime_cost}
+\end{table}
+We evaluate the runtime efficiency of PosterGen on a MacBook Air M3 without GPU acceleration or parallelism, over 10 randomly picked posters, as reported in Table~\ref{tab:runtime_cost}. PosterGen generates a complete poster in 5.32 minutes on average, and requires 8 API calls at a cost of \$0.20 per poster with GPT-4.1. ParserAgent accounts for the majority of runtime (62.73\%), as it relies on Marker for PDF parsing and visual asset extraction. The remaining agents collectively complete in under two minutes, demonstrating the practical efficiency of our multi-agent workflow.

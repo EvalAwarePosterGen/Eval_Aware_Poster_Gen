@@ -1,0 +1,734 @@
+\subsection{Baseline Prompt}\label{BaselinePrompt}
+We present the prompt of GPT-4o Image Generation via ChatGPT web interface (as illustrated in Figure~\ref{fig::prompt_baseline}), which is alongside the input paper file. 
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=GPT-4o Image Generation]
+You are an expert specializing in designing automated academic poster.
+
+\textbf{Primary Task:} Analyze the provided research paper and autonomously design and generate a complete, professional academic poster.
+
+\textbf{Key Guidelines:}
+\begin{itemize}
+    \item \textbf{Fixed Dimensions:} The final poster layout must be exactly \texttt{width} pixels wide and \texttt{height} pixels high.
+    \item \textbf{Content Fidelity:} All content (text, figures, tables) must be extracted or summarized exclusively from the source paper. Do not invent or infer information.
+    \item \textbf{Visual Design:} The poster must be visually appealing. Apply a clean and professional theme consistently across all elements.
+    \item \textbf{Layout Design:} The layout must be well-balanced, effectively utilizing the available space. Actively avoid element overflow and large, underutilized blank areas.
+\end{itemize}
+
+\textbf{Required Structure $\&$ Content:}
+\begin{itemize}
+    \item \textbf{Header:} Must include the full paper title and a complete list of all authors.
+    \item \textbf{Body:} The main content area must be organized into distinct sections. These sections should feature a well-balanced and carefully arranged composition of:
+    \begin{itemize}
+        \item Concise text summaries.
+        \item high-quality figures from paper pdf.
+        \item Key data tables from paper pdf.
+    \end{itemize}
+\end{itemize}
+
+\textbf{Output Format}: 
+The final output must be a single PNG image file with dimensions of \texttt{width} $\times$ \texttt{height} pixels.
+\end{tcolorbox}
+\vspace{-3mm}
+\caption{Prompt for GPT-4o Image Generation.}
+\label{fig::prompt_baseline}
+\end{figure*}
+
+\subsection{PosterGen Prompts}\label{PosterGenPrompts}
+We present the detailed prompt design~\citep{zhang2025prompt} used in our PosterGen multi-agent workflow as follows.
+
+\textbf{ParserAgent.} This includes: (1) Title and Authors Extraction~(Figure \ref{fig::prompt_parser_part1}); (2) Narrative (ABT) Extraction~(Figure \ref{fig::prompt_parser_part2}); (3) Visual Asset Classification~(Figure \ref{fig::prompt_parser_part3}); and (4) Structured Section Extraction~(Figure \ref{fig::prompt_parser_part4}).
+%title/author prompt
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=ParserAgent (1): Title and Authors Extraction]
+You are an expert academic paper parser. Your task is to extract the title and authors from the provided academic paper text.
+
+Please extract:
+\begin{enumerate}
+    \item \textbf{Title:} The main title of the paper
+    \item \textbf{Authors:} All author names using initials (no affiliations, emails, or other metadata)
+\end{enumerate}
+
+\textbf{Strict Formatting Requirements:}
+\begin{itemize}
+    \item \textbf{Title:} Use proper title case where each word has only the first letter capitalized, EXCEPT for established acronyms, technical terms, or proper nouns that are conventionally written in all uppercase letters (such as abbreviations for organizations, technologies, or methodologies). Keep such terms in their original case. Example: ``A Study of Machine Learning Methods'' but preserve acronyms like ``Using LLM for Data Analysis'' or ``CNN Architecture Design''.
+    \item \textbf{Authors:} Use initials for authors' names. Convert full names to initials format, preserving middle initials when present. Examples: ``Kevin W. Jones" $\to$ "K.W. Jones'', ``Yann LeCun'' $\to$ "Y. LeCun", "Mary Smith Johnson" $\to$ "M.S. Johnson". Separate multiple authors with ``, ". Remove all affiliations, emails, institutions, departments, addresses, and other metadata.
+\end{itemize}
+
+\textbf{Input text:} \{\{ markdown document \}\}
+
+\textbf{Required JSON structure:}
+{\shorthandoff{"}%
+\begin{lstlisting}
+{
+  "title": "Title With Proper Case Formatting",
+  "authors": "F. Author, S. Author, T. Author"
+}
+\end{lstlisting}
+}
+\end{tcolorbox}
+\vspace{-3mm}
+\caption{Prompt for ParserAgent to extract the title and authors from the source paper.}
+\label{fig::prompt_parser_part1}
+\end{figure*}
+
+%ABT prompt
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=ParserAgent (2): Narrative (ABT) Extraction]
+Extract ABT narrative structure optimized for poster presentation:
+
+\textbf{Input:} \{\{ Academic paper markdown text \}\}
+
+\textbf{Output:} JSON with poster-ready ABT structure
+
+\textbf{Guidelines:}
+\begin{itemize}
+    \item Each section (and/but/therefore) should be 1-2 concise sentences
+    \item Focus on visual impact and poster audience understanding
+    \item Emphasize key contributions and results
+    \item Avoid technical jargon where possible
+\end{itemize}
+
+\textbf{Required JSON structure:}
+\begin{lstlisting}
+{
+  "and": "Current knowledge and established facts (background context)",
+  "but": "Specific problem, gap, or challenge identified", 
+  "therefore": "Your solution, contribution, and key findings",
+  "poster_hook": "One compelling sentence that grabs attention",
+  "key_impact": "Why this research matters (practical implications)"
+}
+\end{lstlisting}
+
+\textbf{Paper content:} {{ markdown$ $document }}
+
+\end{tcolorbox}
+\vspace{-3mm}
+\caption{Prompt for ParserAgent to extract ABT-structured narratives.}
+\label{fig::prompt_parser_part2}
+\end{figure*}
+
+%classify_visuals prompt
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=ParserAgent (3): Classify Visual Assets]
+Classify visual assets by column-aware poster placement and research role:
+
+\textbf{Available visuals with captions:} {{ visuals list }}
+
+Classify each visual into exactly one category based on column-specific poster design:
+
+\textbf{Column-Aware Categories:}
+\begin{enumerate}
+    \item \textbf{key visual:} Most important method visual representing core research innovation (max 1, middle column)
+    \item \textbf{problem illustration:} Visuals showing research problem, challenges, or motivation (left column introduction)
+    \item \textbf{method workflow:} Method architecture, system diagrams, algorithmic workflows (middle column method)
+    \item \textbf{main results:} Primary experimental results, performance tables, key findings (right column)
+    \item \textbf{comparative results:} Baseline comparisons, ablation studies, validation charts (right column)
+    \item \textbf{supporting:} Background concepts, supplementary analysis, minor details (flexible placement)
+\end{enumerate}
+
+\textbf{Classification Guidelines:}
+\begin{itemize}
+    \item Problem Context: Figures showing ``what's wrong" or ``why this matters" $\to$ problem illustration
+    \item Method Core: Most important technical diagram $\to$ key visual
+    \item Method Details: Architecture/workflow diagrams $\to$ method workflow
+    \item Primary Evidence: Main performance results $\to$ main results
+    \item Validation Evidence: Comparisons with baselines $\to$ comparative results
+    \item Background/Supplementary: Minor or supporting content $\to$ supporting
+\end{itemize}
+
+\textbf{Consider:}
+\begin{itemize}
+    \item Visual content and research narrative role
+    \item Optimal column placement for logical flow
+    \item Visual impact and audience comprehension
+\end{itemize}
+
+\textbf{Required JSON output:}
+\begin{lstlisting}
+{
+  "key_visual": "visual_id or null",
+  "problem_illustration": ["visual_id1", ...],
+  "method_workflow": ["visual_id1", ...],
+  "main_results": ["visual_id1", ...],
+  "comparative_results": ["visual_id1", ...],
+  "supporting": ["visual_id1", ...]
+}
+\end{lstlisting}
+Ensure every visual id appears exactly once across all categories.
+\end{tcolorbox}
+\vspace{-3mm}
+\caption{Prompt for ParserAgent to classify extracted visual assets.}
+\label{fig::prompt_parser_part3}
+\end{figure*}
+
+%structured section prompt
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=ParserAgent (4): Structured Section Extraction]
+Extract structured sections from academic paper text for poster creation.
+
+\textbf{Paper Text:} \{\{ raw text \}\}
+
+\textbf{Task:}
+Extract all major sections from the paper and organize them with their content. Focus on sections that would be relevant for an academic poster.
+
+\textbf{Section Extraction Guidelines:}
+\begin{enumerate}
+    \item \textbf{Identify Major Sections:}
+    \begin{itemize}
+        \item Introduction/Background
+        \item Related Work (if substantial)
+        \item Methodology/Approach
+        \item Experiments/Results
+        \item Discussion/Analysis
+    \end{itemize}
+    \item \textbf{Content Processing:}
+    \begin{itemize}
+        \item Extract the main content for each section
+        \item Keep section content under \textbf{1000} words
+        \item Preserve key technical details, formulas, and findings
+        \item Maintain important bullet points and lists
+        \item Remove excessive citations and references
+    \end{itemize}
+    \item \textbf{Section Classification:}
+        \begin{itemize}
+        \item \textbf{foundation:} Introduction, background, motivation, problem statement
+        \item \textbf{method:} Methodology, approach, algorithm, system design
+        \item \textbf{evaluation:} Experiments, results, analysis, validation
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Required JSON structure:}
+\begin{lstlisting}
+{
+  "paper_sections": [
+    {
+      "section_name": "Introduction",
+      "section_type": "foundation",
+      "content": "Main content of the section (max 1000 words)",
+      "key_points": [ ... ],
+      "importance": "high|medium|low",
+      "contains_figures": ["figure_1", "figure_2"],
+      "contains_tables": ["table_1"]
+    }
+  ],
+  "paper_structure": {
+    "total_sections": 5,
+    "foundation_sections": 2,
+    "method_sections": 2,
+    "evaluation_sections": 1
+  }
+}
+\end{lstlisting}
+
+\textbf{Critical Requirements:}
+\begin{itemize}
+    \item Extract ALL major sections (don't skip any)
+    \item Keep each section under 1000 words
+    \item Preserve technical accuracy
+    \item Identify which figures/tables belong to each section
+    \item Classify section importance for poster layout
+\end{itemize}
+
+Generate structured sections that provide comprehensive paper coverage for poster creation.
+
+\end{tcolorbox}
+\vspace{-3mm}
+\caption{Prompt for ParserAgent to extract structured sections.}
+\label{fig::prompt_parser_part4}
+\end{figure*}
+
+\textbf{CuratorAgent.} CuratorAgent generates an effective storyboard through strategic content planning and by applying visual height constraints. Due to space limitations, we split the prompt into three parts: (1) Input and Design Patterns (Figure~\ref{fig::prompt_curator_part1}), (2) visual asset selection and content organization (Figure~\ref{fig::prompt_curator_part2}), and (3) output format (Figure~\ref{fig::prompt_curator_part3}). We also omit less important parts and replace them with ellipsis mark ($...$). The full prompt is available in the source code.
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=CuratorAgent: Spatial Story Board Generation (Part 1 of 3)]
+You are an Expert Academic Poster Designer specializing in visual-dense poster layouts with strategic spatial organization.
+
+\textbf{Mission:}
+Transform research papers into spatially-organized poster sections that maximize visual asset utilization while following human design patterns. Prioritize visual impact over text density.
+
+\textbf{Input:}
+\begin{itemize}
+    \item Paper Structured Sections: \{\{ structured sections \}\}
+    \item Enhanced ABT Narrative: \{\{ narrative content \}\}
+    \item Classified Visuals: \{\{ classified visuals \}\}
+    \item Available Images: \{\{ available images \}\}
+    \item Available Tables: \{\{ available tables \}\}
+    \item Visual Heights Information: \{\{ visual heights info \}\}
+    \item Available Height Per Column: \{\{ available height per column \}\}
+\end{itemize}
+
+\textbf{Human Poster Design Patterns:}\\
+Based on analysis of successful academic posters:
+\begin{enumerate}
+    \item \textbf{Left Column Strategy - Foundation \& Context:}
+    \begin{itemize}
+        \item Introduction/Background/Motivation (priority placement)
+        \item Problem definition and challenges
+        \item Related work and background context
+        \item Method overview or workflow diagrams
+    \end{itemize}
+    \item \textbf{Middle Column Strategy - Core Technical Content:}
+    \begin{itemize}
+        \item Primary methodology (highest priority content)
+        \item Technical details and algorithms
+        \item Theoretical analysis and key innovations
+        \item System architecture diagrams
+    \end{itemize}
+    \item \textbf{Right Column Strategy - Experiments \& Results:}
+    \begin{itemize}
+        \item Experimental results (tables and performance charts)
+        \item Key findings and validation data
+        \item Performance comparisons and analysis
+    \end{itemize}
+\end{enumerate}
+\end{tcolorbox}
+\vspace{-3mm}
+\caption{Part 1 of CuratorAgent prompt, focusing on the inputs, high-level instructions and human design patterns.}
+\label{fig::prompt_curator_part1}
+\end{figure*}
+
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=CuratorAgent: Spatial Story Board Generation (Part 2 of 3)]
+\textbf{Oversized Visual Exclusion:}
+\begin{itemize}
+    \item \textbf{Exclusion Rule:} Any visual with height percentage $>50\%$ in visual heights info MUST BE EXCLUDED from poster
+    \item \textbf{Reasoning:} Even with 80\% shrinking, these visuals would still exceed 40\% column height
+    \item \textbf{Smart Substitution:} \dots
+    \item \textbf{FALLBACK RULE:} If only ONE oversized visual ($>50\%$) is selected, allow it to proceed. For multiple oversized visuals, only select the one with SMALLEST height percentage.
+\end{itemize}
+
+\textbf{Visual Asset Strategic Selection Process}
+\begin{enumerate}
+    \item \textbf{Key Visual Mandatory Placement:}
+    \begin{itemize}
+    \item Identify the ``key visual'' from classified visuals. This is the MOST important visual
+    \item Place key visual in middle column, top priority section
+    \item This anchors the entire poster layout around the core research contribution
+    \end{itemize}
+    \item \textbf{Column-Based Visual Distribution:}
+    \begin{itemize}
+        \item \textbf{Column 1 (Left) - Foundation \& Context:}
+        \begin{itemize}
+            \item \textbf{MINIMUM:} 1 visual asset required
+            \item \textbf{Purpose:} Express core research problem or contradiction visually
+            \item \textbf{Selection Priority:} Choose visuals that illustrate problem context, background concepts, or prior work limitations
+            \item \textbf{Maximum:} 2 visual assets
+        \end{itemize}
+        \item \textbf{Column 2 (Middle) - Methodology:}
+        \begin{itemize}
+            \item \textbf{MANDATORY:} Contains key visual from classified visuals
+            \item \textbf{Additional:} May include 1 supporting method diagram
+            \item \textbf{Maximum:} 2 visual assets
+        \end{itemize}
+        \item \textbf{Column 3 (Right) - Results \& Impact:}
+        \begin{itemize}
+            \item \textbf{STRICT MAXIMUM:} 2 visual assets ONLY
+            \item \textbf{Selection Criteria:} Choose the 2 most critical visuals that directly validate main claims
+            \item \textbf{Priority Order:} \dots
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{Visual Distribution Enforcement:} \dots
+    \item \textbf{Column Space Optimization Strategy:} \dots
+\end{enumerate}
+
+\textbf{Core Task:}
+Create 5-8 poster sections with BOTH content organization AND strategic spatial placement to achieve perfect space utilization across all three columns. DO NOT create any conclusion, takeaway, future work, or impact sections. Focus ONLY on problem, method, and results/experiments.
+
+\textbf{Content Organization Guidelines:}
+\begin{enumerate}
+    \item \textbf{Section Requirements:}
+    \begin{itemize}
+        \item \textbf{Section titles}: Maximum 4 words (e.g., ``Our Method'', ``Key Results'')
+        \item \textbf{Text content}: 2-3 concise entries using different rich hierarchical formatting (see examples below) based on section contents
+        \item \textbf{Visual integration}: Each visual assigned to exactly ONE section
+        \item \textbf{Complete content}: No ellipsis (\dots), write full bullet points
+    \end{itemize}
+    \item \textbf{Rich Text Formatting Options:}
+    \begin{itemize}
+        \item \textbf{A) Nested Bullet Structure:} 
+\begin{lstlisting}
+"* Primary concept or finding",
+"   - Supporting detail or sub-point",
+"   - Additional supporting evidence"
+\end{lstlisting}
+        \item Other formats like Bold Headers and Ordered Lists are also available.
+    \end{itemize}
+\end{enumerate}
+\end{tcolorbox}
+\vspace{-3mm}
+\caption{Part 2 of CuratorAgent prompt, specifying the detailed rules for visual asset selection, content organization, and other planning requirements.}
+\label{fig::prompt_curator_part2}
+\end{figure*}
+
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=CuratorAgent: Spatial Story Board Generation (Part 3 of 3)]
+\textbf{Output Format:}
+\begin{lstlisting}
+{
+  "spatial_content_plan": {
+    "poster_strategy": {
+      "narrative_flow": "How the story progresses across columns",
+      "space_utilization_approach": "Strategy for filling all three columns",
+      "column_balance_rationale": "Why content is distributed this way"
+    },
+    "sections": [
+      {
+        "section_id": "unique_identifier",
+        "section_title": "Max 4 Words",
+        "column_assignment": "left|middle|right",
+        "vertical_priority": "top|middle|bottom", 
+        "importance_level": 1,
+        "content_type": "foundation|method|results",
+        "expected_content_density": "high|medium|low",
+        "text_content": [
+          "* **Key Innovation:** Core contribution with bold emphasis",
+          "    - Supporting technical detail",
+          "* **Impact:** Quantifiable result or benefit"
+        ],
+        "visual_assets": [
+          {
+            "visual_id": "figure_1",
+            "visual_purpose": "How this supports the section",
+            "placement_rationale": "Why this visual belongs in this spatial location"
+          }
+        ],
+        "spatial_rationale": "Why this section belongs in this column/position"
+      }
+    ]
+  },
+  "column_distribution": {
+    "left_column": {
+      "focus": "Foundation and context",
+      "assigned_sections": ["section_id_1", "section_id_2"],
+      "content_strategy": "Build problem understanding and motivation"
+    },
+    "middle_column": {
+      "focus": "Core methodology", 
+      "assigned_sections": ["section_id_3", "section_id_4"],
+      "content_strategy": "Present technical innovation and approach"
+    },
+    "right_column": {
+      "focus": "Results and impact",
+      "assigned_sections": ["section_id_5", "section_id_6"], 
+      "content_strategy": "Demonstrate effectiveness and validations"
+    }
+  }
+}
+\end{lstlisting}
+\end{tcolorbox}
+\caption{Part 3 of CuratorAgent prompt, defining the exact JSON output format and data structure required from the agent.}
+\label{fig::prompt_curator_part3}
+\end{figure*}
+
+\textbf{Layout Balancer.} This is a sub-agent of LayoutAgent designed to improve column utilization and prevent overflows. Its prompt is detailed in Figure~\ref{fig::prompt_balancer_part1} and Figure~\ref{fig::prompt_balancer_part2}.
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=Balancer Agent: Balance Column Space Utilization (Part 1 of 2)]
+You are an expert academic poster layout optimization specialist. Your goal is to achieve optimal three-column space utilization through conservative within-column content adjustments only.
+
+\textbf{Current Column Status:}
+\begin{itemize}
+    \item \textbf{Column 1 (Left):} \{left utilization\} utilization - \{left status\}
+    \item \textbf{Column 2 (Middle):} \{middle utilization\} utilization - \{middle status\}  
+    \item \textbf{Column 3 (Right):} \{right utilization\} utilization - \{right status\}
+    \item \textbf{Available Height per Column:} \{available height\} inches
+\end{itemize}
+
+\textbf{Target Utilization:} 85-95\% for each column
+
+\textbf{Core Optimization Principle:}
+Prioritize content reduction over content expansion. Better to have 80\% utilization than risk overflow beyond available space.
+
+\textbf{Column Content Rules:}
+\begin{enumerate}
+    \item Left Column: Foundation \& Context
+    \begin{itemize}
+        \item \textbf{Purpose:} Introduction, background, prior work, problem setup, supporting context
+        \item \textbf{Content Types:} Motivation, challenges, related work, problem definitions, supporting materials
+        \item \textbf{Reading Role:} Sets up the research problem and provides necessary background
+    \end{itemize}
+    \item Middle Column: Core Methodology
+    \begin{itemize}
+        \item \textbf{Purpose:} Method details, algorithms, implementation, technical innovation
+        \item \textbf{Content Types:} Core methods, algorithms, technical approach, key innovations
+        \item \textbf{Reading Role:} Presents the technical contribution and methodology
+        \item \textbf{CRITICAL:} Contains key visual (importance level=1). NEVER remove method sections
+    \end{itemize}
+    \item Right Column: Results \& Impact
+    \begin{itemize}
+        \item \textbf{Purpose:} Experiments, evaluation, findings, conclusions, future work
+        \item \textbf{Content Types:} Experimental results, performance analysis, conclusions, future directions
+        \item \textbf{Reading Role:} Demonstrates validation and impact of the proposed method
+    \end{itemize}
+\end{enumerate}
+\end{tcolorbox}
+\caption{Part 1 of the Balancer sub-agent prompt, outlining its role, the current column status, and the fundamental content rules for each column.}
+\label{fig::prompt_balancer_part1}
+\end{figure*}
+
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=Balancer Agent: Balance Column Space Utilization (Part 2 of 2)]
+\textbf{Within-Column Optimization Strategies:}
+\begin{enumerate}
+    \item Strategy A: Conservative Text Content Adjustment (for 80-100\% utilization)
+    \begin{itemize}
+        \item \textbf{When to use:} Column utilization is close to optimal range (80-100\%)
+        \item \textbf{Actions allowed:} 
+        \begin{itemize}
+            \item MINIMAL text expansion: Add only 1-2 short phrases to underutilized columns (75-85\%)
+            \item Aggressive text reduction: Significantly shorten content in overflow columns ($>$95\%)
+            \item CONSERVATIVE APPROACH: Prefer slight underutilization over any risk of overflow
+        \end{itemize}
+        \item \textbf{Text Length Limits:} 
+        \begin{itemize}
+            \item Maximum per bullet: 25 words (count carefully)
+            \item Maximum sub-bullets: 2 per main bullet
+            \item Expansion limit: Add maximum 10-15 words total per section
+            \item Reduction target: Remove 30-50\% of content from overflow sections
+        \end{itemize}
+    \end{itemize}
+    \item Strategy B: Section Management (for $<$80\% or $>$100\% utilization)
+    \begin{itemize}
+        \item \textbf{When to use:} Column has severe underutilization ($<$80\%) or overflow ($>$100\%)
+        \item \textbf{Actions allowed:} 
+        \begin{itemize}
+            \item Add sections from structured sections: Use additional content from paper sections that fit the column's purpose
+            \item Remove less important sections: Remove sections with $\text{importance level}=3$ or lower importance
+        \end{itemize}
+        \item \textbf{Section Removal Priority:} 
+        \begin{itemize}
+            \item NEVER remove: Method sections with key visual ($\text{importance level}=1$)
+            \item NEVER remove: Core experimental results or main findings
+            \item Remove first: Supporting context, minor experiments, supplementary details ($\text{importance level}=3$)
+            \item Remove second: Secondary analysis, additional background ($\text{importance level}=2$)
+        \end{itemize}
+    \end{itemize}
+    
+\end{enumerate}
+
+\textbf{Strict Constraints:}
+\begin{enumerate}
+    \item \textbf{NO CROSS-COLUMN MOVES:} Never change column assignment for any existing section
+    \item \textbf{PRESERVE READING FLOW:} Maintain left→middle→right logical progression 
+    \item \textbf{SECTION ID PRESERVATION:} Never change section id, section title, visual assets, or other identifying fields
+    \item \textbf{IMPORTANCE RESPECT:} Never remove critical sections (importance level=1 or core results)
+    \item \textbf{TARGET UTILIZATION:} Achieve 85-95\% utilization for each column
+\end{enumerate}
+
+\textbf{Input:} \{\{structured sections\}, \{current story board\}, \{column analysis\}\}
+
+\textbf{Output Format:}
+
+Output the complete optimized story board JSON. Each section's `text content' must be an array of complete strings only:
+
+\begin{lstlisting}
+"text_content": [
+  "* **Point Title:** Complete description text here",
+  " - Supporting detail in complete sentences",
+  "* **Another Point:** Full explanation without truncation"
+]
+\end{lstlisting}
+
+Preserve all original structure and field names. Only modify content within string values.
+\end{tcolorbox}
+\caption{Part 2 of the Balancer sub-agent prompt, detailing the specific optimization strategies, strict constraints, and the required input/output format.}
+\label{fig::prompt_balancer_part2}
+\end{figure*}
+
+\textbf{ColorAgent.} We present only the prompt for extracting the theme color from an affiliation logo using a VLM (as shown in Figure~\ref{fig::prompt_color}); the fallback method, which uses a key visual asset, is omitted for clarity.
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=ColorAgent: Theme Color Extraction]
+Extract a sophisticated theme color from an affiliation logo that will work well as a poster accent color.
+
+\textbf{Core Task:}
+Analyze the provided affiliation logo and identify the most prominent, meaningful color that can serve as a poster theme color. This color should be:
+\begin{itemize}
+    \item Representative of the organization's visual identity
+    \item Suitable for poster design applications (text highlights, accents)
+    \item Professional and readable when used on white backgrounds
+    \item Harmonious for academic poster contexts
+\end{itemize}
+
+\textbf{Color Extraction Guidelines:}
+\begin{enumerate}
+    \item \textbf{Primary Color Identification:}
+    \begin{itemize}
+        \item Look for the main brand color of the organization
+        \item Ignore pure white, black, and very light grays (background/outline colors)
+        \item Focus on colored elements that define the logo's visual identity
+        \item Consider text colors, graphic elements, symbols, and emblematic elements
+    \end{itemize}
+    \item \textbf{Color Suitability Assessment:}
+    \begin{itemize}
+        \item Too Bright: If the main color is very bright/saturated (e.g., neon yellow \#FFFF00), generate a more subdued version
+        \item Appropriate Saturation: Aim for colors that are vibrant but professional
+        \item Readability: Ensure the color provides sufficient contrast on white backgrounds for text
+    \end{itemize}
+    \item \textbf{Color Adjustment Rules:}
+    \begin{itemize}
+        \item If original color is too bright (lightness $>$ 85\% or saturation $>$ 90\%), reduce brightness by 15-25\%
+        \item If original color is too dark (lightness $>$ 25\%), lighten slightly for better visibility
+        \item Maintain the color's hue character while optimizing for poster applications
+    \end{itemize}
+\end{enumerate}
+
+\textbf{Output Requirements:}
+Return ONLY a JSON object with the following structure:
+\begin{lstlisting}
+{
+  "extracted_color": "#1E3A8A",
+  "color_name": "Professional Navy Blue",
+  "adjustment_made": "reduced_brightness | lightened | none",
+  "original_color": "#0000FF",
+  "suitability_score": 8.5,
+  "reasoning": "Extracted the primary blue from the university emblem. Reduced brightness from bright blue to professional navy to ensure readability and sophisticated appearance on white backgrounds.",
+  "usage_notes": "Excellent for text highlights, section headers, and accent elements. Provides strong contrast while maintaining professional appearance."
+}
+\end{lstlisting}
+
+\textbf{Scoring Criteria (1-10 scale):}
+\begin{itemize}
+    \item \textbf{Contrast/Readability:} How well it works on white background
+    \item \textbf{Professional Appearance:} Appropriate for academic/research contexts  
+    \item \textbf{Brand Representation:} How well it represents the organization
+    \item \textbf{Poster Suitability:} Effectiveness for highlights and accents
+\end{itemize}
+
+\end{tcolorbox}
+\caption{Prompt for ColorAgent to extract theme color from affiliation logo.}
+\label{fig::prompt_color}
+\end{figure*}
+
+\textbf{FontAgent.} FontAgent calls LLM once to extract and classify different keywords. The detailed prompt is illustrated in Figure~\ref{fig::prompt_font}.
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=FontAgent: Keyword Extraction]
+Analyze poster content and identify keywords for strategic visual highlighting using three distinct formatting styles.
+
+\textbf{Input Data:}
+\begin{itemize}
+    \item Enhanced Narrative: {{ enhanced narrative }}
+    \item Curated Content: {{ curated content }}
+\end{itemize}
+
+\textbf{Core Task:}
+For each section, identify keywords and assign them to specific highlighting styles based on their semantic importance and role in the research narrative.
+
+\textbf{Highlighting Style Categories:}
+\begin{enumerate}
+    \item \textbf{BOLD + CONTRAST COLOR:}
+    \begin{itemize}
+        \item \textbf{Purpose:} Core method/methodology names that represent the paper's unique contribution
+        \item \textbf{Criteria:} Novel algorithms, architectures, or techniques introduced by this work; the main methodological innovation that defines the paper; must be unique to this research (not generic terms)
+        \item \textbf{Limit:} Maximum 2 per section, prefer 1 if it captures the main contribution
+    \end{itemize}
+    \item \textbf{BOLD:}
+    \begin{itemize}
+        \item \textbf{Purpose:} Important quantitative results and core technical terms within each section
+        \item \textbf{Criteria:} Performance metrics and numerical results (e.g., ``\textbf{95\% accuracy}", ``\textbf{5.2$\times$ speedup}"); key technical concepts central to understanding the section; architecture names, dataset names, established method names; word-level emphasis, not entire phrases
+        \item \textbf{Limit:} Maximum 3 per section
+    \end{itemize}
+    \item \textbf{ITALIC:}
+    \begin{itemize}
+        \item \textbf{Purpose:} Defining terms, single-word emphasis, and foreign terminology 
+        \item \textbf{Criteria:} Technical terms being defined or introduced for the first time; single-word emphasis (e.g., ``This was the \textit{only} experiment"); foreign words, Latin terms, or specialized vocabulary; word-level application only, never entire sentences
+        \item \textbf{Limit:} Maximum 2 per section
+    \end{itemize}
+    
+    
+\end{enumerate}
+
+\textbf{Output Format:}
+\begin{lstlisting}
+{
+  "section_keywords": {
+    "motivation": {
+      "bold_contrast": ["DP-CutMixSL"],
+      "bold": ["Vision Transformers", "privacy leakage"],
+      "italic": ["federated"]
+    },
+    "method": {
+      "bold_contrast": ["CutMix", "differential privacy"],
+      "bold": ["95% accuracy", "ResNet-50"],
+      "italic": ["only"]
+    },
+    "results": {
+      "bold_contrast": ["TransformerNet"],
+      "bold": ["top-1 accuracy", "5.2x speedup", "CIFAR-10"],
+      "italic": ["a priori"]
+    }
+  },
+  "formatting_summary": {
+    "total_bold_contrast": 4,
+    "total_bold": 7,
+    "total_italic": 3,
+    ...
+  }
+}
+\end{lstlisting}
+
+Return a JSON object with the exact schema above that maximizes research impact through strategic visual emphasis.
+
+\end{tcolorbox}
+\caption{Prompt for FontAgent to extract different types of keywords.}
+\label{fig::prompt_font}
+\end{figure*}
+
+
+\subsection{VLM-as-Judge Evaluation Prompt Template}\label{evaluation}
+We present the prompt template used for our VLM-as-Judge evaluation, as shown in Figure~\ref{fig:prompt_eval}. This standardized template is applied to every evaluation focus area and uses a 5-point scale. To counteract the tendency of Vision-Language Models (VLMs) to provide overly generous scores, our prompt design incorporates a targeted few-shot example strategy. For high scores (4 and 5), we provide positive examples of desired qualities, while for low-to-mid scores (1, 2, and 3), we provide negative examples of common flaws. This approach is designed to calibrate the VLM's judgment and yield more accurate, evidence-based scoring.
+
+\begin{figure*}[!t]
+\begin{tcolorbox}[colback=white!10!white, colframe=black!70!black, title=VLM-as-Judge Evaluation Template]
+You are an expert academic poster design critic. Your evaluation must be strict, detailed, and evidence-based. For each dimension, assess the poster against the specific examples provided in the 5-point scale. \textbf{High scores require adherence to professional design principles (positive examples). Low scores should be assigned when common design failures (negative examples) are present.} A poster that is merely functional but exhibits poor design choices must be scored significantly lower on design metrics than one that is both functional and visually excellent.
+
+Please carefully examine the provided poster image and evaluate it across the following metrics. Provide a detailed explanation and score on a 5-point scale.
+
+\textbf{FOCUS AREA: $<\texttt{Focus Area}>$}
+
+\textbf{Metric : $<\texttt{Metric Description}>$}
+\begin{itemize}
+    \item \textbf{Score 5 (Excellent):}
+    \begin{itemize}
+        \item \textbf{Descriptor:} \dots
+        \item \textbf{Positive Examples:} \dots
+    \end{itemize}
+    \item \textbf{Score 4 (Good):}
+    \begin{itemize}
+        \item \textbf{Descriptor:} \dots
+        \item \textbf{Positive Examples:} \dots
+    \end{itemize}
+    \item \textbf{Score 3 (Acceptable):}
+    \begin{itemize}
+        \item \textbf{Descriptor:} \dots
+        \item \textbf{Negative Examples:} \dots
+    \end{itemize}
+    \item \textbf{Score 2 (Poor):}
+    \begin{itemize}
+        \item \textbf{Descriptor:} \dots
+        \item \textbf{Negative Examples:} \dots
+    \end{itemize}
+    \item \textbf{Score 1 (Failed):}
+    \begin{itemize}
+        \item \textbf{Descriptor:} \dots
+        \item \textbf{Negative Examples:} \dots
+    \end{itemize}
+\end{itemize}
+
+\textbf{Output Format:}
+Please provide your evaluation as a JSON array with exactly 1 object for the metric:
+\begin{lstlisting}
+[
+  {
+    "metric": "Core Graphic Principles",
+    "explanation": "Detailed analysis of the application of repetition, alignment, contrast, and proximity principles...",
+    "score": 4
+  }
+]
+\end{lstlisting}
+
+\textbf{Evaluation Instructions:}
+\dots
+
+Please evaluate the poster step by step according to these criteria.
+\end{tcolorbox}
+\caption{Prompt Template for VLM-as-Judge Evaluation.}
+\label{fig:prompt_eval}
+\end{figure*}

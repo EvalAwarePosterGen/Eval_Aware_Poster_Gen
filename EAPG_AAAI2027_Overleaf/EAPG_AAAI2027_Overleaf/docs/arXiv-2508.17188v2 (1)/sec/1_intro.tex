@@ -1,0 +1,43 @@
+\section{Introduction}
+\label{sec:intro}
+
+Academic posters serve as an indispensable venue for fast, visual, and interactive research communication for conferences, as they provide a medium for direct, one-on-one dialogue between the target audience and the authors~\citep{faulkes2021better}. However, many researchers suffer from spending significant efforts and time on the deliberate design of an academic poster. Therefore, there is urgent need for an automatic method for generating high-quality academic posters that can significantly relieve manual burdens.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig/method.pdf}
+\caption{\textbf{Overview of PosterGen.} The process consists of three main stages: (1) \textbf{ParserAgent} processes the input paper, extracting all text and visual assets and organizing them into a structured format focusing on an ABT narrative. (2) A series of aesthetic-aware agents then transform this content into a styled layout: \textbf{CuratorAgent} creates a narrative-based storyboard, \textbf{LayoutAgent} calculates the precise spatial arrangement and balances the columns, and \textbf{StylistAgents} apply a harmonious color palette and a hierarchical typographic system. (3) Finally, \textbf{Renderer} module takes the styled metadata and produces the output poster.}
+\vspace{-3mm}
+\label{fig::methods}
+\end{figure*}
+
+Although the automatic generation of commercial posters has received significant research attention~\citep{chen2025posta,chen2025postercraft,gao2025postermaker}, research on academic poster generation is far less explored. Early works on academic posters often used neural models~\citep{qiang2019learning,xu2022posterbot}. Other works focused on specific sub-tasks like layout generation~\citep{wang2024scipostlayout} or text summarization~\citep{saxena2025postersum,liu2022character}. These methods often produce posters with quality issues, such as content overflow~\citep{qiang2019learning}, and require further manual adjustment. Recently, LLM-powered multi-agent systems have shown strong performance on solving complex tasks. P2P~\citep{sun2026pp} and PosterAgent~\citep{pang2025paperposter} were the first to apply this approach to academic poster generation. However, their works do not sufficiently consider aesthetics and design principles, e.g., well-organized layout design that ensures natural reading flow, and styling choices for color and typography to present visual hierarchy.
+\begin{table}[!t]
+\caption{Comparison of existing paper-to-poster methods and their supported features. Here \cmark\;denotes fully supported, \tmark\;denotes  partially supported, and \xmark\;denotes not supported.}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+\multirow{2}{*}{Method} & Output Format & Outline & Layout & Styling \\
+& / Editable Slides & Hierarchy & Alignment & Cohesion\\
+\midrule
+PosterBot~\cite{xu2022posterbot} & LaTeX /\;\tmark & \tmark & \tmark & \xmark \\
+P2P~\cite{sun2026pp} & HTML /\;\xmark & \cmark & \cmark & \xmark  \\
+PosterAgent~\cite{pang2025paperposter} & \textbf{PPTX} /\;\cmark & \cmark & \xmark & \xmark \\
+\midrule
+PosterGen (ours) & \textbf{PPTX} /\;\cmark & \cmark & \cmark & \cmark  \\
+\bottomrule
+\end{tabular}
+}
+\vspace{-3mm}
+\label{tab:method_compare}
+\end{table}
+
+To move beyond the aesthetic limitations of current approaches and minimize the need for manual refinement, we propose the first aesthetic-driven multi-agent framework, \textbf{PosterGen}, designed to generate academic posters that are close to human-level aesthetic perfection. As shown in Table~\ref{tab:method_compare}, existing methods~\citep{xu2022posterbot, sun2026pp, pang2025paperposter} offer partial solutions, but PosterGen is the first to fully integrate both principled layout and stylings while supporting a more accessible \textbf{PPTX} format than LaTeX or HTML. We argue that embedding these aesthetic principles is indispensable for full automation. PosterGen implements a collaborative multi-agent workflow that mirrors a professional design process, and consists of four critical stages: (i) distilling the essential narrative and visual assets; (ii) constructing a narrative-driven storyboard based on the ABT structure; (iii) mapping the storyboard to a balanced and aesthetic-aware layout; and (iv) applying a cohesive system of colors and fonts.
+
+We further evaluate PosterGen against state-of-the-art methods via VLM-as-Judge and human evaluation, which leads to several key findings: \ding{182} Text-to-image generation methods (GPT-4o-Image) frequently suffer from content hallucination and gibberish text. \ding{183} PosterGen achieves both content and aesthetic quality comparable to human-designed posters while consistently outperforming state-of-the-art multi-agent methods across almost all metrics. \ding{184} Quantitative and qualitative results confirm that our design-centric approach is highly effective, producing visually compelling and presentation-ready posters. 
+
+Overall, our main contributions are as follows:
+\begin{itemize}
+    \item We propose \textbf{PosterGen}, a novel aesthetic-aware multi-modal multi-agent framework for academic poster generation that, to our knowledge, is the first to incorporate core design principles directly into its agent workflow.
+    \item We introduce a comprehensive VLM-based evaluation rubric to assess the functional and aesthetic quality of generated posters, covering information, layout, color, and typography, and validated against human preferences.
+    \item We present both quantitative and qualitative ablation studies that validate our fine-grained agent decomposition and the contribution of each specialized agent.
+\end{itemize}

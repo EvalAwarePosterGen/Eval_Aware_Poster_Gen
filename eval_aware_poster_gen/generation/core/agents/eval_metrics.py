@@ -248,13 +248,13 @@ class PosterMetricEvaluator:
 
         if goal_ids:
             paperquiz_proxy = clamp(
-                0.45 * role_coverage
+                0.50 * role_coverage
                 + 0.20 * question_score
-                + 0.20 * (1.0 if key_visual_visible else 0.0)
-                + 0.15 * reader_goal_coverage
+                + 0.10 * (1.0 if key_visual_visible else 0.0)
+                + 0.20 * reader_goal_coverage
             )
         else:
-            paperquiz_proxy = clamp(0.55 * role_coverage + 0.25 * question_score + 0.20 * (1.0 if key_visual_visible else 0.0))
+            paperquiz_proxy = clamp(0.60 * role_coverage + 0.30 * question_score + 0.10 * (1.0 if key_visual_visible else 0.0))
 
         return {
             "paperquiz_coverage_proxy": round(paperquiz_proxy, 4),
@@ -300,7 +300,8 @@ class PosterMetricEvaluator:
             column = section.get("column_assignment", "left")
             if column in column_visuals:
                 column_visuals[column] += len(section.get("visual_assets", []))
-        visual_balance = sum(1 for count in column_visuals.values() if count > 0) / len(COLUMNS)
+        total_section_visuals = sum(column_visuals.values())
+        visual_balance = self._optional_visual_balance(column_visuals, total_section_visuals)
 
         proximity = self._visual_text_proximity(layout_data)
         typography = self._typography_score(layout_data)
@@ -316,6 +317,8 @@ class PosterMetricEvaluator:
             "visual_area_ratio": round(visual_ratio, 4),
             "whitespace_ratio": round(whitespace_ratio, 4),
             "visual_balance": round(visual_balance, 4),
+            "visual_optional_policy": "no penalty for absent content visual",
+            "missing_visual_penalty_applied": False,
             "visual_text_proximity": round(proximity, 4),
             "typography_hierarchy": round(typography, 4),
             "contrast_score": round(contrast, 4),
@@ -368,10 +371,17 @@ class PosterMetricEvaluator:
         if reader.get("reader_goal_count", 0) and reader.get("reader_goal_coverage", 0.0) < 0.75:
             issues.append({"type": "reader_goal_coverage", "severity": "medium", "message": "Storyboard misses one or more planned reader goals."})
         if design["visual_balance"] < 0.67:
-            issues.append({"type": "visual_balance", "severity": "medium", "message": "At least one column lacks visual evidence."})
+            issues.append({"type": "visual_balance", "severity": "medium", "message": "Visual evidence is concentrated in too few columns."})
         if design["whitespace_ratio"] < 0.25:
             issues.append({"type": "white_space", "severity": "medium", "message": "Poster is likely too dense."})
         return issues
+
+    def _optional_visual_balance(self, column_visuals: Dict[str, int], total_visuals: int) -> float:
+        """Score concentration only; absence of optional content visuals is neutral."""
+        if total_visuals <= 1:
+            return 1.0
+        max_fraction = max(column_visuals.values()) / max(total_visuals, 1)
+        return clamp(1.0 - max(0.0, max_fraction - 0.75) / 0.25)
 
     def _infer_column_utilization(self, state: Dict[str, Any], layout_data: List[Dict[str, Any]]) -> Dict[str, float]:
         margin = self.config["layout"]["poster_margin"]

@@ -4,6 +4,7 @@ powerpoint rendering using python-pptx
 
 import re
 import qrcode
+import hashlib
 from pathlib import Path
 from typing import Dict, Any, Optional
 import json
@@ -36,6 +37,11 @@ class Renderer:
 
     def __call__(self, state: PosterState) -> PosterState:
         log_agent_info(self.name, "Starting Rendering Process")
+
+        if state.get("skip_rendering"):
+            log_agent_error(self.name, "skipping rendering because layout hard gate failed")
+            state["current_agent"] = self.name
+            return state
         
         try:
             self.styling_interfaces = self._load_styling_interfaces(state)
@@ -362,13 +368,13 @@ class Renderer:
         """render conference logo"""
         logo_path = state.get("logo_path")
         if logo_path and Path(logo_path).exists():
-            self._render_logo_with_aspect_ratio(slide, element, logo_path)
+            self._render_logo_with_aspect_ratio(slide, element, logo_path, state)
 
     def _render_aff_logo(self, slide, element: Dict, state: PosterState):
         """render affiliation logo"""
         aff_logo_path = state.get("aff_logo_path")
         if aff_logo_path and Path(aff_logo_path).exists():
-            self._render_logo_with_aspect_ratio(slide, element, aff_logo_path)
+            self._render_logo_with_aspect_ratio(slide, element, aff_logo_path, state)
 
     def _add_enhanced_text(self, slide, text: str, left, top, width, height, element: Dict):
         """add text with enhanced formatting support"""
@@ -389,7 +395,7 @@ class Renderer:
         
         # get font properties from element
         font_family = element.get("font_family", "Arial")
-        font_size = element.get("font_size", 40)
+        font_size = element.get("font_size")
         font_color = element.get("font_color", "#000000")
         line_spacing = element.get("line_spacing", self.styling_interfaces["line_spacing"])
         
@@ -403,9 +409,7 @@ class Renderer:
         """format text with enhanced bullet point and bold support using 1.0 line spacing"""
         text_frame.clear()
         
-        body_text_font_size = self.styling_interfaces.get("font_sizes", {}).get("body_text", 40)
-        effective_font_size = font_size if font_size != 40 else body_text_font_size
-        base_font_size = Pt(max(effective_font_size, 36))  # minimum 36pt
+        base_font_size = Pt(self._effective_text_font_size(font_size))
         base_color = self._parse_color(font_color)
         
         # split by single newlines only (treat as simple line breaks)
@@ -436,6 +440,16 @@ class Renderer:
             # set paragraph properties - force 1.0 line spacing
             p.alignment = PP_ALIGN.LEFT
             p.line_spacing = self.typography_config["line_spacing"]  # fixed 1.0 line spacing
+
+    def _effective_text_font_size(self, font_size) -> float:
+        """Resolve the actual rendered text size without treating 40pt as a sentinel."""
+        fallback = self.styling_interfaces.get("font_sizes", {}).get("body_text", 40)
+        value = fallback if font_size in (None, "") else font_size
+        try:
+            value = float(value)
+        except (TypeError, ValueError):
+            value = float(fallback)
+        return max(value, 36.0)
 
     def _add_formatted_runs(self, paragraph, text: str, font_family: str, 
                           base_font_size, base_color):
@@ -646,13 +660,14 @@ class Renderer:
             except Exception as e:
                 log_agent_error(self.name, f"failed to add visual {visual_id}: {e}")
 
-    def _render_logo_with_aspect_ratio(self, slide, element: Dict, image_path: str):
+    def _render_logo_with_aspect_ratio(self, slide, element: Dict, image_path: str, state: PosterState):
         """render logo with proper aspect ratio preservation"""
         x, y, w, h = (Inches(element[k]) for k in ["x", "y", "width", "height"])
         
         try:
+            render_path = self._normalize_logo_for_pptx(image_path, state)
             # calculate dimensions while preserving aspect ratio
-            with Image.open(image_path) as img:
+            with Image.open(render_path) as img:
                 orig_width, orig_height = img.size
                 aspect_ratio = orig_width / orig_height
             
@@ -671,11 +686,42 @@ class Renderer:
             centered_left = x + (w - final_width) / 2
             centered_top = y + (h - final_height) / 2
             
-            slide.shapes.add_picture(image_path, centered_left, centered_top, 
+            slide.shapes.add_picture(render_path, centered_left, centered_top,
                                    width=final_width, height=final_height)
                                    
         except Exception as e:
             log_agent_error(self.name, f"failed to render logo: {e}")
+
+    def _normalize_logo_for_pptx(self, image_path: str, state: PosterState) -> str:
+        """Convert logos to real PNG files before handing them to python-pptx.
+
+        Some dataset files are WebP/JPEG data with a ``.png`` suffix. PIL can
+        read them, but python-pptx may reject them as unsupported image formats.
+        Keep the source untouched and write a deterministic render cache.
+        """
+        source = Path(image_path)
+        stat = source.stat()
+        cache_key = hashlib.sha1(
+            f"{source.resolve()}:{stat.st_mtime_ns}:{stat.st_size}".encode("utf-8")
+        ).hexdigest()[:12]
+        cache_dir = Path(state["output_dir"]) / "content" / "render_cache" / "logos"
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_path = cache_dir / f"{source.stem}_{cache_key}.png"
+        if cache_path.exists():
+            return str(cache_path)
+
+        with Image.open(source) as img:
+            img.load()
+            has_alpha = img.mode in {"RGBA", "LA"} or (
+                img.mode == "P" and "transparency" in img.info
+            )
+            target_mode = "RGBA" if has_alpha else "RGB"
+            if img.mode != target_mode:
+                img = img.convert(target_mode)
+            img.save(cache_path, format="PNG")
+
+        log_agent_info(self.name, f"normalized logo for pptx: {source.name} -> {cache_path.name}")
+        return str(cache_path)
 
     def _get_visual_path(self, visual_id: str, state: PosterState) -> Optional[str]:
         """get path to visual asset"""

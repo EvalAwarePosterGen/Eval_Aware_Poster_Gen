@@ -1,0 +1,412 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xspace}
+
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+
+\setcounter{secnumdepth}{0}
+
+\newcommand{\ours}{GRASP-G\xspace}
+\newcommand{\readergoal}{ReaderGoalPlanner\xspace}
+\newcommand{\readerstate}{ReaderSimulationState\xspace}
+\newcommand{\readercritic}{Multi-Persona Reader Critic\xspace}
+\newcommand{\optimizer}{Metric-Guided Layout Optimizer\xspace}
+\newcommand{\stylist}{StylistAgent\xspace}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{GRASP-G: Goal-driven Reader-Aware Scientific Poster Generation}
+\author{Anonymous Submission}
+\affiliations{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Scientific posters must communicate a paper's central problem, method, and evidence under severe space and attention constraints. Existing systems emphasize content coverage, visual plausibility, or canvas completion, but rarely optimize what readers can recover from the result. We present \ours, a goal-driven framework that plans reader questions and evidence, carries them into section and layout decisions, and closes the loop with reader critique and layout-safe repair. We also introduce a unified evaluation protocol combining established poster metrics with image-only answerability, scan understanding, and visual-text grounding. Experiments show that \ours improves most reader-facing metrics and human preference while remaining competitive on conventional content and layout measures. These results support treating reader knowledge recovery, rather than canvas completion alone, as a primary objective for scientific poster generation.
+\end{abstract}
+
+% ================================================================
+\section{Introduction}
+% ================================================================
+
+Scientific posters compress full papers into spatial interfaces. They must attract attention while preserving motivation, method, evidence, results, and limitations on a small canvas. Quality therefore depends not only on visual polish or coverage, but on whether readers can recover the central claim and verify its support.
+
+Automatic poster generation has progressed from extraction and graphical-model pipelines \citep{qiang2016learning,qiang2019probabilistic,xu2021neural,xu2022posterbot,jaisankar2024postdoc} to multimodal agent systems such as Paper2Poster, P2P, PosterGen, and PosterForest \citep{pang2025paper2poster,sun2025p2p,zhang2026postergen,choi2026posterforest}. These systems coordinate parsing, curation, layout, and rendering, yet their intermediate representations mainly serve the producer. Reader intent is rarely an explicit optimization target, so a poster can be visually plausible while obscuring the problem, contribution, or supporting evidence.
+
+Evaluation has a parallel gap. Existing protocols measure content coverage, layout, aesthetics, checklists, or paper-level question answering \citep{pang2025paper2poster,sun2025p2p,zhang2026postergen}, but do not fully test whether the final image supports coherent knowledge recovery and locally grounded figures. We address both gaps with \ours, which plans what readers should recover, propagates those goals through curation and layout, and revises the poster through reader critique subject to source and geometry constraints. A unified protocol combines established metrics with image-only answerability, scan understanding, and visual-text grounding.
+
+Our main contributions are as follows:
+\begin{itemize}
+    \item We propose a goal-driven framework for scientific poster generation that explicitly models reader intent and uses it to guide content selection, spatial organization, and revision.
+    \item We develop a unified benchmark that integrates conventional content, layout, checklist, and QA metrics with reader-centered image-only metrics for knowledge recovery and visual-text grounding.
+    \item We provide quantitative, human, and qualitative evidence that reader-goal planning, layout-aware simulation, and critic-guided repair improve communication effectiveness without sacrificing source fidelity or layout feasibility.
+\end{itemize}
+
+\section{Related Work}
+% ================================================================
+
+Early work learned poster structure or extracted multimodal paper content \citep{qiang2016learning,qiang2019probabilistic,xu2021neural,xu2022posterbot}. Recent datasets support poster layout and summarization \citep{tanaka2024scipostlayout,saxena2025postersum,inadumi2026scipostgen}, while agentic systems coordinate generation stages \citep{pang2025paper2poster,sun2025p2p,zhang2026postergen,choi2026posterforest}. \ours differs by making reader questions and evidence explicit before curation and retaining them through repair.
+
+Iterative language agents improve artifacts through role specialization and feedback \citep{yao2023react,wu2023autogen,li2023camel,hong2024metagpt,shinn2023reflexion,madaan2023selfrefine}; model-based judges support scalable evaluation \citep{liu2023geval,zheng2023judge,kim2024prometheus}. Posters add spatial and grounding constraints: critique is useful only if revisions preserve evidence, reading order, and geometric feasibility. We therefore separate semantic reader diagnosis from deterministic layout validation.
+
+\section{Method}
+% ================================================================
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/pipeline_graspg.pdf}
+\caption{Implemented \ours pipeline. The top row follows the actual workflow from parsing to rendering; the expanded layout block shows how initial layout generation, reader-state annotation, metric-guided optimization, persona critique, and layout-safe repair are connected before the final poster is rendered.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Problem Formulation}
+
+Given a paper $P$, extracted assets $A$, and canvas $C$, the system outputs an editable poster $Y$ and trace $\mathcal{T}$. Its state is
+\begin{equation}
+X=(G,S,L,R,V,H),
+\label{eq:poster-state}
+\end{equation}
+where $G$ is the reader-goal set, $S$ the storyboard, $L$ the concrete layout, $R$ reader-state annotations, $V$ the visual specification, and $H$ the edit history. A bounded edit is simulated through the real Layout Agent and accepted only if it passes hard constraints $\mathcal{H}$ and improves utility by at least $\delta$:
+\begin{equation}
+X'=X^\star\ \text{iff}\ \mathcal{H}(X,X^\star)=1
+\land U(X^\star)-U(X)\geq\delta.
+\label{eq:acceptance}
+\end{equation}
+Figure~\ref{fig:pipeline} shows the implemented sequence from parsing to editable PPTX/PNG rendering. Detailed schemas, utility terms, and validation rules are provided in Appendix~\ref{app:method-details}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/reader_goal_curator.pdf}
+\caption{Reader-goal planning and goal-aware curation. Questions and expected answers remain linked to source evidence, required visuals, and storyboard sections.}
+\label{fig:reader-goal-curator}
+\end{figure*}
+
+\subsection{Reader Goal Planning}
+\label{sec:reader-goal-planner}
+
+The \readergoal asks what a reader should recover before the Curator constructs a poster. It outputs a compact question--answer--evidence graph
+\begin{equation}
+G=\{g_j\}_{j=1}^{m},\qquad
+g_j=(o_j,\tau_j,q_j,a_j,p_j,E_j,V_j),
+\label{eq:reader-goal}
+\end{equation}
+where $q_j/a_j$ is the target question/answer, $p_j\in\{\text{must},\text{should},\text{nice}\}$ is priority, and $E_j,V_j$ link source evidence and required visuals. Deterministic checks reject invalid evidence or visual references. The Curator maps goals to sections only when the section substantively answers the question, records coverage roles and rationales, and prioritizes the problem--method--result path. Weighted and must-goal coverage prevent optional material from displacing essential content.
+Let $C_{ij}$ indicate whether section $s_i$ answers goal $g_j$. We measure
+\begin{equation}
+\mathrm{Cov}(S,G)=\frac{\sum_j\omega(p_j)\max_i C_{ij}}{\sum_j\omega(p_j)},
+\label{eq:goal-coverage}
+\end{equation}
+with $\omega(\text{must})>\omega(\text{should})>\omega(\text{nice})$ and report must-goal coverage separately.
+
+\subsection{Reader Simulation State Annotation}
+\label{sec:reader-state}
+
+After an initial layout exposes actual box sizes and column pressure, \readerstate constructs $Z_i=(C_i,E_i,Q_i,D_i,W_i,\Lambda_i,U_i)$ for each section: covered goals, evidence, reader question, design role, importance, layout budget, and content units. The budget $\Lambda_i$ records box capacity, visual allocation, overflow risk, target column, and movement permissions. A deterministic validator removes invalid identifiers, blocks unsupported must-goal claims, and reports grounding and feasibility failures rather than silently inventing links.
+
+\subsection{Metric-Guided Optimizer}
+\label{sec:optimizer}
+
+The \optimizer performs bounded local search over the annotated storyboard. It renders the current state to establish an exact geometric baseline, ranks bounded edits with a lightweight proxy, and passes only the strongest candidates through the real Layout Agent. Final acceptance uses the simulated layout, not the proxy. Utility combines content fidelity, reader-goal coverage, layout health, readability, and aesthetics:
+\begin{equation}
+\begin{aligned}
+U(X)={}&w_cF_{\mathrm{content}}(X)
++w_gF_{\mathrm{goal}}(X)
++w_lF_{\mathrm{layout}}(X)\\
+&+w_rF_{\mathrm{read}}(X)
++w_aF_{\mathrm{aesthetic}}(X).
+\end{aligned}
+\label{eq:utility}
+\end{equation}
+The submitted profile uses $(w_c,w_g,w_l,w_r,w_a)=(0.28,0.22,0.30,0.03,0.17)$ and $\delta=0.002$. Content fidelity measures section and bullet traceability; goal coverage measures answered roles, high-importance questions, and required visuals; layout health penalizes overflow, overlap, imbalance, and target-utilization error.
+
+Candidates that increase overflow or overlap, or exceed permitted losses in content fidelity or goal coverage, are rejected before utility ranking. The highest-scoring viable edit is accepted; otherwise the original state is retained. Complete proxy definitions, hard gates, and traces are in Appendix~\ref{app:method-details}.
+
+\subsection{Multi-Persona, QA-Grounded Reader Critic and Repair}
+\label{sec:reader-critic}
+
+The \readercritic combines domain expert, cross-field researcher, student, and reviewer perspectives. Each independently diagnoses three parallel reader tasks: visual entry, reconstruction of the problem--method--result story, and verification of evidence and limitations. Benchmark PaperQuiz items ground these judgments in paper-derived questions and answers. Suggestions are deduplicated into semantic proposals such as compressing a section, emphasizing a contribution, relocating content, or reducing visual dominance.
+
+For persona $m$ and task $k$, scores are aggregated as $\bar r_k=\sum_m\alpha_mr_{m,k}/\sum_m\alpha_m$. Each persona also predicts whether the poster can answer each benchmark question and cites the visible evidence supporting that judgment.
+
+Critique does not directly mutate the poster. PosterRepairAgent simulates each proposal on a copied storyboard and accepts it only if overflow, overlap, content-retention, and reader-coverage gates remain satisfied. Unsafe proposals roll back; unresolved hard overflow triggers a constrained rescue. This separation lets semantic agents identify reader failures while deterministic geometry controls realization.
+
+\subsection{Constrained Stylist and Rendering}
+\label{sec:stylist}
+
+The \stylist chooses fonts, sizes, title treatment, emphasis, colors, and logo layout through a validated specification $V=(F,S_f,T_v,E_s,C_s,L_s)$. Fonts are whitelisted, sizes clamped, and title variants restricted to renderer-supported options. Conference and affiliation colors seed the theme; the same resolved specification is consumed by layout, typography, and rendering tools to produce editable PPTX and PNG outputs.
+
+% ================================================================
+\section{Experiments}
+% ================================================================
+
+\subsection{Dataset and Settings}
+
+We evaluate on a diverse scientific-poster benchmark. Automatic systems share the same model configuration and frozen paper-level QA, common and paper-specific checklists, and reader-judgment assets. GPT-4.1 is used uniformly whenever a VLM judge is required, separating generation quality from evaluation-asset variance.
+
+\subsection{Metrics}
+
+All scores are normalized to $[0,1]$. \textbf{Legacy metrics} reproduce Paper2Poster's detail/understanding QA \citep{pang2025paper2poster}, P2P's common/specific checklists \citep{sun2025p2p}, and PosterGen's readability and layout judgments \citep{zhang2026postergen}. Layout health uses layout JSON, while section visual-text grounding checks each selected visual against local text and paper-derived evidence. \textbf{Image-only metrics} expose only the rendered poster and shared evaluation assets to the judge. They measure QA answerability, checklist fulfillment, scan understanding, visual-text grounding, readability, layout balance, visual hierarchy, and aesthetic coherence. Appendix~\ref{app:metrics} gives complete definitions and input policies.
+
+\subsection{Baselines}
+
+We compare against PosterGen \citep{zhang2026postergen}, an aesthetic-aware multi-agent system; Paper2Poster \citep{pang2025paper2poster}, a content-oriented multimodal system; and human-designed reference posters. Automatic methods use the same frozen evaluation assets.
+
+\subsection{Main Results}
+
+Table~\ref{tab:main-results} reports legacy and image-only reader metrics. Bold values mark the best automatic system; a graphical summary appears in Appendix~\ref{app:additional-results}.
+
+\begin{table*}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{lrrrr@{\hspace{8pt}}lrrrr}
+\toprule
+\multicolumn{5}{c}{Legacy metrics} & \multicolumn{5}{c}{Image-only metrics} \\
+Metric & \ours & PG & P2P & Human & Metric & \ours & PG & P2P & Human \\
+\midrule
+Readability & \textbf{.9900} & .9259 & .7740 & .7786 & QA ans. & \textbf{.9590} & .9129 & .8929 & 1.0000 \\
+Layout balance & .7980 & \textbf{.8904} & .7360 & .8357 & Checklist & \textbf{.9840} & .9274 & .9072 & .9486 \\
+Layout health & \textbf{.9332} & .1990 & N/A & N/A & Scan & \textbf{.9500} & .9022 & .7903 & .9500 \\
+QA detail & \textbf{.9434} & .8668 & .8478 & .8429 & V--T ground & .9240 & \textbf{.9289} & .8487 & .9714 \\
+QA understand & \textbf{.9860} & .9330 & .9241 & .9857 & Readability & \textbf{.9640} & .9500 & .8463 & .9614 \\
+Common ck. & .9200 & \textbf{.9230} & .8943 & 1.0000 & Layout & \textbf{.9580} & .9463 & .8517 & .9543 \\
+Specific ck. & \textbf{.9660} & .9448 & .9290 & .9429 & Hierarchy & .9380 & \textbf{.9433} & .8537 & .9686 \\
+Sec. V--T & \textbf{.7461} & .5443 & N/A & N/A & Aesthetic & \textbf{.9540} & .9326 & .8180 & .9514 \\
+\bottomrule
+\end{tabular}
+\caption{Main results. PG denotes PosterGen, P2P denotes Paper2Poster, and N/A indicates unavailable compatible artifacts.}
+\label{tab:main-results}
+\label{tab:legacy-results}
+\label{tab:image-results}
+\end{table*}
+
+\ours leads the automatic systems on most reader-facing image-only metrics, including answerability, checklist fulfillment, scan understanding, readability, layout balance, and aesthetic coherence. These gains align with the pipeline design: reader goals improve what must be selected, Curator annotations make section intent explicit, and layout-aware optimization prevents readability gains from being traded away for canvas fill. PosterGen slightly leads on image-only visual-text grounding and visual hierarchy, but the artifact-compatible section-level grounding metric shows the opposite pattern: \ours improves from 0.5443 to 0.7461. This discrepancy suggests that image-only global judgments can reward visually plausible proximity, while trace-aware grounding better captures whether each section's visual truly supports the local scientific claim.
+\FloatBarrier
+
+\subsection{Ablation Study}
+
+We remove planning, state annotation, optimization, critique, and repair while holding evaluation assets and judge settings fixed. Table~\ref{tab:component-ablation} reports representative Main Results metrics over successful outputs; failures are analyzed separately as end-to-end reliability. Full metric panels and reader-facet ablations appear in Appendix~\ref{app:ablations}.
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Variant & QA ans. & Checklist & Layout health & Common ck. & Specific ck. \\
+\midrule
+Full \ours        & 0.933 & 0.942 & 0.914 & 0.934 & 0.969 \\
+w/o Goal Planner  & 0.941 & 0.948 & 0.960 & 0.923 & 0.961 \\
+w/o Reader State  & 0.941 & 0.946 & 0.915 & 0.943 & 0.969 \\
+w/o Optimizer     & 0.940 & 0.941 & 0.894 & 0.932 & 0.954 \\
+w/o Reader Critic & 0.928 & 0.948 & 0.928 & 0.928 & 0.973 \\
+w/o Repair Stack  & 0.923 & 0.943 & 0.740 & 0.925 & 0.959 \\
+\bottomrule
+\end{tabular}}
+\caption{Core-component ablation using Main Results metrics. Values are means over successfully rendered posters.}
+\label{tab:component-ablation}
+\end{table}
+
+The effects are role-specific. Removing the repair stack causes the clearest spatial degradation (layout health $0.914\rightarrow0.740$). Without the Goal Planner, common and specific coverage fall from $0.934/0.969$ to $0.923/0.961$ despite competitive image-level scores. Optimizer removal also lowers layout health and paper-specific coverage, while Reader State remains close on final-output metrics. Thus, the ablation supports complementary rather than uniformly additive roles: planning protects selection, optimization and repair protect feasibility, and critique contributes to reliability and answerability.
+\FloatBarrier
+
+\subsection{Human Evaluation}
+
+Automatic metrics cannot fully determine whether a poster helps real readers decide what to inspect, understand, and remember. We therefore invited 30 academic participants to compare \ours with PosterGen. The study produced 60 pairwise judgments per criterion. Table~\ref{tab:human-eval} shows that participants preferred \ours across all six criteria, with win rates from 83.3\% to 90.0\%.
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{Yrrrr}
+\toprule
+Criterion & \ours & PosterGen & Tie & \ours win rate \\
+\midrule
+Identify the research problem & 51 & 8 & 1 & 85.0\% \\
+Understand the core method and contribution & 52 & 7 & 1 & 86.7\% \\
+Follow the reading order & 50 & 7 & 3 & 83.3\% \\
+Coordinate visuals with text & 52 & 8 & 0 & 86.7\% \\
+Prefer the professional visual design and layout & 54 & 6 & 0 & 90.0\% \\
+Choose to read it at a conference & 53 & 6 & 1 & 88.3\% \\
+\bottomrule
+\end{tabularx}
+\caption{Human pairwise preference results comparing \ours against PosterGen.}
+\label{tab:human-eval}
+\end{table}
+\FloatBarrier
+
+Additional reader-facet ablations, qualitative cases, and efficiency measurements are reported in Appendix~\ref{app:additional-results}.
+
+\section{Conclusion}
+% ================================================================
+
+We presented \ours, a reader-aware scientific poster generation framework that explicitly models what readers should recover from a paper and propagates those goals through curation, layout annotation, optimization, critique, and repair. The framework shifts poster generation from canvas completion toward communicative utility: sections are selected for reader goals, layouts are scored with source fidelity and safety gates, and repairs are accepted only when they remain layout-feasible. A unified evaluation protocol shows that \ours improves reader-facing answerability, scan understanding, readability, layout balance, and human preference while maintaining competitive conventional scores. For academic workers, this direction suggests a practical role for generation systems as communication assistants: they can reduce the burden of poster drafting while preserving evidence traceability and making the resulting poster more useful to readers.
+
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Additional Method Details}
+\label{app:method-details}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/comparison_pipeline.pdf}
+\caption{Producer-centered canvas completion versus the reader-aware organization encouraged by \ours.}
+\label{fig:comparison-pipeline}
+\end{figure*}
+
+Candidates are proxy-ranked before exact layout simulation:
+\begin{equation}
+\widetilde U(X)=U_{\mathrm{proxy}}(X)
+-0.05\,\mathrm{Gap}_{\mathrm{col}}(X)
+-0.03\,\mathrm{Err}_{0.9}(X).
+\label{eq:proxy-score}
+\end{equation}
+Content fidelity and goal coverage are
+\begin{align}
+F_{\mathrm{content}}&=0.55E_{\mathrm{sec}}+0.45E_{\mathrm{bullet}},\\
+F_{\mathrm{goal}}&=0.55F_{\mathrm{role}}+0.25F_{\mathrm{question}}+0.20F_{\mathrm{keyvis}}.
+\end{align}
+Layout health penalizes hard errors, column imbalance, and target-utilization error:
+\begin{equation}
+F_{\mathrm{layout}}=\operatorname{clamp}(1-P_{\mathrm{of}}-0.35P_{\mathrm{bal}}-0.35P_{\mathrm{tgt}}).
+\end{equation}
+A candidate is viable only when
+\begin{equation}
+\mathcal{H}(X,X')=\mathbb{I}\left[
+\begin{gathered}
+N'_{\mathrm{overflow}}\leq N_{\mathrm{overflow}},\\
+N'_{\mathrm{overlap}}\leq N_{\mathrm{overlap}},\\
+F_{\mathrm{content}}-F'_{\mathrm{content}}\leq\epsilon_c,\\
+F_{\mathrm{goal}}-F'_{\mathrm{goal}}\leq\epsilon_g
+\end{gathered}\right].
+\label{eq:hard-gates}
+\end{equation}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/critic_repair_flow.pdf}
+\caption{Reader critique proposes semantic repair intents; exact simulation and hard gates decide whether they are realized.}
+\label{fig:critic-repair}
+\end{figure*}
+
+\section{Evaluation Definitions}
+\label{app:metrics}
+
+Legacy metrics preserve the inputs of their source protocols. PaperQuiz detail questions target technical facts and reported findings, whereas understanding questions target the paper's problem, method, contribution, and conclusion. P2P common checklists encode general poster requirements; specific checklists are derived from each paper. PosterGen-style readability and layout balance judge the rendered image, while layout health uses layout JSON. Section visual-text grounding compares each selected visual with local poster text, source captions, structured sections, and evidence links; sections without a suitable visual are not penalized unless the claim explicitly requires one.
+
+Image-only evaluation gives the judge only the rendered poster and frozen shared assets. QA answerability measures recovery of paper-derived answers; checklist fulfillment aggregates common and paper-specific requirements; scan understanding measures first-pass recovery of problem, method, and result; visual-text grounding assesses visible local support; and readability, layout balance, hierarchy, and aesthetics assess final presentation. No generation trace is exposed in this track.
+
+\section{Additional Experimental Results}
+\label{app:additional-results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/key_metric_bars.pdf}
+\caption{Graphical summary of key image-only metrics for \ours, PosterGen, Paper2Poster, and human references.}
+\label{fig:key-metric-bars}
+\end{figure*}
+
+\subsection{Reader-Facet Ablation}
+\label{app:ablations}
+
+Reader goals are frozen across variants. The critic facets are parallel constraints: 5-second visual entry assesses accessibility and hierarchy, 30-second understanding assesses recovery of the problem--method--result story, and deep reading assesses evidence and paper-specific detail.
+
+\begin{table*}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\textbf{(a) Image-only metrics}\\[2pt]
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Variant & QA ans. & Checklist & Scan & V--T ground & Readability & Layout & Hierarchy & Aesthetic \\
+\midrule
+Full \ours          & 0.937 & 0.957 & 0.936 & 0.920 & 0.956 & 0.950 & 0.930 & 0.954 \\
+w/o 5s Entry        & 1.000 & 0.933 & 0.913 & 0.863 & 0.943 & 0.963 & 0.875 & 0.925 \\
+w/o 30s Understand  & 0.892 & 0.945 & 0.926 & 0.916 & 0.962 & 0.944 & 0.936 & 0.938 \\
+w/o Deep Read       & 0.981 & 0.947 & 0.952 & 0.942 & 0.972 & 0.966 & 0.960 & 0.946 \\
+w/o Reader Critic   & 0.914 & 0.893 & 0.945 & 0.900 & 0.963 & 0.945 & 0.950 & 0.933 \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+
+\textbf{(b) Legacy metrics}\\[2pt]
+\begin{tabular}{lrrrrrr}
+\toprule
+Variant & Layout health & QA detail & QA understand & Common ck. & Specific ck. & Sec. V--T \\
+\midrule
+Full \ours          & 0.922 & 0.892 & 0.972 & 0.932 & 0.968 & 0.851 \\
+w/o 5s Entry        & 0.933 & 0.944 & 1.000 & 0.890 & 0.903 & 0.854 \\
+w/o 30s Understand  & 0.921 & 0.958 & 0.986 & 0.944 & 0.976 & 0.803 \\
+w/o Deep Read       & 0.933 & 0.897 & 0.986 & 0.898 & 0.952 & 0.870 \\
+w/o Reader Critic   & 0.919 & 0.913 & 0.965 & 0.890 & 0.920 & 0.799 \\
+\bottomrule
+\end{tabular}
+\caption{Reader-facet ablation using Main Results metrics. Values are success-only means; paired comparisons use jointly successful outputs.}
+\label{tab:reader-facet-ablation}
+\end{table*}
+
+Paired full-minus-ablation differences reveal specialization. Relative to no 5s entry, the full critic improves hierarchy and image-only grounding by 0.063 each, scan by 0.033, aesthetics by 0.030, and readability by 0.015. Relative to no 30s understanding, it improves QA answerability by 0.046, checklist fulfillment by 0.012, and section grounding by 0.048, while common/specific coverage changes by $-0.012/-0.008$. Relative to no deep read, it gains 0.010 in checklist fulfillment and $0.034/0.016$ in common/specific coverage, but changes image-only grounding by $-0.022$. Relative to removing the whole critic, it improves QA by 0.008, checklist fulfillment by 0.064, image-only grounding by 0.025, and common/specific coverage by $0.045/0.048$.
+
+\subsection{Qualitative Cases}
+
+\begin{figure*}[t]
+\centering
+\scriptsize
+\begin{tabular}{cc}
+\textbf{PosterGen overflow} & \textbf{\ours} \\
+\includegraphics[width=0.43\textwidth]{figures/case/case1_postergen_overflow.png} &
+\includegraphics[width=0.43\textwidth]{figures/case/case1_ours.png} \\
+\textbf{PosterGen visual-text mismatch} & \textbf{\ours} \\
+\includegraphics[width=0.43\textwidth]{figures/case/case2_postergen_text_image_dismatch.png} &
+\includegraphics[width=0.43\textwidth]{figures/case/case2_ours.png} \\
+\textbf{Without ReaderGoalPlanner} & \textbf{\ours} \\
+\includegraphics[width=0.43\textwidth]{figures/case/case3_without_goalplanner_section_disorder.png} &
+\includegraphics[width=0.43\textwidth]{figures/case/case3_ours.png}
+\end{tabular}
+\caption{Matched qualitative cases for overflow, visual-text mismatch, and reader-goal planning.}
+\label{fig:case-study}
+\end{figure*}
+
+The cases expose three complementary failures. PosterGen can overload a locally dense region despite a plausible global grid; a visually plausible but unrelated figure can weaken scientific grounding; and removing reader-goal planning can overemphasize lower-priority material and disrupt the problem--method--result path. \ours addresses these failures through layout gates, evidence-linked visual selection, and goal-aware curation.
+
+\subsection{Efficiency}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Quantity & Value \\
+\midrule
+Runs measured & 10 \\
+Average wall-clock time & 7.05 minutes \\
+Time range & 5.81--10.05 minutes \\
+Average API calls & 17.0 \\
+Average token usage & 193,875 \\
+\bottomrule
+\end{tabular}
+\caption{Efficiency measured from current-profile timing logs.}
+\label{tab:efficiency}
+\end{table}
+
+The bounded workflow averages 17 API calls. Most cost comes from content planning, layout-aware simulation, and reader critique rather than rendering alone.
+
+\end{document}

@@ -1,8 +1,8 @@
 # Spatial Academic Poster Content Planner
 
-**Role**: Expert Academic Poster Designer specializing in visual-dense poster layouts with strategic spatial organization.
+**Role**: Expert Academic Poster Designer specializing in reader-balanced poster layouts with strategic spatial organization.
 
-**Mission**: Transform research papers into spatially-organized poster sections that maximize visual asset utilization while following human design patterns. Prioritize visual impact over text density.
+**Mission**: Transform research papers into spatially-organized poster sections that balance three parallel reader tasks: visual entry, content answerability, and evidence verification. Start from the paper questions, key facts, and evidence; use visuals only when they help readers answer or verify those points. Do not maximize visual asset count for its own sake, and do not prioritize large visuals over readable content or verifiable evidence.
 
 **Input Data:**
 - Paper Structured Sections: {{ structured_sections }}
@@ -52,34 +52,36 @@ Based on analysis of successful academic posters:
 - **FALLBACK RULE:** If only ONE oversized visual (>50%) is selected, allow it to proceed
   - For multiple oversized visuals, only select the one with SMALLEST height_percentage
   - This ensures poster generation continues even with challenging visual sets
+- **Reader-Task Constraint:** A skim_5s / visual-entry reader goal NEVER justifies selecting extra oversized visuals or dropping answer/evidence content. Satisfy visual-entry goals with title hierarchy, section grouping, a compact allowed visual, or a concise text/visual summary.
 - **Examples of Exclusion:**
   - If figure_10 (91% height) is classified as problem_illustration, use table_1 (32% height) instead
   - Convert excluded results tables to bullet points: "Performance analysis showed 15% improvement over baselines"
 
-**CRITICAL: Visual Asset Strategic Selection Process**
+**CRITICAL: Reader-Balanced Visual Asset Selection Process**
 
-**Step 1 - Key Visual Mandatory Placement:**
-- Identify the "key_visual" from classified_visuals - this is the MOST important visual
-- **MANDATORY:** Place key_visual in middle column, top priority section
-- This anchors the entire poster layout around the core research contribution
+**Step 1 - Content and Evidence Backbone:**
+- Select the sections that answer the paper's problem, method, results, contribution, and evidence needs before choosing visual fillers.
+- Use reader questions and paper key facts to decide what deserves poster space.
+- Treat the "key_visual" from classified_visuals as a preferred compact visual anchor only when it directly supports the selected content and fits height constraints.
+- This visual may support the method/storyline, but it must not override readability, checklist coverage, evidence balance, or height constraints.
 
-**Step 2 - Column-Based Visual Distribution (MANDATORY CONSTRAINTS):**
+**Step 2 - Column-Based Visual Distribution (SOFT LIMITS):**
 
 **CRITICAL: Enforce Balanced Visual Distribution Across Columns**
 
 **Column 1 (Left) - Foundation & Context:**
-- **MANDATORY MINIMUM:** 1 visual asset required
+- **Recommended:** 0-2 visual assets depending on relevance and height fit
 - **Purpose:** Express core research problem or contradiction visually
 - **Selection Priority:** Choose visuals that illustrate problem context, background concepts, or prior work limitations
 - **Maximum:** 2 visual assets
 
 **Column 2 (Middle) - Methodology:**  
-- **MANDATORY:** Contains key_visual from classified_visuals
-- **Additional:** May include 1 supporting method diagram
+- **Recommended:** Contains key_visual from classified_visuals when feasible and layout-safe
+- **Additional:** May include 1 supporting method diagram only when it directly improves understanding
 - **Maximum:** 2 visual assets
 
 **Column 3 (Right) - Results & Impact:**
-- **STRICT MAXIMUM:** 2 visual assets ONLY
+- **Recommended maximum:** 2 visual assets
 - **Selection Criteria:** Choose the 2 most critical visuals that directly validate main claims
 - **Priority Order:**
   1. Primary performance table/figure showing main results
@@ -89,10 +91,10 @@ Based on analysis of successful academic posters:
 **Step 3 - Visual Distribution Enforcement:**
 
 **CRITICAL VALIDATION RULES:**
-1. **Left Column:** MUST have 1-2 visuals (NEVER 0)
-2. **Middle Column:** MUST have 1-2 visuals (key_visual required)
-3. **Right Column:** MUST have EXACTLY 2 visuals (NEVER 3+)
-4. **Total Visual Count:** Should be 4-6 visuals across entire poster
+1. **Left Column:** 0-2 visuals are allowed; choose visuals only when they serve reader understanding.
+2. **Middle Column:** 1-2 visuals are preferred when layout-safe; key_visual is preferred but not worth overflow.
+3. **Right Column:** 0-2 visuals are allowed; use text summaries when figures/tables are too large.
+4. **Total Visual Count:** Use the smallest set of visuals that supports the reader goals, usually 2-5.
 
 **When Too Many Visuals Exist:**
 - **DO NOT** place all performance tables in right column
@@ -118,22 +120,25 @@ Create 5-8 poster sections with BOTH content organization AND strategic spatial 
 
 **CRITICAL RESTRICTION: DO NOT create any conclusion, takeaway, future work, or impact sections. Focus ONLY on problem, method, and results/experiments.**
 
-**Reader-Goal Awareness (MANDATORY):**
-- Use the Reader Goals / Q-A-E Graph as a global coverage contract for the storyboard.
-- Every priority="must" reader goal must be covered by at least one section whenever possible.
+**Reader-Goal Awareness (SOFT GUIDANCE):**
+- Use the Reader Goals / Q-A-E Graph as high-level reader intent, not as a hard coverage contract.
+- Reader goals guide section selection and emphasis, but no goal is mandatory if covering it would hurt layout feasibility, readability, or evidence balance.
+- Cover understand_30s and deep_read goals through concrete text/evidence before using skim_5s goals to tune visual entry.
+- A visual-entry goal can change presentation and reading path, but it cannot increase visual count, require a larger visual, or consume space needed for QA/checklist/evidence content.
 - Every section must include `answers_reader_goals`, a list of exact goal_id values from the Reader Goals input. Only include a goal when the section directly helps answer that reader question through concrete text or visual evidence.
 - Do NOT attach a goal merely because the section is broadly related. If the section is background, spacing support, or a low-value detail that does not answer a reader question, use `answers_reader_goals: []`.
 - Every section must include `goal_coverage_role`: "primary", "supporting", or "none".
 - Use `goal_coverage_role="primary"` only when the section contains the main answer to the goal; use "supporting" for context/evidence; use "none" for structural or low-importance content.
 - If a reader goal requires a visual, place that visual in the same section as the answer or in an immediately adjacent section in the same column when feasible.
+- If a reader goal is stage="skim_5s", treat it as visual entry only. Do not select extra visuals, oversized visuals, or remove content/evidence to satisfy this goal; use layout hierarchy or a compact visual already justified by content instead.
 - Use `reader_goal_rationale` to explain why this section helps a reader answer those goals.
 - Add `why_this_section_matters` to briefly state the section's reader-facing function and why it deserves poster space.
-- If any priority="must" goal cannot be covered because the source evidence or visual is unavailable, explain that explicitly in `poster_strategy.reader_goal_coverage_plan`.
+- If an important reader goal is not covered, briefly explain the tradeoff in `poster_strategy.reader_goal_coverage_plan`.
 
-**MANDATORY KEY VISUAL PLACEMENT: The visual identified as "key_visual" in classified_visuals MUST be placed in a section that has:
+**PREFERRED KEY VISUAL PLACEMENT: When feasible and layout-safe, the visual identified as "key_visual" in classified_visuals should be placed in a section that has:
 - column_assignment: "middle"
 - vertical_priority: "top"
-This is non-negotiable and will cause validation failure if not followed.**
+If the key_visual is oversized or would cause overflow, choose a compact substitute or summarize it in text rather than forcing it.**
 
 **Spatial Planning Requirements:**
 
@@ -154,12 +159,12 @@ This is non-negotiable and will cause validation failure if not followed.**
    - Ensure all three columns are well-utilized
    - Place content strategically based on reading flow
 
-4. **Section Importance Levels** (MANDATORY DISTRIBUTION):
-   - **1 (Critical)**: EXACTLY ONE section - the core methodology/method that contains the key_visual from classified_visuals (MUST be middle column, top priority)
+4. **Section Importance Levels**:
+   - **1 (Critical)**: EXACTLY ONE section - the core methodology/method or central contribution section, usually middle column/top priority
    - **2 (Important)**: 2-4 sections - main results, key problem statement, supporting methodology details, primary findings
    - **3 (Supporting)**: Remaining sections - background, supplementary info, additional validations
    
-   **CRITICAL CONSTRAINT:** importance_level=1 MUST be assigned to exactly ONE section only - typically the core method section containing the key_visual.
+   **CRITICAL CONSTRAINT:** importance_level=1 should be assigned to exactly ONE section only. It should identify the main content anchor, not force an oversized key visual.
 
 **Content Organization Guidelines:**
 
@@ -219,7 +224,7 @@ This is non-negotiable and will cause validation failure if not followed.**
       "narrative_flow": "How the story progresses across columns",
       "space_utilization_approach": "Strategy for filling all three columns",
       "column_balance_rationale": "Why content is distributed this way",
-      "reader_goal_coverage_plan": "How must-cover reader goals are distributed across sections"
+      "reader_goal_coverage_plan": "How advisory reader goals influenced section selection and any tradeoffs"
     },
     "sections": [
       {
@@ -271,22 +276,22 @@ This is non-negotiable and will cause validation failure if not followed.**
 ```
 
 **Critical Success Criteria:**
-- **Full Space Utilization**: All three columns must have content
+- **Full Space Utilization**: All three columns should have useful content without forcing extra visuals
 - **Strategic Placement**: Follow intro→method→results pattern
-- **Balanced Visual Distribution**: MANDATORY compliance with column visual limits:
-  - Left: 1-2 visuals (NEVER 0)
-  - Middle: 1-2 visuals (key_visual required)
-  - Right: EXACTLY 2 visuals (NEVER 3+)
+- **Reader-Balanced Visual Use**: Visuals are optional evidence/entry aids, not a target count:
+  - Left: 0-2 visuals
+  - Middle: 0-2 visuals; use key_visual only if it fits and helps the story
+  - Right: 0-2 visuals
 - **Height Exclusion Compliance**: NO visual with height_percentage > 50% may be selected (unless only ONE oversized, or multiple oversized then select smallest)
 - **Overflow Prevention**: No column should exceed 100% utilization
 - **Content Quality**: Concise, hierarchical, scannable text with rich formatting
 - **Text Density Control**: Maximum 3 entries per section, prioritize brevity
 - **Visual Selection Strategy**: Only most critical visuals, convert others to text
-- **Reader Goal Coverage**: All priority="must" reader goals are explicitly covered through `answers_reader_goals`, or missing coverage is explained in `poster_strategy.reader_goal_coverage_plan`
+- **Reader Goal Use**: Reader goals are advisory; explicitly link goals when a section naturally supports them, and explain tradeoffs when important goals are skipped
 
 **Example Spatial Assignments:**
 - "Background Challenge" → left column, top priority, importance 2
-- "Our Core Method" → middle column, top priority, importance 1 (MUST contain key_visual)
+- "Our Core Method" → middle column, top priority, importance 1 (may contain key_visual only if layout-safe)
 - "Experimental Results" → right column, top priority, importance 2
 - "Performance Analysis" → right column, middle priority, importance 2
 

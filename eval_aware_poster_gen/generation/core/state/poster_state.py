@@ -101,6 +101,8 @@ class PosterState(TypedDict):
 
     narrative_content: Optional[Dict[str, Any]]
     classified_visuals: Optional[Dict[str, Any]]
+    visual_grounding_filter_report: Optional[Dict[str, Any]]
+    visual_section_alignment_report: Optional[Dict[str, Any]]
     structured_sections: Optional[Dict[str, Any]]
     reader_goals: Optional[Dict[str, Any]]
     curator_reader_goals: Optional[Dict[str, Any]]
@@ -123,6 +125,7 @@ class PosterState(TypedDict):
     repair_proposals: Optional[List[Dict[str, Any]]]
     repair_actions: Optional[List[Dict[str, Any]]]
     layout_safe_repair_report: Optional[Dict[str, Any]]
+    font_uplift_report: Optional[Dict[str, Any]]
     eval_aware_options: Optional[Dict[str, Any]]
     curated_content: Optional[Dict[str, Any]]
     design_layout: Optional[List[Dict[str, Any]]]
@@ -133,6 +136,7 @@ class PosterState(TypedDict):
     style_distinctness_report: Optional[Dict[str, Any]]
     keywords: Optional[Dict[str, Any]]
     styled_layout: Optional[List[Dict[str, Any]]]
+    skip_rendering: bool
 
     # poster assets
     url: str
@@ -184,6 +188,8 @@ def create_state(
         final_layout=None,
         narrative_content=None,
         classified_visuals=None,
+        visual_grounding_filter_report=None,
+        visual_section_alignment_report=None,
         structured_sections=None,
         reader_goals=None,
         curator_reader_goals=None,
@@ -206,6 +212,7 @@ def create_state(
         repair_proposals=None,
         repair_actions=None,
         layout_safe_repair_report=None,
+        font_uplift_report=None,
         eval_aware_options={},
         curated_content=None,
         design_layout=None,
@@ -216,6 +223,7 @@ def create_state(
         style_distinctness_report=None,
         keywords=None,
         styled_layout=None,
+        skip_rendering=False,
         url=url,
         logo_path=logo_path,
         aff_logo_path=aff_logo_path,

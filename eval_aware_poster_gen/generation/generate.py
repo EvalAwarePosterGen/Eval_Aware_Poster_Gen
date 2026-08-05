@@ -112,6 +112,13 @@ def build_generation_commands(config: Dict[str, Any], skip_existing: bool = Fals
         ]:
             if options.get(flag_name):
                 command.append(cli_flag)
+        reader_critic_passes = options.get("reader_critic_passes")
+        if reader_critic_passes:
+            if isinstance(reader_critic_passes, list):
+                reader_critic_passes_arg = ",".join(str(pass_name) for pass_name in reader_critic_passes)
+            else:
+                reader_critic_passes_arg = str(reader_critic_passes)
+            command.extend(["--reader_critic_passes", reader_critic_passes_arg])
         reader_goals_oracle_path = None
         reader_goals_oracle_template = options.get("reader_goals_oracle_template")
         if reader_goals_oracle_template:

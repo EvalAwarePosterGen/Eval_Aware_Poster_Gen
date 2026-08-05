@@ -633,8 +633,8 @@ class MetricGuidedLayoutOptimizer:
                     "visual_id": visual_id,
                     "visual_purpose": self._visual_fill_purpose(role),
                     "placement_rationale": (
-                        "Added by metric optimizer to use an available, classified "
-                        "paper visual when the poster is underfilled."
+                        "Added by metric optimizer only because the visual supports "
+                        "an already selected content or evidence section."
                     ),
                     "optimizer_added": True,
                     "visual_role": role,
@@ -656,6 +656,7 @@ class MetricGuidedLayoutOptimizer:
         self, state: PosterState, used: set
     ) -> List[Tuple[str, str]]:
         classified = state.get("classified_visuals") or {}
+        rejected_ids = self._rejected_visual_ids(state)
         ordered_roles = [
             "main_results",
             "comparative_results",
@@ -666,7 +667,7 @@ class MetricGuidedLayoutOptimizer:
         pairs: List[Tuple[str, str]] = []
         for role in ordered_roles:
             for visual_id in classified.get(role, []) or []:
-                if visual_id and visual_id not in used:
+                if visual_id and visual_id not in used and visual_id not in rejected_ids:
                     pairs.append((visual_id, role))
         # Include any valid assets omitted by the classifier, after classified
         # assets, so visual fill stays evidence-first but robust.
@@ -674,10 +675,16 @@ class MetricGuidedLayoutOptimizer:
         valid_ids.extend(f"table_{key}" for key in (state.get("tables") or {}).keys())
         seen = {visual_id for visual_id, _ in pairs} | set(used)
         for visual_id in valid_ids:
-            if visual_id not in seen:
+            if visual_id not in seen and visual_id not in rejected_ids:
                 fallback_role = "main_results" if visual_id.startswith("table_") else "supporting"
                 pairs.append((visual_id, fallback_role))
         return pairs
+
+    @staticmethod
+    def _rejected_visual_ids(state: PosterState) -> set:
+        report = state.get("visual_grounding_filter_report") or {}
+        values = report.get("rejected_visual_ids") or []
+        return {str(value) for value in values if value}
 
     def _visual_fill_target_sections(
         self, story_board: Dict[str, Any], role: str
@@ -725,6 +732,14 @@ class MetricGuidedLayoutOptimizer:
             ]
         else:
             preferred = sections
+
+        content_supported = [
+            section for section in preferred
+            if section.get("source_evidence")
+            or section.get("answers_reader_goals")
+            or section.get("design_role") in {"problem", "method", "result", "impact"}
+        ]
+        preferred = content_supported or preferred
 
         preferred.sort(
             key=lambda section: (

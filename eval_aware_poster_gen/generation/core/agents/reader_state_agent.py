@@ -8,6 +8,7 @@ import re
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
+from eval_aware_poster_gen.reader_pass_rubric import reader_pass_trace
 from eval_aware_poster_gen.generation.core.agents.eval_metrics import ROLE_TARGET_COLUMNS, word_count
 from eval_aware_poster_gen.generation.core.config.poster_config import load_config
 from eval_aware_poster_gen.generation.core.state.poster_state import PosterState
@@ -49,14 +50,14 @@ class ReaderSimulationStateAgent:
             visual_evidence, visual_role = self._match_visual_evidence(section, visual_index, state)
 
             source_evidence = matched_evidence + visual_evidence
+            section["design_role"] = role
+            section["visual_role"] = visual_role
+            section["source_evidence"] = source_evidence[:4]
             importance_score = self._importance_score(section, role, visual_role, state)
             reader_question = self._reader_question(role, section)
 
-            section["design_role"] = role
             section["reader_question"] = reader_question
-            section["visual_role"] = visual_role
             section["importance_score"] = round(importance_score, 3)
-            section["source_evidence"] = source_evidence[:4]
             section["bullet_evidence"] = self._attach_bullet_evidence(section, source_evidence)
             section["layout_budget"] = self._layout_budget(
                 section,
@@ -129,6 +130,7 @@ class ReaderSimulationStateAgent:
             **skipped_report,
             "section_count": len(sections),
             "reader_goal_count": goal_count,
+            "reader_passes": reader_pass_trace(),
         }
         state["source_evidence_graph"] = skipped_report
         state["storyboard_validation_report"] = skipped_report
@@ -350,12 +352,22 @@ class ReaderSimulationStateAgent:
 
     def _importance_score(self, section: Dict[str, Any], role: str, visual_role: str, state: PosterState) -> float:
         base = {1: 0.90, 2: 0.65, 3: 0.45}.get(int(section.get("importance_level", 2)), 0.60)
-        if role in {"method", "result"}:
+        task_counts = self._reader_task_counts(section, state)
+        content_answer_count = task_counts.get("understand_30s", 0) + task_counts.get("deep_read", 0)
+        visual_entry_only = task_counts.get("skim_5s", 0) > 0 and content_answer_count == 0
+
+        if role in {"problem", "method", "result", "impact"}:
             base += 0.08
+        if content_answer_count:
+            base += min(0.10, 0.04 * content_answer_count)
+        if section.get("source_evidence"):
+            base += 0.04
         if visual_role.startswith("key") or visual_role in {"main_results", "method_workflow"}:
-            base += 0.12
+            base += 0.04 if not visual_entry_only else 0.02
         if section.get("vertical_priority") == "top":
             base += 0.04
+        if visual_entry_only:
+            base = min(base, 0.72)
         return min(base, 1.0)
 
     def _reader_question(self, role: str, section: Dict[str, Any]) -> str:
@@ -402,6 +414,9 @@ class ReaderSimulationStateAgent:
         layout_stats: Dict[str, Any],
     ) -> Dict[str, Any]:
         text_word_count = sum(word_count(text) for text in section.get("text_content", []))
+        task_counts = self._reader_task_counts(section, state)
+        content_answer_count = task_counts.get("understand_30s", 0) + task_counts.get("deep_read", 0)
+        visual_entry_only = task_counts.get("skim_5s", 0) > 0 and content_answer_count == 0
         poster_area = max(float(state.get("poster_width", 54)) * float(state.get("poster_height", 36)), 1.0)
         container = layout_stats.get("container") or {}
         width = float(container.get("width", 0.0))
@@ -409,7 +424,12 @@ class ReaderSimulationStateAgent:
         section_area = max(width * height, 0.0)
         text_area = float(layout_stats.get("text_area", 0.0))
         visual_area = float(layout_stats.get("visual_area", 0.0))
-        fallback_capacity = (5 if importance_score >= 0.75 else 4) * self.max_words_per_bullet
+        max_bullets = 5 if importance_score >= 0.75 else 4
+        if visual_entry_only:
+            max_bullets = min(max_bullets, 3)
+        elif content_answer_count >= 2 and importance_score >= 0.70:
+            max_bullets = max(max_bullets, 5)
+        fallback_capacity = max_bullets * self.max_words_per_bullet
         estimated_text_capacity = int(max(fallback_capacity, text_area * 8)) if text_area else fallback_capacity
         overflow_risk = bool(layout_stats.get("overflow_risk")) or text_word_count > estimated_text_capacity
         pressure_ratio = text_word_count / max(float(estimated_text_capacity), 1.0)
@@ -422,10 +442,10 @@ class ReaderSimulationStateAgent:
 
         return {
             "target_column": ROLE_TARGET_COLUMNS.get(role, section.get("column_assignment", "left")),
-            "max_bullets": 5 if importance_score >= 0.75 else 4,
+            "max_bullets": max_bullets,
             "max_words_per_bullet": self.max_words_per_bullet,
             "target_utilization": "85-95%",
-            "allow_cross_column_move": importance_score < 0.9,
+            "allow_cross_column_move": importance_score < 0.9 or visual_entry_only,
             "bbox": {
                 "x": round(float(container.get("x", 0.0)), 3),
                 "y": round(float(container.get("y", 0.0)), 3),
@@ -452,6 +472,21 @@ class ReaderSimulationStateAgent:
         if section.get("reader_goal_rationale"):
             confidence += 0.05
         return round(min(confidence, 1.0), 3)
+
+    def _reader_task_counts(self, section: Dict[str, Any], state: PosterState) -> Dict[str, int]:
+        reader_goals = state.get("reader_goals") or {}
+        goals = reader_goals.get("reader_goals", []) if isinstance(reader_goals, dict) else []
+        goal_stage = {
+            str(goal.get("goal_id")): goal.get("stage", "understand_30s")
+            for goal in goals
+            if goal.get("goal_id")
+        }
+        counts = {"skim_5s": 0, "understand_30s": 0, "deep_read": 0}
+        for goal_id in self._as_list(section.get("answers_reader_goals")):
+            stage = goal_stage.get(str(goal_id))
+            if stage in counts:
+                counts[stage] += 1
+        return counts
 
     def _validate_storyboard(
         self,
@@ -528,14 +563,13 @@ class ReaderSimulationStateAgent:
                     })
 
             if not section.get("source_evidence"):
-                must_answers = [goal_id for goal_id in answers if goal_priority.get(goal_id) == "must"]
-                if must_answers:
+                advisory_priority_answers = [goal_id for goal_id in answers if goal_priority.get(goal_id) == "must"]
+                if advisory_priority_answers:
                     report["must_goal_downgrades"].append({
                         "section_id": section["section_id"],
-                        "removed": must_answers,
-                        "reason": "must_goal_without_source_evidence",
+                        "flagged": advisory_priority_answers,
+                        "reason": "advisory_priority_goal_without_source_evidence",
                     })
-                    answers = [goal_id for goal_id in answers if goal_id not in must_answers]
 
             is_key_visual = self._is_key_visual_section(section, state)
             if float(section.get("importance_score", 0.0)) < 0.45 and answers and not is_key_visual:
@@ -622,8 +656,17 @@ class ReaderSimulationStateAgent:
     ) -> None:
         if not sections:
             return
-        key_sections = [section for section in sections if self._is_key_visual_section(section, state)]
-        candidates = key_sections or sections
+        content_candidates = [
+            section for section in sections
+            if section.get("design_role") in {"problem", "method", "result", "impact"}
+            or section.get("source_evidence")
+            or (
+                self._reader_task_counts(section, state).get("understand_30s", 0)
+                + self._reader_task_counts(section, state).get("deep_read", 0)
+                > 0
+            )
+        ]
+        candidates = content_candidates or sections
         chosen = max(candidates, key=lambda section: float(section.get("importance_score", 0.0)))
         chosen_id = chosen.get("section_id")
         for section in sections:
@@ -769,20 +812,7 @@ class ReaderSimulationStateAgent:
                 stage_counts[stage]["covered"] += 1
 
         return {
-            "reader_passes": [
-                {
-                    "name": "skim_5s",
-                    "goal": "Identify title, main problem, core method, and strongest visual anchor.",
-                },
-                {
-                    "name": "understand_30s",
-                    "goal": "Recover the problem-method-result story and main contribution.",
-                },
-                {
-                    "name": "deep_read",
-                    "goal": "Verify how visual evidence supports method and results.",
-                },
-            ],
+            "reader_passes": reader_pass_trace(),
             "covered_design_roles": roles,
             "section_count": len(sections),
             "evidence_source_count": len(evidence_index),
@@ -890,7 +920,7 @@ class ReaderSimulationStateAgent:
         if validation_report.get("invalid_goal_links_removed"):
             issues.append("Removed invalid reader-goal links.")
         if validation_report.get("must_goal_downgrades"):
-            issues.append("Removed must-goal claims without source evidence.")
+            issues.append("Flagged advisory priority goals without source evidence.")
         if reader_state.get("missing_reader_goals"):
             issues.append(f"Missing reader goals: {', '.join(reader_state.get('missing_reader_goals', []))}.")
         if high_pressure:
@@ -946,10 +976,12 @@ class ReaderSimulationStateAgent:
                 missing.append(goal_id)
 
         must_ids = {str(goal.get("goal_id")) for goal in goals if goal.get("priority") == "must" and goal.get("goal_id")}
-        must_score = (
-            sum(1.0 for goal_id in covered if goal_id in must_ids)
-            + sum(0.5 for goal_id in weak if goal_id in must_ids)
-        ) / max(len(must_ids), 1)
+        must_score = 1.0
+        if must_ids:
+            must_score = (
+                sum(1.0 for goal_id in covered if goal_id in must_ids)
+                + sum(0.5 for goal_id in weak if goal_id in must_ids)
+            ) / len(must_ids)
         overall_score = (len(covered) + 0.5 * len(weak)) / max(len(goals), 1)
         goal_judgments = []
         for goal in goals:

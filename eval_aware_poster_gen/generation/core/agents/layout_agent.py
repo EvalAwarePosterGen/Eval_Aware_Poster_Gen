@@ -29,6 +29,12 @@ class LayoutAgent:
         # layout constants
         self.layout_constants = self.config["layout_constants"]
         self.column_balancing = self.config["column_balancing"]
+        self.text_height_safety_factor = float(
+            self.config.get("layout", {}).get("text_height_safety_factor", 1.12)
+        )
+        self.text_bottom_safety_margin = float(
+            self.config.get("layout", {}).get("text_bottom_safety_margin", 0.22)
+        )
         
         # debug configuration
         self.show_debug_borders = self.config["rendering"]["debug_borders"]  ## enable to see section boundaries for debugging
@@ -113,6 +119,7 @@ class LayoutAgent:
                 layout_data=layout_data,
                 validation=validation,
             )
+            final_column_analysis = self._generate_column_analysis(layout_data, state)
             
             state["design_layout"] = layout_data
             state["final_column_analysis"] = final_column_analysis
@@ -367,7 +374,11 @@ class LayoutAgent:
                     for element in section_elements:
                         element_bottom = element["y"] + element["height"]
                         max_bottom = max(max_bottom, element_bottom)
-                    section_height = max_bottom - section_start_y
+                    section_height = (
+                        max_bottom
+                        - section_start_y
+                        + self._section_bottom_safety_margin(section)
+                    )
                 
                 # create section container for layout structure
                 section_container = {
@@ -503,16 +514,27 @@ class LayoutAgent:
         validation: Dict[str, Any],
     ) -> Tuple[List[Dict], Dict[str, Any]]:
         """Downgrade high-chrome section-title variants if they harm layout."""
-        if validation.get("valid", False):
-            return layout_data, validation
         issues = validation.get("issues", [])
         has_overflow = any("overflows" in str(issue).lower() for issue in issues)
+        column_analysis = self._generate_column_analysis(layout_data, state)
+        max_utilization = max(
+            [
+                float(info.get("utilization_rate", 0.0) or 0.0)
+                for info in column_analysis.get("columns", {}).values()
+            ]
+            or [0.0]
+        )
+        crowding_threshold = float(
+            self.config.get("layout", {}).get("style_fallback_utilization_threshold", 0.94)
+        )
+        has_visual_crowding = validation.get("valid", False) and max_utilization > crowding_threshold
         style_spec = state.get("style_spec") or {}
         variant = style_spec.get("section_title_variant")
-        if not has_overflow or variant not in {"full_bar", "boxed"}:
+        if not (has_overflow or has_visual_crowding) or variant not in {"full_bar", "boxed"}:
             return layout_data, validation
 
-        log_agent_warning(self.name, f"style variant '{variant}' caused layout overflow; trying underline fallback")
+        reason = "layout overflow" if has_overflow else f"tight column utilization ({max_utilization:.2f})"
+        log_agent_warning(self.name, f"style variant '{variant}' caused {reason}; trying underline fallback")
         original_title_design = copy.deepcopy(state.get("section_title_design"))
         self._set_section_title_variant(
             state,
@@ -526,16 +548,29 @@ class LayoutAgent:
             state=state,
         )
         fallback_validation = self._validate_precise_layout(fallback_layout, state["poster_width"], state["poster_height"])
+        fallback_analysis = self._generate_column_analysis(fallback_layout, state)
+        fallback_max_utilization = max(
+            [
+                float(info.get("utilization_rate", 0.0) or 0.0)
+                for info in fallback_analysis.get("columns", {}).values()
+            ]
+            or [0.0]
+        )
 
         report = state.get("style_distinctness_report") or {}
         events = list(report.get("fallback_events", []))
-        fallback_accepted = fallback_validation.get("valid") or len(fallback_validation.get("issues", [])) <= len(issues)
+        if has_visual_crowding and not has_overflow:
+            fallback_accepted = fallback_validation.get("valid") and fallback_max_utilization <= max_utilization
+        else:
+            fallback_accepted = fallback_validation.get("valid") or len(fallback_validation.get("issues", [])) <= len(issues)
         events.append({
             "reason": "layout_variant_downgrade",
             "from": variant,
             "to": "underline",
             "original_issue_count": len(issues),
             "fallback_issue_count": len(fallback_validation.get("issues", [])),
+            "original_max_column_utilization": round(max_utilization, 4),
+            "fallback_max_column_utilization": round(fallback_max_utilization, 4),
             "accepted": bool(fallback_accepted),
         })
         report["fallback_events"] = events
@@ -871,12 +906,12 @@ class LayoutAgent:
             text_padding = self.config["layout"]["text_padding"]["left_right"]  # consistent with layout positioning
             text_measurement = measure_text_height(
                 text_content=combined_text,
-                width_inches=column_width - (2 * text_padding),
+                width_inches=self._rendered_text_width(column_width, text_padding),
                 font_name=body_font,
                 font_size=body_size,
                 line_spacing=1.0
             )
-            text_height = text_measurement["optimal_height"] + 0.1
+            text_height = self._render_safe_text_height(text_measurement)
 
             # apply text padding to match measurement calculation
             elements.append({
@@ -896,6 +931,27 @@ class LayoutAgent:
             current_y += text_height + 0.3
             
         return elements
+
+    def _rendered_text_width(self, column_width: float, text_padding: float) -> float:
+        """Width available after layout padding and renderer-side text margin."""
+        renderer_margin = float(self.layout_constants.get("text_margin_renderer", 0.0))
+        return max(0.5, column_width - (2 * text_padding) - (2 * renderer_margin))
+
+    def _render_safe_text_height(self, text_measurement: Dict[str, Any]) -> float:
+        """Add a small guard so PPT text rendering cannot visually crowd boxes."""
+        newline_count = int(text_measurement.get("newline_count", 0) or 0)
+        newline_guard = min(0.28, newline_count * 0.025)
+        return (
+            float(text_measurement["optimal_height"]) * self.text_height_safety_factor
+            + 0.12
+            + newline_guard
+        )
+
+    def _section_bottom_safety_margin(self, section: Dict[str, Any]) -> float:
+        """Extra room for styled section backgrounds to fully wrap content."""
+        if section.get("text_content"):
+            return self.text_bottom_safety_margin
+        return max(0.10, self.text_bottom_safety_margin * 0.5)
 
     def _section_layout_scale(self, section: Dict) -> float:
         try:
@@ -1167,7 +1223,7 @@ class LayoutAgent:
             text_padding = self.config["layout"]["text_padding"]["left_right"]  # consistent with layout positioning
             text_measurement = measure_text_height(
                 text_content=full_text,
-                width_inches=column_width - (2 * text_padding),  # account for padding
+                width_inches=self._rendered_text_width(column_width, text_padding),
                 font_name=typo["fonts"].get("body_text", self.body_text_font_family),
                 font_size=self._scaled_font_size(
                     typo["sizes"].get("body_text", 44),
@@ -1176,7 +1232,7 @@ class LayoutAgent:
                 ),
                 line_spacing=1.0
             )
-            text_height = text_measurement["optimal_height"] + 0.2  # text margin
+            text_height = self._render_safe_text_height(text_measurement)
             total_height += text_height
         
         # visual assets height (fixed aspect ratio)
@@ -1196,7 +1252,7 @@ class LayoutAgent:
         
         # section padding and margins
         section_padding = self.layout_constants["section_padding"]
-        total_height += section_padding
+        total_height += section_padding + self._section_bottom_safety_margin(section)
         
         return total_height
     

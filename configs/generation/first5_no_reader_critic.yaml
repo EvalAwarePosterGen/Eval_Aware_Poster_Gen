@@ -1,0 +1,30 @@
+input_dataset: data/uploaded_dataset
+output_dir: data/generated_posters/first5_no_reader_critic
+method: eval_aware
+poster_config: configs/styles/eapg_modern_optimizer_r3.yaml
+models:
+  text: gpt-4.1-2025-04-14
+  vision: gpt-4.1-2025-04-14
+poster:
+  width: 54
+  height: 36
+options:
+  disable_reader_goal_planner: false
+  disable_reader_state_agent: false
+  disable_metric_optimizer: false
+  disable_reader_critic: true
+  disable_repair: false
+  disable_llm_reader_critic: false
+  disable_reader_personas: false
+  disable_qa_grounding: false
+  disable_stylist: false
+  disable_goal_conditioning: false
+  reader_goals_oracle_path: null
+  reader_goals_oracle_template: data/generated_posters/uploaded30_parallel_reader_tasks/eval_aware/{paper_id}/content/reader_goals.json
+  disable_generation_vlm: true
+paper_ids:
+  - "0001"
+  - "0002"
+  - "0003"
+  - "0004"
+  - "0005"
